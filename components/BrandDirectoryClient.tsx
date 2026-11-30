@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowRight } from "lucide-react";
 import { formatPriceINR, type BrandSummary, type BrandTier } from "@/lib/catalog-types";
+import ShimmerImage from "@/components/ShimmerImage";
+import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
 
 interface BrandDirectoryClientProps {
   brands: BrandSummary[];
@@ -120,7 +122,7 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
                     className="group p-3.5 rounded-[8px] border border-[#E8E6E1] bg-white hover:border-[#9A7953] shadow-luxury hover:shadow-luxury-hover transition-all flex items-center gap-3.5"
                   >
                     <div className="w-14 h-14 rounded-[6px] bg-[#F7F6F3] p-1.5 shrink-0 flex items-center justify-center">
-                      <img
+                      <ShimmerImage
                         src={b.sampleImage}
                         alt={b.name}
                         loading="lazy"
@@ -136,6 +138,7 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
                         {formatPriceINR(b.minPrice)}
                       </p>
                     </div>
+                    <LinkPendingSpinner size={14} className="text-[#9A7953]" />
                     <ArrowRight
                       size={14}
                       className="text-[#96928B] group-hover:text-[#9A7953] shrink-0"

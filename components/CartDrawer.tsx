@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTopLoader } from "nextjs-toploader";
 import {
   X,
   Trash2,
@@ -13,10 +14,13 @@ import {
   ArrowRight,
   Gift,
   ShieldCheck,
+  Loader2,
 } from "lucide-react";
 import { useCartStore } from "@/lib/store";
 import { formatPriceINR } from "@/lib/catalog-types";
 import { trackEcommerceEvent } from "@/lib/analytics";
+import ShimmerImage from "@/components/ShimmerImage";
+import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
 
 export default function CartDrawer() {
   const {
@@ -33,7 +37,9 @@ export default function CartDrawer() {
   } = useCartStore();
 
   const router = useRouter();
+  const topLoader = useTopLoader();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [navigatingCheckout, setNavigatingCheckout] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -52,8 +58,11 @@ export default function CartDrawer() {
   const finalTotal = discountedTotal();
 
   const handleCheckout = () => {
+    setNavigatingCheckout(true);
+    topLoader.start();
     setIsOpen(false);
     router.push("/checkout");
+    setTimeout(() => setNavigatingCheckout(false), 1200);
   };
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
@@ -168,7 +177,7 @@ export default function CartDrawer() {
                   return (
                     <div key={key} className="py-4 first:pt-0 flex gap-3.5 items-start">
                       <div className="w-20 h-20 rounded-[8px] bg-[#F7F6F3] border border-[#E8E6E1] p-1.5 shrink-0 flex items-center justify-center">
-                        <img
+                        <ShimmerImage
                           src={item.image || "/placeholder.svg"}
                           alt={item.title}
                           className="w-full h-full object-contain"
@@ -310,18 +319,29 @@ export default function CartDrawer() {
             <div className="flex flex-col gap-2">
               <button
                 type="button"
+                disabled={navigatingCheckout}
                 onClick={handleCheckout}
-                className="w-full btn-luxury-primary py-3.5 text-xs"
+                className="w-full btn-luxury-primary py-3.5 text-xs disabled:opacity-75"
               >
-                <span>Proceed to Checkout</span>
-                <ArrowRight size={14} />
+                {navigatingCheckout ? (
+                  <>
+                    <Loader2 size={14} className="animate-spin" />
+                    <span>Opening Checkout...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Proceed to Checkout</span>
+                    <ArrowRight size={14} />
+                  </>
+                )}
               </button>
               <Link
                 href="/cart"
                 onClick={() => setIsOpen(false)}
                 className="w-full btn-luxury-secondary py-2.5 text-xs text-center"
               >
-                View Full Bag Page
+                <span>View Full Bag Page</span>
+                <LinkPendingSpinner size={13} />
               </Link>
             </div>
 

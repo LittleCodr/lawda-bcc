@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/lib/store";
 import { formatPriceINR } from "@/lib/catalog-types";
+import ShimmerImage from "@/components/ShimmerImage";
+import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
 
 export default function CartPage() {
   const {
@@ -111,7 +113,7 @@ export default function CartPage() {
                       className="p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:items-center"
                     >
                       <div className="w-24 h-24 rounded-[8px] bg-[#F7F6F3] border border-[#E8E6E1] p-2 shrink-0 flex items-center justify-center">
-                        <img
+                        <ShimmerImage
                           src={item.image || "/placeholder.svg"}
                           alt={item.title}
                           className="w-full h-full object-contain"
@@ -241,6 +243,7 @@ export default function CartPage() {
               <Link href="/checkout" className="w-full btn-luxury-primary py-4 text-xs">
                 <span>Proceed to Checkout</span>
                 <ArrowRight size={15} />
+                <LinkPendingSpinner size={14} />
               </Link>
 
               <div className="space-y-2 pt-2 text-xs text-[#5C5954]">

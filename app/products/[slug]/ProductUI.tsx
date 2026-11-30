@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTopLoader } from "nextjs-toploader";
 import {
   ShoppingBag,
   Minus,
@@ -20,6 +21,7 @@ import {
   Calendar,
   Compass,
   Clock,
+  Loader2,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import {
@@ -43,6 +45,7 @@ import ProductImageGallery from "@/components/ProductImageGallery";
 import WishlistButton from "@/components/WishlistButton";
 import ProductCarousel from "@/components/ProductCarousel";
 import RecentlyViewed from "@/components/RecentlyViewed";
+import { ReviewListSkeleton } from "@/components/Skeleton";
 
 interface ReviewItem {
   id: string;
@@ -67,6 +70,7 @@ export default function ProductUI({
   sameBrandProducts,
 }: ProductUIProps) {
   const router = useRouter();
+  const topLoader = useTopLoader();
   const { addItem, setIsOpen } = useCartStore();
   const isBlackFriday = useBlackFridayActive();
 
@@ -78,6 +82,7 @@ export default function ProductUI({
   );
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [buyingNow, setBuyingNow] = useState(false);
 
   // Delivery Pincode Estimator state
   const [pincode, setPincode] = useState("");
@@ -215,6 +220,8 @@ export default function ProductUI({
 
   const handleBuyNow = () => {
     if (!inStock || unitPrice <= 0) return;
+    setBuyingNow(true);
+    topLoader.start();
     addItem({
       id: product.id,
       title: product.title,
@@ -569,13 +576,20 @@ export default function ProductUI({
 
               <button
                 type="button"
-                disabled={!inStock}
+                disabled={!inStock || buyingNow}
                 onClick={handleBuyNow}
-                className="w-full btn-luxury-primary py-4 text-xs tracking-[0.18em] disabled:opacity-45 disabled:cursor-not-allowed"
+                className="w-full btn-luxury-primary py-4 text-xs tracking-[0.18em] disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {inStock
-                  ? `Buy Now — ${formatPriceINR(unitPrice * qty)}`
-                  : "Currently Unavailable"}
+                {buyingNow ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin" />
+                    <span>Opening Checkout...</span>
+                  </>
+                ) : inStock ? (
+                  `Buy Now — ${formatPriceINR(unitPrice * qty)}`
+                ) : (
+                  "Currently Unavailable"
+                )}
               </button>
             </div>
 
@@ -632,9 +646,16 @@ export default function ProductUI({
                 <button
                   type="submit"
                   disabled={pinLoading}
-                  className="btn-luxury-secondary px-4 py-2 text-xs shrink-0"
+                  className="btn-luxury-secondary px-4 py-2 text-xs shrink-0 disabled:opacity-65"
                 >
-                  {pinLoading ? "Checking..." : "Check"}
+                  {pinLoading ? (
+                    <>
+                      <Loader2 size={13} className="animate-spin" />
+                      <span>Checking...</span>
+                    </>
+                  ) : (
+                    "Check"
+                  )}
                 </button>
               </form>
               {pinResult && (
@@ -1043,15 +1064,22 @@ export default function ProductUI({
               <button
                 type="submit"
                 disabled={revSubmitting}
-                className="btn-luxury-primary px-6 py-2.5 text-xs"
+                className="btn-luxury-primary px-6 py-2.5 text-xs disabled:opacity-65"
               >
-                {revSubmitting ? "Publishing..." : "Submit Review"}
+                {revSubmitting ? (
+                  <>
+                    <Loader2 size={14} className="animate-spin" />
+                    <span>Publishing...</span>
+                  </>
+                ) : (
+                  "Submit Review"
+                )}
               </button>
             </form>
           )}
 
           {reviewsLoading ? (
-            <p className="text-xs text-[#777777]">Loading collector reviews...</p>
+            <ReviewListSkeleton />
           ) : reviews.length > 0 ? (
             <div className="space-y-4">
               {reviews.map((r) => (

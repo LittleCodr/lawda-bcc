@@ -2,7 +2,6 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import {
   Truck,
@@ -19,8 +18,15 @@ import {
   Gift,
   Mail,
   Loader2,
+  XCircle,
+  RotateCcw,
+  PackageX,
+  Warehouse,
+  AlertTriangle,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { TrackSkeleton } from "@/components/Skeleton";
+import ShimmerImage from "@/components/ShimmerImage";
 
 interface TrackedOrder {
   orderId: string;
@@ -36,17 +42,13 @@ interface TrackedOrder {
   courier: string;
   awb: string;
   status: string;
+  statusDetail: string;
   stepIndex?: number;
+  phase: "processing" | "shipped" | "failed";
   edd: string;
   trackingUrl?: string;
+  refundNote?: string;
 }
-
-const SAMPLE_ORDERS = [
-  { label: "ORD-1794674278670 (Black Aoud)", id: "ORD-1794674278670" },
-  { label: "ORD-1793902511615 (Somersault)", id: "ORD-1793902511615" },
-  { label: "ORD-1794670371488 (Maahir Legacy)", id: "ORD-1794670371488" },
-  { label: "AWB: 7D141347842 (DTDC)", id: "7D141347842" },
-];
 
 function TrackOrderContent() {
   const searchParams = useSearchParams();
@@ -59,7 +61,6 @@ function TrackOrderContent() {
   const [loading, setLoading] = useState(false);
   const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [copiedAwb, setCopiedAwb] = useState(false);
 
   const fetchTracking = async (searchVal: string) => {
     if (!searchVal.trim()) return;
@@ -75,7 +76,7 @@ function TrackOrderContent() {
         setOrder(data.order);
         setError(null);
       }
-    } catch (err: any) {
+    } catch {
       setError("Unable to connect to courier gateway. Please try again or email hurkinds@gmail.com.");
       setOrder(null);
     } finally {
@@ -84,45 +85,65 @@ function TrackOrderContent() {
   };
 
   useEffect(() => {
-    if (initialQuery) {
+    if (!initialQuery) return;
+    const raf = requestAnimationFrame(() => {
       fetchTracking(initialQuery);
-    }
+    });
+    return () => cancelAnimationFrame(raf);
   }, [initialQuery]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!queryInput.trim()) {
-      toast.error("Please enter your Order ID or AWB Tracking Number");
+      toast.error("Please enter your Order ID");
       return;
     }
     router.push(`/track?orderId=${encodeURIComponent(queryInput.trim())}`);
     fetchTracking(queryInput.trim());
   };
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedAwb(true);
-    toast.success("AWB Number copied to clipboard!");
-    setTimeout(() => setCopiedAwb(false), 2000);
-  };
+  // 3-step progress flow
+  const STEPS = [
+    {
+      title: "Processing at Warehouse",
+      desc: "Order received and waiting to be packed with honeycomb protection",
+      icon: Warehouse,
+      phaseKey: "processing" as const,
+    },
+    {
+      title: "Order Shipped",
+      desc: "In transit with Maruti Couriers to your delivery address",
+      icon: Truck,
+      phaseKey: "shipped" as const,
+    },
+    {
+      title: "Delivery Failed",
+      desc: "Delivery agent could not reach customer — package returning to seller",
+      icon: PackageX,
+      phaseKey: "failed" as const,
+    },
+  ];
 
-  // Determine active step index (1-4)
-  const getStepProgress = (ord: TrackedOrder) => {
-    const s = ord.status.toLowerCase();
-    if (s.includes("delivered")) return 4;
-    if (s.includes("out for delivery")) return 3;
-    if (s.includes("in transit") || s.includes("dispatched") || ord.awb) return 2;
+  const getPhaseIndex = (phase: string) => {
+    if (phase === "processing") return 1;
+    if (phase === "shipped") return 2;
+    if (phase === "failed") return 3;
     return 1;
   };
 
-  const activeStep = order ? getStepProgress(order) : 1;
+  const getStatusBadgeStyle = (phase: string) => {
+    if (phase === "processing") return "bg-[#FBF6EE]/30 border-[#D4AF7A] text-[#D4AF7A]";
+    if (phase === "shipped") return "bg-[#347A54]/30 border-[#347A54] text-[#A6E3BE]";
+    if (phase === "failed") return "bg-[#B83232]/20 border-[#B83232] text-[#FCA5A5]";
+    return "bg-[#347A54]/30 border-[#347A54] text-[#A6E3BE]";
+  };
 
-  const STEPS = [
-    { title: "Order Confirmed", desc: "Payment verified & entered queue" },
-    { title: "Packed & Sealed", desc: "Honeycomb wrapped & tamper sealed" },
-    { title: "Dispatched", desc: "In transit with express air courier" },
-    { title: "Delivered", desc: "Handed over at doorstep" },
-  ];
+  const getStatusIcon = (phase: string) => {
+    if (phase === "processing") return <Clock size={12} />;
+    if (phase === "shipped") return <Truck size={12} />;
+    if (phase === "failed") return <XCircle size={12} />;
+    return <CheckCircle2 size={12} />;
+  };
 
   return (
     <div className="bg-[#FAF9F6] min-h-screen py-10 sm:py-16">
@@ -138,12 +159,17 @@ function TrackOrderContent() {
             Track Your Shipment
           </h1>
           <p className="text-sm sm:text-base text-[#5C5954] mt-3 max-w-xl mx-auto leading-relaxed">
-            Enter your Octopus Order Reference ID (e.g. <strong className="text-[#141210]">ORD-1793902511615</strong>) or Courier AWB Number to view real-time transit status and estimated delivery.
+            Enter your Octopus Order Reference ID (e.g. <strong className="text-[#141210]">ORD-1793902511615</strong>) to view real-time transit status and estimated delivery.
           </p>
         </div>
 
         {/* Search Input Card */}
-        <div className="bg-white border border-[#E8E6E1] rounded-[16px] p-5 sm:p-7 shadow-sm mb-8">
+        <div className="bg-white border border-[#E8E6E1] rounded-[16px] p-5 sm:p-7 shadow-sm mb-8 overflow-hidden relative">
+          {loading && (
+            <div className="fc-progress-track absolute top-0 left-0 right-0 rounded-none">
+              <div className="fc-progress-bar" />
+            </div>
+          )}
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search
@@ -154,7 +180,7 @@ function TrackOrderContent() {
                 type="text"
                 value={queryInput}
                 onChange={(e) => setQueryInput(e.target.value)}
-                placeholder="Enter Order ID (ORD-XXXXX) or AWB Tracking Number..."
+                placeholder="Enter Order ID (ORD-XXXXX)..."
                 className="w-full pl-11 pr-4 py-3.5 rounded-[8px] border border-[#D4CFC7] bg-[#FAF9F6] focus:bg-white focus:border-[#9A7953] focus:outline-none text-sm text-[#141210] placeholder-[#888888] font-medium transition-colors"
               />
             </div>
@@ -176,27 +202,6 @@ function TrackOrderContent() {
               )}
             </button>
           </form>
-
-          {/* Quick Sample Links */}
-          <div className="mt-4 pt-4 border-t border-[#F0EDE6] flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#777777] mr-1">
-              Quick Test:
-            </span>
-            {SAMPLE_ORDERS.map((sample) => (
-              <button
-                key={sample.id}
-                type="button"
-                onClick={() => {
-                  setQueryInput(sample.id);
-                  router.push(`/track?orderId=${sample.id}`);
-                  fetchTracking(sample.id);
-                }}
-                className="text-xs px-2.5 py-1 rounded bg-[#F7F6F3] hover:bg-[#EAE6DE] border border-[#E8E6E1] text-[#3E3C38] hover:text-[#141210] font-mono transition-colors cursor-pointer"
-              >
-                {sample.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Error Notification */}
@@ -217,20 +222,27 @@ function TrackOrderContent() {
           </div>
         )}
 
+        {/* Loading Skeleton */}
+        {loading && <TrackSkeleton />}
+
         {/* Live Tracking Result Card */}
-        {order && (
+        {!loading && order && (
           <div className="space-y-6">
             
-            {/* Main Obsidian Status Header */}
-            <div className="rounded-[16px] bg-[#141210] text-white p-6 sm:p-8 border-b-4 border-[#9A7953] shadow-md">
+            {/* Main Status Header */}
+            <div className={`rounded-[16px] text-white p-6 sm:p-8 shadow-md ${
+              order.phase === "failed" 
+                ? "bg-[#1A1210] border-b-4 border-[#B83232]" 
+                : "bg-[#141210] border-b-4 border-[#9A7953]"
+            }`}>
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5 mb-2">
                     <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF7A]">
                       Shipment Status
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#347A54]/30 border border-[#347A54] text-[#A6E3BE] text-xs font-semibold inline-flex items-center gap-1">
-                      <CheckCircle2 size={12} />
+                    <span className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold inline-flex items-center gap-1 ${getStatusBadgeStyle(order.phase)}`}>
+                      {getStatusIcon(order.phase)}
                       {order.status}
                     </span>
                   </div>
@@ -243,91 +255,118 @@ function TrackOrderContent() {
                   </p>
                 </div>
 
-                <div className="md:text-right bg-white/5 md:bg-transparent p-4 md:p-0 rounded-lg border md:border-0 border-white/10">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B8B2A8] block">
-                    Estimated Delivery Date (EDD)
-                  </span>
-                  <span className="font-serif text-xl sm:text-2xl font-bold text-[#D4AF7A]">
-                    {order.edd}
-                  </span>
-                  <span className="text-[11px] text-[#A0988C] block mt-0.5">
-                    Express Air Pan-India Courier
-                  </span>
-                </div>
+                {order.phase !== "failed" && (
+                  <div className="md:text-right bg-white/5 md:bg-transparent p-4 md:p-0 rounded-lg border md:border-0 border-white/10">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B8B2A8] block">
+                      Estimated Delivery Date (EDD)
+                    </span>
+                    <span className="font-serif text-xl sm:text-2xl font-bold text-[#D4AF7A]">
+                      {order.edd}
+                    </span>
+                    <span className="text-[11px] text-[#A0988C] block mt-0.5">
+                      Via Maruti Couriers
+                    </span>
+                  </div>
+                )}
               </div>
 
-              {/* Courier Partner & AWB Strip */}
-              <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-4 text-xs">
-                  <div>
-                    <span className="text-[#888888] block text-[10px] uppercase tracking-wider">
-                      Logistics Partner
-                    </span>
-                    <strong className="text-white text-sm">{order.courier}</strong>
-                  </div>
-                  <div className="h-7 w-[1px] bg-white/15 hidden sm:block" />
-                  <div>
-                    <span className="text-[#888888] block text-[10px] uppercase tracking-wider">
-                      AWB Waybill Code
-                    </span>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="font-mono font-bold text-sm text-[#D4AF7A]">
-                        {order.awb}
+              {/* Courier Info Strip — only for shipped phase */}
+              {order.phase === "shipped" && (
+                <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-4 text-xs">
+                    <div>
+                      <span className="text-[#888888] block text-[10px] uppercase tracking-wider">
+                        Logistics Partner
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard(order.awb)}
-                        aria-label="Copy AWB Number"
-                        className="p-1 rounded hover:bg-white/10 text-[#C8C2B8] hover:text-white transition-colors cursor-pointer"
-                      >
-                        {copiedAwb ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
-                      </button>
+                      <strong className="text-white text-sm">{order.courier}</strong>
                     </div>
                   </div>
                 </div>
+              )}
 
-                {order.trackingUrl && (
-                  <a
-                    href={order.trackingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#9A7953] hover:bg-[#856541] text-white text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
-                  >
-                    <span>Track on Carrier Website</span>
-                    <ExternalLink size={13} />
-                  </a>
-                )}
-              </div>
+              {/* Processing phase info */}
+              {order.phase === "processing" && (
+                <div className="pt-6">
+                  <div className="flex items-start gap-3 p-4 rounded-[8px] bg-white/5 border border-white/10">
+                    <Clock size={18} className="text-[#D4AF7A] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-semibold text-white">Order Being Prepared</p>
+                      <p className="text-xs text-[#B8B2A8] mt-1 leading-relaxed">
+                        {order.statusDetail}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Failed phase alert */}
+              {order.phase === "failed" && (
+                <div className="pt-6 space-y-4">
+                  <div className="flex items-start gap-3 p-4 rounded-[8px] bg-[#B83232]/10 border border-[#B83232]/30">
+                    <AlertTriangle size={18} className="text-[#FCA5A5] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#FCA5A5]">Delivery Attempt Failed</p>
+                      <p className="text-xs text-[#D4A0A0] mt-1 leading-relaxed">
+                        {order.statusDetail}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 p-4 rounded-[8px] bg-white/5 border border-white/10">
+                    <RotateCcw size={18} className="text-[#D4AF7A] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-semibold text-white">Refund Information</p>
+                      <p className="text-xs text-[#B8B2A8] mt-1 leading-relaxed">
+                        {order.refundNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* 4-Step Interactive Shipment Stepper */}
+            {/* 3-Step Interactive Shipment Stepper */}
             <div className="bg-white border border-[#E8E6E1] rounded-[16px] p-6 sm:p-8 shadow-sm">
               <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7953] mb-6">
-                Transit Milestones &amp; History
+                Shipment Progress
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-6 relative">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 relative">
                 {STEPS.map((step, idx) => {
                   const stepNum = idx + 1;
-                  const isCompleted = activeStep >= stepNum;
-                  const isCurrent = activeStep === stepNum;
+                  const activePhaseIdx = getPhaseIndex(order.phase);
+                  const isCompleted = activePhaseIdx >= stepNum;
+                  const isCurrent = activePhaseIdx === stepNum;
+                  const isFailed = step.phaseKey === "failed" && isCompleted;
+                  const Icon = step.icon;
 
                   return (
                     <div key={step.title} className="relative flex sm:flex-col items-start gap-3 sm:gap-2">
                       <div
                         className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 transition-colors ${
-                          isCompleted
+                          isFailed
+                            ? "bg-[#B83232] text-white border-2 border-[#B83232]"
+                            : isCompleted
                             ? "bg-[#141210] text-[#D4AF7A] border-2 border-[#9A7953]"
                             : "bg-[#F7F6F3] text-[#888888] border border-[#D4CFC7]"
                         }`}
                       >
-                        {isCompleted ? <Check size={16} /> : stepNum}
+                        {isFailed ? (
+                          <XCircle size={16} />
+                        ) : isCompleted ? (
+                          <Check size={16} />
+                        ) : (
+                          <Icon size={16} />
+                        )}
                       </div>
 
                       <div className="min-w-0">
                         <p
                           className={`text-sm font-semibold leading-tight ${
-                            isCompleted ? "text-[#141210]" : "text-[#777777]"
+                            isFailed
+                              ? "text-[#B83232]"
+                              : isCompleted
+                              ? "text-[#141210]"
+                              : "text-[#777777]"
                           }`}
                         >
                           {step.title}
@@ -336,7 +375,11 @@ function TrackOrderContent() {
                           {step.desc}
                         </p>
                         {isCurrent && (
-                          <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F5EFE6] text-[#9A7953] border border-[#D4AF7A]/30">
+                          <span className={`inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                            isFailed
+                              ? "bg-[#FFF5F5] text-[#B83232] border border-[#FCD8D8]"
+                              : "bg-[#F5EFE6] text-[#9A7953] border border-[#D4AF7A]/30"
+                          }`}>
                             Current Stage
                           </span>
                         )}
@@ -365,12 +408,10 @@ function TrackOrderContent() {
                     className="flex items-center gap-3.5 p-3 rounded-[8px] bg-[#FAF9F6] border border-[#E8E6E1]"
                   >
                     <div className="relative w-14 h-14 bg-white border border-[#E8E6E1] rounded-[6px] shrink-0 p-1 overflow-hidden">
-                      <Image
+                      <ShimmerImage
                         src={item.image || "/placeholder.svg"}
                         alt={item.title}
-                        fill
-                        sizes="56px"
-                        className="object-contain"
+                        className="w-full h-full object-contain"
                       />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -405,7 +446,7 @@ function TrackOrderContent() {
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#141210]">
-                    Need Expedited Delivery or Assistance?
+                    Need Assistance With Your Order?
                   </p>
                   <p className="text-xs text-[#5C5954] mt-0.5">
                     Our direct concierge desk is on standby:{" "}
@@ -437,8 +478,10 @@ export default function TrackOrderPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[70vh] flex items-center justify-center bg-[#FAF9F6]">
-          <Loader2 size={32} className="text-[#9A7953] animate-spin" />
+        <div className="bg-[#FAF9F6] min-h-screen py-10 sm:py-16">
+          <div className="mx-auto max-w-[960px] px-4 sm:px-6 lg:px-8">
+            <TrackSkeleton />
+          </div>
         </div>
       }
     >

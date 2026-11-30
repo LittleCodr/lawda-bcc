@@ -8,6 +8,8 @@ import { formatPriceINR } from "@/lib/catalog-types";
 import type { Product as LegacyProduct } from "@/lib/products";
 import { useCartStore } from "@/lib/store";
 import WishlistButton from "@/components/WishlistButton";
+import ShimmerImage from "@/components/ShimmerImage";
+import { CardLinkPendingPill } from "@/components/LinkPendingIndicator";
 import { trackEcommerceEvent } from "@/lib/analytics";
 import { useBlackFridayActive } from "@/lib/black-friday";
 
@@ -133,7 +135,7 @@ export default function ProductCard({
           className="block w-full h-full p-4 sm:p-5 flex items-center justify-center relative"
           aria-label={p.title}
         >
-          <img
+          <ShimmerImage
             src={p.image}
             alt={p.title}
             loading={priority ? "eager" : "lazy"}
@@ -152,6 +154,7 @@ export default function ProductCard({
               className="absolute inset-0 w-full h-full object-contain p-4 sm:p-5 opacity-0 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
             />
           )}
+          <CardLinkPendingPill />
         </Link>
 
         {/* Top-left Status / Savings Badge */}

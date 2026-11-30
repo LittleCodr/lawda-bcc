@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SlidersHorizontal, X, ChevronDown, RotateCcw } from "lucide-react";
+import { SlidersHorizontal, X, ChevronDown, RotateCcw, Loader2 } from "lucide-react";
 import type {
   BrandTier,
   CatalogFilters,
@@ -12,6 +12,7 @@ import type {
   SortKey,
 } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";
+import { ProductCardSkeleton } from "@/components/Skeleton";
 
 interface CatalogExplorerProps {
   products: ProductSummary[];
@@ -138,6 +139,7 @@ export default function CatalogExplorer({
   const [serverItems, setServerItems] = useState<ProductSummary[]>(products);
   const [serverTotal, setServerTotal] = useState<number>(totalCount ?? products.length);
   const [loadingServer, setLoadingServer] = useState(false);
+  const [loadingMode, setLoadingMode] = useState<"filter" | "more" | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
@@ -183,6 +185,7 @@ export default function CatalogExplorer({
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       setLoadingServer(true);
+      setLoadingMode("filter");
       try {
         const res = await fetch(buildCatalogUrl(filters, sort, 0, 48), {
           signal: controller.signal,
@@ -196,6 +199,7 @@ export default function CatalogExplorer({
         // Ignore aborted fetches
       } finally {
         setLoadingServer(false);
+        setLoadingMode(null);
       }
     }, 120);
 
@@ -263,6 +267,7 @@ export default function CatalogExplorer({
       return;
     }
     setLoadingServer(true);
+    setLoadingMode("more");
     try {
       const res = await fetch(
         buildCatalogUrl(filters, sort, localFilteredProducts.length, 48)
@@ -277,6 +282,7 @@ export default function CatalogExplorer({
       setVisibleCount(nextVisible);
     } finally {
       setLoadingServer(false);
+      setLoadingMode(null);
     }
   };
 
@@ -717,10 +723,17 @@ export default function CatalogExplorer({
               <span>Filters{activeChips.length > 0 ? ` (${activeChips.length})` : ""}</span>
             </button>
 
-            <p className="text-xs sm:text-sm text-[#5C5954]">
-              Showing <strong className="text-[#242424] tabular-nums">{totalMatchingCount.toLocaleString("en-IN")}</strong>{" "}
-              {totalMatchingCount === 1 ? "perfume" : "perfumes"}
-              {loadingServer ? <span className="ml-2 text-[#9A7953]">Updating…</span> : null}
+            <p className="text-xs sm:text-sm text-[#5C5954] flex items-center gap-2">
+              <span>
+                Showing <strong className="text-[#242424] tabular-nums">{totalMatchingCount.toLocaleString("en-IN")}</strong>{" "}
+                {totalMatchingCount === 1 ? "perfume" : "perfumes"}
+              </span>
+              {loadingServer && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A7953] bg-[#F5EFE6] px-2.5 py-0.5 rounded-full">
+                  <Loader2 size={12} className="animate-spin" />
+                  <span>Updating…</span>
+                </span>
+              )}
             </p>
           </div>
 
@@ -767,13 +780,28 @@ export default function CatalogExplorer({
           </div>
         )}
 
+        {/* Indeterminate Progress Bar during Server Filter / Pagination */}
+        {loadingServer && (
+          <div className="fc-progress-track mb-5">
+            <div className="fc-progress-bar" />
+          </div>
+        )}
+
         {/* Product Grid or Honest Empty State */}
         {visibleProducts.length > 0 ? (
           <>
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-5">
+            <div
+              className={`grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-5 transition-opacity duration-200 ${
+                loadingServer && loadingMode === "filter" ? "opacity-55 pointer-events-none" : ""
+              }`}
+            >
               {visibleProducts.map((product, idx) => (
                 <ProductCard key={product.id} product={product} index={idx} />
               ))}
+              {loadingServer && loadingMode === "more" &&
+                Array.from({ length: 4 }).map((_, i) => (
+                  <ProductCardSkeleton key={`more-skeleton-${i}`} />
+                ))}
             </div>
 
             {visibleCount < totalMatchingCount && (
@@ -784,9 +812,14 @@ export default function CatalogExplorer({
                   onClick={handleLoadMore}
                   className="btn-luxury-secondary px-8 py-3 text-xs uppercase tracking-[0.12em] disabled:opacity-60"
                 >
-                  {loadingServer
-                    ? "Loading..."
-                    : `Load More (${(totalMatchingCount - visibleCount).toLocaleString("en-IN")} remaining)`}
+                  {loadingServer ? (
+                    <>
+                      <Loader2 size={14} className="animate-spin" />
+                      <span>Loading more fragrances...</span>
+                    </>
+                  ) : (
+                    `Load More (${(totalMatchingCount - visibleCount).toLocaleString("en-IN")} remaining)`
+                  )}
                 </button>
               </div>
             )}

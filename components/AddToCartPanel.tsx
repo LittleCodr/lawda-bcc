@@ -1,15 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useTopLoader } from "nextjs-toploader";
+import { Minus, Plus, ShoppingBag, Loader2 } from "lucide-react";
 import type { Product } from "@/lib/products";
 import { formatINR } from "@/lib/products";
 import { useCartStore } from "@/lib/store";
 
 export default function AddToCartPanel({ product }: { product: Product }) {
+  const router = useRouter();
+  const topLoader = useTopLoader();
   const { addItem, setIsOpen } = useCartStore();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [buying, setBuying] = useState(false);
 
   const image = product.images?.grid || product.images?.hero || "/placeholder.svg";
   const productId = product.sku || product.slug;
@@ -87,7 +92,10 @@ export default function AddToCartPanel({ product }: { product: Product }) {
 
       <button
         type="button"
+        disabled={buying}
         onClick={() => {
+          setBuying(true);
+          topLoader.start();
           addItem({
             id: productId,
             title: product.name,
@@ -97,11 +105,18 @@ export default function AddToCartPanel({ product }: { product: Product }) {
             variantId: productId,
             variantTitle: "50ML EDP",
           });
-          window.location.href = "/checkout";
+          router.push("/checkout");
         }}
-        className="w-full btn-luxury-primary py-4 text-xs tracking-[0.2em]"
+        className="w-full btn-luxury-primary py-4 text-xs tracking-[0.2em] disabled:opacity-75"
       >
-        Buy Now — {formatINR(product.price * qty)}
+        {buying ? (
+          <>
+            <Loader2 size={15} className="animate-spin" />
+            <span>Opening Checkout...</span>
+          </>
+        ) : (
+          `Buy Now — ${formatINR(product.price * qty)}`
+        )}
       </button>
     </div>
   );

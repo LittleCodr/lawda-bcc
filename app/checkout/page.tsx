@@ -1,16 +1,64 @@
 "use client";
 
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
-import Image from "next/image";
+import Script from "next/script";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, Lock, CheckCircle2, Sparkles, ChevronUp, ChevronDown, ShoppingBag, X } from "lucide-react";
+import { ShieldCheck, Lock, CheckCircle2, Sparkles, ChevronUp, ChevronDown, ShoppingBag, X, Loader2, AlertCircle } from "lucide-react";
 import { useCartStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth-context";
 import { logAppEvent, db, auth } from "@/lib/firebase";
 import { trackEcommerceEvent } from "@/lib/analytics";
 import { getCartSessionId } from "@/lib/cart-tracker";
 import { doc, setDoc } from "firebase/firestore";
+import { CheckoutSkeleton } from "@/components/Skeleton";
+import ShimmerImage from "@/components/ShimmerImage";
+
+interface BoltTxnResponse {
+  txnStatus?: string;
+  status?: string;
+  txnid?: string;
+  mihpayid?: string;
+  mode?: string;
+  error_Message?: string;
+  field9?: string;
+  message?: string;
+}
+
+interface BoltPayload {
+  key: string;
+  txnid: string;
+  hash: string;
+  amount: string;
+  firstname: string;
+  email: string;
+  phone: string;
+  productinfo: string;
+  surl: string;
+  furl: string;
+  udf1?: string;
+  udf2?: string;
+  udf3?: string;
+  udf4?: string;
+  udf5?: string;
+  mode?: string;
+}
+
+interface BoltSDK {
+  launch: (
+    data: BoltPayload,
+    handlers: {
+      responseHandler: (boltObj: { response?: BoltTxnResponse; message?: string }) => void;
+      catchException: (err: { message?: string } | Error) => void;
+    }
+  ) => void;
+}
+
+declare global {
+  interface Window {
+    bolt?: BoltSDK;
+  }
+}
 
 const emptySub = () => () => {};
 
@@ -54,6 +102,11 @@ export default function CheckoutPage() {
 
 
   const [loading, setLoading] = useState(false);
+  const [boltOpen, setBoltOpen] = useState(false);
+  const [verifyingSuccess, setVerifyingSuccess] = useState(false);
+  const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
+  const [checkoutStage, setCheckoutStage] = useState<1 | 2 | 3>(1);
+  const boltFailedRef = useRef(false);
   const [paymentMethod] = useState<"prepaid">("prepaid");
   const [deliveryMethod, setDeliveryMethod] = useState<"standard" | "international">("standard");
   const [formData, setFormData] = useState({
@@ -96,9 +149,12 @@ export default function CheckoutPage() {
   const loggedBeginCheckout = useRef(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const urlCode = (params.get("coupon") || params.get("code") || "").trim().toUpperCase();
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = (params.get("coupon") || params.get("code") || "").trim().toUpperCase();
+    if (!urlCode) return;
+
+    const raf = requestAnimationFrame(() => {
       if (["TF1000", "VISHWAJEET1000", "OUDWOOD1000", "LUXURY1000"].includes(urlCode) && baseTotal >= 10000) {
         setPromoCode(urlCode);
         setPromoApplied(true);
@@ -116,7 +172,8 @@ export default function CheckoutPage() {
         setPromoApplied(true);
         setPromoError("");
       }
-    }
+    });
+    return () => cancelAnimationFrame(raf);
   }, [baseTotal]);
 
   useEffect(() => {
@@ -168,7 +225,11 @@ export default function CheckoutPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, finalTotal]);
 
-  if (mounted && items.length === 0) {
+  if (!mounted) {
+    return <CheckoutSkeleton />;
+  }
+
+  if (items.length === 0) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-32 text-center bg-stone-50 min-h-screen">
         <h1 className="font-serif text-4xl mb-6 text-stone-900">Your Cart is Empty</h1>
@@ -209,6 +270,43 @@ export default function CheckoutPage() {
     }
 
     setLoading(true);
+    setPaymentNotice(null);
+    setCheckoutStage(1);
+
+    const submitPayuRedirectForm = (hashData: Record<string, string>) => {
+      clearCart();
+      const form = document.createElement("form");
+      form.setAttribute("method", "post");
+      form.setAttribute("action", hashData.action || "https://secure.payu.in/_payment");
+
+      Object.keys(hashData).forEach((key) => {
+        if (key !== "action") {
+          const hiddenField = document.createElement("input");
+          hiddenField.setAttribute("type", "hidden");
+          hiddenField.setAttribute("name", key);
+          hiddenField.setAttribute("value", hashData[key]);
+          form.appendChild(hiddenField);
+        }
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+    };
+
+    const waitForBolt = async (timeoutMs = 2500): Promise<BoltSDK | null> => {
+      if (typeof window === "undefined") return null;
+      if (window.bolt?.launch) return window.bolt;
+      if (boltFailedRef.current) return null;
+
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        if (window.bolt?.launch) return window.bolt;
+        if (boltFailedRef.current) return null;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return window.bolt?.launch ? window.bolt : null;
+    };
+
     try {
       let activeUser = user || auth.currentUser;
       if (!activeUser) {
@@ -296,6 +394,7 @@ export default function CheckoutPage() {
         orderPromises.push(setDoc(doc(db, "users", activeUser.uid, "orders", orderId), orderPayload));
       }
       await Promise.all(orderPromises);
+      setCheckoutStage(2);
 
       if (typeof window !== "undefined") {
         try {
@@ -362,25 +461,84 @@ export default function CheckoutPage() {
         throw new Error(hashData.error);
       }
 
-      clearCart();
+      setCheckoutStage(3);
 
-      // Submit PayU form programmatically
-      const form = document.createElement("form");
-      form.setAttribute("method", "post");
-      form.setAttribute("action", hashData.action);
+      // Try Live PayU Bolt (in-page modal on octopusperfume.in) first, with automatic redirect fallback
+      const boltSdk = await waitForBolt(2500);
+      if (boltSdk?.launch) {
+        let fallbackTriggered = false;
+        setLoading(false);
+        setBoltOpen(true);
 
-      Object.keys(hashData).forEach((key) => {
-        if (key !== "action") {
-          const hiddenField = document.createElement("input");
-          hiddenField.setAttribute("type", "hidden");
-          hiddenField.setAttribute("name", key);
-          hiddenField.setAttribute("value", hashData[key]);
-          form.appendChild(hiddenField);
-        }
-      });
+        boltSdk.launch(
+          {
+            key: String(hashData.key),
+            txnid: String(hashData.txnid),
+            hash: String(hashData.hash),
+            amount: String(hashData.amount),
+            firstname: String(hashData.firstname),
+            email: String(hashData.email),
+            phone: String(hashData.phone),
+            productinfo: String(hashData.productinfo),
+            surl: String(hashData.surl),
+            furl: String(hashData.furl),
+            udf1: String(hashData.udf1 || "octopusperfumes"),
+            udf2: String(hashData.udf2 || ""),
+            udf3: String(hashData.udf3 || ""),
+            udf4: String(hashData.udf4 || ""),
+            udf5: String(hashData.udf5 || ""),
+            mode: "dropout",
+          },
+          {
+            responseHandler: (BOLT) => {
+              setBoltOpen(false);
+              const res = BOLT?.response || {};
+              const txnStatus = String(res.txnStatus || res.status || "").toUpperCase();
 
-      document.body.appendChild(form);
-      form.submit();
+              if (txnStatus === "SUCCESS") {
+                setVerifyingSuccess(true);
+                clearCart();
+                const resolvedTxn = res.txnid || orderId;
+                const payuId = res.mihpayid || "";
+                router.push(
+                  `/checkout/success?order_id=${encodeURIComponent(orderId)}&txnid=${encodeURIComponent(resolvedTxn)}&status=success${payuId ? `&payuid=${encodeURIComponent(payuId)}` : ""}`
+                );
+                return;
+              }
+
+              if (txnStatus === "CANCEL") {
+                const msg = "Payment window closed. Your bag and shipping details are saved — click Pay whenever you're ready.";
+                setPaymentNotice(msg);
+                toast("Payment cancelled. Your bag is still saved.");
+                return;
+              }
+
+              const failMsg =
+                res.error_Message ||
+                res.field9 ||
+                res.message ||
+                "Your bank declined the transaction. Please retry with UPI (GPay, PhonePe, Paytm) or another card.";
+              setPaymentNotice(failMsg);
+              toast.error(failMsg);
+              logAppEvent("payment_error", { reason: failMsg });
+            },
+            catchException: (err) => {
+              console.warn("PayU Bolt SDK exception, falling back to hosted redirect:", err);
+              setBoltOpen(false);
+              if (!fallbackTriggered) {
+                fallbackTriggered = true;
+                setLoading(true);
+                setCheckoutStage(3);
+                submitPayuRedirectForm(hashData);
+              }
+            },
+          }
+        );
+        return;
+      }
+
+      // Fallback: standard PayU hosted redirect if Bolt script is unavailable/blocked
+      submitPayuRedirectForm(hashData);
 
     } catch (error: unknown) {
       console.error("Error creating order:", error);
@@ -395,6 +553,16 @@ export default function CheckoutPage() {
 
   return (
     <div className="bg-white min-h-screen pt-10 pb-36 sm:py-14">
+      <Script
+        id="bolt"
+        src="https://jssdk.payu.in/bolt/bolt.min.js"
+        strategy="afterInteractive"
+        bolt-color="#141210"
+        bolt-logo="https://www.octopusperfume.in/logo.png"
+        onError={() => {
+          boltFailedRef.current = true;
+        }}
+      />
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
@@ -564,6 +732,12 @@ export default function CheckoutPage() {
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 border-2 border-[#D4CFC7] border-t-[#1F1D1B] rounded-full animate-spin" />
                       )}
                     </div>
+                    {fetchingPin && (
+                      <p className="mt-1 text-[11px] font-medium text-[#9A7953] flex items-center gap-1">
+                        <Loader2 size={11} className="animate-spin" />
+                        <span>Detecting city &amp; state...</span>
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label htmlFor="checkout-city" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-1">
@@ -633,18 +807,54 @@ export default function CheckoutPage() {
                   <div className="flex items-center gap-4 p-4 border rounded-[8px] border-[#1F1D1B] bg-[#F7F6F3]">
                     <input type="radio" name="payment" value="prepaid" checked readOnly className="w-4 h-4 accent-[#1F1D1B]" />
                     <div className="flex flex-col">
-                      <span className="font-semibold text-sm text-[#242424]">100% Secure Online Payment (Prepaid)</span>
-                      <span className="text-xs text-[#5C5954]">Instant checkout via UPI (GPay, PhonePe, Paytm), Cards &amp; NetBanking via PayU.</span>
+                      <span className="font-semibold text-sm text-[#242424]">100% Secure In-Page Payment (Prepaid)</span>
+                      <span className="text-xs text-[#5C5954]">Pay right here without leaving Octopus Perfumes — UPI (GPay, PhonePe, Paytm), Cards &amp; NetBanking via PayU.</span>
                     </div>
                   </div>
                 </div>
 
+                {paymentNotice && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-[8px] bg-[#FFF5F5] border border-[#F2D0D0] flex items-start gap-2.5 text-xs text-[#802020]"
+                  >
+                    <AlertCircle size={16} className="text-[#B83232] shrink-0 mt-0.5" />
+                    <div className="flex-1 leading-relaxed">
+                      <p className="font-semibold text-[#B83232] mb-0.5">Payment not completed</p>
+                      <p>{paymentNotice}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentNotice(null)}
+                      aria-label="Dismiss notice"
+                      className="text-[#802020] hover:text-[#141210] p-0.5 cursor-pointer"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="w-full btn-luxury-primary py-4 text-xs tracking-[0.16em] disabled:opacity-50 mt-4"
+                  disabled={loading || boltOpen || verifyingSuccess}
+                  className="w-full btn-luxury-primary py-4 text-xs tracking-[0.16em] disabled:opacity-70 mt-4"
                 >
-                  {loading ? "Processing Secure Gateway..." : (
+                  {loading ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin" />
+                      <span>Preparing Secure Payment...</span>
+                    </>
+                  ) : boltOpen ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin" />
+                      <span>Complete Payment in Modal...</span>
+                    </>
+                  ) : verifyingSuccess ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin" />
+                      <span>Confirming Your Order...</span>
+                    </>
+                  ) : (
                     <>
                       <Lock size={15} /> Pay ₹{finalTotal.toLocaleString("en-IN")} Securely
                     </>
@@ -663,8 +873,8 @@ export default function CheckoutPage() {
               <ul className="space-y-6 mb-8 max-h-[400px] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-stone-200">
                 {(allDisplayItems as DisplayCheckoutItem[]).map((item) => (
                   <li key={item.cartItemId || `${item.id}-${item.variantId}`} className="flex gap-4">
-                    <div className="relative w-20 h-20 bg-stone-50 shrink-0 border border-stone-100">
-                      <Image src={item.image || "/logo.png"} alt={item.title} fill unoptimized sizes="80px" className="object-cover" />
+                    <div className="relative w-20 h-20 bg-stone-50 shrink-0 border border-stone-100 rounded-md overflow-hidden">
+                      <ShimmerImage src={item.image || "/logo.png"} fallbackSrc="/logo.png" alt={item.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 flex flex-col justify-center">
                       <p className="font-serif text-lg leading-tight text-stone-900 mb-0.5">{item.title}</p>
@@ -877,7 +1087,7 @@ export default function CheckoutPage() {
               {(allDisplayItems as DisplayCheckoutItem[]).map((item) => (
                 <div key={item.cartItemId || `${item.id}-${item.variantId}`} className="py-3 flex gap-3.5 first:pt-0 last:pb-0 items-center">
                   <div className="relative w-14 h-14 bg-stone-50 shrink-0 border border-stone-200 rounded-md overflow-hidden">
-                    <Image src={item.image || "/logo.png"} alt={item.title} fill unoptimized sizes="56px" className="object-cover" />
+                    <ShimmerImage src={item.image || "/logo.png"} fallbackSrc="/logo.png" alt={item.title} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-serif text-sm font-semibold text-[#242424] truncate leading-tight">{item.title}</p>
@@ -933,8 +1143,8 @@ export default function CheckoutPage() {
                 type="submit"
                 form="checkout-form"
                 onClick={() => setMobileSummaryOpen(false)}
-                disabled={loading}
-                className="w-full btn-luxury-primary py-3.5 text-xs tracking-[0.14em] cursor-pointer flex items-center justify-center gap-2"
+                disabled={loading || boltOpen || verifyingSuccess}
+                className="w-full btn-luxury-primary py-3.5 text-xs tracking-[0.14em] cursor-pointer flex items-center justify-center gap-2 disabled:opacity-65"
               >
                 <Lock size={13} /> Continue to Pay ₹{finalTotal.toLocaleString("en-IN")}
               </button>
@@ -992,13 +1202,13 @@ export default function CheckoutPage() {
           <button
             type="submit"
             form="checkout-form"
-            disabled={loading}
+            disabled={loading || boltOpen || verifyingSuccess}
             className="btn-luxury-primary px-5 py-3 text-xs tracking-[0.12em] shrink-0 disabled:opacity-50 flex items-center justify-center gap-2 shadow-md cursor-pointer"
           >
-            {loading ? (
+            {loading || boltOpen || verifyingSuccess ? (
               <span className="flex items-center gap-2">
                 <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                Processing...
+                {verifyingSuccess ? "Confirming..." : boltOpen ? "Pay in Modal..." : "Processing..."}
               </span>
             ) : (
               <>
@@ -1009,6 +1219,107 @@ export default function CheckoutPage() {
           </button>
         </div>
       </div>
+
+      {/* Interactive PayU Gateway / Order Verification Progress Overlay */}
+      {(loading || verifyingSuccess) && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed inset-0 z-[100] bg-[#141210]/70 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="w-full max-w-md bg-white border border-[#E8E6E1] rounded-[14px] shadow-2xl overflow-hidden">
+            <div className="bg-[#141210] px-6 py-5 border-b-2 border-[#9A7953] flex items-center justify-between">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4AF7A]">
+                  256-Bit Encrypted Checkout
+                </p>
+                <h3 className="font-serif text-xl font-semibold text-white mt-0.5">
+                  {verifyingSuccess ? "Confirming Your Payment" : "Preparing Secure Payment"}
+                </h3>
+              </div>
+              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                <Loader2 size={20} className="text-[#D4AF7A] animate-spin" />
+              </div>
+            </div>
+
+            <div className="p-6 space-y-5">
+              {/* Step Progress Bar */}
+              <div className="space-y-2">
+                <div className="flex justify-between text-xs font-semibold text-[#242424]">
+                  <span>
+                    {verifyingSuccess
+                      ? "Payment approved! Generating your order receipt..."
+                      : checkoutStage === 1
+                      ? "Securing your order..."
+                      : checkoutStage === 2
+                      ? "Generating encrypted PayU token..."
+                      : "Opening in-page payment window..."}
+                  </span>
+                  <span className="text-[#9A7953] tabular-nums">
+                    {verifyingSuccess
+                      ? "100%"
+                      : checkoutStage === 1
+                      ? "35%"
+                      : checkoutStage === 2
+                      ? "70%"
+                      : "95%"}
+                  </span>
+                </div>
+                <div className="w-full h-2 bg-[#E8E6E1] rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-[#9A7953] to-[#D4AF7A] transition-all duration-500 ease-out rounded-full"
+                    style={{
+                      width: verifyingSuccess
+                        ? "100%"
+                        : checkoutStage === 1
+                        ? "35%"
+                        : checkoutStage === 2
+                        ? "70%"
+                        : "95%",
+                    }}
+                  />
+                </div>
+              </div>
+
+              <ul className="space-y-2.5 text-xs">
+                {[
+                  { id: 1, label: "Reserving bottle & complimentary 7ML Paradox tester" },
+                  { id: 2, label: "Creating verified PayU UPI / Card session" },
+                  { id: 3, label: verifyingSuccess ? "Payment confirmed — loading order summary" : "Opening PayU in-page checkout" },
+                ].map((step) => {
+                  const done = verifyingSuccess || checkoutStage > step.id;
+                  const active = !verifyingSuccess && checkoutStage === step.id;
+                  return (
+                    <li
+                      key={step.id}
+                      className={`flex items-center gap-2.5 ${
+                        done
+                          ? "text-[#347A54] font-semibold"
+                          : active
+                          ? "text-[#141210] font-semibold"
+                          : "text-[#96928B]"
+                      }`}
+                    >
+                      {done ? (
+                        <CheckCircle2 size={15} className="text-[#347A54] shrink-0" />
+                      ) : active ? (
+                        <Loader2 size={15} className="text-[#9A7953] animate-spin shrink-0" />
+                      ) : (
+                        <span className="w-3.5 h-3.5 rounded-full border border-[#D4CFC7] inline-block shrink-0" />
+                      )}
+                      <span>{step.label}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <p className="text-[11px] text-[#777777] text-center pt-2 border-t border-[#E8E6E1]">
+                Please do not close or refresh this tab.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

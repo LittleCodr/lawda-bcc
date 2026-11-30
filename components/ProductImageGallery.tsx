@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import ShimmerImage from "@/components/ShimmerImage";
 
 export interface GalleryImage {
   id?: string | number;
@@ -78,9 +79,11 @@ export default function ProductImageGallery({
         onMouseMove={handleMouseMove}
         className="relative aspect-square w-full rounded-[10px] border border-[#E8E6E1] bg-[#F7F6F3] overflow-hidden select-none group"
       >
-        <img
+        <ShimmerImage
+          key={current.src}
           src={current.src}
           alt={current.alt || productTitle}
+          showSpinner={true}
           style={
             isZooming
               ? {
@@ -163,7 +166,7 @@ export default function ProductImageGallery({
                   : "border-[#E8E6E1] hover:border-[#D4CFC7]"
               }`}
             >
-              <img
+              <ShimmerImage
                 src={img.src}
                 alt={img.alt || productTitle}
                 className="w-full h-full object-contain"
@@ -213,10 +216,13 @@ export default function ProductImageGallery({
           </div>
 
           <div className="relative aspect-square sm:aspect-[16/10] bg-[#F7F6F3] p-4 sm:p-8 flex items-center justify-center">
-            <img
+            <ShimmerImage
+              key={`lb-${current.src}`}
               src={current.src}
               alt={current.alt || productTitle}
-              className="max-h-full max-w-full object-contain"
+              showSpinner={true}
+              wrapperClassName="flex items-center justify-center"
+              className="w-full h-full object-contain"
             />
             {safeImages.length > 1 && (
               <>

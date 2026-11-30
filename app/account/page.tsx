@@ -22,6 +22,7 @@ import {
   type InvoiceOrderItem,
   type InvoiceShippingDetails,
 } from "@/lib/invoice";
+import { computeAccountOrderStatus } from "@/lib/order-tracking";
 import {
   Download,
   Package,
@@ -33,8 +34,12 @@ import {
   Loader2,
   ShieldCheck,
   Tag,
+  AlertTriangle,
+  XCircle,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { AccountSkeleton, ProductCardSkeleton, Skeleton } from "@/components/Skeleton";
+import ShimmerImage from "@/components/ShimmerImage";
 
 type AccountTab = "profile" | "orders" | "favourites";
 
@@ -89,13 +94,33 @@ interface Favourite {
 
 function getOrderStatusStyle(status?: string): string {
   const s = (status || "").toLowerCase();
-  if (s.includes("delivered") || s.includes("confirmed") || s.includes("paid") || s.includes("dispatched") || s.includes("out for")) {
+  if (s.includes("delivery failed") || s.includes("returning") || s.includes("refund")) {
+    return "bg-[#FFF5F5] border-[#FCD8D8] text-[#B83232]";
+  }
+  if (s.includes("shipped") || s.includes("in transit")) {
     return "bg-[#EDF7F1] border-[#C6E5D2] text-[#347A54]";
+  }
+  if (s.includes("processing") || s.includes("warehouse")) {
+    return "bg-[#FBF6EE] border-[#E8D7BC] text-[#9A7953]";
   }
   if (s.includes("pending")) {
     return "bg-[#FBF6EE] border-[#E8D7BC] text-[#9A7953]";
   }
   return "bg-[#F7F6F3] border-[#E8E6E1] text-[#242424]";
+}
+
+function getOrderStatusIcon(status?: string) {
+  const s = (status || "").toLowerCase();
+  if (s.includes("delivery failed") || s.includes("returning") || s.includes("refund")) {
+    return <XCircle size={12} />;
+  }
+  if (s.includes("shipped")) {
+    return <ShieldCheck size={12} />;
+  }
+  if (s.includes("processing") || s.includes("warehouse")) {
+    return <AlertTriangle size={12} />;
+  }
+  return <ShieldCheck size={12} />;
 }
 
 function AccountContent() {
@@ -201,27 +226,9 @@ function AccountContent() {
             typeof rawCreated === "object" && rawCreated?.toDate
               ? rawCreated.toDate()
               : new Date((rawCreated as string | number) || Date.now());
-          const diffInMs = Date.now() - createdDateObj.getTime();
-          const diffInHours = diffInMs / (1000 * 60 * 60);
-          const diffInDays = diffInMs / (1000 * 60 * 60 * 24);
 
           const rawStatus = String(rawData.status || "");
-          let dynamicStatus =
-            rawStatus === "Paid"
-              ? "Order Confirmed & Processing"
-              : rawStatus === "pending_payment"
-              ? "Awaiting Payment"
-              : rawStatus || "Order Processing";
-
-          if (rawStatus === "Paid") {
-            if (diffInHours >= 6 && diffInDays < 2) {
-              dynamicStatus = "Dispatched via Express Air";
-            } else if (diffInDays >= 2 && diffInDays < 4) {
-              dynamicStatus = "Out for Delivery";
-            } else if (diffInDays >= 4) {
-              dynamicStatus = "Delivered";
-            }
-          }
+          const dynamicStatus = computeAccountOrderStatus(createdDateObj, rawStatus);
 
           return {
             id: docSnap.id,
@@ -310,11 +317,7 @@ function AccountContent() {
   };
 
   if (loading || !user) {
-    return (
-      <div className="min-h-[75vh] flex items-center justify-center bg-[#F7F6F3]">
-        <Loader2 size={28} className="text-[#9A7953] animate-spin" />
-      </div>
-    );
+    return <AccountSkeleton />;
   }
 
   return (
@@ -507,9 +510,16 @@ function AccountContent() {
                   <button
                     type="submit"
                     disabled={savingProfile}
-                    className="btn-luxury-primary px-7 py-3 text-xs cursor-pointer disabled:opacity-50"
+                    className="btn-luxury-primary px-7 py-3 text-xs cursor-pointer disabled:opacity-65"
                   >
-                    {savingProfile ? "Saving..." : "Save Changes"}
+                    {savingProfile ? (
+                      <>
+                        <Loader2 size={14} className="animate-spin" />
+                        <span>Saving...</span>
+                      </>
+                    ) : (
+                      "Save Changes"
+                    )}
                   </button>
                   <button
                     type="button"
@@ -583,8 +593,27 @@ function AccountContent() {
         {activeTab === "orders" && (
           <div>
             {loadingOrders ? (
-              <div className="py-16 flex justify-center">
-                <Loader2 size={28} className="text-[#9A7953] animate-spin" />
+              <div className="space-y-6" aria-label="Loading orders">
+                {[0, 1].map((idx) => (
+                  <div
+                    key={idx}
+                    className="bg-white border border-[#E8E6E1] rounded-[12px] overflow-hidden p-6 space-y-4"
+                  >
+                    <div className="flex justify-between items-center">
+                      <Skeleton className="h-5 w-48 rounded" />
+                      <Skeleton className="h-8 w-36 rounded-[6px]" />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#E8E6E1]">
+                      <div className="flex gap-3 items-center">
+                        <Skeleton className="w-16 h-16 rounded-[6px] shrink-0" />
+                        <div className="flex-1 space-y-2">
+                          <Skeleton className="h-4 w-3/4 rounded" />
+                          <Skeleton className="h-3 w-1/3 rounded" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : orders.length === 0 ? (
               <div className="text-center py-20 bg-white border border-[#E8E6E1] rounded-[12px] shadow-sm flex flex-col items-center px-4">
@@ -635,7 +664,7 @@ function AccountContent() {
                                   order.status
                                 )}`}
                               >
-                                <ShieldCheck size={12} />
+                                {getOrderStatusIcon(order.status)}
                                 {order.status}
                               </span>
                             )}
@@ -717,7 +746,7 @@ function AccountContent() {
                           })}
                         </ul>
 
-                        {(savings > 0 || order.paymentMode || order.trackingId) && (
+                        {(savings > 0 || order.paymentMode) && (
                           <div className="pt-4 border-t border-[#E8E6E1] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#5C5954]">
                             <div className="flex flex-wrap items-center gap-4">
                               {savings > 0 && (
@@ -733,28 +762,15 @@ function AccountContent() {
                                   </strong>
                                 </span>
                               )}
-                              {order.trackingId && (
-                                <span className="inline-flex items-center gap-1.5">
-                                  <Package size={14} className="text-[#9A7953]" />
-                                  AWB:{" "}
-                                  <strong className="font-mono text-[#242424]">
-                                    {order.trackingId}
-                                  </strong>
-                                </span>
-                              )}
                             </div>
 
-                            {order.trackingUrl && (
-                              <a
-                                href={order.trackingUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn-luxury-secondary px-4 py-2 text-[11px] inline-flex items-center gap-1.5 w-fit"
-                              >
-                                <span>Track Shipment</span>
-                                <ExternalLink size={12} />
-                              </a>
-                            )}
+                            <Link
+                              href={`/track?orderId=${order.id}`}
+                              className="btn-luxury-secondary px-4 py-2 text-[11px] inline-flex items-center gap-1.5 w-fit"
+                            >
+                              <span>Track Shipment</span>
+                              <ExternalLink size={12} />
+                            </Link>
                           </div>
                         )}
                       </div>
@@ -778,8 +794,10 @@ function AccountContent() {
         {activeTab === "favourites" && (
           <div>
             {loadingFavs ? (
-              <div className="py-16 flex justify-center">
-                <Loader2 size={28} className="text-[#9A7953] animate-spin" />
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-5" aria-label="Loading saved scents">
+                {[0, 1, 2, 3].map((idx) => (
+                  <ProductCardSkeleton key={idx} />
+                ))}
               </div>
             ) : favourites.length === 0 ? (
               <div className="text-center py-20 bg-white border border-[#E8E6E1] rounded-[12px] shadow-sm flex flex-col items-center px-4">
@@ -805,12 +823,10 @@ function AccountContent() {
                     className="group bg-white border border-[#E8E6E1] rounded-[10px] shadow-sm overflow-hidden flex flex-col hover:border-[#9A7953] transition-colors"
                   >
                     <div className="relative aspect-[4/5] bg-[#F7F6F3] w-full overflow-hidden p-3">
-                      <Image
+                      <ShimmerImage
                         src={fav.image || "/placeholder.svg"}
                         alt={fav.title}
-                        fill
-                        className="object-contain group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 768px) 50vw, 25vw"
+                        className="object-contain w-full h-full group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
                     <div className="p-4 flex flex-col flex-1 justify-between bg-white border-t border-[#E8E6E1]">
@@ -834,13 +850,7 @@ function AccountContent() {
 
 export default function AccountPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-[75vh] flex items-center justify-center bg-[#F7F6F3]">
-          <Loader2 size={28} className="text-[#9A7953] animate-spin" />
-        </div>
-      }
-    >
+    <Suspense fallback={<AccountSkeleton />}>
       <AccountContent />
     </Suspense>
   );

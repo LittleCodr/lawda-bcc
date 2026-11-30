@@ -3,8 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTopLoader } from "nextjs-toploader";
 import { Search, X, ArrowRight, Loader2, Tag } from "lucide-react";
 import { formatPriceINR, type ProductSummary, type BrandSummary } from "@/lib/catalog-types";
+import ShimmerImage from "@/components/ShimmerImage";
+import { SearchResultsSkeleton } from "@/components/Skeleton";
+import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -23,6 +27,7 @@ const QUICK_SEARCHES = [
 
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const router = useRouter();
+  const topLoader = useTopLoader();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -90,6 +95,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     e.preventDefault();
     const trimmed = query.trim();
     if (!trimmed) return;
+    topLoader.start();
     onClose();
     router.push(`/search?q=${encodeURIComponent(trimmed)}`);
   };
@@ -234,7 +240,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               )}
 
               {/* Product Matches */}
-              {results.length > 0 ? (
+              {loading ? (
+                <SearchResultsSkeleton rows={5} />
+              ) : results.length > 0 ? (
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777]">
@@ -258,7 +266,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         className="flex items-center gap-3.5 p-3 hover:bg-[#F7F6F3] transition-colors"
                       >
                         <div className="w-14 h-14 rounded-[6px] bg-[#F7F6F3] border border-[#E8E6E1] p-1.5 shrink-0 flex items-center justify-center">
-                          <img
+                          <ShimmerImage
                             src={item.image}
                             alt={item.title}
                             className="w-full h-full object-contain"
@@ -275,15 +283,18 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                             {item.concentration} · {item.gender}
                           </p>
                         </div>
-                        <div className="text-right shrink-0">
-                          <p className="text-sm font-bold text-[#242424] tabular-nums">
-                            {formatPriceINR(item.price)}
-                          </p>
-                          {item.compareAtPrice && item.compareAtPrice > item.price && (
-                            <p className="text-[11px] text-[#96928B] line-through tabular-nums">
-                              {formatPriceINR(item.compareAtPrice)}
+                        <div className="text-right shrink-0 flex items-center gap-2">
+                          <div>
+                            <p className="text-sm font-bold text-[#242424] tabular-nums">
+                              {formatPriceINR(item.price)}
                             </p>
-                          )}
+                            {item.compareAtPrice && item.compareAtPrice > item.price && (
+                              <p className="text-[11px] text-[#96928B] line-through tabular-nums">
+                                {formatPriceINR(item.compareAtPrice)}
+                              </p>
+                            )}
+                          </div>
+                          <LinkPendingSpinner size={13} className="text-[#9A7953]" />
                         </div>
                       </Link>
                     ))}

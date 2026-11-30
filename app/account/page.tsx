@@ -22,7 +22,7 @@ import {
   type InvoiceOrderItem,
   type InvoiceShippingDetails,
 } from "@/lib/invoice";
-import { computeAccountOrderStatus } from "@/lib/order-tracking";
+import { computeAccountOrderTracking, type TrackingResult } from "@/lib/order-tracking";
 import {
   Download,
   Package,
@@ -35,7 +35,10 @@ import {
   ShieldCheck,
   Tag,
   AlertTriangle,
+  AlertCircle,
   XCircle,
+  Clock,
+  Truck,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { AccountSkeleton, ProductCardSkeleton, Skeleton } from "@/components/Skeleton";
@@ -63,6 +66,7 @@ interface Order extends InvoiceOrderInput {
   promoCode?: string | null;
   status?: string;
   rawStatus?: string;
+  tracking?: TrackingResult;
   paymentMode?: string;
   paymentMethod?: string;
   deliveryMethod?: string;
@@ -94,7 +98,7 @@ interface Favourite {
 
 function getOrderStatusStyle(status?: string): string {
   const s = (status || "").toLowerCase();
-  if (s.includes("delivery failed") || s.includes("returning") || s.includes("refund")) {
+  if (s.includes("delivery failed") || s.includes("failed") || s.includes("returning") || s.includes("refund")) {
     return "bg-[#FFF5F5] border-[#FCD8D8] text-[#B83232]";
   }
   if (s.includes("shipped") || s.includes("in transit")) {
@@ -111,7 +115,7 @@ function getOrderStatusStyle(status?: string): string {
 
 function getOrderStatusIcon(status?: string) {
   const s = (status || "").toLowerCase();
-  if (s.includes("delivery failed") || s.includes("returning") || s.includes("refund")) {
+  if (s.includes("delivery failed") || s.includes("failed") || s.includes("returning") || s.includes("refund")) {
     return <XCircle size={12} />;
   }
   if (s.includes("shipped")) {
@@ -228,7 +232,7 @@ function AccountContent() {
               : new Date((rawCreated as string | number) || Date.now());
 
           const rawStatus = String(rawData.status || "");
-          const dynamicStatus = computeAccountOrderStatus(createdDateObj, rawStatus);
+          const tracking = computeAccountOrderTracking(createdDateObj, rawStatus);
 
           return {
             id: docSnap.id,
@@ -244,7 +248,8 @@ function AccountContent() {
                 ? rawData.discount
                 : undefined,
             rawStatus,
-            status: dynamicStatus,
+            status: tracking.status,
+            tracking,
             createdAt: createdDateObj.toLocaleDateString("en-IN", {
               day: "numeric",
               month: "short",
@@ -701,6 +706,74 @@ function AccountContent() {
                           </button>
                         </div>
                       </div>
+
+                      {/* Detailed Tracking Reason Banner */}
+                      {order.tracking && (
+                        <div className="px-5 sm:px-7 pt-5">
+                          {order.tracking.phase === "failed" && (
+                            <div className="rounded-[10px] bg-[#FFF5F5] border border-[#FCD8D8] p-4 flex items-start gap-3.5">
+                              <div className="w-8 h-8 rounded-full bg-[#FEE2E2] border border-[#FCA5A5] flex items-center justify-center text-[#B83232] shrink-0 mt-0.5">
+                                <AlertCircle size={17} />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex flex-wrap items-center gap-2 mb-1">
+                                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B83232]">
+                                    Delivery Status
+                                  </span>
+                                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#B83232]/10 text-[#B83232] font-semibold border border-[#B83232]/20">
+                                    Package Returning to Seller
+                                  </span>
+                                </div>
+                                <p className="text-xs sm:text-sm font-medium text-[#802020] leading-relaxed">
+                                  Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          {order.tracking.phase === "shipped" && (
+                            <div className="rounded-[10px] bg-[#EDF7F1] border border-[#C6E5D2] p-4 flex items-start gap-3.5">
+                              <div className="w-8 h-8 rounded-full bg-[#DCF2E4] border border-[#A6E3BE] flex items-center justify-center text-[#347A54] shrink-0 mt-0.5">
+                                <Truck size={17} />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex flex-wrap items-center gap-2 mb-1">
+                                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#347A54]">
+                                    Shipment Status
+                                  </span>
+                                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#347A54]/10 text-[#347A54] font-semibold border border-[#347A54]/20">
+                                    In Transit · Maruti Couriers
+                                  </span>
+                                </div>
+                                <p className="text-xs sm:text-sm font-medium text-[#285D41] leading-relaxed">
+                                  Order shipped via Maruti Couriers. Your parcel is in transit to your delivery address.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+
+                          {order.tracking.phase === "processing" && (
+                            <div className="rounded-[10px] bg-[#FAF7F2] border border-[#E8D7BC] p-4 flex items-start gap-3.5">
+                              <div className="w-8 h-8 rounded-full bg-[#F5EFE6] border border-[#D4AF7A] flex items-center justify-center text-[#9A7953] shrink-0 mt-0.5">
+                                <Clock size={17} />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex flex-wrap items-center gap-2 mb-1">
+                                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7953]">
+                                    Processing Status
+                                  </span>
+                                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#9A7953]/10 text-[#9A7953] font-semibold border border-[#9A7953]/20">
+                                    Warehouse Queue
+                                  </span>
+                                </div>
+                                <p className="text-xs sm:text-sm font-medium text-[#7A5A35] leading-relaxed">
+                                  Order processing at warehouse, waiting for being packed with tamper-evident honeycomb protection.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
 
                       {/* Item Grid & Totals Meta */}
                       <div className="p-5 sm:p-7 space-y-5">

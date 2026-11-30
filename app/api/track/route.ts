@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, collectionGroup, query, where, getDocs } from "firebase/firestore";
 import { computeOrderTracking, type TrackingResult } from "@/lib/order-tracking";
 
 function maskPhone(phone?: string) {
@@ -39,6 +39,22 @@ export async function GET(req: Request) {
     let orderDoc = await getDoc(doc(db, "orders", cleanQuery));
     if (!orderDoc.exists() && !cleanQuery.startsWith("ORD-")) {
       orderDoc = await getDoc(doc(db, "orders", `ORD-${cleanQuery}`));
+    }
+
+    // Fallback: search across user order subcollections
+    if (!orderDoc.exists()) {
+      try {
+        const groupQ = query(
+          collectionGroup(db, "orders"),
+          where("orderId", "in", [cleanQuery, `ORD-${cleanQuery}`])
+        );
+        const groupSnap = await getDocs(groupQ);
+        if (!groupSnap.empty) {
+          orderDoc = groupSnap.docs[0] as any;
+        }
+      } catch (err) {
+        console.warn("Subcollection order search error:", err);
+      }
     }
 
     if (orderDoc.exists()) {

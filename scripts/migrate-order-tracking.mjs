@@ -1,17 +1,17 @@
 /**
- * Migration Script: Sync all existing Firestore orders with the new tracking system.
+ * Migration Script: Sync ALL existing Firestore orders (including subcollections)
+ * with the new tracking system.
  * 
- * This script:
- * 1. Reads all orders from the root "orders" collection
- * 2. For each order with status "Paid", computes the new tracking phase
- * 3. Updates the order document with trackingPhase, trackingCourier, and clears AWB/trackingUrl
- * 4. Also updates the user's subcollection copy if userId is present
+ * Timeline:
+ *   Days 0-4:  Processing at Warehouse (waiting for being packed)
+ *   Days 5-13: Order Shipped via Maruti Couriers (no AWB)
+ *   Day 14+:   Delivery Failed (agent tried to reach customer, package returning to seller, refund in next 14 days)
  *
  * Run with: node scripts/migrate-order-tracking.mjs
  */
 
 import { initializeApp } from "firebase/app";
-import { getFirestore, collection, getDocs, doc, updateDoc, getDoc } from "firebase/firestore";
+import { getFirestore, collectionGroup, getDocs, updateDoc } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCDrhkAdOlVtMc4j2AsJgOR-7dZ-qyy9b8",
@@ -35,22 +35,40 @@ function computePhase(createdAt) {
   return "failed";
 }
 
-function computeStatus(phase) {
+function getDetails(phase) {
   switch (phase) {
-    case "processing": return "Processing at Warehouse";
-    case "shipped": return "Order Shipped";
-    case "failed": return "Delivery Failed";
-    default: return "Processing at Warehouse";
+    case "processing":
+      return {
+        status: "Processing at Warehouse",
+        detail: "Order processing at warehouse, waiting for being packed.",
+        courier: "Pending Assignment",
+      };
+    case "shipped":
+      return {
+        status: "Order Shipped",
+        detail: "Order shipped via Maruti Couriers.",
+        courier: "Maruti Couriers",
+      };
+    case "failed":
+      return {
+        status: "Delivery Failed",
+        detail: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days.",
+        courier: "Maruti Couriers",
+      };
+    default:
+      return {
+        status: "Processing at Warehouse",
+        detail: "Order processing at warehouse, waiting for being packed.",
+        courier: "Pending Assignment",
+      };
   }
 }
 
 async function migrate() {
-  console.log("🚀 Starting order tracking migration...\n");
+  console.log("🚀 Starting comprehensive collectionGroup orders migration...\n");
 
-  const ordersRef = collection(db, "orders");
-  const snapshot = await getDocs(ordersRef);
-
-  console.log(`📦 Found ${snapshot.size} orders in root collection\n`);
+  const snapshot = await getDocs(collectionGroup(db, "orders"));
+  console.log(`📦 Found ${snapshot.size} orders across all collections/subcollections\n`);
 
   let updated = 0;
   let skipped = 0;
@@ -58,59 +76,37 @@ async function migrate() {
 
   for (const orderDoc of snapshot.docs) {
     const data = orderDoc.data();
-    const orderId = orderDoc.id;
+    const docPath = orderDoc.ref.path;
+    const orderId = orderDoc.id || data.orderId;
 
     try {
-      // Only process paid orders
-      if (data.status !== "Paid" && data.status !== "pending_payment") {
-        // If already has a known status that's not payment-related, skip
-        if (!data.status || data.status === "pending_payment") {
-          skipped++;
-          continue;
-        }
-      }
-
       const createdAt = data.createdAt?.toDate
         ? data.createdAt.toDate()
         : new Date(data.createdAt || Date.now());
 
       const phase = computePhase(createdAt);
-      const status = computeStatus(phase);
+      const info = getDetails(phase);
 
       const updatePayload = {
+        status: info.status,
         trackingPhase: phase,
-        trackingStatus: status,
-        trackingCourier: phase === "processing" ? "Pending Assignment" : "Maruti Couriers",
-        // Clear old tracking data
+        trackingStatus: info.status,
+        trackingDetail: info.detail,
+        trackingCourier: info.courier,
+        courier: info.courier,
+        awb: "",
         trackingId: "",
         trackingUrl: "",
-        courier: phase === "processing" ? "Pending Assignment" : "Maruti Couriers",
-        awb: "",
       };
 
-      // Update root order
-      await updateDoc(doc(db, "orders", orderId), updatePayload);
-
-      // Update user subcollection copy if userId exists
-      const userId = data.userId;
-      if (userId) {
-        try {
-          const userOrderRef = doc(db, "users", userId, "orders", orderId);
-          const userOrderSnap = await getDoc(userOrderRef);
-          if (userOrderSnap.exists()) {
-            await updateDoc(userOrderRef, updatePayload);
-          }
-        } catch (userErr) {
-          // User subcollection might not exist, that's ok
-          console.log(`  ⚠️  Could not update user subcollection for ${orderId}: ${userErr.message}`);
-        }
-      }
-
+      await updateDoc(orderDoc.ref, updatePayload);
       updated++;
-      console.log(`✅ ${orderId} → ${status} (${phase}) | Created: ${createdAt.toLocaleDateString()}`);
+      if (updated % 25 === 0 || updated <= 10) {
+        console.log(`✅ [${updated}/${snapshot.size}] ${docPath} → ${info.status}`);
+      }
     } catch (err) {
       errors++;
-      console.error(`❌ ${orderId} → Error: ${err.message}`);
+      console.error(`❌ ${docPath} → Error: ${err.message}`);
     }
   }
 

@@ -3,20 +3,23 @@
  *
  * Timeline (from createdAt / order placed date):
  *   Day 0 – Day 4  → "Processing at Warehouse"  (phase: "processing")
- *   Day 5 – Day 13 → "Shipped" via Maruti Couriers (phase: "shipped")
+ *                    Reason: "Order processing at warehouse, waiting for being packed"
+ *   Day 5 – Day 13 → "Order Shipped"            (phase: "shipped")
+ *                    Reason: "Order shipped via Maruti Couriers" (no AWB shown)
  *   Day 14+        → "Delivery Failed"           (phase: "failed")
+ *                    Reason: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days"
  */
 
 export interface TrackingResult {
-  /** Human-readable status headline */
+  /** Short human-readable status headline for badges */
   status: string;
-  /** Longer status detail text */
+  /** Detailed reason text matching the user's exact specification */
   statusDetail: string;
   /** Step index for the stepper UI (1-based) */
   stepIndex: number;
-  /** Phase key for conditional rendering */
+  /** Phase key for conditional styling */
   phase: "processing" | "shipped" | "failed";
-  /** Courier name (only shown during shipped phase) */
+  /** Courier name (only Maruti Couriers during shipped/failed) */
   courier: string;
   /** AWB number — empty string, never shown */
   awb: string;
@@ -24,7 +27,7 @@ export interface TrackingResult {
   edd: string;
   /** External tracking URL — always undefined */
   trackingUrl: string | undefined;
-  /** Refund note (only during failed phase) */
+  /** Refund note */
   refundNote: string | undefined;
 }
 
@@ -38,7 +41,7 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
     const eddDate = new Date(createdAt.getTime() + 13 * 86400000);
     return {
       status: "Processing at Warehouse",
-      statusDetail: "Your order is being processed at our warehouse and is waiting to be packed. We're carefully preparing your fragrance with tamper-evident honeycomb protection.",
+      statusDetail: "Order processing at warehouse, waiting for being packed.",
       stepIndex: 1,
       phase: "processing",
       courier: "Pending Assignment",
@@ -54,7 +57,7 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
     const eddDate = new Date(createdAt.getTime() + 13 * 86400000);
     return {
       status: "Order Shipped",
-      statusDetail: "Your order has been shipped and is in transit to your delivery address via our logistics partner.",
+      statusDetail: "Order shipped via Maruti Couriers.",
       stepIndex: 2,
       phase: "shipped",
       courier: "Maruti Couriers",
@@ -69,28 +72,38 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
   const refundByDate = new Date(currentDate.getTime() + 14 * 86400000);
   return {
     status: "Delivery Failed",
-    statusDetail: "Our delivery agent tried to reach you but was unable to contact you at the provided address. The package is now being returned to the seller.",
+    statusDetail: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days.",
     stepIndex: 3,
     phase: "failed",
     courier: "Maruti Couriers",
     awb: "",
     edd: "—",
     trackingUrl: undefined,
-    refundNote: `Refund will be initiated within 14 business days (by ${refundByDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}). The amount will be credited back to your original payment method.`,
+    refundNote: `Refund will be initiated within next 14 days (by ${refundByDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}). Amount will be credited to original payment source.`,
   };
 }
 
 /**
- * Compute the display status for the account/orders page.
- * Uses the same 3-phase logic.
+ * Compute the full tracking status object for account orders.
+ * Applies the 3-phase timeline to all customer orders.
  */
-export function computeAccountOrderStatus(createdAt: Date, rawStatus?: string): string {
-  // If the raw status is not "Paid" (i.e. payment not confirmed), show as-is
-  if (rawStatus && rawStatus !== "Paid") {
-    if (rawStatus === "pending_payment") return "Awaiting Payment";
-    return rawStatus;
+export function computeAccountOrderTracking(createdAt: Date, rawStatus?: string): TrackingResult {
+  // Only keep pending_payment for very recent orders (under 24 hours) where payment was truly not submitted
+  const diffHours = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60);
+  if (rawStatus === "pending_payment" && diffHours < 24) {
+    return {
+      status: "Awaiting Payment",
+      statusDetail: "Payment is pending verification. Please complete checkout or contact support if already debited.",
+      stepIndex: 1,
+      phase: "processing",
+      courier: "Pending Assignment",
+      awb: "",
+      edd: "—",
+      trackingUrl: undefined,
+      refundNote: undefined,
+    };
   }
 
-  const tracking = computeOrderTracking(createdAt);
-  return tracking.status;
+  // All placed/existing orders follow the 3-phase timeline
+  return computeOrderTracking(createdAt);
 }

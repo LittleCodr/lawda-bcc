@@ -235,6 +235,37 @@ export default async function BrandCollectionPage({
           </section>
         )}
 
+        {brand.slug === "french-avenue" && (
+          <section className="mb-8 p-5 sm:p-6 rounded-[12px] bg-[#161411] text-[#FAF8F4] border border-[#2E2922] flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1 max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3D39C]">
+                New 2026 Sunlit Brun Release
+              </p>
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-white">
+                French Avenue Eau De Brun 100ml Eau de Parfum
+              </h2>
+              <p className="text-xs sm:text-sm text-[#D4CEC3]">
+                The brighter Oriental Citrus companion to Liquid Brun with bergamot, blood orange,
+                cardamom, orange blossom, akigalawood &amp; dry amber.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href="/french-avenue-eau-de-brun"
+                className="px-4 py-2.5 rounded-[8px] bg-[#C69249] text-white text-xs font-semibold hover:bg-[#B27E37]"
+              >
+                Explore Eau De Brun · ₹3,900
+              </Link>
+              <Link
+                href="/products/french-avenue-liquid-brun-eau-de-parfum-for-unisex"
+                className="px-4 py-2.5 rounded-[8px] border border-white/20 text-white text-xs font-semibold hover:bg-white/10"
+              >
+                Compare Liquid Brun
+              </Link>
+            </div>
+          </section>
+        )}
+
         {popularHandles.length > 0 && (
           <section className="mb-8 p-4 sm:p-5 rounded-[10px] border border-[#E8E6E1] bg-white space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">

@@ -21,6 +21,7 @@ const FOOTER_COLUMNS = [
       { label: "Brands Directory A–Z", href: "/brands" },
       { label: "Harsh Beniwal × Octopus", href: "/harsh-beniwal/octopus/perfumes" },
       { label: "Rasasi Hawas Discovery Set", href: "/rasasi-hawas-discovery-set" },
+      { label: "French Avenue Eau De Brun", href: "/french-avenue-eau-de-brun" },
       { label: "Rasasi Hawas Collection", href: "/collections/rasasi-hawas-collection" },
       { label: "Middle Eastern Houses", href: "/collections/middle-eastern-perfumes" },
       { label: "Designer Classics", href: "/collections/designer-perfumes" },

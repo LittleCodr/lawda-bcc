@@ -193,6 +193,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/products/french-avenue-eau-de-brun',
+        destination: '/french-avenue-eau-de-brun',
+        permanent: true,
+      },
+      {
+        source: '/products/eau-de-brun',
+        destination: '/french-avenue-eau-de-brun',
+        permanent: true,
+      },
+      {
+        source: '/eau-de-brun',
+        destination: '/french-avenue-eau-de-brun',
+        permanent: true,
+      },
+      {
         source: '/harsh-beniwal/octopus/perfumes/darling',
         destination: '/harsh-beniwal/octopus/perfumes/darling-women',
         permanent: true,

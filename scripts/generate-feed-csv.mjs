@@ -173,7 +173,9 @@ async function main() {
       ? `${DOMAIN}/harsh-beniwal/octopus/perfumes/${product.handle}`
       : product.handle === "rasasi-hawas-discovery-set"
         ? `${DOMAIN}/rasasi-hawas-discovery-set`
-        : `${DOMAIN}/products/${product.handle}`;
+        : product.handle === "french-avenue-eau-de-brun"
+          ? `${DOMAIN}/french-avenue-eau-de-brun`
+          : `${DOMAIN}/products/${product.handle}`;
 
     for (const variant of variants) {
       const curPrice = Number(variant.price || 0);

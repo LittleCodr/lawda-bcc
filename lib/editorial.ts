@@ -38,7 +38,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     featuredHandles: [
       "rasasi-hawas-ice-eau-de-parfum-for-men",
       "afnan-supremacy-incense-eau-de-parfum-for-men",
-      "lattafa-khamrah-eau-de-parfum-for-unisex",
+      "french-avenue-eau-de-brun",
       "french-avenue-liquid-brun-limited-edition",
     ],
     sections: [

@@ -42,6 +42,9 @@ export function getCanonicalProductPath(handle: string): string {
   if (handle === "rasasi-hawas-discovery-set") {
     return "/rasasi-hawas-discovery-set";
   }
+  if (handle === "french-avenue-eau-de-brun") {
+    return "/french-avenue-eau-de-brun";
+  }
   return `/products/${handle}`;
 }
 

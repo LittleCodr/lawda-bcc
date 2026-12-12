@@ -29,7 +29,8 @@ export async function generateStaticParams() {
     .filter(
       (p) =>
         !HARSH_BENIWAL_HANDLES.has(p.handle) &&
-        p.handle !== "rasasi-hawas-discovery-set"
+        p.handle !== "rasasi-hawas-discovery-set" &&
+        p.handle !== "french-avenue-eau-de-brun"
     )
     .slice(0, 2000)
     .map((p) => ({ slug: p.handle }));
@@ -94,7 +95,11 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
 
-  if (HARSH_BENIWAL_HANDLES.has(slug) || slug === "rasasi-hawas-discovery-set") {
+  if (
+    HARSH_BENIWAL_HANDLES.has(slug) ||
+    slug === "rasasi-hawas-discovery-set" ||
+    slug === "french-avenue-eau-de-brun"
+  ) {
     permanentRedirect(getCanonicalProductPath(slug));
   }
 

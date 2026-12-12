@@ -48,6 +48,7 @@ const SHOP_COLLECTIONS = [
   { label: "New Arrivals", href: "/collections/new-arrivals" },
   { label: "Bestsellers", href: "/collections/bestsellers" },
   { label: "Rasasi Hawas Discovery Set", href: "/rasasi-hawas-discovery-set" },
+  { label: "French Avenue Eau De Brun", href: "/french-avenue-eau-de-brun" },
   { label: "The Rasasi Hawas Series", href: "/collections/rasasi-hawas-collection" },
   { label: "Trending Scents", href: "/collections/trending" },
   { label: "Octopus Exclusive", href: "/collections/exclusive" },

@@ -1595,9 +1595,16 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
   "discovery-sets": {
     title: "Discovery Sets & Sampling Kits",
     eyebrow: "Sample Multiple Houses",
-    description: "Official curated sampling sets across Creed, Parfums de Marly, Xerjoff, Byredo, Afnan, and Lattafa.",
+    description: "Curated sampling sets including the Rasasi Hawas Series Discovery Set alongside Creed, Parfums de Marly, Xerjoff, Byredo, Afnan, and Lattafa vials.",
     seoDescription: "Buy authentic perfume discovery kits and sample sets in India.",
     filters: { miniaturesOnly: true },
+  },
+  "rasasi-hawas-collection": {
+    title: "The Rasasi Hawas Collection & Discovery Sets",
+    eyebrow: "Rasasi Heritage Series",
+    description: "Explore the complete Rasasi Hawas lineup in India — from the 5 × 5ml Rasasi Hawas Series Discovery Set to 100ml Hawas For Him, Ice, Black, Fire, Elixir, and Tropical.",
+    seoDescription: "Shop Rasasi Hawas series perfumes and the 5 × 5ml Rasasi Hawas Discovery Set in India at Octopus Perfumes.",
+    filters: { brands: ["rasasi"], query: "hawas" },
   },
   everyday: {
     title: "Everyday Versatile Signatures",

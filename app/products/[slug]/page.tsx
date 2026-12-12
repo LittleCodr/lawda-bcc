@@ -26,7 +26,11 @@ export const revalidate = false;
 
 export async function generateStaticParams() {
   return getAllProducts(false)
-    .filter((p) => !HARSH_BENIWAL_HANDLES.has(p.handle))
+    .filter(
+      (p) =>
+        !HARSH_BENIWAL_HANDLES.has(p.handle) &&
+        p.handle !== "rasasi-hawas-discovery-set"
+    )
     .slice(0, 2000)
     .map((p) => ({ slug: p.handle }));
 }
@@ -90,7 +94,7 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
 
-  if (HARSH_BENIWAL_HANDLES.has(slug)) {
+  if (HARSH_BENIWAL_HANDLES.has(slug) || slug === "rasasi-hawas-discovery-set") {
     permanentRedirect(getCanonicalProductPath(slug));
   }
 

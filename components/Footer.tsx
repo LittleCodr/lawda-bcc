@@ -20,6 +20,8 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Brands Directory A–Z", href: "/brands" },
       { label: "Harsh Beniwal × Octopus", href: "/harsh-beniwal/octopus/perfumes" },
+      { label: "Rasasi Hawas Discovery Set", href: "/rasasi-hawas-discovery-set" },
+      { label: "Rasasi Hawas Collection", href: "/collections/rasasi-hawas-collection" },
       { label: "Middle Eastern Houses", href: "/collections/middle-eastern-perfumes" },
       { label: "Designer Classics", href: "/collections/designer-perfumes" },
       { label: "Niche Perfumery", href: "/collections/niche-perfumes" },

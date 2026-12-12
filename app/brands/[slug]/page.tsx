@@ -204,6 +204,37 @@ export default async function BrandCollectionPage({
         </header>
 
         {/* Quick Highlights Bar: Popular & New Arrivals */}
+        {brand.slug === "rasasi" && (
+          <section className="mb-8 p-5 sm:p-6 rounded-[12px] bg-[#111118] text-white border border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1 max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A78BFA]">
+                Featured Flagship Discovery Launch
+              </p>
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-white">
+                Rasasi Hawas Series Discovery Set (5 × 5ml)
+              </h2>
+              <p className="text-xs sm:text-sm text-[#C7C9D1]">
+                Try five Hawas Eau de Parfums side by side—For Him, Ice, Black, Fire &amp;
+                Elixir—hand-decanted from sealed 100ml bottles.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href="/rasasi-hawas-discovery-set"
+                className="px-4 py-2.5 rounded-[8px] bg-white text-[#0B0B0F] text-xs font-semibold hover:bg-[#E5E7EB]"
+              >
+                Explore Discovery Set · ₹1,299
+              </Link>
+              <Link
+                href="/collections/rasasi-hawas-collection"
+                className="px-4 py-2.5 rounded-[8px] border border-white/20 text-white text-xs font-semibold hover:bg-white/10"
+              >
+                All Hawas Editions
+              </Link>
+            </div>
+          </section>
+        )}
+
         {popularHandles.length > 0 && (
           <section className="mb-8 p-4 sm:p-5 rounded-[10px] border border-[#E8E6E1] bg-white space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">

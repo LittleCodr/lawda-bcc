@@ -171,7 +171,9 @@ async function main() {
     const isMultiVariant = variants.length > 1;
     const baseProductUrl = HB_HANDLES.has(product.handle)
       ? `${DOMAIN}/harsh-beniwal/octopus/perfumes/${product.handle}`
-      : `${DOMAIN}/products/${product.handle}`;
+      : product.handle === "rasasi-hawas-discovery-set"
+        ? `${DOMAIN}/rasasi-hawas-discovery-set`
+        : `${DOMAIN}/products/${product.handle}`;
 
     for (const variant of variants) {
       const curPrice = Number(variant.price || 0);

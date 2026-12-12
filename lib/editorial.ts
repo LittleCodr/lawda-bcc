@@ -467,6 +467,113 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       },
     ],
   },
+  {
+    slug: "rasasi-hawas-collection-complete-guide",
+    category: "Collection Guide",
+    readTime: "6 min read",
+    publishedAt: "December 2026",
+    title: "Rasasi Hawas Collection: Complete Guide to the 5 Core EDP Expressions",
+    excerpt:
+      "Trace Rasasi Perfumes from its 1979 Dubai roots through the evolution of Hawas For Him, Hawas Ice, Hawas Black, Hawas Fire, and Hawas Elixir.",
+    heroImage: "/images/rasasi-hawas-discovery-set/rasasi-hawas-discovery-set-bottle-lineup.webp",
+    relatedCollectionHref: "/rasasi-hawas-discovery-set",
+    relatedCollectionLabel: "Shop Rasasi Hawas Discovery Set (5 × 5ml)",
+    relatedBrands: [
+      { label: "All Rasasi Perfumes", href: "/brands/rasasi" },
+      { label: "Rasasi Hawas Lineup", href: "/collections/rasasi-hawas-collection" },
+      { label: "Discovery Sets", href: "/collections/discovery-sets" },
+    ],
+    featuredHandles: [
+      "rasasi-hawas-discovery-set",
+      "buy-rasasi-hawas-pour-homme-online",
+      "rasasi-hawas-ice-eau-de-parfum-for-men",
+    ],
+    sections: [
+      {
+        heading: "How Rasasi Built One of India's Most Requested Modern Series",
+        paragraphs: [
+          "Founded in Deira, Dubai in 1979 by Abdul Razzak Kalsekar and scaled through Jebel Ali Free Zone production in 1986, Rasasi Perfumes originally gained fame across the Gulf for oriental oils and floral classics. When the house introduced Rasasi Hawas For Him as an Eau de Parfum in 2015, its blend of apple, bergamot, cinnamon, plum, and warm ambergris gave Indian buyers serious performance in a bright, wearable aquatic format.",
+          "Rather than stopping at one hit release, Rasasi branched Hawas into distinct olfactory directions—cooling citrus frost (Hawas Ice), chypre pineapple and oakmoss (Hawas Black), aromatic clary sage mineral amber (Hawas Fire), spearmint dark chocolate vanilla (Hawas Elixir), and green coconut fig leaf (Hawas Tropical).",
+        ],
+      },
+      {
+        heading: "Official Full Bottles vs Curated Discovery Testing",
+        paragraphs: [
+          "While Rasasi releases each Hawas edition primarily in 100ml Eau de Parfum bottles, testing five fragrances simultaneously via the Octopus Perfumes curated Rasasi Hawas Series Discovery Set (5 × 5ml or 5 × 10ml decanted from sealed 100ml flacons) lets collectors compare all five profiles on skin across Indian office heat and evening air before buying a full 100ml bottle.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "rasasi-hawas-vs-hawas-ice-vs-black-comparison",
+    category: "Fragrance Comparison",
+    readTime: "6 min read",
+    publishedAt: "December 2026",
+    title: "Rasasi Hawas Variants Compared: For Him vs Ice vs Black vs Fire vs Elixir",
+    excerpt:
+      "Break down the exact note pyramids, seasonal fit in India, and occasion roles distinguishing all five fragrances inside the Rasasi Hawas Discovery Set.",
+    heroImage: "/images/rasasi-hawas-discovery-set/rasasi-hawas-series-variants-collection.webp",
+    relatedCollectionHref: "/rasasi-hawas-discovery-set",
+    relatedCollectionLabel: "Compare Inside the 5 × 5ml Discovery Set",
+    relatedBrands: [
+      { label: "Rasasi Brand Vault", href: "/brands/rasasi" },
+      { label: "Men's Perfumes India", href: "/collections/men" },
+    ],
+    featuredHandles: [
+      "rasasi-hawas-discovery-set",
+      "rasasi-hawas-black-eau-de-parfum-for-men-2024-new-release",
+      "rasasi-hawas-elixir-eau-de-parfum-100ml-for-men-women-new-release-2025",
+    ],
+    sections: [
+      {
+        heading: "Fresh Aquatics: Hawas For Him vs Hawas Ice",
+        paragraphs: [
+          "Classic Hawas For Him opens warmer and spicier thanks to cinnamon over juicy apple, bergamot, watery plum, and driftwood-ambergris. Hawas Ice sharpens the top into frozen apple, Italian lemon, and star anise, trading some cinnamon warmth for brisk minty airiness suited to 38°C+ Indian daytime commutes.",
+        ],
+      },
+      {
+        heading: "Depth & After-Hours Shift: Black, Fire & Elixir",
+        paragraphs: [
+          "Where For Him and Ice lean aquatic, Hawas Black moves into dry fruity chypre territory (pineapple, grapefruit, patchouli, cedarwood, oakmoss) ideal for suits and formal receptions. Hawas Fire pivots around French clary sage, jasmine, and mineral ambergris for relaxed date nights, while Hawas Elixir brings aromatic spearmint and artemisia over dark chocolate, lavender, benzoin, and tonka bean for cooler winter evenings.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "why-perfume-discovery-sets-are-worth-buying",
+    category: "Smart Buying",
+    readTime: "4 min read",
+    publishedAt: "December 2026",
+    title: "Perfume Discovery Sets in India: Why Testing Five Scents Beats Blind-Buying",
+    excerpt:
+      "Calculate real per-ml economics in INR, learn how Indian humidity transforms middle and base notes, and decide when a 5ml atomizer earns a full 100ml upgrade.",
+    heroImage: "/images/rasasi-hawas-discovery-set/rasasi-hawas-discovery-set-five-fragrances.webp",
+    relatedCollectionHref: "/collections/discovery-sets",
+    relatedCollectionLabel: "Explore All Discovery Sets & Samplers",
+    relatedBrands: [
+      { label: "Rasasi Hawas 5 × 5ml Set", href: "/rasasi-hawas-discovery-set" },
+      { label: "Perfumes Under ₹1,500", href: "/collections/under-1500" },
+    ],
+    featuredHandles: [
+      "rasasi-hawas-discovery-set",
+      "rasasi-hawas-fire-eau-de-parfum-100ml-for-man",
+      "rasasi-hawas-tropical-eau-de-parfum-100ml-for-man",
+    ],
+    sections: [
+      {
+        heading: "The Economics of Trying Before Full-Bottle Commits",
+        paragraphs: [
+          "Five full-size 100ml Eau de Parfum bottles from a house like Rasasi regularly cost more than ₹15,000 together in India. Sampling five fragrances in 5ml spray vials (~60–75 sprays per vial) lets you run at least ten full wear tests per scent across workdays, gym runs, and evening plans before buying your top pick at full size.",
+        ],
+      },
+      {
+        heading: "Spotting Manufacturer Sets vs Curated Decants Honestly",
+        paragraphs: [
+          "Houses such as Creed, Xerjoff, and Afnan sometimes release factory-boxed vial kits, whereas popular multi-flanker lineups like Rasasi Hawas are assembled by specialist retailers like Octopus Perfumes into labelled glass spray decants drawn straight from authentic sealed 100ml bottles. Always buy from sellers who clearly distinguish curated decants from factory-sealed gift coffrets.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getArticleBySlug(slug: string): EditorialArticle | undefined {

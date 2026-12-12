@@ -47,6 +47,8 @@ const SHOP_COLLECTIONS = [
   { label: "All Perfumes (16,000+)", href: "/collections/all" },
   { label: "New Arrivals", href: "/collections/new-arrivals" },
   { label: "Bestsellers", href: "/collections/bestsellers" },
+  { label: "Rasasi Hawas Discovery Set", href: "/rasasi-hawas-discovery-set" },
+  { label: "The Rasasi Hawas Series", href: "/collections/rasasi-hawas-collection" },
   { label: "Trending Scents", href: "/collections/trending" },
   { label: "Octopus Exclusive", href: "/collections/exclusive" },
   { label: "Gift Sets & Coffrets", href: "/collections/gift-sets" },
@@ -147,6 +149,10 @@ const FEATURED_POPULAR_SLUGS = [
 
 const DISCOVER_LINKS = [
   { label: "Fragrance Journal Hub", href: "/journal" },
+  {
+    label: "Rasasi Hawas Collection Guide",
+    href: "/journal/rasasi-hawas-collection-complete-guide",
+  },
   {
     label: "Concentration Guide (EDP vs EDT vs Extrait)",
     href: "/journal/edp-vs-edt-vs-extrait-concentration-explained",

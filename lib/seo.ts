@@ -39,6 +39,9 @@ export function getCanonicalProductPath(handle: string): string {
   if (HARSH_BENIWAL_HANDLES.has(handle)) {
     return `/harsh-beniwal/octopus/perfumes/${handle}`;
   }
+  if (handle === "rasasi-hawas-discovery-set") {
+    return "/rasasi-hawas-discovery-set";
+  }
   return `/products/${handle}`;
 }
 

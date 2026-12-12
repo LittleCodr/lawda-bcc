@@ -176,6 +176,22 @@ const nextConfig: NextConfig = {
         destination: '/harsh-beniwal/octopus/perfumes/:slug',
         permanent: true,
       },
+      // Consolidate bespoke Rasasi Hawas Series Discovery Set onto dedicated landing route
+      {
+        source: '/products/rasasi-hawas-discovery-set',
+        destination: '/rasasi-hawas-discovery-set',
+        permanent: true,
+      },
+      {
+        source: '/products/rasasi-hawas-series-discovery-set',
+        destination: '/rasasi-hawas-discovery-set',
+        permanent: true,
+      },
+      {
+        source: '/rasasi-hawas-series-discovery-set',
+        destination: '/rasasi-hawas-discovery-set',
+        permanent: true,
+      },
       {
         source: '/harsh-beniwal/octopus/perfumes/darling',
         destination: '/harsh-beniwal/octopus/perfumes/darling-women',

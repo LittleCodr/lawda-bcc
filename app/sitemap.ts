@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "daily" | "weekly";
   }> = [
     { path: "/harsh-beniwal/octopus/perfumes", priority: 1.0, changeFrequency: "daily" },
+    { path: "/rasasi-hawas-discovery-set", priority: 0.95, changeFrequency: "daily" },
     { path: "/octopus-perfume-coupon-code", priority: 0.95, changeFrequency: "daily" },
     { path: "/brands", priority: 0.9, changeFrequency: "daily" },
     { path: "/journal", priority: 0.85, changeFrequency: "weekly" },
@@ -83,6 +84,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "bestsellers",
     "new-arrivals",
     "gift-sets",
+    "discovery-sets",
+    "rasasi-hawas-collection",
     "harsh-beniwal",
     "octopus-perfumes",
   ]);

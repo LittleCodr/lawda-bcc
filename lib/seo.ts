@@ -450,6 +450,52 @@ export function buildProductJsonLd(product: EnrichedProduct, overrideCanonicalUr
   return node;
 }
 
+export function buildProductFaqJsonLd(product: EnrichedProduct): Record<string, unknown> | null {
+  if (!product.isPerfume) return null;
+  const top = product.notes?.top?.slice(0, 6).join(", ");
+  const heart = product.notes?.heart?.slice(0, 6).join(", ");
+  const base = product.notes?.base?.slice(0, 6).join(", ");
+  const sizeLabel =
+    product.primarySize && product.primarySize !== "Standard" ? product.primarySize : "standard retail";
+
+  const entities = [
+    {
+      "@type": "Question",
+      name: `What is the price of ${product.title} in India?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `${product.title} (${sizeLabel} ${product.concentration}) is listed at ${formatPriceINR(product.price)} on Octopus Perfumes in India with free pan-India express shipping.`,
+      },
+    },
+    ...(top || heart || base
+      ? [
+          {
+            "@type": "Question",
+            name: `What are the fragrance notes of ${product.title}?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `${top ? `Top Notes: ${top}. ` : ""}${heart ? `Heart Notes: ${heart}. ` : ""}${base ? `Base Notes: ${base}.` : ""}`.trim(),
+            },
+          },
+        ]
+      : []),
+    {
+      "@type": "Question",
+      name: `Is ${product.title} at Octopus Perfumes 100% original and factory sealed?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `Yes. ${product.title} by ${product.brand} ships in factory-sealed original packaging with matching batch codes and a 7-day unopened return policy across India.`,
+      },
+    },
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: entities,
+  };
+}
+
 export function buildProductBreadcrumbJsonLd(product: EnrichedProduct, canonicalUrl?: string) {
   const url = canonicalUrl || getCanonicalProductUrl(product.handle);
   const middleCrumb = HARSH_BENIWAL_HANDLES.has(product.handle)

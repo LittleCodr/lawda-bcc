@@ -11,6 +11,7 @@ import {
 import {
   HARSH_BENIWAL_HANDLES,
   buildProductBreadcrumbJsonLd,
+  buildProductFaqJsonLd,
   buildProductJsonLd,
   buildProductSeoMeta,
   getCanonicalProductPath,
@@ -122,6 +123,7 @@ export default async function ProductPage({
 
   const productSchema = buildProductJsonLd(product);
   const breadcrumbSchema = buildProductBreadcrumbJsonLd(product);
+  const faqSchema = buildProductFaqJsonLd(product);
 
   return (
     <>
@@ -133,6 +135,12 @@ export default async function ProductPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
 
       <ProductUI
         product={product}

@@ -208,6 +208,26 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/products/khamrah-mira',
+        destination: '/products/lattafa-khamrah-mira-eau-de-parfum-for-women',
+        permanent: true,
+      },
+      {
+        source: '/products/lattafa-asad-polar-edp',
+        destination: '/products/lattafa-asad-polar-eau-de-parfum-for-men',
+        permanent: true,
+      },
+      {
+        source: '/products/ahmed-al-maghribi-d-or-the-oud-edp',
+        destination: '/products/ahmed-al-maghribi-dor-the-oud-eau-de-parfum',
+        permanent: true,
+      },
+      {
+        source: '/products/carolina-herrera-bad-boy-cobalt-absolute',
+        destination: '/products/carolina-herrera-bad-boy-cobalt-absolute-eau-de-parfum-for-men',
+        permanent: true,
+      },
+      {
         source: '/harsh-beniwal/octopus/perfumes/darling',
         destination: '/harsh-beniwal/octopus/perfumes/darling-women',
         permanent: true,

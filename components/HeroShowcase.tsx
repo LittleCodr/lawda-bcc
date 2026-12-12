@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { HeroSlideBottle, HeroSlideData } from "@/lib/hero-slides";
 import { formatPriceINR } from "@/lib/catalog-types";
+import { getCanonicalProductPath } from "@/lib/seo";
 import { useBlackFridayActive } from "@/lib/black-friday";
 
 const AUTOPLAY_INTERVAL_MS = 5500;
@@ -59,7 +60,7 @@ function PlinthBottle({
 
   return (
     <Link
-      href={`/products/${bottle.handle}`}
+      href={getCanonicalProductPath(bottle.handle)}
       tabIndex={isCurrentSlide ? undefined : -1}
       aria-label={`${bottle.title} — ${formatPriceINR(bottle.price)}`}
       className={`group flex flex-col items-center justify-end focus-visible:outline-2 focus-visible:outline-[#1F1D1B] focus-visible:outline-offset-4 rounded-[8px] ${

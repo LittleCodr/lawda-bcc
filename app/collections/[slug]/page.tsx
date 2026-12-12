@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ChevronDown, BookOpen } from "lucide-react";
 import {
   getAllCollectionSlugs,
   getAllPerfumeSummaries,
   getAllProducts,
+  getBrandSummaries,
   getCollectionDefinition,
   getFacetCounts,
   filterProducts,
@@ -14,6 +15,13 @@ import {
   toProductSummary,
 } from "@/lib/catalog";
 import { EDITORIAL_ARTICLES } from "@/lib/editorial";
+import {
+  CANONICAL_ORIGIN,
+  COLLECTION_CONSOLIDATION_REDIRECTS,
+  getCanonicalBrandPath,
+  getCanonicalProductUrl,
+  isLegacyNonIndexableCollection,
+} from "@/lib/seo";
 import collectionsRaw from "@/lib/data/collections.json";
 import { rakhiConfig } from "@/app/collections/[slug]/rakhi-config";
 import CatalogExplorer from "@/components/CatalogExplorer";
@@ -28,8 +36,71 @@ interface RawCollection {
 export const dynamicParams = true;
 export const revalidate = false;
 
+const COLLECTION_CTR_OVERRIDES: Record<
+  string,
+  { title: string; description: string }
+> = {
+  perfumes: {
+    title: "Buy Original Perfumes Online in India (16,400+ Fragrances) | Octopus Perfumes",
+    description:
+      "Shop 16,400+ authentic Designer, Middle Eastern & Niche perfumes online in India from ₹399. Dior, Lattafa, Rasasi, Creed, Prada & Octopus EDPs with free India delivery.",
+  },
+  all: {
+    title: "Shop All Original Perfumes Online in India | Octopus Perfumes",
+    description:
+      "Browse India's largest catalogue of 16,400+ factory-sealed original perfumes across 430+ houses. Filter by brand, notes, size, and budget with free pan-India shipping.",
+  },
+  men: {
+    title: "Buy Men's Perfumes Online in India | Original EDPs & EDTs | Octopus Perfumes",
+    description:
+      "Shop original perfumes for men in India — fresh aquatics, office woods, oud extraits & evening classics from Dior, Armani, Prada, Rasasi, Afnan & Octopus Overlord.",
+  },
+  women: {
+    title: "Buy Women's Perfumes Online in India | Luxury & Floral EDPs | Octopus Perfumes",
+    description:
+      "Explore authentic perfumes for women in India — rose, jasmine, vanilla, fruity chypres & designer icons from Lancôme, Burberry, Carolina Herrera, Prada & Octopus Darling.",
+  },
+  unisex: {
+    title: "Buy Unisex Perfumes Online in India | Shared Signature EDPs | Octopus Perfumes",
+    description:
+      "Discover original unisex fragrances in India spanning citrus teas, saffron-amber, sandalwood & agarwood oud. Sealed factory bottles with free express India shipping.",
+  },
+  "middle-eastern-perfumes": {
+    title: "Buy Middle Eastern & Arabic Perfumes Online India | Lattafa, Rasasi, Afnan | Octopus",
+    description:
+      "Shop authentic UAE & Arabic perfumes in India — Lattafa Khamrah, Rasasi Hawas, Armaf Club de Nuit, Afnan & French Avenue. Sealed batch-coded bottles with free India delivery.",
+  },
+  "designer-perfumes": {
+    title: "Buy Original Designer Perfumes Online in India | Dior, Armani, Prada, YSL | Octopus",
+    description:
+      "Explore 100% genuine sealed designer perfumes in India including Christian Dior, Giorgio Armani, Prada, Hugo Boss, Versace & Yves Saint Laurent. Free pan-India shipping.",
+  },
+  "niche-perfumes": {
+    title: "Buy Authentic Niche Perfumes Online in India | Creed, Amouage, Xerjoff | Octopus",
+    description:
+      "Shop original niche & haute parfumerie bottles and vials in India — Creed, Parfums de Marly, Amouage, Nishane, Xerjoff, MFK & Byredo with free express shipping.",
+  },
+  miniatures: {
+    title: "Buy Perfume Miniatures, Samples & Vials Online in India | Octopus Perfumes",
+    description:
+      "Test original 1ml–15ml official perfume vials, miniatures & discovery sets in India across Creed, Dior, Amouage, Tom Ford & UAE houses before buying full bottles.",
+  },
+  "gift-sets": {
+    title: "Buy Luxury Perfume Gift Sets & Coffrets in India | Octopus Perfumes",
+    description:
+      "Shop boxed original perfume gift sets and travel spray coffrets for men, women & weddings in India with free express delivery and 7-day sealed returns.",
+  },
+  bestsellers: {
+    title: "Bestselling Perfumes in India | Most Wanted Fragrances | Octopus Perfumes",
+    description:
+      "Browse top-selling original perfumes in India — Octopus Overlord & Somersault, Rasasi Hawas Ice, Lattafa Khamrah, Dior Sauvage & Prada classics.",
+  },
+};
+
 export async function generateStaticParams() {
-  return getAllCollectionSlugs().map((slug) => ({ slug }));
+  return getAllCollectionSlugs()
+    .filter((slug) => !COLLECTION_CONSOLIDATION_REDIRECTS[slug])
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -38,16 +109,41 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const clean = slug.toLowerCase().trim();
+  const redirectTarget = COLLECTION_CONSOLIDATION_REDIRECTS[clean];
+  const strippedBrand = clean.replace(/-perfumes$/, "").replace(/^perfumes-/, "");
+  const matchedBrand =
+    !redirectTarget && !isLegacyNonIndexableCollection(clean)
+      ? getBrandSummaries().find((b) => b.slug === clean || b.slug === strippedBrand)
+      : undefined;
+  const canonicalUrl = redirectTarget
+    ? `${CANONICAL_ORIGIN}${redirectTarget}`
+    : matchedBrand
+      ? `${CANONICAL_ORIGIN}${getCanonicalBrandPath(matchedBrand.slug)}`
+      : `${CANONICAL_ORIGIN}/collections/${slug}`;
+
   const def = getCollectionDefinition(slug);
   if (def) {
+    const ctrOverride = COLLECTION_CTR_OVERRIDES[clean];
+    const title = ctrOverride?.title || `${def.title} | Octopus Perfumes India`;
+    const description = ctrOverride?.description || def.seoDescription;
+
     return {
-      title: `${def.title} | Octopus Perfumes India`,
-      description: def.seoDescription,
-      alternates: { canonical: `https://www.octopusperfume.in/collections/${slug}` },
+      title,
+      description,
+      alternates: { canonical: canonicalUrl },
       openGraph: {
-        title: `${def.title} | Octopus Perfumes India`,
-        description: def.seoDescription,
-        url: `https://www.octopusperfume.in/collections/${slug}`,
+        title,
+        description,
+        url: canonicalUrl,
+        siteName: "Octopus Perfumes",
+        locale: "en_IN",
+        type: "website",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
       },
     };
   }
@@ -56,18 +152,25 @@ export async function generateMetadata({
     return {
       title: rk.title,
       description: rk.description,
-      alternates: { canonical: `https://www.octopusperfume.in/collections/${slug}` },
+      robots: { index: false, follow: true },
+      alternates: { canonical: canonicalUrl },
     };
   }
   const legacyCol = (collectionsRaw as RawCollection[]).find((c) => c.handle === slug);
   if (legacyCol) {
     return {
       title: `${legacyCol.title} | Octopus Perfumes India`,
-      description: legacyCol.description || `Browse authentic ${legacyCol.title} at Octopus Perfumes.`,
-      alternates: { canonical: `https://www.octopusperfume.in/collections/${slug}` },
+      description:
+        legacyCol.description ||
+        `Browse authentic fragrances in ${legacyCol.title} at Octopus Perfumes India.`,
+      robots: { index: false, follow: true },
+      alternates: { canonical: canonicalUrl },
     };
   }
-  return { title: "Collection Not Found | Octopus Perfumes" };
+  return {
+    title: "Collection Not Found | Octopus Perfumes",
+    robots: { index: false, follow: false },
+  };
 }
 
 const RELATED_DISCOVERY_LINKS = [
@@ -89,6 +192,21 @@ export default async function CollectionPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const clean = slug.toLowerCase().trim();
+
+  if (COLLECTION_CONSOLIDATION_REDIRECTS[clean]) {
+    permanentRedirect(COLLECTION_CONSOLIDATION_REDIRECTS[clean]);
+  }
+
+  // Consolidate any exact-brand collection URL (/collections/{brand}) onto canonical /brands/{brand}
+  const strippedBrand = clean.replace(/-perfumes$/, "").replace(/^perfumes-/, "");
+  const matchedBrand = getBrandSummaries().find(
+    (b) => b.slug === clean || b.slug === strippedBrand
+  );
+  if (matchedBrand && !isLegacyNonIndexableCollection(clean)) {
+    permanentRedirect(getCanonicalBrandPath(matchedBrand.slug));
+  }
+
   const def = getCollectionDefinition(slug);
 
   if (def) {
@@ -107,7 +225,7 @@ export default async function CollectionPage({
     );
     const serverFacets = useServerPagination ? getFacetCounts(scoped) : undefined;
 
-    const baseUrl = "https://www.octopusperfume.in";
+    const baseUrl = CANONICAL_ORIGIN;
 
     const collectionSchema = {
       "@context": "https://schema.org",
@@ -143,7 +261,7 @@ export default async function CollectionPage({
       itemListElement: scoped.slice(0, 12).map((p, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
-        url: `${baseUrl}/products/${p.handle}`,
+        url: getCanonicalProductUrl(p.handle),
         name: p.title,
       })),
     };
@@ -206,7 +324,10 @@ export default async function CollectionPage({
               {def.title}
             </h1>
             <p className="text-sm sm:text-base text-[#5C5954] max-w-3xl leading-relaxed">
-              {def.description}
+              {def.description}{" "}
+              <strong className="text-[#242424]">
+                ({scoped.length.toLocaleString("en-IN")} stocked fragrances)
+              </strong>
             </p>
 
             {/* Quick Collection Discovery Strip */}

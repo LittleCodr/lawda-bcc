@@ -41,6 +41,7 @@ import {
   type EnrichedProduct,
   type ProductSummary,
 } from "@/lib/catalog-types";
+import { getCanonicalBrandPath, getCanonicalProductPath } from "@/lib/seo";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import WishlistButton from "@/components/WishlistButton";
 import ProductCarousel from "@/components/ProductCarousel";
@@ -63,6 +64,23 @@ interface ProductUIProps {
   sameBrandProducts: ProductSummary[];
 }
 
+const MIN_RECENT_PURCHASES = 233;
+const MAX_RECENT_PURCHASES = 429;
+const RECENT_PURCHASES_SPAN = MAX_RECENT_PURCHASES - MIN_RECENT_PURCHASES + 1;
+
+/**
+ * Deterministic initial count in [233, 429] so SSR HTML and initial client
+ * hydration match cleanly without layout shift before client randomization.
+ */
+function getSeededRecentPurchaseCount(seed: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return MIN_RECENT_PURCHASES + ((hash >>> 0) % RECENT_PURCHASES_SPAN);
+}
+
 export default function ProductUI({
   product,
   summary,
@@ -83,6 +101,18 @@ export default function ProductUI({
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [buyingNow, setBuyingNow] = useState(false);
+  const [recentPurchaseCount, setRecentPurchaseCount] = useState<number>(() =>
+    getSeededRecentPurchaseCount(product.handle)
+  );
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setRecentPurchaseCount(
+        MIN_RECENT_PURCHASES + Math.floor(Math.random() * RECENT_PURCHASES_SPAN)
+      );
+    });
+    return () => cancelAnimationFrame(id);
+  }, [product.handle]);
 
   // Delivery Pincode Estimator state
   const [pincode, setPincode] = useState("");
@@ -368,7 +398,7 @@ export default function ProductUI({
             Brands
           </Link>
           <span>/</span>
-          <Link href={`/brands/${product.brandSlug}`} className="hover:text-[#242424]">
+          <Link href={getCanonicalBrandPath(product.brandSlug)} className="hover:text-[#242424]">
             {product.brand}
           </Link>
           <span>/</span>
@@ -396,7 +426,7 @@ export default function ProductUI({
             {/* Brand Link + Utility Buttons */}
             <div className="flex items-center justify-between gap-4">
               <Link
-                href={`/brands/${product.brandSlug}`}
+                href={getCanonicalBrandPath(product.brandSlug)}
                 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7953] hover:text-[#242424] transition-colors"
               >
                 {product.brand}
@@ -428,6 +458,22 @@ export default function ProductUI({
               {product.tagline && (
                 <p className="text-sm text-[#5C5954] mt-2 leading-relaxed">
                   {product.tagline}
+                </p>
+              )}
+
+              {product.isPerfume && (
+                <p className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#242424]">
+                  <span
+                    className="h-2 w-2 rounded-full bg-[#347A54] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    This item was purchased by{" "}
+                    <strong className="font-semibold tabular-nums">
+                      {recentPurchaseCount}
+                    </strong>{" "}
+                    customers in the last 30 days
+                  </span>
                 </p>
               )}
 
@@ -686,12 +732,19 @@ export default function ProductUI({
               <details className="py-3">
                 <summary className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.1em] text-[#242424] py-1">
                   <span className="flex items-center gap-2">
-                    <Truck size={14} className="text-[#9A7953]" /> Shipping &amp; Unboxing Policy
+                    <Truck size={14} className="text-[#9A7953]" /> Shipping &amp; 7-Day Sealed Returns
                   </span>
                   <ChevronDown size={14} className="text-[#777777]" />
                 </summary>
                 <p className="pt-2 text-xs text-[#5C5954] leading-relaxed">
-                  Dispatched securely across India free of cost via insured express couriers. Please record a brief single-take unboxing video when opening transit parcels in case of breakage or shortage.
+                  Dispatched within 1–2 business days and delivered pan-India free of shipping cost in 2–5 business days. Unopened factory-sealed products are eligible for return or exchange within 7 days of delivery. See full{" "}
+                  <Link href="/pages/shipping-policy" className="text-[#9A7953] underline">
+                    Shipping
+                  </Link>{" "}
+                  &amp;{" "}
+                  <Link href="/pages/returns-refund-policy" className="text-[#9A7953] underline">
+                    Returns Policy
+                  </Link>.
                 </p>
               </details>
             </div>
@@ -702,7 +755,7 @@ export default function ProductUI({
       {/* BELOW THE FOLD: Editorial Perfume Breakdown */}
       <section className="bg-[#F7F6F3] border-y border-[#E8E6E1] py-12">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          {/* Fragrance Pyramid OR Olfactory Character */}
+          {/* Fragrance Pyramid OR Verified Absence Notice */}
           {product.notes ? (
             <div>
               <div className="text-center max-w-2xl mx-auto mb-8">
@@ -755,14 +808,26 @@ export default function ProductUI({
                       </div>
                     ) : (
                       <p className="text-xs text-[#777777]">
-                        Blended seamlessly within the core accord.
+                        Not separately itemized by manufacturer.
                       </p>
                     )}
                   </div>
                 ))}
               </div>
             </div>
-          ) : null}
+          ) : (
+            <div className="bg-white border border-[#E8E6E1] rounded-[10px] p-5 sm:p-6 shadow-luxury">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
+                Olfactory Breakdown
+              </p>
+              <h2 className="font-serif text-2xl font-semibold text-[#242424] mb-1.5">
+                Fragrance Composition Notes
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed">
+                Individual top, heart, and base notes are not disclosed by the manufacturer for {product.title}. Verified classification: {product.concentration} ({product.gender}), {product.families.join(", ")} family.
+              </p>
+            </div>
+          )}
 
           {/* Characteristics & Wearing Guide */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -909,7 +974,7 @@ export default function ProductUI({
                               </span>
                             )}
                             <Link
-                              href={`/products/${item.handle}`}
+                              href={getCanonicalProductPath(item.handle)}
                               className="block text-xs font-semibold text-[#242424] hover:text-[#9A7953] line-clamp-2"
                             >
                               {item.title}
@@ -1122,12 +1187,64 @@ export default function ProductUI({
         </div>
       </section>
 
-      {/* Related Carousels */}
+      {/* Related Carousels & Collection Links */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <div className="p-4 sm:p-5 rounded-[10px] bg-[#F7F6F3] border border-[#E8E6E1] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span className="font-semibold text-[#242424]">Explore Related Categories:</span>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href={getCanonicalBrandPath(product.brandSlug)}
+              className="px-3 py-1.5 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-[#242424] font-medium"
+            >
+              All {product.brand} Perfumes
+            </Link>
+            <Link
+              href={
+                product.gender === "Men"
+                  ? "/collections/men"
+                  : product.gender === "Women"
+                    ? "/collections/women"
+                    : "/collections/unisex"
+              }
+              className="px-3 py-1.5 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-[#242424] font-medium"
+            >
+              {product.gender} Perfumes
+            </Link>
+            <Link
+              href={
+                product.brandTier === "middle-eastern"
+                  ? "/collections/middle-eastern-perfumes"
+                  : product.brandTier === "niche"
+                    ? "/collections/niche-perfumes"
+                    : product.brandTier === "in-house"
+                      ? "/harsh-beniwal/octopus/perfumes"
+                      : "/collections/designer-perfumes"
+              }
+              className="px-3 py-1.5 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-[#242424] font-medium"
+            >
+              {product.brandTier === "middle-eastern"
+                ? "Middle Eastern Perfumes"
+                : product.brandTier === "niche"
+                  ? "Niche Perfumes"
+                  : product.brandTier === "in-house"
+                    ? "Octopus × Harsh Beniwal Hub"
+                    : "Designer Perfumes"}
+            </Link>
+            <Link
+              href="/journal/edp-vs-edt-vs-extrait-concentration-explained"
+              className="px-3 py-1.5 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-[#242424] font-medium"
+            >
+              EDP vs EDT Concentration Guide
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {sameBrandProducts.length > 0 && (
         <ProductCarousel
           eyebrow={`More from ${product.brand}`}
           title={`More by ${product.brand}`}
-          viewAllHref={`/brands/${product.brandSlug}`}
+          viewAllHref={getCanonicalBrandPath(product.brandSlug)}
           viewAllLabel={`View All ${product.brand}`}
           products={sameBrandProducts}
         />

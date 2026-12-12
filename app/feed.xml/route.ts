@@ -1,7 +1,13 @@
 import productsData from "@/lib/data/products.json";
+import {
+  CANONICAL_ORIGIN,
+  HARSH_BENIWAL_HANDLES,
+  getCanonicalProductPath,
+  toAbsoluteAssetUrl,
+} from "@/lib/seo";
 
 // Revalidate once every 24 hours to cache on Vercel Edge CDN and eliminate function CPU & Fast Origin Transfer costs
-export const revalidate = 86400;
+export const revalidate = false;
 
 interface FeedVariant {
   id: string | number;
@@ -23,36 +29,61 @@ interface FeedProduct {
   id: string | number;
   title?: string;
   handle?: string;
+  product_type?: string | null;
   body_html?: string | null;
   vendor?: string | null;
+  tags?: string[] | string | null;
   variants?: FeedVariant[];
   images?: FeedImage[];
 }
 
+function isEligiblePerfumeFeedProduct(p: FeedProduct): boolean {
+  if (!p || !p.title || !p.handle || !p.variants || p.variants.length === 0) return false;
+  if (Number(p.variants[0].price || 0) <= 0) return false;
+  const pType = (p.product_type || "").trim();
+  const isPerfType = /^(Perfume|Perfume & Cologne|perf)$/i.test(pType);
+  if (!isPerfType) return false;
+  if (/\bgift card\b|\bblotter\b|\bstrips\b/i.test(p.title)) return false;
+  return true;
+}
+
+function detectFeedGender(title: string, tags?: string[] | string | null): string {
+  const tagStr = Array.isArray(tags) ? tags.join(" ") : String(tags || "");
+  const hay = `${title} ${tagStr}`.toLowerCase();
+  if (/\bunisex\b|\bfor women and men\b|\bfor men and women\b/.test(hay)) return "unisex";
+  if (/\bfor women\b|\bwomen\b|\bfemme\b|\bpour femme\b|\bher\b|\bwoman\b/.test(hay)) return "female";
+  if (/\bfor men\b|\bmen\b|\bhomme\b|\bpour homme\b|\bhim\b|\bman\b/.test(hay)) return "male";
+  return "unisex";
+}
+
+function extractFeedSize(variantTitle?: string | null, productTitle?: string): string {
+  if (variantTitle && variantTitle !== "Default Title") return variantTitle;
+  const m = String(productTitle || "").match(/\b(\d+(?:\.\d+)?\s*(?:ml|g|oz|x\s*\d+\s*ml))\b/i);
+  return m ? m[1].replace(/\s+/g, "").toLowerCase() : "";
+}
+
 export async function GET(request: Request) {
-  const host = request?.headers?.get("x-forwarded-host") || request?.headers?.get("host");
-  const proto = request?.headers?.get("x-forwarded-proto") || (host?.includes("localhost") ? "http" : "https");
-  const DOMAIN = host && !host.includes("vercel.app") ? `${proto}://${host}` : "https://www.octopusperfume.in";
+  const DOMAIN = CANONICAL_ORIGIN;
 
   const url = new URL(request.url);
   const page = Math.max(1, Number(url.searchParams.get("page") || "1") || 1);
   const limit = Math.min(1200, Math.max(1, Number(url.searchParams.get("limit") || "1000") || 1000));
 
-  // Filter valid products, keeping flagship Harsh Beniwal & high-priority SKUs first, paginated under 4.5 MB Vercel limit
   const validProducts = (productsData as FeedProduct[])
-    .filter(
-      (p) => p && p.title && p.handle && p.variants && p.variants.length > 0 && Number(p.variants[0].price) > 0
-    )
+    .filter(isEligiblePerfumeFeedProduct)
     .slice((page - 1) * limit, page * limit);
 
   const itemsXml = validProducts
     .map((product) => {
       const variants = product.variants || [];
       const isMultiVariant = variants.length > 1;
+      const basePath = getCanonicalProductPath(product.handle!);
+      const gender = detectFeedGender(product.title || "", product.tags);
 
       return variants
         .map((variant) => {
           const currentPrice = Number(variant.price || 0);
+          if (currentPrice <= 0) return "";
           const comparePrice = Number(variant.compare_at_price || 0);
           const hasDiscount = comparePrice > currentPrice;
 
@@ -61,31 +92,37 @@ export async function GET(request: Request) {
               ? `${product.title} - ${variant.title}`
               : product.title;
 
-          const cleanDesc = (product.body_html || "")
-            .replace(/<[^>]*>?/gm, " ")
-            .replace(/\s+/g, " ")
-            .trim()
-            .substring(0, 500) || `${product.title} 100% authentic fragrance with free shipping across India.`;
+          const cleanDesc =
+            (product.body_html || "")
+              .replace(/<[^>]*>?/gm, " ")
+              .replace(/https?:\/\/[^\s]+/gi, "")
+              .replace(/Perfume Network\s*India|Perfume\s*Palace|Friday\s*Charm|Belvish/gi, "Octopus Perfumes")
+              .replace(/\s+/g, " ")
+              .trim()
+              .substring(0, 750) ||
+            `${product.title} 100% authentic factory-sealed fragrance with free pan-India shipping.`;
 
           const allImages = (product.images || [])
-            .map((img) => {
-              const src = img.local_src || img.localPath || img.src || "";
-              return src.startsWith("http") ? src : `${DOMAIN}${src}`;
-            })
-            .filter(Boolean);
+            .map((img) => toAbsoluteAssetUrl(img.local_src || img.localPath || img.src))
+            .filter((src) => Boolean(src) && !/\.svg$/i.test(src));
 
-          const mainImage = allImages.length > 0 ? allImages[0] : `${DOMAIN}/logo.png`;
+          const mainImage = allImages[0] || `${DOMAIN}/logo.png`;
           const additionalImages = allImages.slice(1, 10);
 
           const variantUrl = isMultiVariant
-            ? `${DOMAIN}/products/${product.handle}?variant=${variant.id}`
-            : `${DOMAIN}/products/${product.handle}`;
+            ? `${DOMAIN}${basePath}?variant=${variant.id}`
+            : `${DOMAIN}${basePath}`;
 
           const isHarshBeniwal =
             product.vendor === "Octopus Perfumes by Harsh Beniwal" ||
-            ["overlord", "paradox", "rhapsody", "your-move", "somersault", "promised", "outlaw", "mirage", "darling-women"].includes(product.handle || "");
+            HARSH_BENIWAL_HANDLES.has(product.handle || "");
 
-          const brand = product.vendor || (isHarshBeniwal ? "Octopus Perfumes by Harsh Beniwal" : "Octopus Perfumes");
+          const brand =
+            product.vendor ||
+            (isHarshBeniwal ? "Octopus Perfumes by Harsh Beniwal" : "Octopus Perfumes");
+          const sizeAttr = extractFeedSize(variant.title, product.title);
+          const gtin = variant.barcode ? String(variant.barcode).trim() : "";
+          const sku = variant.sku ? String(variant.sku).trim() : "";
 
           return `
     <item>
@@ -103,10 +140,12 @@ export async function GET(request: Request) {
       <g:google_product_category>479</g:google_product_category>
       <g:product_type><![CDATA[Health & Beauty > Personal Care > Cosmetics > Perfume & Cologne]]></g:product_type>
       ${isMultiVariant ? `<g:item_group_id>${product.id}</g:item_group_id>` : ""}
-      ${variant.title && variant.title !== "Default Title" ? `<g:size><![CDATA[${variant.title}]]></g:size>` : ""}
-      <g:identifier_exists>${variant.barcode ? "yes" : "no"}</g:identifier_exists>
-      ${variant.barcode ? `<g:gtin>${variant.barcode}</g:gtin>` : ""}
-      ${variant.sku ? `<g:mpn>${variant.sku}</g:mpn>` : ""}
+      ${sizeAttr ? `<g:size><![CDATA[${sizeAttr}]]></g:size>` : ""}
+      <g:gender>${gender}</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:identifier_exists>${gtin ? "yes" : "no"}</g:identifier_exists>
+      ${gtin ? `<g:gtin>${gtin}</g:gtin>` : ""}
+      ${gtin && sku ? `<g:mpn>${sku}</g:mpn>` : ""}
       <g:shipping>
         <g:country>IN</g:country>
         <g:service>Standard</g:service>
@@ -121,9 +160,9 @@ export async function GET(request: Request) {
   const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
-    <title>Octopus Luxury Perfumes India</title>
+    <title>Octopus Perfumes India — Product Feed</title>
     <link>${DOMAIN}</link>
-    <description>100% authentic luxury perfumes, designer fragrances, and Harsh Beniwal signature collection with express pan-India shipping.</description>
+    <description>Factory-sealed authentic designer, Middle Eastern, niche, and Octopus Perfumes by Harsh Beniwal in India.</description>
 ${itemsXml}
   </channel>
 </rss>`;
@@ -131,7 +170,7 @@ ${itemsXml}
   return new Response(xmlContent, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+      "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800",
     },
   });
 }

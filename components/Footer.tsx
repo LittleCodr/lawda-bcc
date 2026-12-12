@@ -69,12 +69,12 @@ export default function Footer() {
             {
               icon: ShieldCheck,
               title: "100% Original Sealed",
-              desc: "Verified batch codes across every designer, niche, and UAE house",
+              desc: "Factory cellophane sealed bottles with verifiable batch codes across every house",
             },
             {
               icon: Truck,
-              title: "Free India Express",
-              desc: "Complimentary pan-India shipping with honeycombed transit wrap",
+              title: "Free Pan-India Shipping",
+              desc: "Complimentary express delivery across India (1–2 days handling, 2–5 days transit)",
             },
             {
               icon: Gift,
@@ -83,8 +83,8 @@ export default function Footer() {
             },
             {
               icon: Lock,
-              title: "Encrypted Prepaid PayU",
-              desc: "UPI, Credit/Debit Cards, NetBanking & tiered bundle pricing",
+              title: "Encrypted Prepaid Razorpay",
+              desc: "UPI, Credit/Debit Cards, Wallets & NetBanking with 7-day sealed returns",
             },
           ].map((pillar) => {
             const Icon = pillar.icon;

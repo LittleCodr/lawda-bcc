@@ -1,10 +1,12 @@
 import { EDITORIAL_ARTICLES } from "@/lib/editorial";
+import { CANONICAL_ORIGIN } from "@/lib/seo";
+import { toSafeDate } from "@/lib/sitemap-helpers";
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export async function GET() {
-  const DOMAIN = "https://www.octopusperfume.in";
-  const now = new Date().toISOString().split("T")[0];
+  const DOMAIN = CANONICAL_ORIGIN;
+  const now = "2026-12-01";
 
   const urls = [
     `  <url>
@@ -16,7 +18,7 @@ export async function GET() {
     ...EDITORIAL_ARTICLES.map(
       (a) => `  <url>
     <loc>${DOMAIN}/journal/${a.slug}</loc>
-    <lastmod>${now}</lastmod>
+    <lastmod>${toSafeDate(a.publishedAt).toISOString().split("T")[0]}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>`

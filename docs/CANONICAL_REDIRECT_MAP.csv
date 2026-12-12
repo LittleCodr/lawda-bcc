@@ -1,0 +1,125 @@
+source_pattern,target_canonical_url,status_code,mechanism,rationale
+https://www.octopusperfume.in/:path*,https://octopusperfume.in/:path*,308,next.config.ts,Eliminates www vs non-www duplicate host split seen in GSC
+https://octopusperfumes.in/:path*,https://octopusperfume.in/:path*,308,next.config.ts,Consolidates plural domain onto primary domain
+https://www.octopusperfumes.in/:path*,https://octopusperfume.in/:path*,308,next.config.ts,Consolidates plural www onto primary domain
+https://buyoctopusperfume.in/:path*,https://octopusperfume.in/:path*,308,next.config.ts,Legacy domain consolidation
+https://www.buyoctopusperfume.in/:path*,https://octopusperfume.in/:path*,308,next.config.ts,Legacy www domain consolidation
+https://octopusperfume.in/harsh-beniwal/octopus/perfumes/darling,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/darling-women,308,next.config.ts + page.tsx,Alias slug normalization
+https://octopusperfume.in/brands/octopus-perfumes-by-harsh-beniwal,https://octopusperfume.in/harsh-beniwal/octopus/perfumes,308,next.config.ts + page.tsx,Consolidates HB brand URL onto ranking hub (pos 5.06)
+https://octopusperfume.in/coupons,https://octopusperfume.in/octopus-perfume-coupon-code,308,next.config.ts,Coupon alias
+https://octopusperfume.in/coupon-codes,https://octopusperfume.in/octopus-perfume-coupon-code,308,next.config.ts,Coupon alias
+https://octopusperfume.in/octopus-coupon-code,https://octopusperfume.in/octopus-perfume-coupon-code,308,next.config.ts,Coupon alias
+https://octopusperfume.in/products/darling-women,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/darling-women,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/products/mirage,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/mirage,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/products/outlaw,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/outlaw,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/products/overlord,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/overlord,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/products/paradox,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/paradox,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/products/promised,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/promised,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/products/rhapsody,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/rhapsody,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/products/somersault,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/somersault,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/products/your-move,https://octopusperfume.in/harsh-beniwal/octopus/perfumes/your-move,308,next.config.ts + page.tsx,Consolidates /products/{hb} onto GSC-ranking /harsh-beniwal/octopus/perfumes/{hb}
+https://octopusperfume.in/collections/aroma-of-middle-east,https://octopusperfume.in/collections/middle-eastern-perfumes,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/best-for-men,https://octopusperfume.in/collections/men,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/best-sellers,https://octopusperfume.in/collections/bestsellers,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/bvlagri,https://octopusperfume.in/brands/bvlgari,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/chanel-2,https://octopusperfume.in/brands/chanel,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/designer,https://octopusperfume.in/collections/designer-perfumes,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/discover,https://octopusperfume.in/collections/new-arrivals,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/disovery,https://octopusperfume.in/collections/miniatures,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/dolce-gabbana,https://octopusperfume.in/brands/dolce-and-gabbana,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/fresh,https://octopusperfume.in/collections/citrus-fresh,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/harsh-beniwal,https://octopusperfume.in/harsh-beniwal/octopus/perfumes,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/luxury-experience,https://octopusperfume.in/collections/luxury-perfumes,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/men-collection,https://octopusperfume.in/collections/men,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/minis,https://octopusperfume.in/collections/miniatures,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/niche,https://octopusperfume.in/collections/niche-perfumes,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/niche-houses,https://octopusperfume.in/collections/niche-perfumes,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/octopus-perfumes,https://octopusperfume.in/harsh-beniwal/octopus/perfumes,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/pardevo-1,https://octopusperfume.in/brands/pardevo,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/perfume-network-india,https://octopusperfume.in/collections/miniatures,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/salvatore-ferragamo-1,https://octopusperfume.in/brands/salvatore-ferragamo,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/sampling-set,https://octopusperfume.in/collections/discovery-sets,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/summer-essentials,https://octopusperfume.in/collections/summer,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/the-best-for-women,https://octopusperfume.in/collections/women,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/the-best-of-middle-east,https://octopusperfume.in/collections/middle-eastern-perfumes,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/the-best-perfumes-for-women,https://octopusperfume.in/collections/women,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/the-bestsellers-of-all-time,https://octopusperfume.in/collections/bestsellers,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/the-rasasi-hawas-collection,https://octopusperfume.in/collections/rasasi-hawas-collection,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/tiffany-co,https://octopusperfume.in/brands/tiffany-and-co,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/travel-sizes,https://octopusperfume.in/collections/travel,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/under-1000,https://octopusperfume.in/collections/under-999,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/women-collection,https://octopusperfume.in/collections/women,308,next.config.ts / permanentRedirect,Consolidates duplicate collection/brand alias
+https://octopusperfume.in/collections/acqua-di-parma,https://octopusperfume.in/brands/acqua-di-parma,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/afnan,https://octopusperfume.in/brands/afnan,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/ahmed-al-maghribi,https://octopusperfume.in/brands/ahmed-al-maghribi,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/amouage,https://octopusperfume.in/brands/amouage,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/arabiyat-prestige,https://octopusperfume.in/brands/arabiyat-prestige,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/aramis,https://octopusperfume.in/brands/aramis,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/armaf,https://octopusperfume.in/brands/armaf,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/azzaro,https://octopusperfume.in/brands/azzaro,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/bentley,https://octopusperfume.in/brands/bentley,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/burberry,https://octopusperfume.in/brands/burberry,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/calvin-klein,https://octopusperfume.in/brands/calvin-klein,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/carolina-herrera,https://octopusperfume.in/brands/carolina-herrera,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/cartier,https://octopusperfume.in/brands/cartier,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/chloe,https://octopusperfume.in/brands/chloe,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/chopard,https://octopusperfume.in/brands/chopard,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/christian-dior,https://octopusperfume.in/brands/christian-dior,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/clinique,https://octopusperfume.in/brands/clinique,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/coach,https://octopusperfume.in/brands/coach,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/costume-national,https://octopusperfume.in/brands/costume-national,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/creed,https://octopusperfume.in/brands/creed,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/david-beckham,https://octopusperfume.in/brands/david-beckham,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/davidoff,https://octopusperfume.in/brands/davidoff,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/dkny,https://octopusperfume.in/brands/dkny,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/dunhill,https://octopusperfume.in/brands/dunhill,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/emporio-armani,https://octopusperfume.in/brands/emporio-armani,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/ermenegildo-zegna,https://octopusperfume.in/brands/ermenegildo-zegna,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/estee-lauder,https://octopusperfume.in/brands/estee-lauder,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/french-avenue,https://octopusperfume.in/brands/french-avenue,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/giorgio-armani,https://octopusperfume.in/brands/giorgio-armani,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/givenchy,https://octopusperfume.in/brands/givenchy,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/gucci,https://octopusperfume.in/brands/gucci,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/guerlain,https://octopusperfume.in/brands/guerlain,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/guess,https://octopusperfume.in/brands/guess,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/guy-laroche,https://octopusperfume.in/brands/guy-laroche,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/hermes,https://octopusperfume.in/brands/hermes,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/hugo-boss,https://octopusperfume.in/brands/hugo-boss,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/issey-miyake,https://octopusperfume.in/brands/issey-miyake,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/jaguar,https://octopusperfume.in/brands/jaguar,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/jean-paul-gaultier,https://octopusperfume.in/brands/jean-paul-gaultier,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/jimmy-choo,https://octopusperfume.in/brands/jimmy-choo,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/kernlo,https://octopusperfume.in/brands/kernlo,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/khadlaj,https://octopusperfume.in/brands/khadlaj,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/kilian,https://octopusperfume.in/brands/kilian,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/lacoste,https://octopusperfume.in/brands/lacoste,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/lattafa,https://octopusperfume.in/brands/lattafa,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/maison-crivelli,https://octopusperfume.in/brands/maison-crivelli,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/maison-margiela,https://octopusperfume.in/brands/maison-margiela,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/memo-paris,https://octopusperfume.in/brands/memo-paris,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/mercedes-benz,https://octopusperfume.in/brands/mercedes-benz,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/michael-kors,https://octopusperfume.in/brands/michael-kors,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/miu-miu,https://octopusperfume.in/brands/miu-miu,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/mont-blanc,https://octopusperfume.in/brands/mont-blanc,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/montale,https://octopusperfume.in/brands/montale,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/mykonos,https://octopusperfume.in/brands/mykonos,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/narciso-rodriguez,https://octopusperfume.in/brands/narciso-rodriguez,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/nasomatto,https://octopusperfume.in/brands/nasomatto,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/nautica,https://octopusperfume.in/brands/nautica,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/nishane,https://octopusperfume.in/brands/nishane,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/paco-rabanne,https://octopusperfume.in/brands/paco-rabanne,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/pardevo,https://octopusperfume.in/brands/pardevo,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/parfums-de-marly,https://octopusperfume.in/brands/parfums-de-marly,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/prada,https://octopusperfume.in/brands/prada,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/ralph-lauren,https://octopusperfume.in/brands/ralph-lauren,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/rasasi,https://octopusperfume.in/brands/rasasi,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/rayhaan,https://octopusperfume.in/brands/rayhaan,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/rosendo-mateu,https://octopusperfume.in/brands/rosendo-mateu,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/rue-broca,https://octopusperfume.in/brands/rue-broca,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/swiss-arabian,https://octopusperfume.in/brands/swiss-arabian,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/thierry-mugler,https://octopusperfume.in/brands/thierry-mugler,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/tom-ford,https://octopusperfume.in/brands/tom-ford,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/united-colors-of-benetton,https://octopusperfume.in/brands/united-colors-of-benetton,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/valentino,https://octopusperfume.in/brands/valentino,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/versace,https://octopusperfume.in/brands/versace,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}
+https://octopusperfume.in/collections/xerjoff,https://octopusperfume.in/brands/xerjoff,308,app/collections/[slug]/page.tsx,Consolidates legacy brand collection onto /brands/{brand}

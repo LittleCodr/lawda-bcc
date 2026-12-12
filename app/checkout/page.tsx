@@ -44,6 +44,9 @@ interface BoltPayload {
   mode?: string;
 }
 
+const ACTIVE_GATEWAY: "razorpay" | "payu" =
+  process.env.NEXT_PUBLIC_PAYMENT_GATEWAY === "payu" ? "payu" : "razorpay";
+
 interface BoltSDK {
   launch: (
     data: BoltPayload,
@@ -54,9 +57,59 @@ interface BoltSDK {
   ) => void;
 }
 
+interface RazorpaySuccessResponse {
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayFailureResponse {
+  error?: {
+    code?: string;
+    description?: string;
+    source?: string;
+    step?: string;
+    reason?: string;
+  };
+}
+
+interface RazorpayInstance {
+  open: () => void;
+  on: (event: string, handler: (response: RazorpayFailureResponse) => void) => void;
+}
+
+interface RazorpayOptions {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  image?: string;
+  order_id: string;
+  prefill?: {
+    name?: string;
+    email?: string;
+    contact?: string;
+  };
+  notes?: Record<string, string>;
+  theme?: {
+    color?: string;
+  };
+  handler: (response: RazorpaySuccessResponse) => void;
+  modal?: {
+    ondismiss?: () => void;
+    confirm_close?: boolean;
+  };
+}
+
+interface RazorpayConstructor {
+  new (options: RazorpayOptions): RazorpayInstance;
+}
+
 declare global {
   interface Window {
     bolt?: BoltSDK;
+    Razorpay?: RazorpayConstructor;
   }
 }
 
@@ -102,11 +155,12 @@ export default function CheckoutPage() {
 
 
   const [loading, setLoading] = useState(false);
-  const [boltOpen, setBoltOpen] = useState(false);
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [verifyingSuccess, setVerifyingSuccess] = useState(false);
   const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
   const [checkoutStage, setCheckoutStage] = useState<1 | 2 | 3>(1);
   const boltFailedRef = useRef(false);
+  const razorpayFailedRef = useRef(false);
   const [paymentMethod] = useState<"prepaid">("prepaid");
   const [deliveryMethod, setDeliveryMethod] = useState<"standard" | "international">("standard");
   const [formData, setFormData] = useState({
@@ -307,6 +361,20 @@ export default function CheckoutPage() {
       return window.bolt?.launch ? window.bolt : null;
     };
 
+    const waitForRazorpay = async (timeoutMs = 5000): Promise<RazorpayConstructor | null> => {
+      if (typeof window === "undefined") return null;
+      if (window.Razorpay) return window.Razorpay;
+      if (razorpayFailedRef.current) return null;
+
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        if (window.Razorpay) return window.Razorpay;
+        if (razorpayFailedRef.current) return null;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return window.Razorpay || null;
+    };
+
     try {
       let activeUser = user || auth.currentUser;
       if (!activeUser) {
@@ -425,35 +493,118 @@ export default function CheckoutPage() {
       } : undefined;
       const currentSessionId = getCartSessionId();
 
+      const gatewayPayload = {
+        orderId,
+        txnid: orderId,
+        amount: payUAmount,
+        email: formData.email,
+        phone: formData.phone,
+        name: formData.name,
+        firstname: formData.name,
+        productinfo: cartSummary,
+        cartSummary,
+        userId: activeUserId,
+        sessionId: currentSessionId,
+        clientInfo,
+        shipping: {
+          address: formData.address,
+          city: formData.city,
+          state: formData.state,
+          pincode: formData.zip,
+        },
+        items: items.map(i => ({
+          id: i.id,
+          title: i.title,
+          price: i.price,
+          quantity: i.quantity,
+          variantTitle: i.variantTitle,
+        })),
+      };
+
+      if (ACTIVE_GATEWAY === "razorpay") {
+        const rzpRes = await fetch("/api/razorpay/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(gatewayPayload),
+        });
+
+        const rzpData = await rzpRes.json();
+        if (!rzpRes.ok || rzpData.error || !rzpData.razorpayOrderId || !rzpData.key) {
+          throw new Error(rzpData.error || "Unable to initiate Razorpay checkout.");
+        }
+
+        setCheckoutStage(3);
+
+        const RazorpaySDK = await waitForRazorpay(5000);
+        if (!RazorpaySDK) {
+          throw new Error("Could not load Razorpay Checkout. Please disable any script blocker or check your connection and try again.");
+        }
+
+        let paymentHandled = false;
+        setLoading(false);
+        setPaymentModalOpen(true);
+
+        const rzp = new RazorpaySDK({
+          key: String(rzpData.key),
+          amount: Number(rzpData.amount),
+          currency: String(rzpData.currency || "INR"),
+          name: "Octopus Perfumes",
+          description: (cartSummary || "Luxury Fragrance Order").slice(0, 250),
+          image: "https://www.octopusperfume.in/logo.png",
+          order_id: String(rzpData.razorpayOrderId),
+          prefill: {
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            contact: formData.phone.trim(),
+          },
+          notes: {
+            order_id: orderId,
+            user_id: activeUserId,
+          },
+          theme: {
+            color: "#141210",
+          },
+          handler: (response: RazorpaySuccessResponse) => {
+            paymentHandled = true;
+            setPaymentModalOpen(false);
+            setVerifyingSuccess(true);
+            clearCart();
+            router.push(
+              `/checkout/success?order_id=${encodeURIComponent(orderId)}&gateway=razorpay&rzp_order_id=${encodeURIComponent(response.razorpay_order_id)}&rzp_payment_id=${encodeURIComponent(response.razorpay_payment_id)}&rzp_signature=${encodeURIComponent(response.razorpay_signature)}`
+            );
+          },
+          modal: {
+            confirm_close: true,
+            ondismiss: () => {
+              setPaymentModalOpen(false);
+              if (paymentHandled) return;
+              const msg = "Payment window closed. Your bag and shipping details are saved — click Pay whenever you're ready.";
+              setPaymentNotice(msg);
+              toast("Payment cancelled. Your bag is still saved.");
+            },
+          },
+        });
+
+        rzp.on("payment.failed", (resp: RazorpayFailureResponse) => {
+          paymentHandled = true;
+          setPaymentModalOpen(false);
+          const failMsg =
+            resp?.error?.description ||
+            resp?.error?.reason ||
+            "Your bank declined the transaction. Please retry with UPI (GPay, PhonePe, Paytm) or another card.";
+          setPaymentNotice(failMsg);
+          toast.error(failMsg);
+          logAppEvent("payment_error", { reason: failMsg, gateway: "razorpay" });
+        });
+
+        rzp.open();
+        return;
+      }
+
       const hashRes = await fetch("/api/payu/hash", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          txnid: orderId,
-          amount: payUAmount,
-          email: formData.email,
-          phone: formData.phone,
-          name: formData.name,
-          firstname: formData.name,
-          productinfo: cartSummary,
-          cartSummary: cartSummary,
-          userId: activeUserId,
-          sessionId: currentSessionId,
-          clientInfo,
-          shipping: {
-            address: formData.address,
-            city: formData.city,
-            state: formData.state,
-            pincode: formData.zip,
-          },
-          items: items.map(i => ({
-            id: i.id,
-            title: i.title,
-            price: i.price,
-            quantity: i.quantity,
-            variantTitle: i.variantTitle,
-          })),
-        }),
+        body: JSON.stringify(gatewayPayload),
       });
 
       const hashData = await hashRes.json();
@@ -463,12 +614,12 @@ export default function CheckoutPage() {
 
       setCheckoutStage(3);
 
-      // Try Live PayU Bolt (in-page modal on octopusperfume.in) first, with automatic redirect fallback
+      // PayU Bolt (on hold unless NEXT_PUBLIC_PAYMENT_GATEWAY=payu)
       const boltSdk = await waitForBolt(2500);
       if (boltSdk?.launch) {
         let fallbackTriggered = false;
         setLoading(false);
-        setBoltOpen(true);
+        setPaymentModalOpen(true);
 
         boltSdk.launch(
           {
@@ -491,7 +642,7 @@ export default function CheckoutPage() {
           },
           {
             responseHandler: (BOLT) => {
-              setBoltOpen(false);
+              setPaymentModalOpen(false);
               const res = BOLT?.response || {};
               const txnStatus = String(res.txnStatus || res.status || "").toUpperCase();
 
@@ -524,7 +675,7 @@ export default function CheckoutPage() {
             },
             catchException: (err) => {
               console.warn("PayU Bolt SDK exception, falling back to hosted redirect:", err);
-              setBoltOpen(false);
+              setPaymentModalOpen(false);
               if (!fallbackTriggered) {
                 fallbackTriggered = true;
                 setLoading(true);
@@ -542,27 +693,40 @@ export default function CheckoutPage() {
 
     } catch (error: unknown) {
       console.error("Error creating order:", error);
-      const errMsg = error instanceof Error ? error.message : "Unknown error generating hash";
+      const errMsg = error instanceof Error ? error.message : "Unknown error initiating checkout";
       logAppEvent("payment_error", {
         reason: errMsg
       });
-      toast.error("There was an issue processing your order. Please try again.");
+      setPaymentNotice(errMsg);
+      toast.error(errMsg || "There was an issue processing your order. Please try again.");
       setLoading(false);
+      setPaymentModalOpen(false);
     }
   };
 
   return (
     <div className="bg-white min-h-screen pt-10 pb-36 sm:py-14">
-      <Script
-        id="bolt"
-        src="https://jssdk.payu.in/bolt/bolt.min.js"
-        strategy="afterInteractive"
-        bolt-color="#141210"
-        bolt-logo="https://www.octopusperfume.in/logo.png"
-        onError={() => {
-          boltFailedRef.current = true;
-        }}
-      />
+      {ACTIVE_GATEWAY === "razorpay" ? (
+        <Script
+          id="razorpay-checkout"
+          src="https://checkout.razorpay.com/v1/checkout.js"
+          strategy="afterInteractive"
+          onError={() => {
+            razorpayFailedRef.current = true;
+          }}
+        />
+      ) : (
+        <Script
+          id="bolt"
+          src="https://jssdk.payu.in/bolt/bolt.min.js"
+          strategy="afterInteractive"
+          bolt-color="#141210"
+          bolt-logo="https://www.octopusperfume.in/logo.png"
+          onError={() => {
+            boltFailedRef.current = true;
+          }}
+        />
+      )}
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
@@ -808,7 +972,9 @@ export default function CheckoutPage() {
                     <input type="radio" name="payment" value="prepaid" checked readOnly className="w-4 h-4 accent-[#1F1D1B]" />
                     <div className="flex flex-col">
                       <span className="font-semibold text-sm text-[#242424]">100% Secure In-Page Payment (Prepaid)</span>
-                      <span className="text-xs text-[#5C5954]">Pay right here without leaving Octopus Perfumes — UPI (GPay, PhonePe, Paytm), Cards &amp; NetBanking via PayU.</span>
+                      <span className="text-xs text-[#5C5954]">
+                        Pay right here without leaving Octopus Perfumes — UPI (GPay, PhonePe, Paytm), Cards, Wallets &amp; NetBanking via {ACTIVE_GATEWAY === "razorpay" ? "Razorpay" : "PayU"}.
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -836,7 +1002,7 @@ export default function CheckoutPage() {
 
                 <button
                   type="submit"
-                  disabled={loading || boltOpen || verifyingSuccess}
+                  disabled={loading || paymentModalOpen || verifyingSuccess}
                   className="w-full btn-luxury-primary py-4 text-xs tracking-[0.16em] disabled:opacity-70 mt-4"
                 >
                   {loading ? (
@@ -844,7 +1010,7 @@ export default function CheckoutPage() {
                       <Loader2 size={15} className="animate-spin" />
                       <span>Preparing Secure Payment...</span>
                     </>
-                  ) : boltOpen ? (
+                  ) : paymentModalOpen ? (
                     <>
                       <Loader2 size={15} className="animate-spin" />
                       <span>Complete Payment in Modal...</span>
@@ -1143,7 +1309,7 @@ export default function CheckoutPage() {
                 type="submit"
                 form="checkout-form"
                 onClick={() => setMobileSummaryOpen(false)}
-                disabled={loading || boltOpen || verifyingSuccess}
+                disabled={loading || paymentModalOpen || verifyingSuccess}
                 className="w-full btn-luxury-primary py-3.5 text-xs tracking-[0.14em] cursor-pointer flex items-center justify-center gap-2 disabled:opacity-65"
               >
                 <Lock size={13} /> Continue to Pay ₹{finalTotal.toLocaleString("en-IN")}
@@ -1202,13 +1368,13 @@ export default function CheckoutPage() {
           <button
             type="submit"
             form="checkout-form"
-            disabled={loading || boltOpen || verifyingSuccess}
+            disabled={loading || paymentModalOpen || verifyingSuccess}
             className="btn-luxury-primary px-5 py-3 text-xs tracking-[0.12em] shrink-0 disabled:opacity-50 flex items-center justify-center gap-2 shadow-md cursor-pointer"
           >
-            {loading || boltOpen || verifyingSuccess ? (
+            {loading || paymentModalOpen || verifyingSuccess ? (
               <span className="flex items-center gap-2">
                 <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                {verifyingSuccess ? "Confirming..." : boltOpen ? "Pay in Modal..." : "Processing..."}
+                {verifyingSuccess ? "Confirming..." : paymentModalOpen ? "Pay in Modal..." : "Processing..."}
               </span>
             ) : (
               <>
@@ -1252,7 +1418,7 @@ export default function CheckoutPage() {
                       : checkoutStage === 1
                       ? "Securing your order..."
                       : checkoutStage === 2
-                      ? "Generating encrypted PayU token..."
+                      ? `Generating encrypted ${ACTIVE_GATEWAY === "razorpay" ? "Razorpay" : "PayU"} session...`
                       : "Opening in-page payment window..."}
                   </span>
                   <span className="text-[#9A7953] tabular-nums">
@@ -1284,8 +1450,8 @@ export default function CheckoutPage() {
               <ul className="space-y-2.5 text-xs">
                 {[
                   { id: 1, label: "Reserving bottle & complimentary 7ML Paradox tester" },
-                  { id: 2, label: "Creating verified PayU UPI / Card session" },
-                  { id: 3, label: verifyingSuccess ? "Payment confirmed — loading order summary" : "Opening PayU in-page checkout" },
+                  { id: 2, label: `Creating verified ${ACTIVE_GATEWAY === "razorpay" ? "Razorpay" : "PayU"} UPI / Card session` },
+                  { id: 3, label: verifyingSuccess ? "Payment confirmed — loading order summary" : `Opening ${ACTIVE_GATEWAY === "razorpay" ? "Razorpay" : "PayU"} in-page checkout` },
                 ].map((step) => {
                   const done = verifyingSuccess || checkoutStage > step.id;
                   const active = !verifyingSuccess && checkoutStage === step.id;

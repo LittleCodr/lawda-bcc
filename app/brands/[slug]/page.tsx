@@ -1,19 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ShieldCheck, Truck, Sparkles } from "lucide-react";
+import { notFound, permanentRedirect } from "next/navigation";
+import { ShieldCheck, Truck, Sparkles, BookOpen, ChevronDown } from "lucide-react";
 import {
   getAllPerfumeSummaries,
   getBrandSummaries,
   filterProducts,
+  sortProducts,
   formatPriceINR,
   toGridSummary,
 } from "@/lib/catalog";
 import { getBrandBySlug } from "@/lib/brands";
+import { EDITORIAL_ARTICLES } from "@/lib/editorial";
+import {
+  CANONICAL_ORIGIN,
+  buildBrandJsonLd,
+  buildBrandSeoProfile,
+  getCanonicalBrandPath,
+  getCanonicalProductPath,
+  isIndexableBrand,
+  normalizeBrandSlug,
+  toAbsoluteAssetUrl,
+} from "@/lib/seo";
 import CatalogExplorer from "@/components/CatalogExplorer";
 
+export const revalidate = false;
+
 export async function generateStaticParams() {
-  return getBrandSummaries().map((b) => ({ slug: b.slug }));
+  return getBrandSummaries()
+    .filter((b) => normalizeBrandSlug(b.slug) !== "octopus-perfumes-by-harsh-beniwal")
+    .map((b) => ({ slug: b.slug }));
 }
 
 export async function generateMetadata({
@@ -23,15 +39,43 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const brand = getBrandBySlug(slug);
-  if (!brand) return { title: "Brand Not Found | Octopus Perfumes" };
+  if (!brand) {
+    return {
+      title: "Brand Not Found | Octopus Perfumes",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const allPerfumes = getAllPerfumeSummaries();
+  const brandProducts = filterProducts(allPerfumes, { brands: [brand.slug] });
+  const profile = buildBrandSeoProfile(brand, brandProducts);
+  const canonicalUrl = `${CANONICAL_ORIGIN}${getCanonicalBrandPath(brand.slug)}`;
+  const imageUrl = toAbsoluteAssetUrl(brand.sampleImage);
+  const indexable = isIndexableBrand(brand);
 
   return {
-    title: `Buy Original ${brand.name} Perfumes Online in India | Octopus Perfumes`,
-    description: `Shop ${brand.count} authentic ${brand.name} fragrances starting at ${formatPriceINR(
-      brand.minPrice
-    )}. 100% genuine batch-coded bottles with complimentary pan-India shipping.`,
+    title: profile.title,
+    description: profile.metaDescription,
     alternates: {
-      canonical: `https://www.octopusperfume.in/brands/${brand.slug}`,
+      canonical: canonicalUrl,
+    },
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
+    openGraph: {
+      title: profile.title,
+      description: profile.metaDescription,
+      url: canonicalUrl,
+      siteName: "Octopus Perfumes",
+      images: [{ url: imageUrl, alt: `${brand.name} Perfumes` }],
+      locale: "en_IN",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: profile.title,
+      description: profile.metaDescription,
+      images: [imageUrl],
     },
   };
 }
@@ -42,41 +86,46 @@ export default async function BrandCollectionPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const brand = getBrandBySlug(slug);
+  const cleanSlug = slug.toLowerCase().trim();
+  const normalized = normalizeBrandSlug(cleanSlug);
+
+  if (normalized === "octopus-perfumes-by-harsh-beniwal") {
+    permanentRedirect("/harsh-beniwal/octopus/perfumes");
+  }
+  if (cleanSlug !== normalized) {
+    permanentRedirect(`/brands/${normalized}`);
+  }
+
+  const brand = getBrandBySlug(cleanSlug);
   if (!brand) notFound();
 
   const allPerfumes = getAllPerfumeSummaries();
-  const brandProducts = filterProducts(allPerfumes, { brands: [brand.slug] });
+  const brandProducts = sortProducts(
+    filterProducts(allPerfumes, { brands: [brand.slug] }),
+    "featured"
+  );
+  const profile = buildBrandSeoProfile(brand, brandProducts);
   const brandMeta = getBrandSummaries().find((b) => b.slug === brand.slug);
   const brandTier = brandMeta?.tier || brandProducts[0]?.brandTier || "designer";
 
+  const popularHandles = brandProducts.filter((p) => p.available).slice(0, 4);
+  const newArrivalPicks = brandProducts.filter((p) => p.isNewArrival && p.available).slice(0, 4);
+
   const peerBrands = getBrandSummaries()
-    .filter((b) => b.tier === brandTier && b.slug !== brand.slug)
-    .slice(0, 8);
+    .filter((b) => b.tier === brandTier && b.slug !== brand.slug && isIndexableBrand(b))
+    .slice(0, 10);
 
-  const tierLabel =
-    brandTier === "middle-eastern"
-      ? "Middle Eastern House"
-      : brandTier === "niche"
-        ? "Niche & Haute Parfumerie"
-        : brandTier === "in-house"
-          ? "In-House Collaboration"
-          : "Designer Maison";
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `${brand.name} Perfumes`,
-    url: `https://www.octopusperfume.in/brands/${brand.slug}`,
-    description: `Shop ${brand.count} authentic ${brand.name} fragrances online in India.`,
-  };
+  const schemas = buildBrandJsonLd(brand, brandProducts, profile.faqs);
 
   return (
     <div className="bg-white min-h-screen py-8 sm:py-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schemas.map((schemaObj, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaObj) }}
+        />
+      ))}
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumbs */}
@@ -99,26 +148,45 @@ export default async function BrandCollectionPage({
         <header className="bg-[#F7F6F3] border border-[#E8E6E1] rounded-[12px] p-6 sm:p-9 mb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-9 space-y-3">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953]">
-              {tierLabel}
+              {profile.tierLabel}
+              {profile.origin ? ` · ${profile.origin}` : ""}
             </p>
             <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#242424] leading-tight">
-              {brand.name} Perfumes
+              Buy {brand.name} Perfumes Online in India
             </h1>
-            <p className="text-sm sm:text-base text-[#5C5954] max-w-2xl leading-relaxed">
-              Explore {brandProducts.length} authentic {brand.name} editions starting from{" "}
-              <strong className="text-[#242424]">{formatPriceINR(brand.minPrice)}</strong>.
-              Every bottle arrives sealed with verifiable batch codes and complimentary pan-India express shipping.
+            <p className="text-sm sm:text-base text-[#5C5954] max-w-3xl leading-relaxed">
+              {profile.introParagraph}
             </p>
-            <div className="flex flex-wrap gap-4 pt-2 text-xs text-[#5C5954]">
+            <div className="flex flex-wrap gap-3 pt-1 text-xs text-[#5C5954]">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-[#347A54]" /> Sealed &amp; Batch Verified
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Truck size={14} className="text-[#9A7953]" /> Free India Express Shipping
+                <Truck size={14} className="text-[#9A7953]" /> Free Pan-India Delivery
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles size={14} className="text-[#9A7953]" /> Up to 5% Bundle Savings
+                <Sparkles size={14} className="text-[#9A7953]" /> Code OCTOPUS5 (5% OFF ₹5,000+)
               </span>
+            </div>
+
+            {/* Verified House Spec Summary */}
+            <div className="pt-3 flex flex-wrap gap-2 text-[11px]">
+              <span className="px-2.5 py-1 rounded-[4px] bg-white border border-[#E8E6E1] text-[#242424]">
+                <strong>{brandProducts.length}</strong> Editions ({profile.inStockCount} In Stock)
+              </span>
+              <span className="px-2.5 py-1 rounded-[4px] bg-white border border-[#E8E6E1] text-[#242424]">
+                Price Range: <strong>{profile.minPriceFmt} – {profile.maxPriceFmt}</strong>
+              </span>
+              {profile.concentrations.length > 0 && (
+                <span className="px-2.5 py-1 rounded-[4px] bg-white border border-[#E8E6E1] text-[#5C5954]">
+                  Formats: {profile.concentrations.slice(0, 4).join(", ")}
+                </span>
+              )}
+              {profile.sizes.length > 0 && (
+                <span className="px-2.5 py-1 rounded-[4px] bg-white border border-[#E8E6E1] text-[#5C5954]">
+                  Sizes: {profile.sizes.slice(0, 5).join(", ")}
+                </span>
+              )}
             </div>
           </div>
 
@@ -126,12 +194,50 @@ export default async function BrandCollectionPage({
             <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[10px] bg-white border border-[#E8E6E1] p-3 flex items-center justify-center shadow-luxury">
               <img
                 src={brand.sampleImage}
-                alt={`${brand.name} signature bottle`}
+                alt={`${brand.name} signature perfume bottle`}
+                width={144}
+                height={144}
                 className="w-full h-full object-contain"
               />
             </div>
           </div>
         </header>
+
+        {/* Quick Highlights Bar: Popular & New Arrivals */}
+        {popularHandles.length > 0 && (
+          <section className="mb-8 p-4 sm:p-5 rounded-[10px] border border-[#E8E6E1] bg-white space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif text-xl font-semibold text-[#242424]">
+                Popular {brand.name} Fragrances
+              </h2>
+              <span className="text-xs text-[#777777]">Direct links to top stocked bottles</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {popularHandles.map((p) => (
+                <Link
+                  key={p.handle}
+                  href={getCanonicalProductPath(p.handle)}
+                  className="px-3 py-1.5 rounded-full bg-[#F7F6F3] border border-[#E8E6E1] hover:border-[#242424] text-xs font-medium text-[#242424]"
+                >
+                  {p.title} · {formatPriceINR(p.price)}
+                </Link>
+              ))}
+              {newArrivalPicks.length > 0 &&
+                newArrivalPicks
+                  .filter((n) => !popularHandles.some((pop) => pop.handle === n.handle))
+                  .slice(0, 2)
+                  .map((p) => (
+                    <Link
+                      key={p.handle}
+                      href={getCanonicalProductPath(p.handle)}
+                      className="px-3 py-1.5 rounded-full bg-[#F5EFE6] border border-[#D4CFC7] hover:border-[#242424] text-xs font-medium text-[#242424]"
+                    >
+                      New: {p.title} · {formatPriceINR(p.price)}
+                    </Link>
+                  ))}
+            </div>
+          </section>
+        )}
 
         {/* Filterable Brand Grid */}
         <CatalogExplorer
@@ -140,17 +246,73 @@ export default async function BrandCollectionPage({
           emptyTitle={`No ${brand.name} bottles match your current filters`}
         />
 
+        {/* Brand Buyer Info & FAQs */}
+        <section className="mt-14 pt-10 border-t border-[#E8E6E1] grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-6 space-y-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953]">
+              House Guide &amp; Authenticity
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
+              Buying Authentic {brand.name} Perfumes in India
+            </h2>
+            <p className="text-sm text-[#5C5954] leading-relaxed">
+              Every {brand.name} unit stocked at Octopus Perfumes is delivered sealed with matching factory batch codes on the carton and glass bottle. Combine bottles for automatic tiered savings (3% off on 2 items, 5% off on 3+ items) or apply code <strong>OCTOPUS5</strong> on orders ₹5,000+ alongside our 7-day unopened return guarantee.
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <Link
+                href={
+                  brandTier === "middle-eastern"
+                    ? "/collections/middle-eastern-perfumes"
+                    : brandTier === "niche"
+                      ? "/collections/niche-perfumes"
+                      : "/collections/designer-perfumes"
+                }
+                className="px-3.5 py-2 rounded-[6px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#9A7953] text-xs font-semibold text-[#242424]"
+              >
+                Explore All {profile.tierLabel}s
+              </Link>
+              {EDITORIAL_ARTICLES.slice(0, 2).map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/journal/${guide.slug}`}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#9A7953] text-xs font-semibold text-[#242424]"
+                >
+                  <BookOpen size={13} className="text-[#9A7953]" />
+                  <span>{guide.title}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <h3 className="font-serif text-xl font-semibold text-[#242424] mb-3">
+              {brand.name} Shopping FAQs
+            </h3>
+            <div className="fc-accordion border-t border-[#E8E6E1]">
+              {profile.faqs.map((faq, idx) => (
+                <details key={idx} className="py-3">
+                  <summary className="flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-[#242424] py-1 cursor-pointer">
+                    <span>{faq.q}</span>
+                    <ChevronDown size={14} className="text-[#777777] shrink-0" />
+                  </summary>
+                  <p className="pt-2 text-xs text-[#5C5954] leading-relaxed">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Peer Houses Cross-Links */}
         {peerBrands.length > 0 && (
-          <section className="mt-14 pt-8 border-t border-[#E8E6E1]">
+          <section className="mt-12 pt-8 border-t border-[#E8E6E1]">
             <h2 className="font-serif text-2xl font-semibold text-[#242424] mb-4">
-              Similar {tierLabel}s You Might Enjoy
+              Similar {profile.tierLabel}s You Might Enjoy
             </h2>
             <div className="flex flex-wrap gap-2.5">
               {peerBrands.map((peer) => (
                 <Link
                   key={peer.slug}
-                  href={`/brands/${peer.slug}`}
+                  href={getCanonicalBrandPath(peer.slug)}
                   className="px-4 py-2 rounded-full border border-[#D4CFC7] bg-white hover:bg-[#1F1D1B] hover:text-white text-xs font-semibold text-[#242424] transition-colors"
                 >
                   {peer.name} ({peer.count})

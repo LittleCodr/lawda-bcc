@@ -21,8 +21,59 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  return { title: `${slug.replace(/-/g, " ").toUpperCase()} | Octopus Perfumes India` };
+  const { slug: rawSlug } = await params;
+  const ALIAS_MAP: Record<string, string> = {
+    "refund-policy": "returns-refund-policy",
+    "terms-of-service": "terms-conditions",
+    "contact-information": "contact",
+  };
+  const slug = ALIAS_MAP[rawSlug] || rawSlug;
+  const META_TITLES: Record<string, { title: string; description: string }> = {
+    "about-us": {
+      title: "About Octopus Perfumes India | Authentic Fragrances & Batch Verification",
+      description:
+        "Learn about Octopus Perfumes India — our authenticity commitment, factory-sealed fragrance curation across 430+ houses, and the Harsh Beniwal × Octopus 50ML EDP line.",
+    },
+    contact: {
+      title: "Contact Octopus Perfumes Support | India Fragrance Concierge",
+      description:
+        "Reach Octopus Perfumes India customer care at hurkinds@gmail.com for order tracking, batch verification, prepaid delivery questions, and return requests.",
+    },
+    "shipping-policy": {
+      title: "Shipping Policy India | Free Pan-India Express Delivery | Octopus Perfumes",
+      description:
+        "Complimentary pan-India prepaid shipping: 1–2 business days dispatch handling and 2–5 business days insured transit across India with protective honeycomb packaging.",
+    },
+    "returns-refund-policy": {
+      title: "Returns & Refund Policy (7-Day Sealed Guarantee) | Octopus Perfumes",
+      description:
+        "Unopened, cellophane-sealed products are eligible for return or exchange within 7 days of delivery with zero restocking fees across India.",
+    },
+    "privacy-policy": {
+      title: "Privacy Policy | Octopus Perfumes India",
+      description:
+        "Read how Octopus Perfumes India collects, secures, and protects your order, shipping, and encrypted Razorpay payment information.",
+    },
+    "terms-conditions": {
+      title: "Terms & Conditions | Octopus Perfumes India",
+      description:
+        "Official Terms & Conditions governing orders, pricing in INR, product descriptions, and returns at octopusperfume.in.",
+    },
+  };
+  const entry = META_TITLES[slug];
+  if (!entry) {
+    return {
+      title: "Page Not Found | Octopus Perfumes",
+      robots: { index: false, follow: false },
+    };
+  }
+  return {
+    title: entry.title,
+    description: entry.description,
+    alternates: {
+      canonical: `https://octopusperfume.in/pages/${slug}`,
+    },
+  };
 }
 
 const SIDEBAR_LINKS = [
@@ -53,36 +104,35 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
       content = (
         <>
           <div className="relative w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-10 shadow-sm border border-stone-200">
-            <Image src="/harsh-beniwal/octopus/perfumes/images/overlord_lifestyle.png" alt="Octopus Everlasting Gifts Craftsmanship" fill className="object-cover" />
+            <Image src="/harsh-beniwal/octopus/perfumes/images/overlord_lifestyle.png" alt="Octopus Perfumes India Craftsmanship" fill className="object-cover" />
             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
               <span className="text-white font-serif text-4xl md:text-5xl font-bold tracking-wide">Our Story</span>
             </div>
           </div>
-          
-          <h2>Our Genesis and Vision</h2>
-          <p>Welcome to Octopus Everlasting Gifts, India’s premier destination for bespoke, personalized gifting. Our journey began with a singular, resolute vision: to transform the way Indians celebrate their most cherished relationships. In a world inundated with mass-produced commodities, we realized that the true essence of gifting had been lost. We set out to restore that essence by creating a brand dedicated entirely to the art of personalization.</p>
-          <p>We understand that every individual is unique, and every relationship tells a different story. That is why our products are not just items; they are tangible memories, meticulously crafted to reflect the profound bonds you share with your loved ones. Whether it is a signature 50ML Eau De Parfum crafted with French perfume oils, a bespoke discovery scent, or an elegantly packaged fragrance gift box, every product that leaves our facility carries with it a promise of quality, exclusivity, and heartfelt emotion.</p>
-          
+
+          <h2>Authentic Perfumery for Indian Collectors</h2>
+          <p>Octopus Perfumes (octopusperfume.in) is an Indian online fragrance store stocking over 16,400 genuine, factory-sealed bottles across 430+ Designer, Haute Niche, and Middle Eastern perfumery houses—alongside our in-house 50ML Eau De Parfum collaboration with Harsh Beniwal.</p>
+          <p>Every unit dispatched from our facility undergoes physical seal and batch-code inspection so collectors across India can shop designer staples like Dior, Prada, Giorgio Armani, and Yves Saint Laurent or UAE favourites from Rasasi, Lattafa, Armaf, and Afnan with full transparency.</p>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
             <div className="bg-[#f7f7f7] p-8 rounded-[14px] border border-[#ebebeb]">
               <ShieldCheck className="text-[#9A7953] mb-4" size={32} />
-              <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Our Craftsmanship</h3>
-              <p className="text-sm text-[#3f3f3f] mb-0">Our commitment to excellence is unwavering. We collaborate with master artisans and employ cutting-edge engraving and printing technologies to ensure that every personalization detail is executed with flawless precision.</p>
+              <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Factory-Sealed Authenticity</h3>
+              <p className="text-sm text-[#3f3f3f] mb-0">Every third-party fragrance ships in its original sealed outer packaging with verifiable batch codes on carton and glass flacon. We do not fill unsealed decants inside full-bottle listings.</p>
             </div>
             <div className="bg-[#f7f7f7] p-8 rounded-[14px] border border-[#ebebeb]">
               <Heart className="text-[#9A7953] mb-4" size={32} />
-              <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Customer Delight</h3>
-              <p className="text-sm text-[#3f3f3f] mb-0">We do not merely sell gifts; we curate experiences. From the moment you land on our website to the instant our premium, signature packaging is unboxed, every touchpoint is optimized to deliver unparalleled delight.</p>
+              <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Insured India Delivery</h3>
+              <p className="text-sm text-[#3f3f3f] mb-0">Orders ship wrapped in protective cushioning with free pan-India prepaid delivery, backed by our 7-day unopened return guarantee.</p>
             </div>
           </div>
 
-          <h2>Corporate Information & Legal Entity</h2>
-          <p>Octopus Everlasting Gifts operates under full compliance with all relevant corporate and commercial laws in India. For any legal inquiries, corporate collaborations, or official correspondence, please refer to our registered headquarters:</p>
+          <h2>Business &amp; Registered Office Details</h2>
           <div className="bg-[#f7f7f7] p-6 rounded-[14px] border border-[#ebebeb] my-6">
-            <p className="font-bold text-stone-900 mb-2">Registered Address for Verification:</p>
-            <p className="mb-0 text-sm">Octopus Everlasting Gifts<br />Shri Shanta Sharnam<br />Tonk, Rajasthan, 304022<br />India</p>
+            <p className="font-bold text-stone-900 mb-2">Octopus Perfumes / Octopus Everlasting Gifts</p>
+            <p className="mb-0 text-sm">Shri Shanta Sharnam<br />Tonk, Rajasthan, 304022<br />India</p>
           </div>
-          <p>For immediate assistance, our dedicated support channels remain open during standard business hours. We invite you to join the Octopus family and experience the zenith of personalized gifting.</p>
+          <p>For order assistance or verification questions, email our concierge desk at <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.</p>
         </>
       );
       break;
@@ -127,7 +177,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
               <Calendar size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
               <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Return Window</span>
-              <span className="font-bold text-lg text-[#222222]">1 Day</span>
+              <span className="font-bold text-lg text-[#222222]">7 Days</span>
             </div>
             <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
               <RefreshCcw size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
@@ -136,41 +186,35 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             </div>
             <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
               <Box size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
-              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Return Label</span>
-              <span className="font-bold text-lg text-[#222222]">Included & Free</span>
+              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Return Shipping</span>
+              <span className="font-bold text-lg text-[#222222]">Free Return</span>
             </div>
             <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
               <Banknote size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
               <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Restocking Fee</span>
-              <span className="font-bold text-lg text-[#222222]">No Cost</span>
+              <span className="font-bold text-lg text-[#222222]">Zero Fee</span>
             </div>
           </div>
 
-          <h2>1. Hassle-Free Returns & Exchanges</h2>
-          <p>At Octopus Perfumes, your satisfaction is our top priority. We gladly accept returns and exchanges for <strong>both defective and non-defective products</strong>. Whether you changed your mind or received a faulty item, we&apos;ve made our return process as seamless as possible.</p>
-          
-          <h2>2. Return & Exchange Window</h2>
-          <p>You have exactly <strong>1 day</strong> from the date of delivery to initiate a return or exchange. Due to the fast-moving nature of our premium inventory, we strictly enforce this 1-day window.</p>
-          
-          <h2>3. Product Condition Requirements</h2>
-          <p>To be eligible for a return or exchange, your item must be in <strong>New</strong> condition only. This means the product must be completely unused, unworn, and housed in its original, undamaged premium packaging with all protective seals and tags intact.</p>
+          <h2>1. Returns &amp; Exchanges Overview</h2>
+          <p>At Octopus Perfumes (octopusperfume.in), you may request a return or exchange within <strong>7 days</strong> of delivery for unopened, factory-sealed items or damaged-in-transit / incorrect orders.</p>
 
-          <h2>4. Return Method & Free Return Label</h2>
-          <p>All returns are processed securely <strong>by post</strong>. To make your experience absolutely frictionless, a pre-paid return shipping label is already <strong>included in the package</strong> you received. Shipping the item back to us is entirely <strong>free of charge</strong>.</p>
-          
-          <h2>5. Restocking Fees & Refund Processing</h2>
-          <p>We do not believe in penalizing our customers. Therefore, we charge absolutely <strong>no restocking fees</strong>. Once we receive your returned package by post and verify its &ldquo;New&rdquo; condition, your refund will be fully processed within <strong>1 day</strong>. The funds will be credited back to your original payment method.</p>
-          
+          <h2>2. Return &amp; Exchange Window</h2>
+          <p>Return or exchange requests must be submitted within <strong>7 calendar days</strong> of confirmed courier delivery. For transit breakage or leakage claims, please share a continuous single-take unboxing video from parcel label to bottle inspection.</p>
+
+          <h2>3. Product Condition Requirements</h2>
+          <p>Returned fragrances must be in <strong>New, unopened condition</strong> with original cellophane outer wrap, box, and intact seals. Used or sprayed bottles cannot be restocked for hygiene and integrity reasons unless physically defective upon unboxing.</p>
+
+          <h2>4. Return Method &amp; Fee Structure</h2>
+          <p>Eligible returns are collected via courier pickup or prepaid return label at <strong>no return cost</strong> and <strong>zero restocking fees</strong>.</p>
+
+          <h2>5. Refund Processing Timeline</h2>
+          <p>Once the returned parcel passes seal inspection at our warehouse, refunds are initiated within 2–3 business days back to the original prepaid payment method (UPI, card, or bank account).</p>
+
           <h2>6. How to Initiate a Return</h2>
           <div className="bg-stone-50 p-6 rounded-xl border border-stone-200 mt-6">
-            <ol className="list-decimal list-inside space-y-3 text-stone-700 m-0 p-0">
-              <li>Repack the item securely in its original packaging.</li>
-              <li>Attach the included pre-paid return label to the outside of the box.</li>
-              <li>Drop it off at your nearest authorized postal or courier center.</li>
-            </ol>
-            <p className="mt-4 text-sm text-stone-500 italic mb-0">
-              If you lost your return label or need return assistance, please contact our support team at{" "}
-              <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.
+            <p className="text-sm text-stone-700 mb-0">
+              Email <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a> with your Order ID (`ORD-...`), clear product photos (sealed box or damage details), and preferred pickup address.
             </p>
           </div>
         </>
@@ -184,56 +228,37 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 border border-[#ebebeb] shadow-airbnb">
                  <Box size={24} className="text-[#9A7953]" />
                </div>
-               <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">1. Processing</h3>
-               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">3-5 days for personalized crafting</p>
+               <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">1. Handling</h3>
+               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">1–2 business days dispatch preparation</p>
              </div>
-             
+
              <div className="hidden md:block absolute top-16 left-1/4 right-1/4 h-[1px] bg-[#ebebeb] z-0"></div>
-             
+
              <div className="flex flex-col items-center text-center max-w-[200px] z-10 relative">
                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 border border-[#ebebeb] shadow-airbnb">
                  <Truck size={24} className="text-[#9A7953]" />
                </div>
                <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">2. Dispatch</h3>
-               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">Handed over to top-tier couriers</p>
+               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">Shipped pan-India via express couriers</p>
              </div>
-             
+
              <div className="flex flex-col items-center text-center max-w-[200px] z-10 relative">
                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 border border-[#ebebeb] shadow-airbnb">
                  <CheckCircle2 size={24} className="text-[#9A7953]" />
                </div>
                <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">3. Delivery</h3>
-               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">2-7 business days across India</p>
+               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">2–5 business days across India</p>
              </div>
           </div>
-          
-          <h2>1. Nationwide Reach and Courier Partnerships</h2>
-          <p>Octopus Everlasting Gifts is proud to offer extensive shipping coverage across the entirety of India. We have forged strategic alliances with top-tier, highly reputable courier and logistics aggregators (such as BlueDart, Delhivery, ExpressBees, and Amazon Shipping) to ensure that your delicate, everlasting gifts are handled with the utmost care and delivered with expedience. We do not currently facilitate international shipping.</p>
-          
-          <h2>2. Comprehensive Processing Timelines</h2>
-          <p>Unlike off-the-shelf e-commerce, bespoke gifting requires meticulous craftsmanship. When you place an order, it enters our production queue where it undergoes structural drafting, engraving/printing, polishing, quality assurance, and finally, premium gift wrapping.</p>
-          
-          <div className="bg-[#f7f7f7] border-l-4 border-[#9A7953] p-6 my-6 rounded-r-[14px]">
-            <ul className="m-0 p-0 list-none space-y-4">
-              <li className="flex items-start gap-3">
-                <div className="mt-1.5 w-2 h-2 rounded-full bg-[#9A7953] shrink-0"></div>
-                <div>
-                  <strong className="block text-[#222222]">Personalized/Customized Orders</strong>
-                  <span className="text-[#3f3f3f] text-sm">Require a mandatory processing window of 3 to 5 business days prior to dispatch.</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="mt-1.5 w-2 h-2 rounded-full bg-[#9A7953] shrink-0"></div>
-                <div>
-                  <strong className="block text-[#222222]">Non-Personalized Orders</strong>
-                  <span className="text-[#3f3f3f] text-sm">Are typically processed and dispatched within 1 to 2 business days.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-          
-          <h2>3. Transit Times and Shipping Tariffs</h2>
-          <p>Once dispatched, standard transit times range from <strong>2 to 7 business days</strong>, heavily contingent upon your exact geographical location (metro cities typically see faster deliveries compared to remote or Tier-3 zones). We offer complimentary Standard Shipping on all prepaid orders exceeding ₹1500. For orders below this threshold, a calculated shipping fee will be dynamically applied at checkout.</p>
+
+          <h2>1. Nationwide Coverage &amp; Couriers</h2>
+          <p>Octopus Perfumes ships across all serviceable PIN codes in India through major courier partners (including BlueDart, Delhivery, Xpressbees, and Shree Maruti Courier). International shipping outside India is currently unavailable.</p>
+
+          <h2>2. Handling &amp; Transit Timelines</h2>
+          <p>In-stock perfume orders go through seal verification and honeycomb bubble-wrap packing within <strong>1 to 2 business days</strong>. Standard pan-India transit takes <strong>2 to 5 business days</strong> across metro and tier-1/2/3 cities.</p>
+
+          <h2>3. Shipping Charges</h2>
+          <p>Standard pan-India shipping is <strong>free (₹0.00 INR)</strong> on all prepaid fragrance orders across octopusperfume.in.</p>
         </>
       );
       break;
@@ -270,7 +295,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           <p>To provide you with a frictionless, highly personalized e-commerce experience, we systematically collect various categories of data:</p>
           <ul className="list-disc pl-5 space-y-2 mt-4 mb-8">
             <li><strong>Identity and Contact Data:</strong> Includes your full name, billing address, delivery address, email address, and telephone numbers.</li>
-            <li><strong>Financial Data:</strong> Processed securely via our PCI-DSS compliant payment gateway (PayU); we do not store your raw credit card numbers or UPI PINs on our servers.</li>
+            <li><strong>Financial Data:</strong> Processed securely via our PCI-DSS compliant payment gateways (Razorpay / PayU); we do not store your raw credit card numbers or UPI PINs on our servers.</li>
             <li><strong>Technical Data:</strong> Encompasses your IP address, browser type and version, time zone setting, location, and operating system.</li>
           </ul>
 
@@ -326,19 +351,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
       );
       break;
     default:
-      content = (
-        <div className="text-center py-20">
-          <FileText size={48} className="mx-auto text-[#6a6a6a] mb-6" />
-          <h2 className="text-2xl font-bold text-[#222222] mb-4">Legal Document Not Found</h2>
-          <p className="text-[#6a6a6a]">
-            The requested document could not be located in our directory. If you believe this is an error, please contact Octopus support at{" "}
-            <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.
-          </p>
-          <Link href="/" className="inline-block mt-8 bg-[#1F1D1B] hover:bg-[#35312D] text-white px-8 py-3 text-sm font-semibold rounded-lg shadow-sm transition-colors">
-            Return to Homepage
-          </Link>
-        </div>
-      );
+      notFound();
   }
 
   return (

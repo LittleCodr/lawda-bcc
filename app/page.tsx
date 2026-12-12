@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description:
     "Shop 16,000+ original sealed perfumes in India: Rasasi, Lattafa, Dior, Tom Ford, Creed, Afnan, French Avenue & Harsh Beniwal × Octopus 25% French oil EDPs. Free pan-India express shipping.",
   alternates: {
-    canonical: "https://www.octopusperfume.in",
+    canonical: "https://octopusperfume.in",
   },
 };
 
@@ -359,7 +359,7 @@ export default function HomePage() {
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
-                  href="/collections/harsh-beniwal"
+                  href="/harsh-beniwal/octopus/perfumes"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D4AF7A] hover:bg-white text-[#141210] text-xs font-semibold uppercase tracking-wider transition-colors"
                 >
                   Shop Harsh Beniwal <ArrowRight size={14} />

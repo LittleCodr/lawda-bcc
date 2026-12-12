@@ -5,7 +5,7 @@ export const metadata = {
   title: "Luxury Diwali & Festive Fragrance Gift Guide (2026) | Octopus Perfumes",
   description: "Discover why 50ML Eau De Parfums by Harsh Beniwal are 2026's top Diwali luxury gifts. Formulated with 25%+ French fragrance oils with a free 7ML Paradox tester pack.",
   alternates: {
-    canonical: "https://www.octopusperfume.in/diwali-gift-ideas",
+    canonical: "https://octopusperfume.in/rakhi-gift-ideas",
   },
 };
 
@@ -83,14 +83,14 @@ export default function FestiveGiftIdeasPage() {
             <li className="bg-white p-6 rounded-[14px] border border-[#ebebeb] shadow-airbnb flex flex-col justify-between">
               <h3 className="font-semibold text-base mb-1 text-[#222222]">1. Overlord 50ML EDP (Daytime Seduction)</h3>
               <p className="text-[#6a6a6a] mb-4 text-sm leading-relaxed">Zesty Calabrian bergamot, spicy Sichuan pepper, and warm ambroxan. The ultimate crowd-pleasing signature fragrance.</p>
-              <Link href="/products/overlord" className="text-[#ff385c] hover:underline font-medium text-xs flex items-center gap-1.5 transition-colors">
+              <Link href="/harsh-beniwal/octopus/perfumes/overlord" className="text-[#ff385c] hover:underline font-medium text-xs flex items-center gap-1.5 transition-colors">
                 Order Overlord @ ₹1,299 <ArrowRight size={14} />
               </Link>
             </li>
             <li className="bg-white p-6 rounded-[14px] border border-[#ebebeb] shadow-airbnb flex flex-col justify-between">
               <h3 className="font-semibold text-base mb-1 text-[#222222]">2. Paradox 50ML EDP (Evening Mystery)</h3>
               <p className="text-[#6a6a6a] mb-4 text-sm leading-relaxed">Damascena Rose blended with rare agarwood oud and rich amber. Intoxicating and magnetic for celebratory festive evenings.</p>
-              <Link href="/products/paradox" className="text-[#ff385c] hover:underline font-medium text-xs flex items-center gap-1.5 transition-colors">
+              <Link href="/harsh-beniwal/octopus/perfumes/paradox" className="text-[#ff385c] hover:underline font-medium text-xs flex items-center gap-1.5 transition-colors">
                 Order Paradox @ ₹1,299 <ArrowRight size={14} />
               </Link>
             </li>

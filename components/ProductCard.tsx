@@ -5,6 +5,7 @@ import { ShoppingBag, Check } from "lucide-react";
 import { useState } from "react";
 import type { ProductSummary } from "@/lib/catalog-types";
 import { formatPriceINR } from "@/lib/catalog-types";
+import { getCanonicalProductPath, getCanonicalBrandPath } from "@/lib/seo";
 import type { Product as LegacyProduct } from "@/lib/products";
 import { useCartStore } from "@/lib/store";
 import WishlistButton from "@/components/WishlistButton";
@@ -89,7 +90,7 @@ export default function ProductCard({
   const [justAdded, setJustAdded] = useState(false);
 
   const p = normalizeCardProduct(product);
-  const href = `/products/${p.handle}`;
+  const href = getCanonicalProductPath(p.handle);
 
   const handleQuickAdd = () => {
     if (!p.available || p.price <= 0) return;
@@ -137,7 +138,10 @@ export default function ProductCard({
         >
           <ShimmerImage
             src={p.image}
-            alt={p.title}
+            alt={`${p.brand} ${p.title} bottle`}
+            width={400}
+            height={500}
+            priority={priority}
             loading={priority ? "eager" : "lazy"}
             className={`w-full h-full object-contain transition-all duration-300 ${
               p.secondaryImage
@@ -194,7 +198,7 @@ export default function ProductCard({
       <div className="flex-1 flex flex-col p-3.5 sm:p-4">
         <div className="flex items-center justify-between gap-2 mb-1">
           <Link
-            href={`/brands/${p.brandSlug}`}
+            href={getCanonicalBrandPath(p.brandSlug)}
             className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.11em] text-[#777777] hover:text-[#9A7953] transition-colors truncate"
           >
             {p.brand}

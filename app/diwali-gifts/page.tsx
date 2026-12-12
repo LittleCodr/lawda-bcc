@@ -39,12 +39,12 @@ export const metadata: Metadata = {
     "octopus perfumes diwali sale"
   ],
   alternates: {
-    canonical: "https://www.octopusperfume.in/diwali-gifts",
+    canonical: "https://octopusperfume.in/diwali-gifts",
   },
   openGraph: {
     title: "Diwali Perfume Gifts 2026 | Luxury Festive Fragrance Hampers",
     description: "Shop authentic 50ML EDP Diwali perfume gift sets by Harsh Beniwal. Free 7ML Paradox tester + 5% OFF on ₹5,000+ with code OCTOPUS5.",
-    url: "https://www.octopusperfume.in/diwali-gifts",
+    url: "https://octopusperfume.in/diwali-gifts",
     siteName: "Octopus Perfumes by Harsh Beniwal",
     images: [
       {
@@ -66,7 +66,16 @@ export const metadata: Metadata = {
 };
 
 export default function DiwaliGiftsPage() {
-  const perfumes = scrapedPerfumes as any[];
+  const perfumes = scrapedPerfumes as Array<{
+    handle: string;
+    title: string;
+    price: number;
+    compareAtPrice?: number;
+    tagline?: string;
+    inspiredBy?: string;
+    gender?: string;
+    images?: Array<{ url?: string; localPath?: string; local_src?: string; src?: string }>;
+  }>;
 
   const diwaliHampers = [
     {
@@ -76,7 +85,7 @@ export default function DiwaliGiftsPage() {
       tag: "His & Her Luxury",
       price: 2520,
       mrp: 4298,
-      link: "/products/darling-women",
+      link: "/harsh-beniwal/octopus/perfumes/darling-women",
       image: "/harsh-beniwal/octopus/perfumes/images/darling_box.png",
       features: [
         "2x Full 50ML EDP Bottles",
@@ -92,7 +101,7 @@ export default function DiwaliGiftsPage() {
       tag: "VIP Bestseller",
       price: 3702,
       mrp: 7397,
-      link: "/products/promised",
+      link: "/harsh-beniwal/octopus/perfumes/promised",
       image: "/harsh-beniwal/octopus/perfumes/images/promised_box.png",
       features: [
         "3x Full 50ML EDP Fragrances",
@@ -108,7 +117,7 @@ export default function DiwaliGiftsPage() {
       tag: "Signature Gift",
       price: 1299,
       mrp: 2099,
-      link: "/products/overlord",
+      link: "/harsh-beniwal/octopus/perfumes/overlord",
       image: "/harsh-beniwal/octopus/perfumes/images/overlord_box.png",
       features: [
         "50ML High-Grade Eau De Parfum",
@@ -124,7 +133,7 @@ export default function DiwaliGiftsPage() {
       tag: "Magnetic Romance",
       price: 1299,
       mrp: 2099,
-      link: "/products/promised",
+      link: "/harsh-beniwal/octopus/perfumes/promised",
       image: "/harsh-beniwal/octopus/perfumes/images/promised_box.png",
       features: [
         "Sweet Saffron & Golden Amber Accord",
@@ -143,13 +152,13 @@ export default function DiwaliGiftsPage() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://www.octopusperfume.in"
+        "item": "https://octopusperfume.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Diwali Gifts 2026",
-        "item": "https://www.octopusperfume.in/diwali-gifts"
+        "item": "https://octopusperfume.in/diwali-gifts"
       }
     ]
   };

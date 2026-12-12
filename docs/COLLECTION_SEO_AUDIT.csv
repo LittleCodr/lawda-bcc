@@ -1,0 +1,240 @@
+collection_slug,source,title,indexability_status,canonical_or_redirect_target,in_sitemap,audit_decision
+all,static_curated,All,"index,follow",https://octopusperfume.in/collections/all,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+perfumes,static_curated,Perfumes,"index,follow",https://octopusperfume.in/collections/perfumes,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+men,static_curated,Men,"index,follow",https://octopusperfume.in/collections/men,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+women,static_curated,Women,"index,follow",https://octopusperfume.in/collections/women,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+unisex,static_curated,Unisex,"index,follow",https://octopusperfume.in/collections/unisex,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+middle-eastern-perfumes,static_curated,Middle Eastern Perfumes,"index,follow",https://octopusperfume.in/collections/middle-eastern-perfumes,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+designer-perfumes,static_curated,Designer Perfumes,"index,follow",https://octopusperfume.in/collections/designer-perfumes,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+niche-perfumes,static_curated,Niche Perfumes,"index,follow",https://octopusperfume.in/collections/niche-perfumes,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+bestsellers,static_curated,Bestsellers,"index,follow",https://octopusperfume.in/collections/bestsellers,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+new-arrivals,static_curated,New Arrivals,"index,follow",https://octopusperfume.in/collections/new-arrivals,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+miniatures,static_curated,Miniatures,"index,follow",https://octopusperfume.in/collections/miniatures,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+gift-sets,static_curated,Gift Sets,"index,follow",https://octopusperfume.in/collections/gift-sets,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+size-30ml,static_curated,30ml,"index,follow",https://octopusperfume.in/collections/size-30ml,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+size-50ml,static_curated,50ml,"index,follow",https://octopusperfume.in/collections/size-50ml,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+size-75ml,static_curated,75ml,"index,follow",https://octopusperfume.in/collections/size-75ml,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+size-100ml,static_curated,100ml,"index,follow",https://octopusperfume.in/collections/size-100ml,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+under-1500,static_curated,Under 1500,"index,follow",https://octopusperfume.in/collections/under-1500,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+1500-to-3000,static_curated,1500 To 3000,"index,follow",https://octopusperfume.in/collections/1500-to-3000,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+3000-to-5000,static_curated,3000 To 5000,"index,follow",https://octopusperfume.in/collections/3000-to-5000,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+5000-to-9000,static_curated,5000 To 9000,"index,follow",https://octopusperfume.in/collections/5000-to-9000,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+premium,static_curated,Premium,"index,follow",https://octopusperfume.in/collections/premium,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+woody,static_curated,Woody,"index,follow",https://octopusperfume.in/collections/woody,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+amber-oud,static_curated,Amber Oud,"index,follow",https://octopusperfume.in/collections/amber-oud,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+floral,static_curated,Floral,"index,follow",https://octopusperfume.in/collections/floral,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+citrus-fresh,static_curated,Citrus Fresh,"index,follow",https://octopusperfume.in/collections/citrus-fresh,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+gourmand,static_curated,Gourmand,"index,follow",https://octopusperfume.in/collections/gourmand,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+leather,static_curated,Leather,"index,follow",https://octopusperfume.in/collections/leather,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+office,static_curated,Office,"index,follow",https://octopusperfume.in/collections/office,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+date-night,static_curated,Date Night,"index,follow",https://octopusperfume.in/collections/date-night,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+party-clubbing,static_curated,Party Clubbing,"index,follow",https://octopusperfume.in/collections/party-clubbing,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+wedding-festive,static_curated,Wedding Festive,"index,follow",https://octopusperfume.in/collections/wedding-festive,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+summer,static_curated,Summer,"index,follow",https://octopusperfume.in/collections/summer,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+winter,static_curated,Winter,"index,follow",https://octopusperfume.in/collections/winter,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+harsh-beniwal,static_curated,Harsh Beniwal,301_consolidated,https://octopusperfume.in/harsh-beniwal/octopus/perfumes,no,Consolidated duplicate/alias collection via permanentRedirect
+deals,static_curated,Deals,"index,follow",https://octopusperfume.in/collections/deals,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+eau-de-parfum,static_curated,Eau De Parfum,"index,follow",https://octopusperfume.in/collections/eau-de-parfum,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+eau-de-toilette,static_curated,Eau De Toilette,"index,follow",https://octopusperfume.in/collections/eau-de-toilette,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+extrait-de-parfum,static_curated,Extrait De Parfum,"index,follow",https://octopusperfume.in/collections/extrait-de-parfum,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+long-lasting,static_curated,Long Lasting,"index,follow",https://octopusperfume.in/collections/long-lasting,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+luxury-perfumes,static_curated,Luxury Perfumes,"index,follow",https://octopusperfume.in/collections/luxury-perfumes,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+festive-gifts,static_curated,Festive Gifts,"index,follow",https://octopusperfume.in/collections/festive-gifts,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+affordable,static_curated,Affordable,"index,follow",https://octopusperfume.in/collections/affordable,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+under-999,static_curated,Under 999,"index,follow",https://octopusperfume.in/collections/under-999,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+1000-to-1999,static_curated,1000 To 1999,"index,follow",https://octopusperfume.in/collections/1000-to-1999,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+2000-to-2999,static_curated,2000 To 2999,"index,follow",https://octopusperfume.in/collections/2000-to-2999,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+3000-to-4999,static_curated,3000 To 4999,"index,follow",https://octopusperfume.in/collections/3000-to-4999,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+5000-to-9999,static_curated,5000 To 9999,"index,follow",https://octopusperfume.in/collections/5000-to-9999,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+above-10000,static_curated,Above 10000,"index,follow",https://octopusperfume.in/collections/above-10000,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+oud,static_curated,Oud,"index,follow",https://octopusperfume.in/collections/oud,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+amber,static_curated,Amber,"index,follow",https://octopusperfume.in/collections/amber,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+oriental,static_curated,Oriental,"index,follow",https://octopusperfume.in/collections/oriental,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+aquatic,static_curated,Aquatic,"index,follow",https://octopusperfume.in/collections/aquatic,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+aromatic,static_curated,Aromatic,"index,follow",https://octopusperfume.in/collections/aromatic,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+spicy,static_curated,Spicy,"index,follow",https://octopusperfume.in/collections/spicy,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+fruity,static_curated,Fruity,"index,follow",https://octopusperfume.in/collections/fruity,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+musky,static_curated,Musky,"index,follow",https://octopusperfume.in/collections/musky,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+trending,static_curated,Trending,"index,follow",https://octopusperfume.in/collections/trending,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+exclusive,static_curated,Exclusive,"index,follow",https://octopusperfume.in/collections/exclusive,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+discovery-sets,static_curated,Discovery Sets,"index,follow",https://octopusperfume.in/collections/discovery-sets,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+everyday,static_curated,Everyday,"index,follow",https://octopusperfume.in/collections/everyday,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+weddings,static_curated,Weddings,"index,follow",https://octopusperfume.in/collections/weddings,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+parties,static_curated,Parties,"index,follow",https://octopusperfume.in/collections/parties,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+special-occasions,static_curated,Special Occasions,"index,follow",https://octopusperfume.in/collections/special-occasions,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+evening,static_curated,Evening,"index,follow",https://octopusperfume.in/collections/evening,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+travel,static_curated,Travel,"index,follow",https://octopusperfume.in/collections/travel,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+gifting,static_curated,Gifting,"index,follow",https://octopusperfume.in/collections/gifting,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+monsoon,static_curated,Monsoon,"index,follow",https://octopusperfume.in/collections/monsoon,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+spring,static_curated,Spring,"index,follow",https://octopusperfume.in/collections/spring,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+all-season,static_curated,All Season,"index,follow",https://octopusperfume.in/collections/all-season,yes,Curated perfume collection indexed with CollectionPage + ItemList + FAQPage schema
+octopus-perfumes,static_curated,Octopus Perfumes,301_consolidated,https://octopusperfume.in/harsh-beniwal/octopus/perfumes,no,Consolidated duplicate/alias collection via permanentRedirect
+size-125ml,legacy_collections_json,125ml,"noindex,follow",https://octopusperfume.in/collections/size-125ml,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+size-150ml,legacy_collections_json,150ml,"noindex,follow",https://octopusperfume.in/collections/size-150ml,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+size-200ml,legacy_collections_json,200ml,"noindex,follow",https://octopusperfume.in/collections/size-200ml,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+24-scentstory,legacy_collections_json,24 Scentstory,"noindex,follow",https://octopusperfume.in/collections/24-scentstory,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+size-60ml,legacy_collections_json,60ml,"noindex,follow",https://octopusperfume.in/collections/size-60ml,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+size-65ml,legacy_collections_json,65ml,"noindex,follow",https://octopusperfume.in/collections/size-65ml,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+size-80ml,legacy_collections_json,80ml,"noindex,follow",https://octopusperfume.in/collections/size-80ml,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+size-85ml,legacy_collections_json,85ml,"noindex,follow",https://octopusperfume.in/collections/size-85ml,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+size-90ml,legacy_collections_json,90ml,"noindex,follow",https://octopusperfume.in/collections/size-90ml,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+acqua-di-parma,legacy_collections_json,Acqua di Parma,301_consolidated,https://octopusperfume.in/brands/acqua-di-parma,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+afnan,legacy_collections_json,Afnan,301_consolidated,https://octopusperfume.in/brands/afnan,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+afnan-9pm-collection,legacy_collections_json,AFNAN 9PM COLLECTION,"noindex,follow",https://octopusperfume.in/collections/afnan-9pm-collection,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+ahmed-al-maghribi,legacy_collections_json,Ahmed Al Maghribi,301_consolidated,https://octopusperfume.in/brands/ahmed-al-maghribi,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+all-above-499,legacy_collections_json,All above 499,"noindex,follow",https://octopusperfume.in/collections/all-above-499,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+amouage,legacy_collections_json,Amouage,301_consolidated,https://octopusperfume.in/brands/amouage,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+arabiyat-prestige,legacy_collections_json,Arabiyat Prestige,301_consolidated,https://octopusperfume.in/brands/arabiyat-prestige,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+aramis,legacy_collections_json,Aramis,301_consolidated,https://octopusperfume.in/brands/aramis,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+armaf,legacy_collections_json,Armaf,301_consolidated,https://octopusperfume.in/brands/armaf,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+armaf-club-de-nuit,legacy_collections_json,Armaf Club de Nuit,"noindex,follow",https://octopusperfume.in/collections/armaf-club-de-nuit,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+aromatherapy,legacy_collections_json,Aromatherapy,"noindex,follow",https://octopusperfume.in/collections/aromatherapy,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+aromatix,legacy_collections_json,Aromatix,"noindex,follow",https://octopusperfume.in/collections/aromatix,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+attars,legacy_collections_json,Attars,"noindex,follow",https://octopusperfume.in/collections/attars,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+azzaro,legacy_collections_json,Azzaro,301_consolidated,https://octopusperfume.in/brands/azzaro,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+azzaro-most-wanted,legacy_collections_json,Azzaro Most Wanted,"noindex,follow",https://octopusperfume.in/collections/azzaro-most-wanted,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+bentley,legacy_collections_json,Bentley,301_consolidated,https://octopusperfume.in/brands/bentley,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+best-for-men,legacy_collections_json,Best for Men,301_consolidated,https://octopusperfume.in/collections/men,no,Consolidated duplicate/alias collection via permanentRedirect
+best-of-rasasi,legacy_collections_json,BEST OF RASASI,"noindex,follow",https://octopusperfume.in/collections/best-of-rasasi,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+best-sellers,legacy_collections_json,BEST SELLERS,301_consolidated,https://octopusperfume.in/collections/bestsellers,no,Consolidated duplicate/alias collection via permanentRedirect
+body,legacy_collections_json,BODY COLLECTION,"noindex,follow",https://octopusperfume.in/collections/body,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+under-1000,legacy_collections_json,Budget Friendly,301_consolidated,https://octopusperfume.in/collections/under-999,no,Consolidated duplicate/alias collection via permanentRedirect
+burberry,legacy_collections_json,Burberry,301_consolidated,https://octopusperfume.in/brands/burberry,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+buy-3-get-1-free,legacy_collections_json,Buy 3 Get 1 Free,"noindex,follow",https://octopusperfume.in/collections/buy-3-get-1-free,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+aroma-of-middle-east,legacy_collections_json,"Buy Middle Eastern Perfumes Online India — Lattafa, Rasasi, Afnan, Armaf | Perfume Network India",301_consolidated,https://octopusperfume.in/collections/middle-eastern-perfumes,no,Consolidated duplicate/alias collection via permanentRedirect
+men-collection,legacy_collections_json,"Buy Perfumes for Men Online India — Designer, Middle Eastern & Niche | Perfume Network India",301_consolidated,https://octopusperfume.in/collections/men,no,Consolidated duplicate/alias collection via permanentRedirect
+women-collection,legacy_collections_json,Buy Perfumes for Women Online India — Designer & Middle Eastern | Perfume Network India,301_consolidated,https://octopusperfume.in/collections/women,no,Consolidated duplicate/alias collection via permanentRedirect
+bvlagri,legacy_collections_json,Bvlgari,301_consolidated,https://octopusperfume.in/brands/bvlgari,no,Consolidated duplicate/alias collection via permanentRedirect
+calvin-klein,legacy_collections_json,Calvin Klein,301_consolidated,https://octopusperfume.in/brands/calvin-klein,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+carolina-herrera,legacy_collections_json,Carolina Herrera,301_consolidated,https://octopusperfume.in/brands/carolina-herrera,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+cartier,legacy_collections_json,Cartier,301_consolidated,https://octopusperfume.in/brands/cartier,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+chanel-2,legacy_collections_json,Chanel,301_consolidated,https://octopusperfume.in/brands/chanel,no,Consolidated duplicate/alias collection via permanentRedirect
+chloe,legacy_collections_json,Chloe,301_consolidated,https://octopusperfume.in/brands/chloe,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+chopard,legacy_collections_json,Chopard,301_consolidated,https://octopusperfume.in/brands/chopard,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+christian-dior,legacy_collections_json,Christian Dior,301_consolidated,https://octopusperfume.in/brands/christian-dior,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+citrus,legacy_collections_json,Citrus,"noindex,follow",https://octopusperfume.in/collections/citrus,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+ck-one,legacy_collections_json,CK One,"noindex,follow",https://octopusperfume.in/collections/ck-one,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+classics,legacy_collections_json,Classics,"noindex,follow",https://octopusperfume.in/collections/classics,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+cleanse,legacy_collections_json,Cleanse,"noindex,follow",https://octopusperfume.in/collections/cleanse,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+clinique,legacy_collections_json,Clinique,301_consolidated,https://octopusperfume.in/brands/clinique,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+coach,legacy_collections_json,Coach,301_consolidated,https://octopusperfume.in/brands/coach,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+reserved10-1,legacy_collections_json,Collection for You,"noindex,follow",https://octopusperfume.in/collections/reserved10-1,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+coolwater,legacy_collections_json,COOLWATER,"noindex,follow",https://octopusperfume.in/collections/coolwater,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+costume-national,legacy_collections_json,Costume National,301_consolidated,https://octopusperfume.in/brands/costume-national,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+creed,legacy_collections_json,Creed,301_consolidated,https://octopusperfume.in/brands/creed,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+david-beckham,legacy_collections_json,David Beckham,301_consolidated,https://octopusperfume.in/brands/david-beckham,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+davidoff,legacy_collections_json,Davidoff,301_consolidated,https://octopusperfume.in/brands/davidoff,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+deo500,legacy_collections_json,DEO500,"noindex,follow",https://octopusperfume.in/collections/deo500,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+deodorants,legacy_collections_json,Deodorants,"noindex,follow",https://octopusperfume.in/collections/deodorants,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+deodorants-1,legacy_collections_json,Deodorants,"noindex,follow",https://octopusperfume.in/collections/deodorants-1,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+deosticks,legacy_collections_json,Deosticks,"noindex,follow",https://octopusperfume.in/collections/deosticks,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+designer,legacy_collections_json,Designer,301_consolidated,https://octopusperfume.in/collections/designer-perfumes,no,Consolidated duplicate/alias collection via permanentRedirect
+disovery,legacy_collections_json,Discovery,301_consolidated,https://octopusperfume.in/collections/miniatures,no,Consolidated duplicate/alias collection via permanentRedirect
+dkny,legacy_collections_json,DKNY,301_consolidated,https://octopusperfume.in/brands/dkny,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+dolce-gabbana,legacy_collections_json,Dolce & Gabbana,301_consolidated,https://octopusperfume.in/brands/dolce-and-gabbana,no,Consolidated duplicate/alias collection via permanentRedirect
+dunhill,legacy_collections_json,Dunhill,301_consolidated,https://octopusperfume.in/brands/dunhill,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+emporio-armani,legacy_collections_json,Emporio Armani,301_consolidated,https://octopusperfume.in/brands/emporio-armani,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+encre-noire,legacy_collections_json,Encre Noire,"noindex,follow",https://octopusperfume.in/collections/encre-noire,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+engrave,legacy_collections_json,Engrave,"noindex,follow",https://octopusperfume.in/collections/engrave,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+engraving-products,legacy_collections_json,Engraving Products,"noindex,follow",https://octopusperfume.in/collections/engraving-products,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+ermenegildo-zegna,legacy_collections_json,Ermenegildo Zegna,301_consolidated,https://octopusperfume.in/brands/ermenegildo-zegna,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+estee-lauder,legacy_collections_json,Estee Lauder,301_consolidated,https://octopusperfume.in/brands/estee-lauder,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+extra1000-1,legacy_collections_json,extra1000,"noindex,follow",https://octopusperfume.in/collections/extra1000-1,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+favorites,legacy_collections_json,Favorites,"noindex,follow",https://octopusperfume.in/collections/favorites,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+fragrance10,legacy_collections_json,FRAGRANCE10,"noindex,follow",https://octopusperfume.in/collections/fragrance10,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+free-gift,legacy_collections_json,Free Gift,"noindex,follow",https://octopusperfume.in/collections/free-gift,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+french-avenue,legacy_collections_json,French Avenue,301_consolidated,https://octopusperfume.in/brands/french-avenue,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+frequently-bought-together,legacy_collections_json,FREQUENTLY BOUGHT TOGETHER,"noindex,follow",https://octopusperfume.in/collections/frequently-bought-together,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+fresh,legacy_collections_json,Fresh,301_consolidated,https://octopusperfume.in/collections/citrus-fresh,no,Consolidated duplicate/alias collection via permanentRedirect
+giorgio-armani,legacy_collections_json,Giorgio Armani,301_consolidated,https://octopusperfume.in/brands/giorgio-armani,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+givenchy,legacy_collections_json,Givenchy,301_consolidated,https://octopusperfume.in/brands/givenchy,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+good-girl,legacy_collections_json,GOOD GIRL,"noindex,follow",https://octopusperfume.in/collections/good-girl,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+groom,legacy_collections_json,Groom,"noindex,follow",https://octopusperfume.in/collections/groom,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+gucci,legacy_collections_json,Gucci,301_consolidated,https://octopusperfume.in/brands/gucci,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+guerlain,legacy_collections_json,Guerlain,301_consolidated,https://octopusperfume.in/brands/guerlain,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+guerlain-gift,legacy_collections_json,Guerlain Gift,"noindex,follow",https://octopusperfume.in/collections/guerlain-gift,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+guess,legacy_collections_json,Guess,301_consolidated,https://octopusperfume.in/brands/guess,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+guy-laroche,legacy_collections_json,Guy Laroche,301_consolidated,https://octopusperfume.in/brands/guy-laroche,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+gym-fragrances,legacy_collections_json,Gym Fragrances,"noindex,follow",https://octopusperfume.in/collections/gym-fragrances,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+groom-1,legacy_collections_json,Hair,"noindex,follow",https://octopusperfume.in/collections/groom-1,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+hermes,legacy_collections_json,Hermes,301_consolidated,https://octopusperfume.in/brands/hermes,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+hermes-gift-collection,legacy_collections_json,Hermes Gift Collection,"noindex,follow",https://octopusperfume.in/collections/hermes-gift-collection,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+hermes-men,legacy_collections_json,Hermes Men,"noindex,follow",https://octopusperfume.in/collections/hermes-men,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+hermes-women,legacy_collections_json,Hermes Women,"noindex,follow",https://octopusperfume.in/collections/hermes-women,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+frontpage,legacy_collections_json,Home page,"noindex,follow",https://octopusperfume.in/collections/frontpage,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+hugo-boss,legacy_collections_json,Hugo Boss,301_consolidated,https://octopusperfume.in/brands/hugo-boss,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+issey-miyake,legacy_collections_json,Issey Miyake,301_consolidated,https://octopusperfume.in/brands/issey-miyake,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+jaguar,legacy_collections_json,Jaguar,301_consolidated,https://octopusperfume.in/brands/jaguar,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+jazz-club,legacy_collections_json,JAZZ CLUB,"noindex,follow",https://octopusperfume.in/collections/jazz-club,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+jean-paul-gaultier,legacy_collections_json,Jean Paul Gaultier,301_consolidated,https://octopusperfume.in/brands/jean-paul-gaultier,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+jean-paul-le-male-series,legacy_collections_json,Jean Paul Le Male Series,"noindex,follow",https://octopusperfume.in/collections/jean-paul-le-male-series,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+jimmy-choo,legacy_collections_json,Jimmy Choo,301_consolidated,https://octopusperfume.in/brands/jimmy-choo,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+kernlo,legacy_collections_json,Kernlo,301_consolidated,https://octopusperfume.in/brands/kernlo,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+khadlaj,legacy_collections_json,Khadlaj,301_consolidated,https://octopusperfume.in/brands/khadlaj,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+kilian,legacy_collections_json,Kilian,301_consolidated,https://octopusperfume.in/brands/kilian,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+lacoste,legacy_collections_json,Lacoste,301_consolidated,https://octopusperfume.in/brands/lacoste,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+lattafa,legacy_collections_json,Lattafa,301_consolidated,https://octopusperfume.in/brands/lattafa,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+lattafa-khamrah-series,legacy_collections_json,Lattafa Khamrah Series,"noindex,follow",https://octopusperfume.in/collections/lattafa-khamrah-series,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+loved-by-everyone,legacy_collections_json,Loved by Everyone,"noindex,follow",https://octopusperfume.in/collections/loved-by-everyone,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+luxury-experience,legacy_collections_json,Luxury Experience,301_consolidated,https://octopusperfume.in/collections/luxury-perfumes,no,Consolidated duplicate/alias collection via permanentRedirect
+maison-crivelli,legacy_collections_json,Maison Crivelli,301_consolidated,https://octopusperfume.in/brands/maison-crivelli,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+maison-margiela,legacy_collections_json,Maison Margiela,301_consolidated,https://octopusperfume.in/brands/maison-margiela,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+memo-paris,legacy_collections_json,Memo Paris,301_consolidated,https://octopusperfume.in/brands/memo-paris,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+mercedes-benz,legacy_collections_json,Mercedes Benz,301_consolidated,https://octopusperfume.in/brands/mercedes-benz,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+michael-kors,legacy_collections_json,Michael Kors,301_consolidated,https://octopusperfume.in/brands/michael-kors,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+minis,legacy_collections_json,Minis,301_consolidated,https://octopusperfume.in/collections/miniatures,no,Consolidated duplicate/alias collection via permanentRedirect
+miu-miu,legacy_collections_json,Miu Miu,301_consolidated,https://octopusperfume.in/brands/miu-miu,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+mont-blanc,legacy_collections_json,Mont Blanc,301_consolidated,https://octopusperfume.in/brands/mont-blanc,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+montale,legacy_collections_json,Montale,301_consolidated,https://octopusperfume.in/brands/montale,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+mykonos,legacy_collections_json,Mykonos,301_consolidated,https://octopusperfume.in/brands/mykonos,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+narciso-rodriguez,legacy_collections_json,Narciso Rodriguez,301_consolidated,https://octopusperfume.in/brands/narciso-rodriguez,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+nasomatto,legacy_collections_json,Nasomatto,301_consolidated,https://octopusperfume.in/brands/nasomatto,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+nautica,legacy_collections_json,Nautica,301_consolidated,https://octopusperfume.in/brands/nautica,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+discover,legacy_collections_json,New Arrivals,301_consolidated,https://octopusperfume.in/collections/new-arrivals,no,Consolidated duplicate/alias collection via permanentRedirect
+niche,legacy_collections_json,Niche,301_consolidated,https://octopusperfume.in/collections/niche-perfumes,no,Consolidated duplicate/alias collection via permanentRedirect
+niche-houses,legacy_collections_json,Niche Houses,301_consolidated,https://octopusperfume.in/collections/niche-perfumes,no,Consolidated duplicate/alias collection via permanentRedirect
+nishane,legacy_collections_json,Nishane,301_consolidated,https://octopusperfume.in/brands/nishane,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+nourish,legacy_collections_json,Nourish,"noindex,follow",https://octopusperfume.in/collections/nourish,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+paco-rabanne,legacy_collections_json,Paco Rabanne,301_consolidated,https://octopusperfume.in/brands/paco-rabanne,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+paco-rabanne-one-million,legacy_collections_json,Paco Rabanne One Million,"noindex,follow",https://octopusperfume.in/collections/paco-rabanne-one-million,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+pardevo,legacy_collections_json,Pardevo,301_consolidated,https://octopusperfume.in/brands/pardevo,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+pardevo-1,legacy_collections_json,PARDEVO,301_consolidated,https://octopusperfume.in/brands/pardevo,no,Consolidated duplicate/alias collection via permanentRedirect
+parfums-de-marly,legacy_collections_json,Parfums de Marly,301_consolidated,https://octopusperfume.in/brands/parfums-de-marly,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+perfume-network-india,legacy_collections_json,Perfume Network India,301_consolidated,https://octopusperfume.in/collections/miniatures,no,Consolidated duplicate/alias collection via permanentRedirect
+polo-blue,legacy_collections_json,POLO BLUE,"noindex,follow",https://octopusperfume.in/collections/polo-blue,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+prada,legacy_collections_json,Prada,301_consolidated,https://octopusperfume.in/brands/prada,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+promo-collection,legacy_collections_json,Promo Collection,"noindex,follow",https://octopusperfume.in/collections/promo-collection,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+ralph-lauren,legacy_collections_json,Ralph Lauren,301_consolidated,https://octopusperfume.in/brands/ralph-lauren,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+rasasi,legacy_collections_json,Rasasi,301_consolidated,https://octopusperfume.in/brands/rasasi,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+rasasi-hawas-collection,legacy_collections_json,Rasasi Hawas Collection,"noindex,follow",https://octopusperfume.in/collections/rasasi-hawas-collection,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+rayhaan,legacy_collections_json,Rayhaan,301_consolidated,https://octopusperfume.in/brands/rayhaan,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+rosendo-mateu,legacy_collections_json,Rosendo Mateu,301_consolidated,https://octopusperfume.in/brands/rosendo-mateu,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+rue-broca,legacy_collections_json,Rue Broca,301_consolidated,https://octopusperfume.in/brands/rue-broca,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+salvatore-ferragamo-1,legacy_collections_json,Salvatore Ferragamo,301_consolidated,https://octopusperfume.in/brands/salvatore-ferragamo,no,Consolidated duplicate/alias collection via permanentRedirect
+sampling-set,legacy_collections_json,Sampling Set,301_consolidated,https://octopusperfume.in/collections/discovery-sets,no,Consolidated duplicate/alias collection via permanentRedirect
+shower-gel,legacy_collections_json,Shower Gel,"noindex,follow",https://octopusperfume.in/collections/shower-gel,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+special,legacy_collections_json,special collection,"noindex,follow",https://octopusperfume.in/collections/special,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+specials,legacy_collections_json,SPECIALS,"noindex,follow",https://octopusperfume.in/collections/specials,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+summer-essentials,legacy_collections_json,Summer Essentials,301_consolidated,https://octopusperfume.in/collections/summer,no,Consolidated duplicate/alias collection via permanentRedirect
+swiss-arabian,legacy_collections_json,Swiss Arabian,301_consolidated,https://octopusperfume.in/brands/swiss-arabian,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+thankyou,legacy_collections_json,THANKYOU,"noindex,follow",https://octopusperfume.in/collections/thankyou,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+the-best-for-women,legacy_collections_json,The Best for Women,301_consolidated,https://octopusperfume.in/collections/women,no,Consolidated duplicate/alias collection via permanentRedirect
+the-best-of-middle-east,legacy_collections_json,THE BEST OF MIDDLE EAST,301_consolidated,https://octopusperfume.in/collections/middle-eastern-perfumes,no,Consolidated duplicate/alias collection via permanentRedirect
+the-best-perfumes-for-women,legacy_collections_json,The Best Perfumes for Women,301_consolidated,https://octopusperfume.in/collections/women,no,Consolidated duplicate/alias collection via permanentRedirect
+the-bestsellers-of-all-time,legacy_collections_json,The Bestsellers of All Time,301_consolidated,https://octopusperfume.in/collections/bestsellers,no,Consolidated duplicate/alias collection via permanentRedirect
+the-sauvage-collection,legacy_collections_json,The Dior Sauvage Collection,"noindex,follow",https://octopusperfume.in/collections/the-sauvage-collection,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+the-rasasi-hawas-collection,legacy_collections_json,The Rasasi Hawas Collection,301_consolidated,https://octopusperfume.in/collections/rasasi-hawas-collection,no,Consolidated duplicate/alias collection via permanentRedirect
+thierry-mugler,legacy_collections_json,Thierry Mugler,301_consolidated,https://octopusperfume.in/brands/thierry-mugler,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+tiffany-co,legacy_collections_json,Tiffany & Co.,301_consolidated,https://octopusperfume.in/brands/tiffany-and-co,no,Consolidated duplicate/alias collection via permanentRedirect
+tom-ford,legacy_collections_json,Tom Ford,301_consolidated,https://octopusperfume.in/brands/tom-ford,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+travel-sizes,legacy_collections_json,Travel Sizes,301_consolidated,https://octopusperfume.in/collections/travel,no,Consolidated duplicate/alias collection via permanentRedirect
+united-colors-of-benetton,legacy_collections_json,United Colors of Benetton,301_consolidated,https://octopusperfume.in/brands/united-colors-of-benetton,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+valentine-collection,legacy_collections_json,Valentine Collection,"noindex,follow",https://octopusperfume.in/collections/valentine-collection,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+valentino,legacy_collections_json,Valentino,301_consolidated,https://octopusperfume.in/brands/valentino,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+under-5000,legacy_collections_json,Value for Money,"noindex,follow",https://octopusperfume.in/collections/under-5000,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+versace,legacy_collections_json,Versace,301_consolidated,https://octopusperfume.in/brands/versace,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+viktor-rolf,legacy_collections_json,Viktor & Rolf,"noindex,follow",https://octopusperfume.in/collections/viktor-rolf,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+welcome25,legacy_collections_json,WELCOME25,"noindex,follow",https://octopusperfume.in/collections/welcome25,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+wrapin,legacy_collections_json,wrapin,"noindex,follow",https://octopusperfume.in/collections/wrapin,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"
+xerjoff,legacy_collections_json,Xerjoff,301_consolidated,https://octopusperfume.in/brands/xerjoff,no,Consolidated exact-brand collection onto canonical /brands/{brand}
+yves-saint-laurent-1,legacy_collections_json,Yves Saint Laurent,"noindex,follow",https://octopusperfume.in/collections/yves-saint-laurent-1,no,"Legacy/off-topic/promo collection excluded from sitemap with noindex,follow"

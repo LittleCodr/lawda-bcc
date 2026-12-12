@@ -8,6 +8,7 @@ export interface EditorialArticle {
   heroImage: string;
   relatedCollectionHref: string;
   relatedCollectionLabel: string;
+  relatedBrands?: { label: string; href: string }[];
   sections: {
     heading: string;
     paragraphs: string[];
@@ -19,31 +20,45 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     slug: "middle-eastern-extrait-and-edp-guide",
     category: "Collector Guide",
-    readTime: "4 min read",
+    readTime: "5 min read",
     publishedAt: "November 2026",
-    title: "Why Middle Eastern Houses Lead High-Longevity Value",
+    title: "Best Middle Eastern Perfumes in India: Why UAE Houses Lead Long-Wearing Value",
     excerpt:
-      "Inside the maceration, high oil concentration, and spice-amber structure behind Lattafa, Rasasi, Afnan, and French Avenue favourites.",
+      "Inside the oil concentration, resin fixatives, and spice-amber architecture behind Lattafa, Rasasi, Afnan, Armaf, and French Avenue favourites.",
     heroImage: "/harsh-beniwal/octopus/perfumes/images/overlord_hero.png",
     relatedCollectionHref: "/collections/middle-eastern-perfumes",
     relatedCollectionLabel: "Explore Middle Eastern Perfumes",
+    relatedBrands: [
+      { label: "Lattafa Perfumes", href: "/brands/lattafa" },
+      { label: "Rasasi", href: "/brands/rasasi" },
+      { label: "Afnan", href: "/brands/afnan" },
+      { label: "Armaf", href: "/brands/armaf" },
+      { label: "French Avenue", href: "/brands/french-avenue" },
+    ],
     featuredHandles: [
       "rasasi-hawas-ice-eau-de-parfum-for-men",
-      "afnan-supremacy-noir",
-      "paris-corner-khair-pistachio-eau-de-parfum-for-women",
+      "afnan-supremacy-incense-eau-de-parfum-for-men",
+      "lattafa-khamrah-eau-de-parfum-for-unisex",
+      "french-avenue-liquid-brun-limited-edition",
     ],
     sections: [
       {
         heading: "Higher Oil Density Built for Warm Climates",
         paragraphs: [
-          "Traditional Gulf perfumery prioritizes lasting trail in heat and humidity. Houses like Rasasi, Lattafa, Afnan, and French Avenue routinely formulate Eau de Parfums and Extraits with rich resinous fixes—ambroxan, labdanum, saffron, and sandalwood—that hold structure hours after application.",
-          "While Western daytime colognes lean into volatile top-note citrus, Middle Eastern signatures layer spiced plum, cardamom, dry cedar, or roasted vanilla underneath so the scent evolves steadily from boardroom afternoon to midnight dinner.",
+          "Traditional Gulf perfumery prioritizes enduring skin sillage in desert heat and coastal humidity. Houses such as Rasasi, Lattafa, Afnan, Armaf, Paris Corner, and French Avenue formulate Eau de Parfums and Extraits around dense fixatives—ambroxan, labdanum, saffron, iso e super, and aged sandalwood—that remain structured well past typical daytime sprays.",
+          "While light colognes flash off quickly in 35°C commutes, Middle Eastern releases typically bridge bright top fruits (plum, bergamot, pineapple, pistachio) directly into warm cinnamon, amberwood, or smoky woods.",
         ],
       },
       {
-        heading: "Letting Fresh Batches Rest After Transit",
+        heading: "Top Styles to Consider by Occasion",
         paragraphs: [
-          "Warm logistics transit can temporarily mute top-note sparkle in high-oil bottles. After unboxing your sealed flacon, spraying twice to introduce a small headspace of air and letting the bottle rest upright away from direct sunlight for one to two weeks settles the blend cleanly.",
+          "For crisp all-day versatility in Indian humidity, aquatics and woody citrus blends such as Rasasi Hawas Ice and Armaf Club de Nuit Intense Man shine reliably. For cooler evenings, receptions, and monsoon nights, spiced gourmands like Lattafa Khamrah and French Avenue Liquid Brun deliver cozy praline and cinnamon warmth.",
+        ],
+      },
+      {
+        heading: "Letting Newly Shipped Bottles Rest After Transit",
+        paragraphs: [
+          "Warm courier transit can temporarily dull delicate top citruses in high-oil bottles. After unboxing your sealed bottle, mist twice into open air to introduce a tiny headspace of oxygen and allow the flacon to settle upright in a cool dark cupboard for one to two weeks.",
         ],
       },
     ],
@@ -51,30 +66,79 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     slug: "edp-vs-edt-vs-extrait-concentration-explained",
     category: "Fragrance Education",
-    readTime: "3 min read",
+    readTime: "4 min read",
     publishedAt: "November 2026",
-    title: "EDP vs EDT vs Extrait: Choosing the Right Concentration",
+    title: "EDP vs EDT vs Extrait: Choosing the Right Perfume Concentration & Size",
     excerpt:
-      "How aromatic oil percentages change projection, skin closeness, and reapplication rhythm across Indian summers and monsoon evenings.",
+      "How aromatic oil percentages, bottle volumes (50ml vs 100ml vs travel vials), and carrier alcohol change projection across Indian weather.",
     heroImage: "/harsh-beniwal/octopus/perfumes/images/paradox_hero.png",
-    relatedCollectionHref: "/collections/all",
-    relatedCollectionLabel: "Browse All Concentrations",
+    relatedCollectionHref: "/collections/eau-de-parfum",
+    relatedCollectionLabel: "Browse Eau De Parfums",
+    relatedBrands: [
+      { label: "Octopus × Harsh Beniwal", href: "/harsh-beniwal/octopus/perfumes" },
+      { label: "Christian Dior", href: "/brands/christian-dior" },
+      { label: "Nishane", href: "/brands/nishane" },
+    ],
     featuredHandles: [
       "overlord",
       "paradox",
+      "somersault",
       "d-g-light-blue-eau-de-parfum-for-men",
     ],
     sections: [
       {
-        heading: "Eau de Toilette (EDT): Crisp Airy Projection",
+        heading: "Eau de Toilette (EDT): Crisp Airy Radiance",
         paragraphs: [
-          "Formulated typically around 5%–15% fragrance oils with higher alcohol uplift, EDTs radiate off the skin immediately after spraying. They excel in high daytime heat, commutes, and gym-to-office transitions where brightness matters most.",
+          "Typically blended in the 5%–15% aromatic concentration band with brisk top-note evaporation, EDTs lift off skin immediately. They excel during morning commutes, daytime errands, gyms, and humid lunches where an airy trail feels refreshing rather than heavy.",
         ],
       },
       {
-        heading: "Eau de Parfum & Extrait: Depth & Multi-Hour Hold",
+        heading: "Eau de Parfum (EDP) & Extrait de Parfum: Sustained Depth",
         paragraphs: [
-          "Concentrations like 20%+ Eau de Parfums and Extraits—including Harsh Beniwal × Octopus 25%+ French-oil EDPs—anchor heavier base molecules such as vanilla bean, ambergris, vetiver, and oud. Expect closer, smoother warmth over 8+ hours with two to four sprays on pulse points or cool collarbones.",
+          "Eau de Parfums (generally 15%–25% oil) and Extraits (often 20%–35% oil—including the Octopus × Harsh Beniwal 25%+ French oil 50ML EDP series) anchor richer base resins such as vanilla bean, ambergris, cedar, leather, and oud. Expect slower evaporation, a smoother heart transition, and longer fabric hold.",
+        ],
+      },
+      {
+        heading: "Matching Bottle Volume to Usage",
+        paragraphs: [
+          "A 100ml bottle yields roughly 1,000 sprays (almost a year of daily four-spray wear), making it economical for signature daily workhorses. Meanwhile, 50ml bottles hit the sweet spot for evening rotations, and 1.5ml–10ml vials or miniatures let you live with a complex niche scent on real skin before committing to a full flacon.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "best-perfumes-for-indian-summers",
+    category: "Seasonal Guide",
+    readTime: "5 min read",
+    publishedAt: "November 2026",
+    title: "Best Perfumes for Indian Summers & Humid Monsoons",
+    excerpt:
+      "Citrus, neroli, marine minerals, ginger, and sheer white musks that cut cleanly through 40°C heat without turning cloying.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/somersault_hero.png",
+    relatedCollectionHref: "/collections/summer",
+    relatedCollectionLabel: "Shop Summer Fragrances",
+    relatedBrands: [
+      { label: "Giorgio Armani", href: "/brands/giorgio-armani" },
+      { label: "Davidoff", href: "/brands/davidoff" },
+      { label: "Rasasi", href: "/brands/rasasi" },
+    ],
+    featuredHandles: [
+      "somersault",
+      "armani-acqua-di-gio-pour-homme-eau-de-parfum-for-men",
+      "coolwater-eau-de-toilette",
+      "rasasi-hawas-ice-eau-de-parfum-for-men",
+    ],
+    sections: [
+      {
+        heading: "Why Heavy Sweets Overwhelm in Peak Heat",
+        paragraphs: [
+          "High heat accelerates volatile evaporation and amplifies syrupy sugar, dense lactonic vanilla, and sticky ethyl maltol notes. In warm Indian cities like Delhi, Mumbai, Chennai, and Ahmedabad, sharp citrus, neroli tea, green ginger, and salty marine accords stay composed and uplifting.",
+        ],
+      },
+      {
+        heading: "Key Notes That Shine Above 35°C",
+        paragraphs: [
+          "Look for Sicilian citron, Calabrian bergamot, Tunisian neroli, Nigerian ginger, tea leaf, ambroxan, and white cedar—all prominently featured in bright profiles like Octopus Somersault (Summer Salt), Acqua di Giò EDP, and Davidoff Cool Water. One spray behind each ear and one on cool shirt collar gives reliable freshness.",
         ],
       },
     ],
@@ -84,46 +148,194 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     category: "Styling & Curation",
     readTime: "4 min read",
     publishedAt: "November 2026",
-    title: "Building a 3-Bottle Fragrance Wardrobe for Every Occasion",
+    title: "Best Office & Daily Wear Perfumes: Polished Scents for Closed Workspaces",
     excerpt:
-      "How to cover daily workwear, humid daytime errands, and evening celebrations without cluttering your dresser.",
-    heroImage: "/harsh-beniwal/octopus/perfumes/images/rhapsody_hero.png",
+      "Balanced iris, citrus-wood, vetiver, and clean musk compositions that project confidence in boardrooms without overwhelming colleagues.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/your_move_hero.png",
     relatedCollectionHref: "/collections/office",
     relatedCollectionLabel: "Shop Office & Daily Signatures",
+    relatedBrands: [
+      { label: "Prada", href: "/brands/prada" },
+      { label: "Hugo Boss", href: "/brands/hugo-boss" },
+      { label: "Mont Blanc", href: "/brands/mont-blanc" },
+    ],
     featuredHandles: [
       "your-move",
-      "rhapsody",
-      "outlaw",
+      "prada-lhomme-eau-de-toilette-for-men",
+      "hugo-boss-boss-bottled-eau-de-parfum-for-men",
+      "overlord",
     ],
     sections: [
       {
-        heading: "1. The Clean Everyday Anchor",
+        heading: "1. The Clean Soap & Iris Executive",
         paragraphs: [
-          "Reserve one citrus, aromatic-lavender, or aquatic fresh EDP for closed rooms and travel. Mineral salt, bergamot, and white musk keep your presence polished without overwhelming nearby desks.",
+          "Air-conditioned offices and shared lifts favour powdery iris, neroli, and clean amber lines such as Prada L'Homme or clean aromatic apples like Hugo Boss Bottled. These radiate a pressed-linen aura that reads intentional without heavy smoke.",
         ],
       },
       {
-        heading: "2. Evening & Date-Night Warmth",
+        heading: "2. Refined Spice & Dry Woods for Client Meetings",
         paragraphs: [
-          "Once sunset cools the air, pivot into cardamom, roasted tonka bean, suede leather, or soft jasmine-vanilla compositions that reward close conversation.",
+          "Cardamom, rosewood, and vetiver create mature gravitas in a structured wardrobe—illustrated cleanly by Octopus Your Move or Terre-style mineral vetivers. Keep dosage disciplined at two to three sprays on pulse points or collar.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "best-evening-date-night-perfumes-india",
+    category: "Occasion Edit",
+    readTime: "4 min read",
+    publishedAt: "November 2026",
+    title: "Best Evening & Date-Night Perfumes in India",
+    excerpt:
+      "Warm leather, cardamom, smoky tobacco-vanilla, rose-saffron, and glowing ambergris signatures crafted for sunset hours and close rooms.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/rhapsody_hero.png",
+    relatedCollectionHref: "/collections/date-night",
+    relatedCollectionLabel: "Explore Date-Night Scents",
+    relatedBrands: [
+      { label: "Tom Ford", href: "/brands/tom-ford" },
+      { label: "Carolina Herrera", href: "/brands/carolina-herrera" },
+      { label: "Octopus × Harsh Beniwal", href: "/harsh-beniwal/octopus/perfumes" },
+    ],
+    featuredHandles: [
+      "rhapsody",
+      "outlaw",
+      "promised",
+      "tom-ford-ombre-leather-eau-de-parfum",
+    ],
+    sections: [
+      {
+        heading: "Transitioning From Sunset to Late Dinner",
+        paragraphs: [
+          "As evening temperatures cool, close skin heat develops deeper base ingredients cleanly. Think black cardamom blended into supple leather (Octopus Outlaw, Tom Ford Ombré Leather), spiced rum and vanilla tobacco (Octopus Rhapsody), or saffron-caramel amber (Octopus Promised).",
         ],
       },
       {
-        heading: "3. Festive & Formal Statement",
+        heading: "Application for Intimate Projection",
         paragraphs: [
-          "Weddings and celebrations call for saffron, rose-oud, amber resin, and bold Extrait powerhouses—two sprays across clean collarbone and inner cuff carry comfortably through six-hour receptions.",
+          "Evening signatures shine best within arm's reach rather than filling an entire banquet hall. Focus two sprays along the collarbone and one on the back of the neck 20 minutes before stepping out.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "oud-amber-woody-notes-guide",
+    category: "Ingredients & Notes",
+    readTime: "5 min read",
+    publishedAt: "November 2026",
+    title: "Oud, Amber & Woody Notes Explained: Building Depth in Fine Perfumery",
+    excerpt:
+      "What separates smoky agarwood, golden labdanum-benzoin amber, and creamy sandalwood across Arabic and Western compositions.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/mirage_hero.png",
+    relatedCollectionHref: "/collections/amber-oud",
+    relatedCollectionLabel: "Shop Amber & Oud Perfumes",
+    relatedBrands: [
+      { label: "Swiss Arabian", href: "/brands/swiss-arabian" },
+      { label: "Ajmal", href: "/brands/ajmal" },
+      { label: "Al Haramain", href: "/brands/al-haramain" },
+    ],
+    featuredHandles: [
+      "mirage",
+      "swiss-arabian-shaghaf-oud-eau-de-parfum",
+      "tom-ford-oud-wood",
+      "lattafa-asad-eau-de-parfum-for-men",
+    ],
+    sections: [
+      {
+        heading: "Agarwood (Oud): Resin, Rose & Smoked Bark",
+        paragraphs: [
+          "True agarwood resin formed inside Aquilaria heartwood carries extraordinary complexity—ranging from dry meditative woods to rich leather and dried fruit. Modern perfumes frequently pair oud with saffron and Damask rose (as seen in Octopus Mirage and Swiss Arabian Shaghaf Oud) so the opening stays welcoming while the dry-down commands attention.",
+        ],
+      },
+      {
+        heading: "Amber & Woody Anchors: Benzoin, Ambroxan & Cedar",
+        paragraphs: [
+          "Perfumery 'amber' is traditionally an accord uniting warm vanilla, balsamic benzoin, and resinous labdanum, distinct from cooler coastal ambergris/ambroxan. Combined with Atlas cedar and creamy Mysore-style sandalwood, amber cords round off sharp spices into a luxurious skin veil.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "designer-vs-niche-perfumes-guide",
+    category: "Collector Guide",
+    readTime: "4 min read",
+    publishedAt: "November 2026",
+    title: "Designer vs Niche Perfumes: How to Choose Your Next Bottle",
+    excerpt:
+      "Comparing versatile crowd-pleasers from Dior, Armani, Prada & YSL against small-house artistic compositions from Creed, Nishane, Amouage & Xerjoff.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/paradox_box.png",
+    relatedCollectionHref: "/collections/niche-perfumes",
+    relatedCollectionLabel: "Explore Niche Perfumery",
+    relatedBrands: [
+      { label: "Creed", href: "/brands/creed" },
+      { label: "Amouage", href: "/brands/amouage" },
+      { label: "Xerjoff", href: "/brands/xerjoff" },
+      { label: "Prada", href: "/brands/prada" },
+    ],
+    featuredHandles: [
+      "creed-aventus-cologne-eau-de-parfum",
+      "nishane-hacivat-extrait-de-parfum",
+      "dior-sauvage-elixir",
+      "maison-francis-kurkdjian-baccarat-rouge-540-eau-de-parfum-70ml",
+    ],
+    sections: [
+      {
+        heading: "The Case for Designer Classics",
+        paragraphs: [
+          "Houses like Christian Dior, Giorgio Armani, Chanel, Prada, and Hugo Boss test formulations across wide audiences for effortless daily appeal, foolproof office appropriateness, and balanced projection. You can gift or wear a designer signature almost anywhere with zero friction.",
+        ],
+      },
+      {
+        heading: "The Appeal of Haute Niche",
+        paragraphs: [
+          "Dedicated fragrance houses such as Creed, Amouage, Nishane, Xerjoff, Byredo, and Maison Francis Kurkdjian focus exclusively on olfactory storytelling—pushing unusual contrasts like frankincense with iris, oakmoss with bitter pineapple, or burnt saffron sugar.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "fragrance-sampling-vials-miniatures-guide",
+    category: "Sampling Strategy",
+    readTime: "4 min read",
+    publishedAt: "November 2026",
+    title: "Smart Fragrance Sampling in India: Using Vials, Discovery Kits & Miniatures",
+    excerpt:
+      "How to test expensive niche and designer releases over multiple days on your own skin chemistry before buying a 100ml bottle.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png",
+    relatedCollectionHref: "/collections/miniatures",
+    relatedCollectionLabel: "Shop Miniatures & Discovery Kits",
+    relatedBrands: [
+      { label: "Amouage", href: "/brands/amouage" },
+      { label: "Afnan", href: "/brands/afnan" },
+      { label: "Lattafa", href: "/brands/lattafa" },
+    ],
+    featuredHandles: [
+      "amouage-dia-man-edp-7-5ml-dab-miniature",
+      "christian-dior-sauvage-edp-vial-for-men-1ml",
+      "best-of-middle-east-sampling-set-hawas-liquid-brun-marwa-khamrah-qahwa-collector-edition-5-x-1ml",
+    ],
+    sections: [
+      {
+        heading: "Never Judge Solely on a Paper Blotter",
+        paragraphs: [
+          "Paper test strips show bright top notes accurately but rarely reflect how warmth, moisture, and natural skin oils transform heart and base accords across four hours. Official carded vials (1ml–2ml) and travel miniatures (5ml–15ml) let you test three full wearings—morning commute, afternoon air-conditioning, and evening warmth.",
+        ],
+      },
+      {
+        heading: "Collecting Brand Miniatures & Discovery Sets",
+        paragraphs: [
+          "Multi-scent discovery kits from houses like Afnan, Lattafa, and curated Middle Eastern samplers cost a fraction of one full bottle while helping pinpoint which DNA matches your personal taste.",
         ],
       },
     ],
   },
   {
     slug: "how-to-verify-sealed-authentic-bottles",
-    category: "Authenticity Promise",
-    readTime: "3 min read",
+    category: "Authenticity & Care",
+    readTime: "4 min read",
     publishedAt: "November 2026",
-    title: "How Octopus Guarantees 100% Original Sealed Fragrances",
+    title: "Batch Codes, Sealed Packaging & Correct Perfume Storage in India",
     excerpt:
-      "Batch codes, cellophanes, atomiser tolerances, and climate-controlled storage behind every bottle dispatched across India.",
+      "How Octopus verifies factory-sealed original bottles and simple storage habits to preserve delicate top citruses and florals for years.",
     heroImage: "/harsh-beniwal/octopus/perfumes/images/mirage_hero.png",
     relatedCollectionHref: "/collections/designer-perfumes",
     relatedCollectionLabel: "Shop Authentic Designer Houses",
@@ -131,25 +343,132 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "mirage",
       "darling-women",
       "promised",
+      "club-de-nuit-intense-man-eau-de-toilette",
     ],
     sections: [
       {
-        heading: "Original Packaging & Batch Matching",
+        heading: "Original Packaging & Matching Batch Codes",
         paragraphs: [
-          "Every designer, niche, and Middle Eastern bottle shipped from Octopus arrives factory sealed with matching embossed or printed batch codes on both the outer monocarton and the base of the glass flacon.",
+          "Every designer, niche, and Middle Eastern bottle shipped from Octopus arrives factory-sealed in crisp cellophane wrapping where applicable, with laser-etched or ink-stamped batch numbers matching between the outer box and glass base.",
         ],
       },
       {
-        heading: "Unboxing Verification Window",
+        heading: "How to Store Perfumes Properly in Indian Homes",
         paragraphs: [
-          "To protect collector trust, we recommend recording a single continuous unboxing video when your parcel arrives. Our prepaid Express Pan-India network insures every shipment in protective honeycomb wrap until it reaches your door.",
+          "Heat, UV sunlight, and steamy bathroom humidity degrade citrus esters and oxidize delicate florals fastest. Keep your bottles inside an air-conditioned bedroom drawer, wardrobe shelf, or shaded vanity tray away from window glare—and keep their original cap seated to minimize evaporation.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "mens-fragrance-buying-guide-india",
+    category: "Buying Guide",
+    readTime: "5 min read",
+    publishedAt: "November 2026",
+    title: "Men's Fragrance Buying Guide India: Building an All-Occasion Rotation",
+    excerpt:
+      "Practical picks across fresh aquatics, crisp woods, spicy chypres, and intense evening leather for Indian men.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/overlord_hero.png",
+    relatedCollectionHref: "/collections/men",
+    relatedCollectionLabel: "Shop Men's Perfumes",
+    relatedBrands: [
+      { label: "Christian Dior", href: "/brands/christian-dior" },
+      { label: "Rasasi", href: "/brands/rasasi" },
+      { label: "Armaf", href: "/brands/armaf" },
+      { label: "Hugo Boss", href: "/brands/hugo-boss" },
+    ],
+    featuredHandles: [
+      "overlord",
+      "dior-sauvage-elixir",
+      "club-de-nuit-intense-man-eau-de-toilette",
+      "rasasi-hawas-ice-eau-de-parfum-for-men",
+    ],
+    sections: [
+      {
+        heading: "Four Pillars Every Man Needs",
+        paragraphs: [
+          "An uncomplicated men's wardrobe covers four lanes: (1) a fresh aquatic/citrus daily driver for hot afternoons, (2) a polite aromatic wood or iris scent for work, (3) an energetic sweet-spicy evening option for dinners and club nights, and (4) one bold oud or leather reserve for winter weddings.",
+        ],
+      },
+      {
+        heading: "Layering & Fabric Tips",
+        paragraphs: [
+          "Applying fragrance onto lightly moisturized skin extends longevity cleanly—or give one light mist across a dark jacket lapel when higher evening projection is welcome (avoiding pale silk or linen stains with dark-juiced extraits).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "womens-fragrance-buying-guide-india",
+    category: "Buying Guide",
+    readTime: "5 min read",
+    publishedAt: "November 2026",
+    title: "Women's Fragrance Buying Guide India: Florals, Vanillas & Radiant Extraits",
+    excerpt:
+      "Exploring white floral bouquets, sparkling fruits, powdery iris, and warm amber vanilla signatures for every season and occasion.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/darling_hero.png",
+    relatedCollectionHref: "/collections/women",
+    relatedCollectionLabel: "Shop Women's Perfumes",
+    relatedBrands: [
+      { label: "Lancôme", href: "/brands/lancome" },
+      { label: "Burberry", href: "/brands/burberry" },
+      { label: "Carolina Herrera", href: "/brands/carolina-herrera" },
+      { label: "Gucci", href: "/brands/gucci" },
+    ],
+    featuredHandles: [
+      "darling-women",
+      "carolina-herrera-good-girl",
+      "burberry-goddess-eau-de-parfum-for-women",
+      "lancome-idole-le-grand-eau-de-parfum",
+    ],
+    sections: [
+      {
+        heading: "Fresh Daywear Florals vs Opulent Evening Sweets",
+        paragraphs: [
+          "Sparkling pear, Damascus rose, jasmine, and soft peony—heard in Lancôme Idôle, Gucci Flora Gorgeous Gardenia, and Octopus Darling—stay bright and feminine through sunny daytime wear. When evening cools down, roasted coffee-tonka tuberose (Carolina Herrera Good Girl) and triple-vanilla lavender (Burberry Goddess) wrap effortlessly.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "unisex-perfumes-and-gifting-guide-india",
+    category: "Gifting & Unisex",
+    readTime: "4 min read",
+    publishedAt: "November 2026",
+    title: "Unisex Perfumes & Luxury Fragrance Gifting Guide in India",
+    excerpt:
+      "Gender-neutral citrus teas, sandalwoods, saffron resins, and presentation gift sets ideal for anniversaries, weddings, and festive hampers.",
+    heroImage: "/harsh-beniwal/octopus/perfumes/images/promised_box.png",
+    relatedCollectionHref: "/collections/gift-sets",
+    relatedCollectionLabel: "Shop Perfume Gift Sets",
+    relatedBrands: [
+      { label: "Octopus × Harsh Beniwal", href: "/harsh-beniwal/octopus/perfumes" },
+      { label: "Lattafa", href: "/brands/lattafa" },
+      { label: "Byredo", href: "/brands/byredo" },
+    ],
+    featuredHandles: [
+      "promised",
+      "somersault",
+      "lattafa-khamrah-eau-de-parfum-for-unisex",
+      "byredo-gypsy-water-eau-de-parfum-100ml-for-men-women",
+    ],
+    sections: [
+      {
+        heading: "Why Modern Fine Perfumery Is Largely Unisex",
+        paragraphs: [
+          "In artisan and Gulf perfumery, notes carry no strict gender boundaries: crisp ginger-tea citruses, saffron-jasmine amber (Octopus Promised), creamy sandalwood incense (Byredo Gypsy Water), and boozy spiced dates (Lattafa Khamrah) adapt seamlessly to both his and her skin chemistry.",
+        ],
+      },
+      {
+        heading: "Thoughtful Gift Sizing & Presentation",
+        paragraphs: [
+          "Boxed coffrets (pairing EDP bottles with miniature travel sprays or matching body care) and sleek 50ml presentation boxes make refined wedding, birthday, and corporate gifts across any budget.",
         ],
       },
     ],
   },
 ];
 
-export function getArticleBySlug(slug: string): EditorialArticle | null {
-  return EDITORIAL_ARTICLES.find((a) => a.slug === slug) || null;
+export function getArticleBySlug(slug: string): EditorialArticle | undefined {
+  return EDITORIAL_ARTICLES.find((a) => a.slug === slug);
 }
-

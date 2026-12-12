@@ -9,7 +9,25 @@ const rootDir = path.resolve(__dirname, "..");
 const productsPath = path.join(rootDir, "lib", "data", "products.json");
 const outputPath = path.join(rootDir, "public", "feed.csv");
 
-const DOMAIN = "https://www.octopusperfume.in";
+const DOMAIN = "https://octopusperfume.in";
+
+const HB_HANDLES = new Set([
+  "overlord",
+  "paradox",
+  "rhapsody",
+  "your-move",
+  "somersault",
+  "promised",
+  "outlaw",
+  "mirage",
+  "darling-women",
+]);
+
+function extractVolume(variantTitle, productTitle) {
+  if (variantTitle && variantTitle !== "Default Title") return variantTitle;
+  const m = String(productTitle || "").match(/\b(\d+(?:\.\d+)?\s*(?:ml|g|oz|x\s*\d+\s*ml))\b/i);
+  return m ? m[1].replace(/\s+/g, "").toLowerCase() : "";
+}
 
 function escapeCsvField(val) {
   if (val === null || val === undefined) return "";
@@ -145,11 +163,15 @@ async function main() {
       })
       .filter(Boolean);
 
-    const mainImage = allImages[0] || `${DOMAIN}/placeholder.svg`;
-    const additionalImages = allImages.slice(1, 10).join(",");
+    const mainImage = allImages.find((src) => !/\.svg$/i.test(src)) || "";
+    if (!mainImage) continue;
+    const additionalImages = allImages.filter((src) => src !== mainImage && !/\.svg$/i.test(src)).slice(0, 9).join(",");
 
     const variants = product.variants;
     const isMultiVariant = variants.length > 1;
+    const baseProductUrl = HB_HANDLES.has(product.handle)
+      ? `${DOMAIN}/harsh-beniwal/octopus/perfumes/${product.handle}`
+      : `${DOMAIN}/products/${product.handle}`;
 
     for (const variant of variants) {
       const curPrice = Number(variant.price || 0);
@@ -163,16 +185,17 @@ async function main() {
 
       const itemId = isMultiVariant ? `${product.id}_${variant.id}` : String(product.id);
       const variantUrl = isMultiVariant
-        ? `${DOMAIN}/products/${product.handle}?variant=${variant.id}`
-        : `${DOMAIN}/products/${product.handle}`;
+        ? `${baseProductUrl}?variant=${variant.id}`
+        : baseProductUrl;
 
       const availability = variant.available !== false ? "in_stock" : "out_of_stock";
       const priceStr = `${(hasDiscount ? compPrice : curPrice).toFixed(2)} INR`;
       const salePriceStr = hasDiscount ? `${curPrice.toFixed(2)} INR` : "";
 
       const gtin = variant.barcode ? String(variant.barcode).trim() : "";
-      const mpn = variant.sku ? String(variant.sku).trim() : String(variant.id || product.id);
+      const realSku = variant.sku ? String(variant.sku).trim() : "";
       const identifierExists = gtin ? "yes" : "no";
+      const volumeAttr = extractVolume(variantTitle, product.title);
 
       const row = [
         escapeCsvField(itemId),
@@ -186,14 +209,14 @@ async function main() {
         escapeCsvField(salePriceStr),
         escapeCsvField(brand),
         escapeCsvField(gtin),
-        escapeCsvField(mpn),
+        escapeCsvField(gtin ? realSku : ""),
         escapeCsvField(identifierExists),
         "new",
         "479",
         escapeCsvField("Health & Beauty > Personal Care > Cosmetics > Perfume & Cologne"),
         escapeCsvField("IN::Standard:0.00 INR"),
         escapeCsvField(String(product.id)),
-        escapeCsvField(variantTitle || "100ml"),
+        escapeCsvField(volumeAttr),
         escapeCsvField(gender),
         "adult",
       ];

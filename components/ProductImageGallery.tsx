@@ -82,8 +82,13 @@ export default function ProductImageGallery({
         <ShimmerImage
           key={current.src}
           src={current.src}
-          alt={current.alt || productTitle}
-          showSpinner={true}
+          alt={current.alt || `${productTitle} front view`}
+          width={800}
+          height={800}
+          priority={activeIndex === 0}
+          loading={activeIndex === 0 ? "eager" : "lazy"}
+          fetchPriority={activeIndex === 0 ? "high" : undefined}
+          showSpinner={activeIndex !== 0}
           style={
             isZooming
               ? {
@@ -168,7 +173,10 @@ export default function ProductImageGallery({
             >
               <ShimmerImage
                 src={img.src}
-                alt={img.alt || productTitle}
+                alt={img.alt || `${productTitle} gallery image ${idx + 1}`}
+                width={78}
+                height={78}
+                loading="lazy"
                 className="w-full h-full object-contain"
               />
             </button>

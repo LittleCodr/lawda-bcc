@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { EDITORIAL_ARTICLES } from "@/lib/editorial";
+import { getCanonicalProductPath } from "@/lib/seo";
 import {
   SITE_URL,
   getHarshBeniwalPerfumeHandles,
@@ -9,7 +10,7 @@ import {
   toSafeDate,
 } from "@/lib/sitemap-helpers";
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -115,10 +116,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // 7. Deduplicated catalog product pages (/products/[slug])
-  for (const product of getVerifiedCatalogProducts(true)) {
+  // 7. Deduplicated canonical eligible perfume pages (excludes non-perfumes and maps HB products to canonical URL)
+  for (const product of getVerifiedCatalogProducts(false)) {
     upsert({
-      url: `${SITE_URL}/products/${product.handle}`,
+      url: `${SITE_URL}${getCanonicalProductPath(product.handle)}`,
       lastModified: toSafeDate(product.createdAt),
       changeFrequency: product.isFlagship ? "daily" : "weekly",
       priority: product.isFlagship ? 0.95 : 0.85,

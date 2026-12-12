@@ -7,6 +7,7 @@ interface ShimmerImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   wrapperClassName?: string;
   showSpinner?: boolean;
   fallbackSrc?: string;
+  priority?: boolean;
 }
 
 export default function ShimmerImage({
@@ -16,6 +17,7 @@ export default function ShimmerImage({
   wrapperClassName = "",
   showSpinner = false,
   fallbackSrc = "/placeholder.svg",
+  priority = false,
   onLoad,
   onError,
   ...rest
@@ -40,7 +42,7 @@ export default function ShimmerImage({
 
   return (
     <span className={`relative block w-full h-full overflow-hidden ${wrapperClassName}`}>
-      {!isLoaded && (
+      {!isLoaded && !priority && (
         <span
           aria-hidden="true"
           className="absolute inset-0 fc-shimmer-sweep flex items-center justify-center z-0"
@@ -54,6 +56,8 @@ export default function ShimmerImage({
         ref={imgRef}
         src={effectiveSrc}
         alt={alt}
+        loading={rest.loading || (priority ? "eager" : undefined)}
+        fetchPriority={rest.fetchPriority || (priority ? "high" : undefined)}
         onLoad={(e) => {
           setLoadedSrc(effectiveSrc);
           onLoad?.(e);
@@ -67,7 +71,7 @@ export default function ShimmerImage({
           onError?.(e);
         }}
         className={`${className} transition-opacity duration-300 ${
-          isLoaded ? "opacity-100" : "opacity-0"
+          isLoaded || priority ? "opacity-100" : "opacity-0"
         }`}
         {...rest}
       />

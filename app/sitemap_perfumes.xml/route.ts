@@ -1,3 +1,4 @@
+import { getCanonicalProductPath } from "@/lib/seo";
 import {
   SITE_URL,
   escapeXml,
@@ -34,7 +35,7 @@ ${indexXml}
     return new Response(xml, {
       headers: {
         "Content-Type": "application/xml; charset=utf-8",
-        "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+        "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800",
       },
     });
   }
@@ -56,7 +57,7 @@ ${indexXml}
       const lastmod = toSafeDate(p.createdAt).toISOString();
 
       return `  <url>
-    <loc>${SITE_URL}/products/${escapeXml(p.handle)}</loc>
+    <loc>${SITE_URL}${escapeXml(getCanonicalProductPath(p.handle))}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${p.isFlagship ? "daily" : "weekly"}</changefreq>
     <priority>${p.isFlagship ? "0.95" : "0.9"}</priority>

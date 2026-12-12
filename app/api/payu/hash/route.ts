@@ -98,9 +98,12 @@ export async function POST(req: Request) {
 
     const isUnderneat = udf1 === "underneat" || udf1 === "underneatbykusha";
     const isNamoNarayana = udf1 === "namonarayanaghee";
+    const isSarkarPerfumes = udf1 === "sarkarperfumes";
     const isInternshipsHub = udf1 === "internshipshub" || udf1 === "internships-hub" || udf1.startsWith("internship");
     const isMyInternships = udf1 === "myinternships" || udf1 === "myinternships.online" || udf1.startsWith("myinternship");
-    if (isUnderneat) {
+    if (isSarkarPerfumes) {
+      // Handled directly by sarkarperfumes.shop
+    } else if (isUnderneat) {
       const underneatBot = "9151093535:AAGH4WqU_QHGgLaKUvnn_-hFGG81dsQclAI";
       const chatId = "5804733110";
       fetch(`https://api.telegram.org/bot${underneatBot}/sendMessage`, {
@@ -156,7 +159,7 @@ export async function POST(req: Request) {
     }
 
     // 3. Update Firestore cart session to payment_initiated (forced single write for this milestone)
-    if (sessionId) {
+    if (sessionId && !isSarkarPerfumes) {
       saveCartSessionQuotaOptimized({
         sessionId,
         items,

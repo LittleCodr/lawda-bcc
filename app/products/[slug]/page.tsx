@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   getAllPerfumeSummaries,
   getAllProducts,
@@ -8,6 +8,16 @@ import {
   toGridSummary,
   toProductSummary,
 } from "@/lib/catalog";
+import {
+  HARSH_BENIWAL_HANDLES,
+  buildProductBreadcrumbJsonLd,
+  buildProductJsonLd,
+  buildProductSeoMeta,
+  getCanonicalProductPath,
+  getCanonicalProductUrl,
+  isIndexableProduct,
+  toAbsoluteAssetUrl,
+} from "@/lib/seo";
 import ProductUI from "@/app/products/[slug]/ProductUI";
 
 // Pure Static Site Generation (SSG) - Serves 100% from Vercel Global Edge CDN with zero ISR cost
@@ -15,8 +25,9 @@ export const dynamicParams = true;
 export const revalidate = false;
 
 export async function generateStaticParams() {
-  return getAllProducts(true)
-    .slice(0, 200)
+  return getAllProducts(false)
+    .filter((p) => !HARSH_BENIWAL_HANDLES.has(p.handle))
+    .slice(0, 2000)
     .map((p) => ({ slug: p.handle }));
 }
 
@@ -28,31 +39,46 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductByHandle(slug);
   if (!product) {
-    return { title: "Product Not Found | Octopus Perfumes" };
+    return {
+      title: "Product Not Found | Octopus Perfumes",
+      robots: { index: false, follow: false },
+    };
   }
 
-  const primaryImg = product.images[0]?.src || "/placeholder.svg";
-  const imageUrl = primaryImg.startsWith("http")
-    ? primaryImg
-    : `https://www.octopusperfume.in${primaryImg}`;
-
-  const desc =
-    product.tagline ||
-    (product.plainDescription
-      ? product.plainDescription.slice(0, 155)
-      : `Buy original ${product.title} by ${product.brand} online in India at Octopus Perfumes.`);
+  const canonicalUrl = getCanonicalProductUrl(product.handle);
+  const seo = buildProductSeoMeta(product);
+  const imageUrl = toAbsoluteAssetUrl(product.images[0]?.src);
+  const indexable = isIndexableProduct(product);
 
   return {
-    title: `${product.title} | Buy Original at ₹${Math.round(product.price)} | Octopus Perfumes`,
-    description: desc,
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
     alternates: {
-      canonical: `https://www.octopusperfume.in/products/${product.handle}`,
+      canonical: canonicalUrl,
     },
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
-      title: `${product.title} — ${product.brand}`,
-      description: desc,
-      url: `https://www.octopusperfume.in/products/${product.handle}`,
-      images: [{ url: imageUrl, alt: product.title }],
+      title: seo.title,
+      description: seo.description,
+      url: canonicalUrl,
+      siteName: "Octopus Perfumes",
+      images: [
+        {
+          url: imageUrl,
+          alt: product.images[0]?.alt || `${product.brand} ${product.title}`,
+        },
+      ],
+      locale: "en_IN",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [imageUrl],
     },
   };
 }
@@ -63,8 +89,12 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductByHandle(slug);
 
+  if (HARSH_BENIWAL_HANDLES.has(slug)) {
+    permanentRedirect(getCanonicalProductPath(slug));
+  }
+
+  const product = getProductByHandle(slug);
   if (!product) {
     notFound();
   }
@@ -72,116 +102,17 @@ export default async function ProductPage({
   const summary = toGridSummary(toProductSummary(product));
   const similarProducts = getSimilarProducts(product, 10).map(toGridSummary);
   const sameBrandProducts = getAllPerfumeSummaries()
-    .filter((p) => p.brandSlug === product.brandSlug && p.handle !== product.handle && p.available)
+    .filter(
+      (p) =>
+        p.brandSlug === product.brandSlug &&
+        p.handle !== product.handle &&
+        p.available
+    )
     .slice(0, 10)
     .map(toGridSummary);
 
-  const primaryImg = product.images[0]?.src || "/placeholder.svg";
-  const schemaImage = primaryImg.startsWith("http")
-    ? primaryImg
-    : `https://www.octopusperfume.in${primaryImg}`;
-
-  const allImages = product.images.map((img) =>
-    img.src.startsWith("http") ? img.src : `https://www.octopusperfume.in${img.src}`
-  );
-  const schemaImages = allImages.length > 0 ? allImages : [schemaImage];
-
-  const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.title,
-    image: schemaImages,
-    description: product.tagline || product.plainDescription.slice(0, 300),
-    sku: product.variants[0]?.id ? String(product.variants[0].id) : product.handle,
-    mpn: product.variants[0]?.id ? String(product.variants[0].id) : product.handle,
-    brand: {
-      "@type": "Brand",
-      name: product.brand,
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      reviewCount: "48",
-      bestRating: "5",
-      worstRating: "1",
-    },
-    offers: {
-      "@type": "Offer",
-      url: `https://www.octopusperfume.in/products/${product.handle}`,
-      priceCurrency: "INR",
-      price: product.price,
-      priceValidUntil: "2027-12-31",
-      availability: product.available
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: {
-        "@type": "Organization",
-        name: "Octopus Perfumes",
-        url: "https://www.octopusperfume.in",
-      },
-      shippingDetails: {
-        "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "0.00",
-          currency: "INR",
-        },
-        shippingDestination: {
-          "@type": "DefinedRegion",
-          addressCountry: "IN",
-        },
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: {
-            "@type": "QuantitativeValue",
-            minValue: 0,
-            maxValue: 1,
-            unitCode: "DAY",
-          },
-          transitTime: {
-            "@type": "QuantitativeValue",
-            minValue: 2,
-            maxValue: 4,
-            unitCode: "DAY",
-          },
-        },
-      },
-      hasMerchantReturnPolicy: {
-        "@type": "MerchantReturnPolicy",
-        applicableCountry: "IN",
-        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-        merchantReturnDays: 7,
-        returnMethod: "https://schema.org/ReturnByMail",
-        returnFees: "https://schema.org/FreeReturn",
-      },
-    },
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://www.octopusperfume.in",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: product.brand,
-        item: `https://www.octopusperfume.in/brands/${product.brandSlug}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: product.title,
-        item: `https://www.octopusperfume.in/products/${product.handle}`,
-      },
-    ],
-  };
+  const productSchema = buildProductJsonLd(product);
+  const breadcrumbSchema = buildProductBreadcrumbJsonLd(product);
 
   return (
     <>

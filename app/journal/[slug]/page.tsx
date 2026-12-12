@@ -22,12 +22,12 @@ export async function generateMetadata({
   return {
     title: `${article.title} | Octopus Fragrance Journal`,
     description: article.excerpt,
-    alternates: { canonical: `https://www.octopusperfume.in/journal/${article.slug}` },
+    alternates: { canonical: `https://octopusperfume.in/journal/${article.slug}` },
     openGraph: {
       title: article.title,
       description: article.excerpt,
       type: "article",
-      url: `https://www.octopusperfume.in/journal/${article.slug}`,
+      url: `https://octopusperfume.in/journal/${article.slug}`,
     },
   };
 }
@@ -47,7 +47,7 @@ export default async function JournalArticlePage({
     .map((p) => toGridSummary(toProductSummary(p)));
 
   const relatedArticles = EDITORIAL_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
-  const baseUrl = "https://www.octopusperfume.in";
+  const baseUrl = "https://octopusperfume.in";
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -145,7 +145,7 @@ export default async function JournalArticlePage({
             </section>
           ))}
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
               href={article.relatedCollectionHref}
               className="btn-luxury-primary px-6 py-3.5 text-xs"
@@ -153,6 +153,15 @@ export default async function JournalArticlePage({
               <span>{article.relatedCollectionLabel}</span>
               <ArrowRight size={14} />
             </Link>
+            {article.relatedBrands?.map((b) => (
+              <Link
+                key={b.href}
+                href={b.href}
+                className="px-4 py-2.5 rounded-[6px] border border-[#D4CFC7] bg-white hover:border-[#242424] text-xs font-semibold text-[#242424]"
+              >
+                {b.label}
+              </Link>
+            ))}
           </div>
         </div>
 

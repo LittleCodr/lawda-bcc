@@ -23,51 +23,25 @@ import { Toaster } from "react-hot-toast";
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.octopusperfume.in"),
-  title: "OCTOPUS Perfumes by Harsh Beniwal | Luxury 50ML EDP Fragrances India",
-  description: "Experience official OCTOPUS Perfumes by Harsh Beniwal. 100% original 50ML Eau De Parfum crafted with 25%+ French fragrance oil concentration, beast-mode projection, and 12+ hour longevity. Free express shipping across India.",
+  metadataBase: new URL("https://octopusperfume.in"),
+  title: "Octopus Perfumes India | Authentic Designer, Niche, Middle Eastern & Harsh Beniwal EDPs",
+  description: "Shop 16,400+ factory-sealed original perfumes in India across Lattafa, Rasasi, Afnan, Dior, Prada, Creed & Octopus by Harsh Beniwal 50ML EDPs. Free pan-India express shipping.",
   keywords: [
     "Harsh Beniwal perfume",
     "Octopus perfume",
-    "Octopus perfume by Harsh Beniwal",
-    "Buy Octopus perfume",
-    "Octopus perfume official website",
-    "Octopus perfumes price",
-    "Octopus perfume review",
-    "Harsh Beniwal perfume price",
-    "Octopus perfume India",
-    "BuyOctopus",
-    "harsh beniwal octopus perfume",
-    "harsh beniwal fragrance",
-    "harsh beniwal cologne",
-    "overlord perfume harsh beniwal",
-    "promised perfume octopus",
-    "somersault perfume harsh beniwal",
-    "mirage perfume octopus",
-    "rhapsody perfume harsh beniwal",
-    "outlaw perfume octopus",
-    "your move perfume harsh beniwal",
-    "paradox perfume octopus",
-    "darling perfume harsh beniwal",
-    "best edp perfumes for men in india",
-    "luxury perfumes india",
-    "long lasting perfumes 12 hours",
-    "french edp perfumes online",
-    "diwali perfume gifts",
-    "diwali gifts 2026",
-    "luxury diwali gifts india",
-    "diwali gift hampers 2026",
-    "diwali corporate gifting perfumes",
-    "best diwali gift for boyfriend",
-    "best diwali gift for girlfriend",
-    "diwali gift for husband",
-    "diwali gifts for men",
-    "diwali perfume gift box",
-    "diwali discount luxury perfumes",
+    "buy perfume online India",
+    "original perfumes online",
+    "Middle Eastern perfumes India",
+    "designer perfumes India",
+    "niche perfumes India",
+    "Octopus Somersault perfume",
+    "Octopus Outlaw perfume",
+    "Octopus Mirage perfume",
+    "Octopus Overlord perfume",
     "octopusperfume coupon code OCTOPUS5"
   ],
-  authors: [{ name: "Harsh Beniwal - OCTOPUS Perfumes" }],
-  creator: "OCTOPUS Perfumes by Harsh Beniwal",
+  authors: [{ name: "Octopus Perfumes India" }],
+  creator: "OCTOPUS Perfumes",
   publisher: "OCTOPUS Perfumes",
   formatDetection: {
     email: false,
@@ -80,16 +54,16 @@ export const metadata: Metadata = {
     apple: "/logo.png",
   },
   openGraph: {
-    title: "OCTOPUS Perfumes by Harsh Beniwal | Luxury 50ML EDP Fragrances India",
-    description: "Shop 100% original OCTOPUS Perfumes by Harsh Beniwal. 9 signature 50ML Eau De Parfums with 25%+ French oils & 12+ hour sillage. Free express delivery in India.",
-    url: "https://www.octopusperfume.in",
-    siteName: "OCTOPUS Perfumes by Harsh Beniwal",
+    title: "Octopus Perfumes India | Authentic Designer, Niche & Middle Eastern Fragrances",
+    description: "Explore 16,400+ factory-sealed original perfumes in India plus Harsh Beniwal × Octopus 50ML French-oil EDPs. Free pan-India express delivery.",
+    url: "https://octopusperfume.in",
+    siteName: "Octopus Perfumes",
     images: [
       {
         url: "/harsh-beniwal/octopus/perfumes/images/overlord_box.png",
         width: 1200,
         height: 630,
-        alt: "OCTOPUS Perfumes by Harsh Beniwal - Luxury EDP Fragrances",
+        alt: "Octopus Perfumes India — Luxury Fragrances",
       },
     ],
     locale: "en_IN",
@@ -97,8 +71,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "OCTOPUS Perfumes by Harsh Beniwal | Luxury 50ML EDP Fragrances India",
-    description: "Shop 100% original OCTOPUS Perfumes by Harsh Beniwal with 25%+ French oils & 12+ hour longevity. Free express delivery in India.",
+    title: "Octopus Perfumes India | Authentic Designer, Niche & Middle Eastern Fragrances",
+    description: "Explore 16,400+ sealed original perfumes & Harsh Beniwal × Octopus 50ML EDPs with free pan-India shipping.",
     images: ["/harsh-beniwal/octopus/perfumes/images/overlord_box.png"],
   },
   robots: {
@@ -113,7 +87,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://www.octopusperfume.in",
+    canonical: "https://octopusperfume.in",
   },
   other: {
     "country": "India",
@@ -211,35 +185,27 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@graph": [
                   {
-                    "@type": "Organization",
-                    "@id": "https://www.octopusperfume.in/#organization",
-                    "name": "OCTOPUS Perfumes by Harsh Beniwal",
+                    "@type": ["Organization", "OnlineStore"],
+                    "@id": "https://octopusperfume.in/#organization",
+                    "name": "Octopus Perfumes",
                     "alternateName": [
-                      "Octopus Perfumes",
+                      "OCTOPUS Perfumes by Harsh Beniwal",
                       "Harsh Beniwal Perfumes",
-                      "OCTOPUS EDP",
-                      "BuyOctopus",
-                      "Buy Octopus Perfume",
-                      "Octopus Perfume Official Website",
-                      "Octopus Perfume India",
-                      "Harsh Beniwal fragrance",
-                      "Octopus Everlasting Gifts"
+                      "BuyOctopus"
                     ],
-                    "url": "https://www.octopusperfume.in",
+                    "url": "https://octopusperfume.in",
                     "logo": {
                       "@type": "ImageObject",
-                      "url": "https://www.octopusperfume.in/logo.png",
+                      "url": "https://octopusperfume.in/logo.png",
                       "width": "512",
                       "height": "512"
                     },
                     "founder": {
                       "@type": "Person",
                       "name": "Harsh Beniwal",
-                      "jobTitle": "Actor & Digital Creator",
                       "sameAs": [
                         "https://www.youtube.com/@TheHarshBeniwal",
-                        "https://www.instagram.com/harshbeniwal",
-                        "https://en.wikipedia.org/wiki/Harsh_Beniwal"
+                        "https://www.instagram.com/harshbeniwal"
                       ]
                     },
                     "address": {
@@ -262,29 +228,29 @@ export default function RootLayout({
                       "@type": "Country",
                       "name": "India"
                     },
-                    "description": "Official OCTOPUS Perfumes flagship store founded by Harsh Beniwal. Authentic 50ML Eau De Parfums with 25%+ imported French fragrance oils, 12+ hour sillage, free 7ML Paradox tester, and express pan-India delivery."
+                    "description": "Indian online fragrance retailer stocking factory-sealed Designer, Middle Eastern, and Haute Niche perfumes alongside our signature Octopus Perfumes by Harsh Beniwal 50ML EDP collection."
                   },
                   {
                     "@type": "Brand",
-                    "@id": "https://www.octopusperfume.in/#brand",
-                    "name": "OCTOPUS Perfumes by Harsh Beniwal",
-                    "slogan": "100% Original Beast-Mode 50ML EDP Fragrances",
-                    "logo": "https://www.octopusperfume.in/logo.png"
+                    "@id": "https://octopusperfume.in/#brand",
+                    "name": "Octopus Perfumes by Harsh Beniwal",
+                    "url": "https://octopusperfume.in/harsh-beniwal/octopus/perfumes",
+                    "logo": "https://octopusperfume.in/logo.png"
                   },
                   {
                     "@type": "WebSite",
-                    "@id": "https://www.octopusperfume.in/#website",
-                    "url": "https://www.octopusperfume.in",
-                    "name": "OCTOPUS Perfumes",
-                    "description": "Official online store for Octopus Perfumes by Harsh Beniwal.",
+                    "@id": "https://octopusperfume.in/#website",
+                    "url": "https://octopusperfume.in",
+                    "name": "Octopus Perfumes",
+                    "description": "Authentic designer, niche, Middle Eastern, and Octopus Perfumes online store in India.",
                     "publisher": {
-                      "@id": "https://www.octopusperfume.in/#organization"
+                      "@id": "https://octopusperfume.in/#organization"
                     },
                     "potentialAction": {
                       "@type": "SearchAction",
                       "target": {
                         "@type": "EntryPoint",
-                        "urlTemplate": "https://www.octopusperfume.in/search?q={search_term_string}"
+                        "urlTemplate": "https://octopusperfume.in/search?q={search_term_string}"
                       },
                       "query-input": "required name=search_term_string"
                     }

@@ -50,6 +50,8 @@ export interface ProductVariantSummary {
   price: number;
   compareAtPrice: number | null;
   available: boolean;
+  sku?: string | null;
+  barcode?: string | null;
   featuredImage?: string;
 }
 

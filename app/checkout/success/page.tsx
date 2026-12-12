@@ -66,7 +66,15 @@ function SuccessContent() {
   const rawOrderId = searchParams.get("order_id") || searchParams.get("txnid") || "";
   const statusParam = searchParams.get("status")?.toLowerCase() || "";
   const payuidParam = searchParams.get("payuid") || searchParams.get("mihpayid") || "";
+  const gatewayParam = searchParams.get("gateway")?.toLowerCase() || "";
+  const rzpOrderIdParam = searchParams.get("rzp_order_id") || searchParams.get("razorpay_order_id") || "";
+  const rzpPaymentIdParam = searchParams.get("rzp_payment_id") || searchParams.get("razorpay_payment_id") || "";
+  const rzpSignatureParam = searchParams.get("rzp_signature") || searchParams.get("razorpay_signature") || "";
   const errorParam = searchParams.get("error") || "";
+
+  const isRazorpay =
+    gatewayParam === "razorpay" ||
+    Boolean(rzpPaymentIdParam || rzpOrderIdParam);
 
   const baseOrderIdMatch = rawOrderId.match(/(ORD-\d{13})/);
   const orderId = baseOrderIdMatch ? baseOrderIdMatch[1] : rawOrderId;
@@ -106,19 +114,127 @@ function SuccessContent() {
         }
       }
 
-      try {
-        if (effectiveOrderId) {
-          const res = await fetch("/api/payu/verify", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ orderId: rawOrderId || effectiveOrderId }),
-          });
-          const data = await res.json();
+      const applyVerifiedOrder = (params: {
+        gatewayTxnId: string;
+        fallbackAmount: number;
+        fallbackName?: string;
+        fallbackEmail?: string;
+        fallbackPhone?: string;
+        paymentMode: string;
+        order: {
+          total?: number;
+          amountPaid?: number;
+          subtotal?: number;
+          discountAmount?: number;
+          shippingFee?: number;
+          promoCode?: string | null;
+          deliveryMethod?: string;
+          bankRefNum?: string;
+          confirmationEmailSent?: boolean;
+          shippingDetails?: InvoiceShippingDetails;
+          items?: InvoiceOrderItem[];
+        };
+      }) => {
+        clearCart();
 
-          if (data.success) {
-            const transaction = (data.transaction || {}) as Record<string, string | undefined>;
-            const order = (data.order || {}) as {
+        const { order } = params;
+        const verifiedAmount = Number(
+          params.fallbackAmount || order.amountPaid || order.total || cachedOrder?.total || 0
+        );
+        const verifiedItems: InvoiceOrderItem[] =
+          Array.isArray(order.items) && order.items.length > 0
+            ? order.items
+            : cachedOrder?.items || [];
+
+        const verifiedCustomer: InvoiceShippingDetails = order.shippingDetails ||
+          cachedOrder?.shipping || {
+            name: params.fallbackName || "Valued Patron",
+            email: params.fallbackEmail || "",
+            phone: params.fallbackPhone || "",
+          };
+
+        setOrderDetails({
+          orderId: effectiveOrderId,
+          payuTxnId: params.gatewayTxnId || effectiveOrderId,
+          bankRefNum: order.bankRefNum || undefined,
+          amount: verifiedAmount,
+          subtotal: order.subtotal ?? cachedOrder?.subtotal,
+          discountAmount: order.discountAmount ?? cachedOrder?.discountAmount,
+          shippingFee: order.shippingFee ?? cachedOrder?.shippingFee,
+          promoCode: order.promoCode ?? cachedOrder?.promoCode ?? null,
+          deliveryMethod: order.deliveryMethod ?? cachedOrder?.deliveryMethod,
+          paymentMode: params.paymentMode,
+          createdAt:
+            cachedOrder?.createdAt ||
+            new Date().toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            }),
+          confirmationEmailSent: Boolean(order.confirmationEmailSent || verifiedCustomer.email),
+          customer: verifiedCustomer,
+          items: verifiedItems,
+        });
+        setStatus("success");
+
+        if (typeof window !== "undefined") {
+          const trackKey = `purchase_tracked_${effectiveOrderId}`;
+          if (!sessionStorage.getItem(trackKey)) {
+            sessionStorage.setItem(trackKey, "true");
+            logAppEvent("purchase", {
+              transaction_id: effectiveOrderId,
+              value: verifiedAmount,
+              currency: "INR",
+              items: verifiedItems.map((i) => ({
+                item_id: i.id || "perfume",
+                item_name: i.title || "Signature Eau De Parfum",
+                quantity: i.quantity || 1,
+                price: i.price || verifiedAmount,
+              })),
+            });
+          }
+        }
+      };
+
+      const verifyWithRazorpay = async () => {
+        const res = await fetch("/api/razorpay/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orderId: rawOrderId || effectiveOrderId,
+            razorpay_order_id: rzpOrderIdParam || undefined,
+            razorpay_payment_id: rzpPaymentIdParam || undefined,
+            razorpay_signature: rzpSignatureParam || undefined,
+          }),
+        });
+        const data = await res.json();
+        if (!data.success) return false;
+
+        const payment = (data.payment || {}) as {
+          id?: string;
+          method?: string;
+          amount?: number;
+          email?: string;
+          contact?: string;
+          acquirer_data?: { rrn?: string; bank_transaction_id?: string; upi_transaction_id?: string };
+        };
+        const order = (data.order || {}) as Record<string, unknown>;
+        const amountRupees = payment.amount ? Number(payment.amount) / 100 : Number(order.amountPaid || order.total || 0);
+        const acquirerRef =
+          payment.acquirer_data?.upi_transaction_id ||
+          payment.acquirer_data?.rrn ||
+          payment.acquirer_data?.bank_transaction_id;
+
+        applyVerifiedOrder({
+          gatewayTxnId: payment.id || rzpPaymentIdParam || effectiveOrderId,
+          fallbackAmount: amountRupees,
+          fallbackEmail: payment.email,
+          fallbackPhone: payment.contact,
+          paymentMode: payment.method ? `${String(payment.method).toUpperCase()} (Razorpay)` : "Razorpay Prepaid",
+          order: {
+            ...(order as {
               total?: number;
+              amountPaid?: number;
               subtotal?: number;
               discountAmount?: number;
               shippingFee?: number;
@@ -128,65 +244,60 @@ function SuccessContent() {
               confirmationEmailSent?: boolean;
               shippingDetails?: InvoiceShippingDetails;
               items?: InvoiceOrderItem[];
-            };
+            }),
+            bankRefNum: (order.bankRefNum as string | undefined) || acquirerRef,
+          },
+        });
+        return true;
+      };
 
-            clearCart();
+      const verifyWithPayU = async () => {
+        const res = await fetch("/api/payu/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId: rawOrderId || effectiveOrderId }),
+        });
+        const data = await res.json();
+        if (!data.success) return false;
 
-            const verifiedAmount = Number(transaction.amt || order.total || cachedOrder?.total || 0);
-            const verifiedItems: InvoiceOrderItem[] =
-              Array.isArray(order.items) && order.items.length > 0
-                ? order.items
-                : cachedOrder?.items || [];
+        const transaction = (data.transaction || {}) as Record<string, string | undefined>;
+        const order = (data.order || {}) as {
+          total?: number;
+          amountPaid?: number;
+          subtotal?: number;
+          discountAmount?: number;
+          shippingFee?: number;
+          promoCode?: string | null;
+          deliveryMethod?: string;
+          bankRefNum?: string;
+          confirmationEmailSent?: boolean;
+          shippingDetails?: InvoiceShippingDetails;
+          items?: InvoiceOrderItem[];
+        };
 
-            const verifiedCustomer: InvoiceShippingDetails = order.shippingDetails ||
-              cachedOrder?.shipping || {
-                name: transaction.firstname || "Valued Patron",
-                email: transaction.email || "",
-                phone: transaction.phone || "",
-              };
+        applyVerifiedOrder({
+          gatewayTxnId: transaction.mihpayid || payuidParam || effectiveOrderId,
+          fallbackAmount: Number(transaction.amt || 0),
+          fallbackName: transaction.firstname,
+          fallbackEmail: transaction.email,
+          fallbackPhone: transaction.phone,
+          paymentMode: transaction.mode || "UPI / Prepaid",
+          order: {
+            ...order,
+            bankRefNum: order.bankRefNum || transaction.bank_ref_num || undefined,
+          },
+        });
+        return true;
+      };
 
-            setOrderDetails({
-              orderId: effectiveOrderId,
-              payuTxnId: transaction.mihpayid || payuidParam || effectiveOrderId,
-              bankRefNum: order.bankRefNum || transaction.bank_ref_num || undefined,
-              amount: verifiedAmount,
-              subtotal: order.subtotal ?? cachedOrder?.subtotal,
-              discountAmount: order.discountAmount ?? cachedOrder?.discountAmount,
-              shippingFee: order.shippingFee ?? cachedOrder?.shippingFee,
-              promoCode: order.promoCode ?? cachedOrder?.promoCode ?? null,
-              deliveryMethod: order.deliveryMethod ?? cachedOrder?.deliveryMethod,
-              paymentMode: transaction.mode || "UPI / Prepaid",
-              createdAt:
-                cachedOrder?.createdAt ||
-                new Date().toLocaleDateString("en-IN", {
-                  day: "numeric",
-                  month: "short",
-                  year: "numeric",
-                }),
-              confirmationEmailSent: Boolean(order.confirmationEmailSent || verifiedCustomer.email),
-              customer: verifiedCustomer,
-              items: verifiedItems,
-            });
-            setStatus("success");
-
-            if (typeof window !== "undefined") {
-              const trackKey = `purchase_tracked_${effectiveOrderId}`;
-              if (!sessionStorage.getItem(trackKey)) {
-                sessionStorage.setItem(trackKey, "true");
-                logAppEvent("purchase", {
-                  transaction_id: effectiveOrderId,
-                  value: verifiedAmount,
-                  currency: "INR",
-                  items: verifiedItems.map((i) => ({
-                    item_id: i.id || "perfume",
-                    item_name: i.title || "Signature Eau De Parfum",
-                    quantity: i.quantity || 1,
-                    price: i.price || verifiedAmount,
-                  })),
-                });
-              }
-            }
-            return;
+      try {
+        if (effectiveOrderId) {
+          if (isRazorpay) {
+            if (await verifyWithRazorpay()) return;
+          } else {
+            if (await verifyWithPayU()) return;
+            // Fallback for page reloads without gateway query param on Razorpay orders
+            if (await verifyWithRazorpay()) return;
           }
         }
 
@@ -255,7 +366,18 @@ function SuccessContent() {
     };
 
     verifyAndTrack();
-  }, [orderId, rawOrderId, statusParam, payuidParam, isGatewayFailure, clearCart]);
+  }, [
+    orderId,
+    rawOrderId,
+    statusParam,
+    payuidParam,
+    isRazorpay,
+    rzpOrderIdParam,
+    rzpPaymentIdParam,
+    rzpSignatureParam,
+    isGatewayFailure,
+    clearCart,
+  ]);
 
   const effectiveStatus = isGatewayFailure ? "error" : status;
 

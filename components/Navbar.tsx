@@ -462,11 +462,11 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             {/* Dedicated Highlight Items for Core Business Identity */}
             <div onMouseEnter={() => openMegaHover("highlights")} className="flex items-center gap-1.5 pl-1">
               <Link
-                href="/collections/harsh-beniwal"
+                href="/harsh-beniwal/octopus/perfumes"
                 onClick={closeAllDesktop}
-                aria-current={isRouteActive("/collections/harsh-beniwal") ? "page" : undefined}
+                aria-current={isRouteActive("/harsh-beniwal/octopus/perfumes") ? "page" : undefined}
                 className={`px-2.5 py-1 rounded-full text-[11px] xl:text-xs font-semibold border transition-colors whitespace-nowrap ${
-                  isRouteActive("/collections/harsh-beniwal")
+                  isRouteActive("/harsh-beniwal/octopus/perfumes")
                     ? "bg-[#9A7953] text-white border-[#9A7953]"
                     : "bg-[#F5EFE6] text-[#242424] border-[#D4CFC7] hover:border-[#9A7953]"
                 }`}
@@ -1029,7 +1029,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">
                   <Link
-                    href="/collections/harsh-beniwal"
+                    href="/harsh-beniwal/octopus/perfumes"
                     onClick={closeAllDesktop}
                     className="px-4 py-2 rounded-[6px] bg-[#D4AF7A] text-[#141210] text-xs font-semibold"
                   >
@@ -1198,7 +1198,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             {/* Prominent Business Identity Shortcuts */}
             <div className="grid grid-cols-2 gap-2.5 pb-3 border-b border-[#E8E6E1]">
               <Link
-                href="/collections/harsh-beniwal"
+                href="/harsh-beniwal/octopus/perfumes"
                 onClick={() => setMobileOpen(false)}
                 className="p-3 rounded-[8px] bg-[#F5EFE6] border border-[#D4CFC7] flex flex-col justify-between"
               >

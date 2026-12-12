@@ -44,11 +44,18 @@ export async function GET(request: NextRequest) {
       )
       .slice(0, 4);
 
-    return NextResponse.json({
-      results: scored.slice(0, limit).map((r) => ({ ...r, notes: null })),
-      brands,
-      total: matched.length,
-    });
+    return NextResponse.json(
+      {
+        results: scored.slice(0, limit).map((r) => ({ ...r, notes: null })),
+        brands,
+        total: matched.length,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
+        },
+      }
+    );
   } catch (error) {
     console.error("Search API error:", error);
     return NextResponse.json({ error: "Search failed" }, { status: 500 });

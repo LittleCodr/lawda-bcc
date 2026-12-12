@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next";
+import { CANONICAL_ORIGIN } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/api/", "/checkout/", "/account/", "/auth/", "/cart", "/search"];
+  // Keep /search, /track, /account, /auth crawlable so search engines can process their noindex directives
+  const disallow = ["/api/", "/checkout/", "/payu-proxy/"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },
@@ -21,12 +23,12 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: [
-      "https://www.octopusperfume.in/sitemap.xml",
-      "https://www.octopusperfume.in/sitemap_perfumes.xml",
-      "https://www.octopusperfume.in/sitemap_brands.xml",
-      "https://www.octopusperfume.in/sitemap_collections.xml",
-      "https://www.octopusperfume.in/sitemap_editorial.xml",
+      `${CANONICAL_ORIGIN}/sitemap.xml`,
+      `${CANONICAL_ORIGIN}/sitemap_perfumes.xml`,
+      `${CANONICAL_ORIGIN}/sitemap_brands.xml`,
+      `${CANONICAL_ORIGIN}/sitemap_collections.xml`,
+      `${CANONICAL_ORIGIN}/sitemap_editorial.xml`,
     ],
-    host: "https://www.octopusperfume.in",
+    host: CANONICAL_ORIGIN,
   };
 }

@@ -164,7 +164,7 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
                 </div>
 
                 <Link
-                  href={`/products/${perfume.handle}`}
+                  href={`/harsh-beniwal/octopus/perfumes/${perfume.handle}`}
                   className="w-full h-full relative flex items-center justify-center p-6"
                 >
                   <Image
@@ -191,15 +191,15 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
               {/* Meta Content */}
               <div className="mt-3 flex flex-col gap-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <Link href={`/products/${perfume.handle}`} className="flex-1 truncate">
+                  <Link href={`/harsh-beniwal/octopus/perfumes/${perfume.handle}`} className="flex-1 truncate">
                     <h3 className="text-[15px] font-semibold text-[#222222] hover:text-[#ff385c] transition-colors truncate">
                       {perfume.title}
+                      {perfume.handle === "somersault" ? " (Summer Salt)" : ""}
                     </h3>
                   </Link>
-                  <div className="flex items-center gap-1 text-[13px] font-semibold text-[#222222] shrink-0">
-                    <span className="text-[11px]">★</span>
-                    <span>{perfume.rating.value}</span>
-                  </div>
+                  <span className="text-[11px] font-semibold text-[#9A7953] uppercase tracking-wider shrink-0">
+                    50ML EDP
+                  </span>
                 </div>
 
                 <p className="text-[13px] text-[#6a6a6a] truncate">
@@ -230,7 +230,7 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
                     <span>Add to Cart</span>
                   </button>
                   <Link
-                    href={`/products/${perfume.handle}`}
+                    href={`/harsh-beniwal/octopus/perfumes/${perfume.handle}`}
                     className="px-3.5 py-2 bg-white text-[#222222] border border-[#dddddd] rounded-lg text-xs font-semibold active:scale-95 transition-all text-center"
                   >
                     Details

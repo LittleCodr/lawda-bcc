@@ -4,10 +4,10 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { EDITORIAL_ARTICLES } from "@/lib/editorial";
 
 export const metadata: Metadata = {
-  title: "Fragrance Journal & Collecting Guides | Octopus Perfumes India",
+  title: "Fragrance Journal & Buying Guides India | Octopus Perfumes",
   description:
-    "Read guides on perfume concentration (EDP vs EDT vs Extrait), Middle Eastern fragrance performance, batch code verification, and building a signature scent wardrobe.",
-  alternates: { canonical: "https://www.octopusperfume.in/journal" },
+    "Read guides on perfume concentration (EDP vs EDT vs Extrait), Middle Eastern fragrance performance, Indian summer scents, oud & amber notes, and batch verification.",
+  alternates: { canonical: "https://octopusperfume.in/journal" },
 };
 
 export default function JournalPage() {

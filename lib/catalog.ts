@@ -50,6 +50,8 @@ interface RawVariant {
   price?: string | number | null;
   compare_at_price?: string | number | null;
   available?: boolean;
+  sku?: string | null;
+  barcode?: string | null;
   featured_image?: { src?: string | null } | null;
 }
 
@@ -451,8 +453,16 @@ function detectSizes(
   const rawLabels: string[] = [];
 
   for (const v of variants) {
-    const label = `${v.title || ""} ${v.option1 || ""}`.trim();
-    if (label && label.toLowerCase() !== "default title") rawLabels.push(label);
+    const tClean = (v.title || "").trim();
+    const oClean = (v.option1 || "").trim();
+    const preferred =
+      tClean && tClean.toLowerCase() !== "default title"
+        ? tClean
+        : oClean && oClean.toLowerCase() !== "default title"
+          ? oClean
+          : "";
+    if (preferred) rawLabels.push(preferred);
+    const label = `${tClean} ${oClean}`.trim();
     const m = label.match(/(\d+(?:\.\d+)?)\s*ml/i);
     if (m) variantMls.push(parseFloat(m[1]));
   }
@@ -475,7 +485,7 @@ function detectSizes(
   if (isGiftSet) buckets.add("Gift Set");
   if (isMiniatureTitle) buckets.add("Miniature (<30ml)");
 
-  let primarySize = "100ml";
+  let primarySize = "Standard";
   if (isGiftSet) primarySize = "Gift Set";
   else if (isMiniatureTitle && !titleMatch) primarySize = minMl ? `${minMl}ml` : "Discovery Vial";
   else if (rawLabels[0] && /\d+\s*ml/i.test(rawLabels[0])) primarySize = rawLabels[0];
@@ -646,6 +656,8 @@ function buildCatalog(): EnrichedProduct[] {
         price: priceNum,
         compareAtPrice,
         available: isEverlastingOrKeepsake ? false : v.available !== false,
+        sku: v.sku ? String(v.sku).trim() || null : null,
+        barcode: v.barcode ? String(v.barcode).trim() || null : null,
         featuredImage: v.featured_image?.src || undefined,
       };
     });
@@ -661,6 +673,8 @@ function buildCatalog(): EnrichedProduct[] {
             ? flagship.compareAtPrice
             : null,
         available: true,
+        sku: flagship.sku || null,
+        barcode: null,
       });
     }
 
@@ -678,12 +692,25 @@ function buildCatalog(): EnrichedProduct[] {
         : 0;
 
     const rawImages = Array.isArray(raw.images) ? raw.images : [];
-    const images: ProductImageItem[] = rawImages.map((im) => ({
-      id: im.id,
-      src: resolveImageUrl(im),
-      alt: (im.alt || `${raw.title} by ${brand}`).trim(),
-      type: im.type || undefined,
-    }));
+    const images: ProductImageItem[] = rawImages.map((im, idx) => {
+      const viewLabel =
+        im.type === "box"
+          ? "packaging box view"
+          : im.type === "lifestyle"
+            ? "lifestyle bottle view"
+            : im.type === "mood"
+              ? "fragrance mood view"
+              : idx === 0
+                ? "bottle front view"
+                : `gallery view ${idx + 1}`;
+      const defaultAlt = `${raw.title}${raw.title.toLowerCase().includes(brand.toLowerCase()) ? "" : ` by ${brand}`} ${viewLabel}`.trim();
+      return {
+        id: im.id,
+        src: resolveImageUrl(im),
+        alt: (im.alt || defaultAlt).trim(),
+        type: im.type || undefined,
+      };
+    });
 
     // Prefer bottle studio render as primary grid thumbnail on in-house flagships, keep all photos in gallery
     const bottleImg = images.find((im) => im.type === "bottle" || /_bottle\./i.test(im.src));

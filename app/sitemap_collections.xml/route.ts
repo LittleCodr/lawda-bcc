@@ -1,6 +1,6 @@
 import { SITE_URL, escapeXml, getValidCollectionSlugs } from "@/lib/sitemap-helpers";
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export async function GET() {
   const now = new Date().toISOString().split("T")[0];

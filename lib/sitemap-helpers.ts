@@ -6,12 +6,18 @@ import {
   getAllProducts,
   type EnrichedProduct,
 } from "@/lib/catalog";
-import { rakhiConfig } from "@/app/collections/[slug]/rakhi-config";
+import {
+  CANONICAL_ORIGIN,
+  COLLECTION_CONSOLIDATION_REDIRECTS,
+  isIndexableBrand,
+  isIndexableProduct,
+  isLegacyNonIndexableCollection,
+} from "@/lib/seo";
 
-export const SITE_URL = "https://www.octopusperfume.in";
+export const SITE_URL = CANONICAL_ORIGIN;
 
 export function toAbsoluteSiteUrl(src: string): string {
-  if (!src) return `${SITE_URL}/placeholder.svg`;
+  if (!src) return `${SITE_URL}/logo.png`;
   if (src.startsWith("http://") || src.startsWith("https://")) return src;
   return `${SITE_URL}${src.startsWith("/") ? src : `/${src}`}`;
 }
@@ -35,47 +41,43 @@ export function escapeXml(unsafe: string): string {
   });
 }
 
+const FALLBACK_STATIC_DATE = new Date("2026-12-01T00:00:00Z");
+
 export function toSafeDate(raw?: string): Date {
-  if (!raw) return new Date();
+  if (!raw) return FALLBACK_STATIC_DATE;
   const parsed = new Date(raw);
-  return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+  return Number.isNaN(parsed.getTime()) ? FALLBACK_STATIC_DATE : parsed;
 }
 
 /**
- * Returns every valid, indexable collection slug resolved by app/collections/[slug]/page.tsx.
+ * Returns valid, indexable perfume collection slugs (excluding consolidated brand duplicates and non-perfume junk).
  */
 export function getValidCollectionSlugs(): string[] {
   const staticHandles = getAllCollectionSlugs();
-  const seasonalHandles = Object.keys(rakhiConfig);
+  const brandSlugs = new Set(getAllBrands().map((b) => b.slug));
 
-  let legacyHandles: string[] = [];
-  try {
-    const colPath = path.join(process.cwd(), "lib", "data", "collections.json");
-    if (fs.existsSync(colPath)) {
-      const parsed = JSON.parse(fs.readFileSync(colPath, "utf-8")) as Array<{
-        handle?: string;
-      }>;
-      legacyHandles = parsed
-        .map((c) => (c.handle || "").trim())
-        .filter(Boolean);
-    }
-  } catch (err) {
-    console.error("Error reading collections.json for sitemap:", err);
-  }
-
-  return Array.from(new Set([...staticHandles, ...seasonalHandles, ...legacyHandles]));
+  return Array.from(new Set(staticHandles)).filter(
+    (slug) =>
+      !COLLECTION_CONSOLIDATION_REDIRECTS[slug] &&
+      !brandSlugs.has(slug) &&
+      !isLegacyNonIndexableCollection(slug)
+  );
 }
 
+/**
+ * Returns only quality-gated indexable perfume brand pages (>= 2 stocked products, excluding consolidated hubs).
+ */
 export function getVerifiedBrandEntries(): BrandInfo[] {
-  return getAllBrands();
+  return getAllBrands().filter((b) => isIndexableBrand(b));
 }
 
-export function getVerifiedCatalogProducts(includeNonPerfumes = true): EnrichedProduct[] {
+export function getVerifiedCatalogProducts(includeNonPerfumes = false): EnrichedProduct[] {
   const seenHandles = new Set<string>();
   const unique: EnrichedProduct[] = [];
 
   for (const product of getAllProducts(includeNonPerfumes)) {
     if (!product.handle || seenHandles.has(product.handle)) continue;
+    if (!includeNonPerfumes && !isIndexableProduct(product)) continue;
     seenHandles.add(product.handle);
     unique.push(product);
   }

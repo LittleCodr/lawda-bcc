@@ -30,12 +30,12 @@ export const metadata: Metadata = {
     "luxury diwali gifts india 2026"
   ],
   alternates: {
-    canonical: "https://www.octopusperfume.in/diwali-gift-ideas",
+    canonical: "https://octopusperfume.in/diwali-gift-ideas",
   },
   openGraph: {
     title: "Ultimate Diwali Fragrance Gift Guide 2026 | Luxury Perfumes by Harsh Beniwal",
     description: "Discover the top luxury perfume gifts and hampers for Diwali 2026 by Harsh Beniwal. Free 7ML Paradox tester + 5% OFF on ₹5,000+ orders with code OCTOPUS5.",
-    url: "https://www.octopusperfume.in/diwali-gift-ideas",
+    url: "https://octopusperfume.in/diwali-gift-ideas",
     siteName: "Octopus Perfumes by Harsh Beniwal",
     images: [
       {
@@ -62,7 +62,7 @@ export default function DiwaliGiftIdeasPage() {
     "@type": "Article",
     "headline": "The Ultimate 2026 Diwali Luxury Fragrance Gift Guide",
     "description": "Why luxury Eau De Parfum perfumes formulated with 25%+ French oils are replacing perishable sweet boxes as India's top Diwali gift in 2026.",
-    "image": "https://www.octopusperfume.in/harsh-beniwal/octopus/perfumes/images/overlord_box.png",
+    "image": "https://octopusperfume.in/harsh-beniwal/octopus/perfumes/images/overlord_box.png",
     "author": {
       "@type": "Person",
       "name": "Harsh Beniwal",
@@ -73,7 +73,7 @@ export default function DiwaliGiftIdeasPage() {
       "name": "Octopus Perfumes",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.octopusperfume.in/logo.png"
+        "url": "https://octopusperfume.in/logo.png"
       }
     },
     "datePublished": "2026-10-15T09:00:00+05:30",

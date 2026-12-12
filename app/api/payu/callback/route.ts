@@ -26,8 +26,10 @@ export async function POST(req: Request) {
     const baseOrderIdMatch = txnid.match(/(ORD-\d{13})/);
     const orderId = baseOrderIdMatch ? baseOrderIdMatch[1] : txnid;
 
-    // Server-side payment capture to Firestore
-    if (status === 'success' && orderId) {
+    const isSarkarPerfumes = udf1 === 'sarkarperfumes';
+
+    // Server-side payment capture to Firestore (skip external stores like sarkarperfumes)
+    if (status === 'success' && orderId && !isSarkarPerfumes) {
       const paymentUpdate = {
         orderId,
         status: "Paid",
@@ -63,6 +65,7 @@ export async function POST(req: Request) {
       }
 
       // 4. Telegram Notification
+      if (!isSarkarPerfumes) {
       try {
         const isUnderneat = udf1 === "underneat" || udf1 === "underneatbykusha";
         const isNamoNarayana = udf1 === "namonarayanaghee";
@@ -129,6 +132,7 @@ export async function POST(req: Request) {
           fallbackUserId: udf2,
         });
       }
+      }
     }
 
     // In PayU callback, redirect to origin checkout success page with verified parameters
@@ -148,6 +152,10 @@ export async function POST(req: Request) {
       redirectUrlStr = 'https://underneatbykusha.in/order-success';
     } else if (udf1 === 'internshipshub' || udf1 === 'internships-hub') {
       redirectUrlStr = 'https://internshipshub.in/payment-success';
+    } else if (udf1 === 'sarkarperfumes') {
+      redirectUrlStr = status === 'success'
+        ? 'https://sarkarperfumes.shop/checkout/success'
+        : 'https://sarkarperfumes.shop/checkout/failure';
     } else if (udf1 === 'myinternships' || udf1 === 'myinternships.online' || udf1.startsWith('myinternship')) {
       redirectUrlStr = 'https://myinternships.online/thank-you';
     }

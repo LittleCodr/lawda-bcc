@@ -259,6 +259,7 @@ export default function LiveChatWidget() {
   const hasProductStickyBar =
     pathname.startsWith("/product/") ||
     pathname.startsWith("/products/") ||
+    pathname.startsWith("/harsh-beniwal/octopus/perfumes/") ||
     pathname.startsWith("/rasasi-hawas-discovery-set") ||
     pathname.startsWith("/french-avenue-eau-de-brun");
 

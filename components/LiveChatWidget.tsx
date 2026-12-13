@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, FormEvent, Fragment } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { X, Send, RotateCcw, Sparkles, MessageCircle } from "lucide-react";
 
 interface ChatMessage {
@@ -133,6 +134,7 @@ function renderFormattedText(text: string) {
 }
 
 export default function LiveChatWidget() {
+  const pathname = usePathname() || "";
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
@@ -253,8 +255,23 @@ export default function LiveChatWidget() {
     setMessages([INITIAL_MESSAGE]);
   }
 
+  const hasCheckoutStickyBar = pathname.startsWith("/checkout");
+  const hasProductStickyBar =
+    pathname.startsWith("/product/") ||
+    pathname.startsWith("/products/") ||
+    pathname.startsWith("/rasasi-hawas-discovery-set") ||
+    pathname.startsWith("/french-avenue-eau-de-brun");
+
+  const positionClass = isOpen
+    ? "bottom-4 right-4 sm:bottom-6 sm:right-6"
+    : hasCheckoutStickyBar
+    ? "bottom-[calc(6.75rem+env(safe-area-inset-bottom,0px))] right-3 lg:bottom-6 lg:right-6"
+    : hasProductStickyBar
+    ? "bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] right-3 lg:bottom-6 lg:right-6"
+    : "bottom-4 right-4 sm:bottom-6 sm:right-6";
+
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[90]">
+    <div className={`fixed z-[90] ${positionClass}`}>
       {isOpen ? (
         <div
           role="dialog"
@@ -420,7 +437,7 @@ export default function LiveChatWidget() {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open Live Chat with Ayesha"
-          className="group flex items-center gap-3 rounded-full bg-[#1F1D1B] pl-2 pr-4 py-2 text-white shadow-xl border border-[#3B3630] hover:border-[#9A7953] hover:bg-[#2A2622] transition-all cursor-pointer"
+          className="group flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#1F1D1B] pl-1.5 pr-3 py-1.5 sm:pl-2 sm:pr-4 sm:py-2 text-white shadow-xl border border-[#3B3630] hover:border-[#9A7953] hover:bg-[#2A2622] transition-all cursor-pointer"
         >
           <div className="relative shrink-0">
             <img
@@ -428,7 +445,7 @@ export default function LiveChatWidget() {
               alt="Ayesha Live Support"
               width={40}
               height={40}
-              className="h-10 w-10 rounded-full object-cover border border-[#9A7953]"
+              className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover border border-[#9A7953]"
             />
             <span
               aria-hidden="true"

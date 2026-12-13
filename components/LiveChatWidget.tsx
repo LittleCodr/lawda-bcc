@@ -23,13 +23,13 @@ const INITIAL_MESSAGE: ChatMessage = {
   id: "ayesha-welcome",
   role: "assistant",
   content:
-    "Namaste! I'm Ayesha from the Octopus Perfumes Client Concierge Desk. How can I assist you today — recommending a signature scent, checking delivery timelines, tracking an order, or clarifying our store policies?",
+    "Namaste! I'm Ayesha from the Octopus Perfumes Concierge Desk. Looking for a signature scent, active offers, delivery timelines, or help tracking an order? I'd love to assist you!",
 };
 
 const QUICK_PROMPTS = [
+  "Suggest a long-lasting perfume",
+  "Active offers & free gift",
   "Expected delivery timeline",
-  "Exchange policy & unboxing video rules",
-  "Suggest an Oud / Long-lasting perfume",
   "How do I track my order?",
 ];
 

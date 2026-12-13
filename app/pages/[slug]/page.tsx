@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ChevronRight, ShieldCheck, Truck, RefreshCcw, Heart, Info, FileText, Lock, Box, Banknote, Calendar, CheckCircle2, Mail, Phone } from "lucide-react";
+import ContactFormClient from "@/components/ContactFormClient";
 
 // Pure Static Site Generation (SSG)
 export const dynamicParams = true;
@@ -158,14 +159,25 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
               <p>All completed sales on <strong>octopusperfume.in</strong> are final. <strong>Monetary refunds and general/change-of-mind returns are strictly NOT applicable on our website.</strong> Once ordered, products are non-refundable.</p>
               <p>We provide <strong>exchange/replacement only for products that arrive physically damaged in transit or proven factory-faulty upon unboxing</strong>, provided a continuous unedited unboxing video is emailed to <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a> within 7 calendar days of delivery.</p>
             </div>
+
+            <div>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">4</span> Payment Gateway &amp; Bank Disputes Restricted Strictly to Faulty Receipts</h2>
+              <p><strong>No chargebacks, UPI complaints, bank reversals, or payment gateway disputes are acceptable unless you have received a physically damaged or factory-faulty product</strong> and have first given our Customer Care desk an opportunity to inspect continuous single-take unboxing proof for an exchange.</p>
+              <p>Initiating payment disputes due to standard procurement/sourcing transit windows (up to 90 days for imported or Middle Eastern retailer items) or personal scent preference violates these binding Terms.</p>
+            </div>
+
+            <div>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">5</span> Binding Acceptance Upon Making a Purchase</h2>
+              <p><strong>By making a purchase on our platform (octopusperfume.in), you expressly acknowledge, accept, and legally agree to all of these policies</strong>&mdash;specifically our sourced-item delivery window of up to 90 days, our no-refund / damaged-or-faulty-exchange-only rule, and our no-gateway/bank-dispute agreement.</p>
+            </div>
             
             <div>
-              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">4</span> Pricing, Product Accuracy &amp; Intellectual Property</h2>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">6</span> Pricing, Product Accuracy &amp; Intellectual Property</h2>
               <p>All product prices are listed in Indian Rupees (INR) inclusive of applicable taxes. Brand trademarks, house names, and product photography belong to their respective owners and are displayed strictly for identification of genuine retail stock. All custom layout, software, and curated site text remain the intellectual property of Octopus Perfumes under the Indian Copyright Act, 1957.</p>
             </div>
             
             <div>
-              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">5</span> Customer Support &amp; Dispute Jurisdiction</h2>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">7</span> Customer Support &amp; Dispute Jurisdiction</h2>
               <p>All orders and disputes are governed by the laws of India with jurisdiction in Rajasthan, India. For any order clarification, damaged-item exchange documentation, or support, contact <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.</p>
             </div>
           </div>
@@ -205,7 +217,13 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           <h2>1. No Refunds &amp; No General Returns</h2>
           <p>We do not issue cash, card, UPI, or store-credit refunds, nor accept general returns due to scent preference, blind-buy dissatisfaction, buyer&rsquo;s remorse, or sourcing transit wait times up to 90 days. Please review fragrance notes carefully before placing an order.</p>
 
-          <h2>2. Eligibility for Exchange (Damaged or Faulty Products Only)</h2>
+          <h2>2. No Payment Gateway or Bank Disputes Before Receipt of a Faulty Product</h2>
+          <p><strong>No disputes on the payment gateway (Razorpay / PayU), UPI app, or your issuing bank are permitted or acceptable until you have received your physical order and verified it arrived damaged or faulty.</strong> Raising pre-delivery disputes during procurement windows (up to 90 days on sourced imports) or for non-defective products violates the store terms accepted at checkout. Verified damaged or faulty deliveries must be reported with continuous unboxing video proof so our team can resolve them via direct replacement exchange.</p>
+
+          <h2>3. Acceptance Upon Checkout</h2>
+          <p><strong>By making a purchase on octopusperfume.in, you confirm that you have read and agreed</strong> to this strict no-refund, damaged/faulty-exchange-only, up-to-90-day sourcing, and payment-dispute policy.</p>
+
+          <h2>4. Eligibility for Exchange (Damaged or Faulty Products Only)</h2>
           <p>We will gladly provide a replacement <strong>exchange only</strong> under the following verified circumstances:</p>
           <ul className="list-disc pl-5 space-y-2 mt-3 mb-6">
             <li><strong>Transit Breakage or Leakage:</strong> The outer glass flacon arrived shattered, cracked, or heavily leaking inside the sealed shipment.</li>
@@ -213,13 +231,13 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             <li><strong>Wrong SKU Delivered:</strong> An incorrect fragrance was packed compared to your confirmed Order ID.</li>
           </ul>
 
-          <h2>3. Mandatory Unboxing Video Requirement (7-Day Claim Window)</h2>
+          <h2>5. Mandatory Unboxing Video Requirement (7-Day Claim Window)</h2>
           <p>To prevent transit-claim fraud, all damaged or faulty product exchange claims must be reported within <strong>7 calendar days of delivery</strong> accompanied by an <strong>unedited, continuous single-take 360&deg; unboxing video</strong> starting from the intact shipping label on the sealed parcel through bottle inspection. Claims submitted without continuous unboxing video proof cannot be approved for exchange.</p>
 
-          <h2>4. Exchange Processing &amp; Replacement Dispatch</h2>
+          <h2>6. Exchange Processing &amp; Replacement Dispatch</h2>
           <p>Once verified by our quality desk, a pickup is scheduled for the damaged/faulty unit and a fresh replacement unit of the same item is dispatched at no additional cost (subject to our standard imported sourcing window where replenishment from a supplier is required).</p>
 
-          <h2>5. How to Request a Damaged / Faulty Exchange</h2>
+          <h2>7. How to Request a Damaged / Faulty Exchange</h2>
           <div className="bg-stone-50 p-6 rounded-xl border border-stone-200 mt-6">
             <p className="text-sm text-stone-700 mb-0">
               Email <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a> within 7 days of delivery with your Order ID (<code>ORD-...</code>), clear photos of the damage, and the continuous unboxing video link or attachment.
@@ -272,7 +290,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             <li><strong>Ready-to-Ship Domestic Stock:</strong> Packed in honeycomb cushioning after seal verification within <strong>1 to 2 business days</strong>, with standard pan-India courier transit of <strong>2 to 5 business days</strong>.</li>
             <li><strong>Imported Perfumes &amp; Middle Eastern Brand Retailer Sourcing:</strong> Because we do not manufacture third-party fragrances ourselves and rely on official importers, overseas stockists, and retail channels of Middle Eastern perfume brands (such as UAE/Saudi releases, niche bottles, and rare flankers), fulfillment and delivery of some items <strong>may take up to 90 calendar days</strong> depending on procurement batch arrival and customs clearance.</li>
           </ul>
-          <p>Because orders enter active procurement immediately, refunds and general cancellations/returns are not applicable while imported stock is in transit—please see our <Link href="/pages/returns-refund-policy" className="text-[#9A7953] font-semibold underline">Refund &amp; Exchange Policy</Link>.</p>
+          <p>Because orders enter active procurement immediately, refunds, cancellations, and payment gateway/bank disputes are not acceptable during sourcing or transit—<strong>by making a purchase on octopusperfume.in, you agree to these up-to-90-day sourcing terms and our <Link href="/pages/returns-refund-policy" className="text-[#9A7953] font-semibold underline">Refund &amp; Exchange Policy</Link></strong>.</p>
 
           <h2>3. Shipping Charges</h2>
           <p>Standard pan-India shipping is <strong>free (₹0.00 INR)</strong> on all prepaid fragrance orders across octopusperfume.in.</p>
@@ -334,13 +352,15 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
     case "contact":
       content = (
         <>
-          <p className="lead text-lg font-medium text-stone-500 mb-8">We are here to help. Reach out to our dedicated support team with any questions, concerns, or bespoke gifting requests.</p>
+          <p className="lead text-lg font-medium text-stone-500 mb-6">We are here to help. Please review the quick store policy briefing below and submit the direct inquiry form to reach our customer care desk immediately.</p>
+
+          <ContactFormClient />
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
             <div className="bg-[#f7f7f7] p-8 rounded-[14px] border border-[#ebebeb] flex flex-col items-center text-center">
               <Mail className="text-[#9A7953] mb-4" size={32} />
               <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Email Support</h3>
-              <p className="text-sm text-[#6a6a6a] mb-4">For order inquiries, cancellations (within 2 hours), and general questions, email us at:</p>
+              <p className="text-sm text-[#6a6a6a] mb-4">For sourcing status checks, damaged/faulty product exchange claims (with unboxing video), and corporate gifting inquiries, email us at:</p>
               <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] text-lg hover:underline">hurkinds@gmail.com</a>
               <p className="text-xs text-[#929292] mt-4 mb-0">We aim to reply promptly within 24 hours.</p>
             </div>
@@ -364,7 +384,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
               India
             </p>
           </div>
-          <p className="text-sm text-[#6a6a6a] mt-8">Note: This address is strictly for corporate correspondence and returns processing. We do not operate a physical retail storefront at this location.</p>
+          <p className="text-sm text-[#6a6a6a] mt-8">Note: This address is strictly for corporate correspondence and verified damaged/faulty exchange processing. We do not operate a physical retail storefront at this location.</p>
         </>
       );
       break;

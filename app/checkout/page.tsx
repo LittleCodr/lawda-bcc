@@ -1026,6 +1026,13 @@ export default function CheckoutPage() {
                     </>
                   )}
                 </button>
+
+                <p className="text-[11px] leading-relaxed text-[#5C5954] bg-[#FAF9F6] border border-[#E8E6E1] rounded-[8px] px-3.5 py-2.5 mt-3">
+                  By making a purchase on <strong className="text-[#242424]">octopusperfume.in</strong>, you agree to our{" "}
+                  <Link href="/pages/terms-conditions" className="underline text-[#9A7953] font-semibold">Terms &amp; Conditions</Link>,{" "}
+                  <Link href="/pages/shipping-policy" className="underline text-[#9A7953] font-semibold">Shipping Policy</Link> (some sourced/imported items may take up to 90 days), and{" "}
+                  <Link href="/pages/returns-refund-policy" className="underline text-[#9A7953] font-semibold">Refund &amp; Exchange Policy</Link> (no refunds or general returns; exchanges apply only to damaged or faulty items, and no payment gateway or bank disputes are acceptable unless a faulty product is received).
+                </p>
               </form>
             </div>
           </div>
@@ -1195,7 +1202,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex flex-col items-center gap-1.5 text-center">
                   <CheckCircle2 size={18} className="text-[#242424]" />
-                  <span className="text-[10px] uppercase tracking-wider font-semibold">Encrypted<br />PayU Gateway</span>
+                  <span className="text-[10px] uppercase tracking-wider font-semibold">Encrypted<br />{ACTIVE_GATEWAY === "razorpay" ? "Razorpay Gateway" : "PayU Gateway"}</span>
                 </div>
               </div>
 

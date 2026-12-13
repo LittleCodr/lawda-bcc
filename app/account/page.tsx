@@ -725,7 +725,7 @@ function AccountContent() {
                                   </span>
                                 </div>
                                 <p className="text-xs sm:text-sm font-medium text-[#802020] leading-relaxed">
-                                  Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days.
+                                  {order.tracking.statusDetail}
                                 </p>
                               </div>
                             </div>

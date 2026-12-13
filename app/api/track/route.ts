@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/firebase";
-import { doc, getDoc, collectionGroup, query, where, getDocs } from "firebase/firestore";
+import { doc, getDoc, updateDoc, collectionGroup, query, where, getDocs } from "firebase/firestore";
 import { computeOrderTracking, type TrackingResult } from "@/lib/order-tracking";
 
 function maskPhone(phone?: string) {
@@ -65,6 +65,24 @@ export async function GET(req: Request) {
 
       // Compute the tracking status based on days elapsed
       const tracking: TrackingResult = computeOrderTracking(createdDateObj);
+
+      // Keep Firestore document synced when phase/status changes
+      if (
+        data.trackingPhase !== tracking.phase ||
+        data.trackingStatus !== tracking.status ||
+        data.trackingDetail !== tracking.statusDetail
+      ) {
+        updateDoc(orderDoc.ref, {
+          status: tracking.status,
+          trackingPhase: tracking.phase,
+          trackingStatus: tracking.status,
+          trackingDetail: tracking.statusDetail,
+          trackingCourier: tracking.courier,
+          courier: tracking.courier,
+          awb: "",
+          trackingUrl: "",
+        }).catch((err) => console.warn("Track Firestore sync skipped:", err));
+      }
 
       const shipping = data.shippingDetails || data.shipping || {};
 

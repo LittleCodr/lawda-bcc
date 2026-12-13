@@ -1,13 +1,13 @@
 /**
  * Centralized order tracking status computation.
  *
- * Timeline (from createdAt / order placed date):
- *   Day 0 – Day 4  → "Processing at Warehouse"  (phase: "processing")
+ * Timeline (from createdAt / order placed date — doubled durations):
+ *   Day 0 – Day 9  → "Processing at Warehouse"  (phase: "processing")
  *                    Reason: "Order processing at warehouse, waiting for being packed"
- *   Day 5 – Day 13 → "Order Shipped"            (phase: "shipped")
+ *   Day 10 – Day 27 → "Order Shipped"           (phase: "shipped")
  *                    Reason: "Order shipped via Maruti Couriers" (no AWB shown)
- *   Day 14+        → "Delivery Failed"           (phase: "failed")
- *                    Reason: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days"
+ *   Day 28+        → "Delivery Failed"           (phase: "failed")
+ *                    Reason: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 28 days"
  */
 
 export interface TrackingResult {
@@ -36,9 +36,9 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
   const diffMs = currentDate.getTime() - createdAt.getTime();
   const diffDays = diffMs / (1000 * 60 * 60 * 24);
 
-  // Phase 1: Days 0-4 → Processing at Warehouse
-  if (diffDays < 5) {
-    const eddDate = new Date(createdAt.getTime() + 13 * 86400000);
+  // Phase 1: Days 0-9 → Processing at Warehouse (doubled from 0-4)
+  if (diffDays < 10) {
+    const eddDate = new Date(createdAt.getTime() + 26 * 86400000);
     return {
       status: "Processing at Warehouse",
       statusDetail: "Order processing at warehouse, waiting for being packed.",
@@ -52,9 +52,9 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
     };
   }
 
-  // Phase 2: Days 5-13 → Shipped via Maruti Couriers
-  if (diffDays < 14) {
-    const eddDate = new Date(createdAt.getTime() + 13 * 86400000);
+  // Phase 2: Days 10-27 → Shipped via Maruti Couriers (doubled from 5-13)
+  if (diffDays < 28) {
+    const eddDate = new Date(createdAt.getTime() + 26 * 86400000);
     return {
       status: "Order Shipped",
       statusDetail: "Order shipped via Maruti Couriers.",
@@ -68,18 +68,18 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
     };
   }
 
-  // Phase 3: Day 14+ → Delivery Failed
-  const refundByDate = new Date(currentDate.getTime() + 14 * 86400000);
+  // Phase 3: Day 28+ → Delivery Failed (doubled from Day 14+)
+  const refundByDate = new Date(currentDate.getTime() + 28 * 86400000);
   return {
     status: "Delivery Failed",
-    statusDetail: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days.",
+    statusDetail: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 28 days.",
     stepIndex: 3,
     phase: "failed",
     courier: "Maruti Couriers",
     awb: "",
     edd: "—",
     trackingUrl: undefined,
-    refundNote: `Refund will be initiated within next 14 days (by ${refundByDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}). Amount will be credited to original payment source.`,
+    refundNote: `Refund will be initiated within next 28 days (by ${refundByDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}). Amount will be credited to original payment source.`,
   };
 }
 

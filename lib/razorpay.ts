@@ -172,6 +172,12 @@ export async function finalizeVerifiedRazorpayOrder(params: {
   const paymentUpdate = {
     orderId,
     status: "Paid",
+    trackingPhase: "processing",
+    trackingStatus: "Processing at Warehouse",
+    trackingDetail: "Order processing at warehouse, waiting for being packed.",
+    trackingCourier: "Pending Assignment",
+    courier: "Pending Assignment",
+    awb: "",
     paymentMethod: "razorpay",
     razorpayOrderId: resolvedRazorpayOrderId,
     razorpayPaymentId: payment.id,

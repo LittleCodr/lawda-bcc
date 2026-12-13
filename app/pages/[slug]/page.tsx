@@ -353,7 +353,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
     case "contact":
       content = (
         <>
-          <p className="lead text-lg font-medium text-stone-500 mb-6">We are here to help. Please review the quick store policy briefing below and submit the direct inquiry form to reach our customer care desk immediately.</p>
+          <p className="lead text-lg font-medium text-stone-500 mb-6">We are here to help. Submit our direct inquiry form below or chat live with Ayesha to reach our customer care desk immediately.</p>
 
           <ContactFormClient />
           

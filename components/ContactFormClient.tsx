@@ -12,6 +12,7 @@ import {
   AlertCircle,
   Loader2,
   PackageX,
+  ChevronDown,
 } from "lucide-react";
 
 const TOPICS = [
@@ -37,6 +38,7 @@ export default function ContactFormClient() {
   const [message, setMessage] = useState("");
   const [acknowledgedPolicy, setAcknowledgedPolicy] = useState(false);
 
+  const [briefingOpen, setBriefingOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<SubmittedState | null>(null);
@@ -99,100 +101,7 @@ export default function ContactFormClient() {
   }
 
   return (
-    <div className="not-prose my-10 space-y-8">
-      {/* Creative Pre-Contact Store Policy Briefing */}
-      <div className="rounded-[16px] border border-[#e5dfd4] bg-gradient-to-br from-[#faf8f4] via-[#f7f7f7] to-[#f4efe6] p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-[#e5dfd4]">
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7953]">
-              <ShieldAlert size={14} /> Quick Briefing Before Reaching Customer Care
-            </span>
-            <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#222222] mt-1 mb-0">
-              4 Things to Know Before You Message Us
-            </h2>
-          </div>
-          <span className="text-xs font-medium text-[#6a6a6a] bg-white px-3 py-1.5 rounded-full border border-[#e5dfd4] self-start sm:self-center">
-            Saves back-and-forth
-          </span>
-        </div>
-
-        <p className="text-sm text-[#4a4a4a] leading-relaxed mt-4 mb-6">
-          Most questions are resolved instantly once you review how our catalogue is sourced and protected. By placing any order on{" "}
-          <strong className="text-[#222222]">octopusperfume.in</strong>, every customer agrees to these binding terms:
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
-            <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
-              <Clock size={18} />
-            </div>
-            <div>
-              <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
-                1. Sourced Fragrances: Up to 90 Days
-              </h3>
-              <p className="text-xs text-[#555555] leading-relaxed mb-0">
-                We are curators and resellers, not manufacturers. Imported bottles &amp; Middle Eastern retail pulls may take{" "}
-                <strong className="text-[#222222]">up to 90 days</strong> for sourcing, customs clearance, and India dispatch.{" "}
-                <Link href="/pages/shipping-policy" className="text-[#9A7953] font-semibold underline">
-                  Shipping Policy
-                </Link>
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
-            <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
-              <PackageX size={18} />
-            </div>
-            <div>
-              <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
-                2. Strictly No Refunds or General Returns
-              </h3>
-              <p className="text-xs text-[#555555] leading-relaxed mb-0">
-                Once sourced or dispatched, monetary refunds and preference returns are not offered. We{" "}
-                <strong className="text-[#222222]">only exchange damaged or factory-faulty products</strong>.{" "}
-                <Link href="/pages/returns-refund-policy" className="text-[#9A7953] font-semibold underline">
-                  Exchange Policy
-                </Link>
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
-            <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
-              <Video size={18} />
-            </div>
-            <div>
-              <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
-                3. Mandatory 360° Unboxing Video
-              </h3>
-              <p className="text-xs text-[#555555] leading-relaxed mb-0">
-                Reporting transit damage or a faulty spray? Keep a continuous, unedited{" "}
-                <strong className="text-[#222222]">360° unboxing video</strong> (starting from the sealed shipping label) and raise it within 7 days of delivery.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
-            <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
-              <Scale size={18} />
-            </div>
-            <div>
-              <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
-                4. No Payment Gateway / Bank Disputes
-              </h3>
-              <p className="text-xs text-[#555555] leading-relaxed mb-0">
-                Chargebacks or bank/UPI disputes on Razorpay or PayU are{" "}
-                <strong className="text-[#222222]">not acceptable</strong> unless you physically receive a faulty item and follow our exchange process.{" "}
-                <Link href="/pages/terms-conditions" className="text-[#9A7953] font-semibold underline">
-                  Terms &amp; Conditions
-                </Link>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <div className="not-prose my-10 space-y-6">
       {/* Interactive Contact Form */}
       <div className="rounded-[16px] border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm">
         <div className="mb-6">
@@ -355,14 +264,14 @@ export default function ContactFormClient() {
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[#bfa88a] accent-[#9A7953]"
               />
               <span className="text-xs text-[#444444] leading-relaxed">
-                I confirm that I have read the briefing above — including the up-to-90-day sourced delivery timeline, strictly no-refunds / damaged-or-faulty-exchange-only policy, and that payment gateway or bank disputes are not permitted unless a faulty product is physically received.
+                I confirm that I have read and agreed to the store policies — including the up-to-90-day sourced delivery timeline, strictly no-refunds / damaged-or-faulty-exchange-only policy, and that payment gateway or bank disputes are not permitted unless a faulty product is physically received.
               </span>
             </label>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
               <p className="text-xs text-[#777777] mb-0">
                 Or track your live order status on the{" "}
-                <Link href="/track-order" className="text-[#9A7953] font-semibold underline">
+                <Link href="/track" className="text-[#9A7953] font-semibold underline">
                   Track Order page
                 </Link>
                 .
@@ -370,7 +279,7 @@ export default function ContactFormClient() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#222222] px-7 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#9A7953] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#222222] px-7 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#9A7953] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -384,6 +293,117 @@ export default function ContactFormClient() {
               </button>
             </div>
           </form>
+        )}
+      </div>
+
+      {/* Creative Pre-Contact Store Policy Briefing (Below Form, Folded by Default) */}
+      <div className="rounded-[16px] border border-[#e5dfd4] bg-gradient-to-br from-[#faf8f4] via-[#f7f7f7] to-[#f4efe6] shadow-sm overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setBriefingOpen((prev) => !prev)}
+          aria-expanded={briefingOpen}
+          className="w-full px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] transition-colors cursor-pointer"
+        >
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7953]">
+              <ShieldAlert size={14} /> Quick Briefing Before Reaching Customer Care
+            </span>
+            <h2 className="font-sans text-lg sm:text-xl font-bold text-[#222222] mt-1 mb-0">
+              4 Things to Know Before You Message Us
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="hidden sm:inline-block text-xs font-medium text-[#6a6a6a] bg-white px-3 py-1.5 rounded-full border border-[#e5dfd4]">
+              {briefingOpen ? "Hide details" : "Tap to view"}
+            </span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-[#e5dfd4] text-[#9A7953]">
+              <ChevronDown
+                size={18}
+                className={`transition-transform duration-200 ${briefingOpen ? "rotate-180" : ""}`}
+              />
+            </span>
+          </div>
+        </button>
+
+        {briefingOpen && (
+          <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#e5dfd4]">
+            <p className="text-sm text-[#4a4a4a] leading-relaxed mt-3 mb-5">
+              Most questions are resolved instantly once you review how our catalogue is sourced and protected. By placing any order on{" "}
+              <strong className="text-[#222222]">octopusperfume.in</strong>, every customer agrees to these binding terms:
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
+                  <Clock size={18} />
+                </div>
+                <div>
+                  <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
+                    1. Sourced Fragrances: Up to 90 Days
+                  </h3>
+                  <p className="text-xs text-[#555555] leading-relaxed mb-0">
+                    We are curators and resellers, not manufacturers. Imported bottles &amp; Middle Eastern retail pulls may take{" "}
+                    <strong className="text-[#222222]">up to 90 days</strong> for sourcing, customs clearance, and India dispatch.{" "}
+                    <Link href="/pages/shipping-policy" className="text-[#9A7953] font-semibold underline">
+                      Shipping Policy
+                    </Link>
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
+                  <PackageX size={18} />
+                </div>
+                <div>
+                  <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
+                    2. Strictly No Refunds or General Returns
+                  </h3>
+                  <p className="text-xs text-[#555555] leading-relaxed mb-0">
+                    Once sourced or dispatched, monetary refunds and preference returns are not offered. We{" "}
+                    <strong className="text-[#222222]">only exchange damaged or factory-faulty products</strong>.{" "}
+                    <Link href="/pages/returns-refund-policy" className="text-[#9A7953] font-semibold underline">
+                      Exchange Policy
+                    </Link>
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
+                  <Video size={18} />
+                </div>
+                <div>
+                  <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
+                    3. Mandatory 360° Unboxing Video
+                  </h3>
+                  <p className="text-xs text-[#555555] leading-relaxed mb-0">
+                    Reporting transit damage or a faulty spray? Keep a continuous, unedited{" "}
+                    <strong className="text-[#222222]">360° unboxing video</strong> (starting from the sealed shipping label) and raise it within 7 days of delivery.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
+                  <Scale size={18} />
+                </div>
+                <div>
+                  <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
+                    4. No Payment Gateway / Bank Disputes
+                  </h3>
+                  <p className="text-xs text-[#555555] leading-relaxed mb-0">
+                    Chargebacks or bank/UPI disputes on Razorpay or PayU are{" "}
+                    <strong className="text-[#222222]">not acceptable</strong> unless you physically receive a faulty item and follow our exchange process.{" "}
+                    <Link href="/pages/terms-conditions" className="text-[#9A7953] font-semibold underline">
+                      Terms &amp; Conditions
+                    </Link>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         )}
       </div>
     </div>

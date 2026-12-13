@@ -26,16 +26,48 @@ const QUICK_PROMPTS = [
 
 function renderFormattedText(text: string) {
   const tokenRegex =
-    /(hurkinds@gmail\.com|https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:product|brands|collections|pages|track|journal|cart|checkout|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
+    /(\[[^\]]+\]\((?:https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/[a-zA-Z0-9\-._/?#=&%]*)\)|`\/[a-zA-Z0-9\-._/?#=&%]+`|hurkinds@gmail\.com|https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:product|brands|collections|pages|track|journal|cart|checkout|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
 
   const lines = text.split("\n");
 
-  return lines.map((line, lineIdx) => {
+  return lines.map((rawLine, lineIdx) => {
+    const line = rawLine.replace(/^(\s*)[*-]\s+/, "$1• ");
     const parts = line.split(tokenRegex);
     return (
       <Fragment key={lineIdx}>
         {parts.map((part, idx) => {
           if (!part) return null;
+
+          const mdMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+          if (mdMatch) {
+            const label = mdMatch[1];
+            const hrefRaw = mdMatch[2];
+            const rel = hrefRaw.startsWith("https://octopusperfume.in")
+              ? hrefRaw.replace("https://octopusperfume.in", "") || "/"
+              : hrefRaw;
+            return (
+              <Link
+                key={idx}
+                href={rel}
+                className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+              >
+                {label}
+              </Link>
+            );
+          }
+
+          if (part.startsWith("`/") && part.endsWith("`")) {
+            const cleanPath = part.slice(1, -1);
+            return (
+              <Link
+                key={idx}
+                href={cleanPath}
+                className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+              >
+                {cleanPath}
+              </Link>
+            );
+          }
 
           if (part === "hurkinds@gmail.com") {
             return (

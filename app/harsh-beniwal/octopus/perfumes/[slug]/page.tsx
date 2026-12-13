@@ -180,10 +180,10 @@ export default async function HarshBeniwalProductDetailPage({
       },
       {
         "@type": "Question",
-        name: "What is the delivery time and return policy in India?",
+        name: "What is the delivery time and exchange policy in India?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Prepaid orders ship free across India with 1–2 business days handling and 2–5 business days transit. Unopened factory-sealed items are eligible for 7-day returns.",
+          text: "Prepaid ready-stock orders ship free across India with 1–2 business days handling and 2–5 business days transit. Refunds and general returns are not applicable; verified transit-damaged or faulty items qualify for exchange.",
         },
       },
     ],

@@ -40,24 +40,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         "Reach Octopus Perfumes India customer care at hurkinds@gmail.com for order tracking, batch verification, prepaid delivery questions, and return requests.",
     },
     "shipping-policy": {
-      title: "Shipping Policy India | Free Pan-India Express Delivery | Octopus Perfumes",
+      title: "Shipping & Sourcing Policy (Up to 90 Days for Sourced Imports) | Octopus Perfumes",
       description:
-        "Complimentary pan-India prepaid shipping: 1–2 business days dispatch handling and 2–5 business days insured transit across India with protective honeycomb packaging.",
+        "Shipping policy for octopusperfume.in (Last Updated: 29 November 2026). Ready stock ships in 2–5 business days across India; sourced imported & Middle Eastern items may take up to 90 days.",
     },
     "returns-refund-policy": {
-      title: "Returns & Refund Policy (7-Day Sealed Guarantee) | Octopus Perfumes",
+      title: "Refund & Exchange Policy (No Refunds · Damaged/Faulty Exchange Only) | Octopus Perfumes",
       description:
-        "Unopened, cellophane-sealed products are eligible for return or exchange within 7 days of delivery with zero restocking fees across India.",
+        "Policy updated 29 November 2026: Refunds and general returns are not applicable on octopusperfume.in. Only verified transit-damaged or faulty items qualify for exchange.",
     },
     "privacy-policy": {
       title: "Privacy Policy | Octopus Perfumes India",
       description:
-        "Read how Octopus Perfumes India collects, secures, and protects your order, shipping, and encrypted Razorpay payment information.",
+        "Privacy Policy for Octopus Perfumes India (Last Updated: 29 November 2026). How we collect, secure, and protect customer order and Razorpay payment data.",
     },
     "terms-conditions": {
       title: "Terms & Conditions | Octopus Perfumes India",
       description:
-        "Official Terms & Conditions governing orders, pricing in INR, product descriptions, and returns at octopusperfume.in.",
+        "Terms & Conditions governing independent sourcing timelines (up to 90 days on sourced imports), non-refundable orders, and damaged-item exchanges at octopusperfume.in (Last Updated: 29 November 2026).",
     },
   };
   const entry = META_TITLES[slug];
@@ -123,7 +123,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             <div className="bg-[#f7f7f7] p-8 rounded-[14px] border border-[#ebebeb]">
               <Heart className="text-[#9A7953] mb-4" size={32} />
               <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Insured India Delivery</h3>
-              <p className="text-sm text-[#3f3f3f] mb-0">Orders ship wrapped in protective cushioning with free pan-India prepaid delivery, backed by our 7-day unopened return guarantee.</p>
+              <p className="text-sm text-[#3f3f3f] mb-0">Orders ship wrapped in protective cushioning with free pan-India prepaid delivery. Damaged or faulty items upon unboxing are eligible for replacement exchange under our store policy.</p>
             </div>
           </div>
 
@@ -139,32 +139,34 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
     case "terms-conditions":
       content = (
         <>
-          <p className="lead text-lg font-medium text-stone-500 mb-8">Please read these Terms and Conditions carefully before using the Octopus Everlasting Gifts website.</p>
+          <p className="lead text-lg font-medium text-stone-500 mb-8">Please read these Terms &amp; Conditions carefully before browsing or placing an order on Octopus Perfumes (<strong>octopusperfume.in</strong>). By placing an order, you confirm your agreement to all sourcing, fulfillment, and non-refundable purchase terms below.</p>
           
           <div className="space-y-8">
             <div>
-              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">1</span> Comprehensive Introduction</h2>
-              <p>Welcome to Octopus Perfumes (accessible at octopusperfume.in). These comprehensive Terms and Conditions (&ldquo;Terms&rdquo;, &ldquo;Agreement&rdquo;) constitute a legally binding contract between you (the &ldquo;User&rdquo;, &ldquo;Customer&rdquo;, &ldquo;Visitor&rdquo;) and Octopus Perfumes (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;, &ldquo;the Company&rdquo;). By accessing, browsing, registering an account, or placing an order on our platform, you categorically acknowledge that you have read, understood, and unequivocally agreed to be bound by these Terms in their entirety. If you harbor any objections to these Terms, you are explicitly prohibited from using our services and must immediately cease all access to the platform.</p>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">1</span> Independent Retailer &amp; Multi-Channel Sourcing</h2>
+              <p>Welcome to Octopus Perfumes (accessible at <strong>octopusperfume.in</strong>, operated by Octopus Perfumes / Octopus Everlasting Gifts). We act strictly as a curated fragrance <strong>reseller and independent multi-brand retailer</strong>—we do <strong>not manufacture</strong> the international Designer, Niche, or Middle Eastern perfumes listed across our third-party catalog.</p>
+              <p>Depending on domestic warehouse inventory, fragrances are either dispatched from ready stock in India or procured directly through international importers, authorized regional wholesalers, and Middle Eastern brand retailers in the GCC/UAE.</p>
             </div>
             
             <div>
-              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">2</span> Intellectual Property</h2>
-              <p>The entire contents of the Octopus Everlasting Gifts website—including but not limited to textual content, graphical assets, logos, button icons, high-resolution imagery, audio clips, digital downloads, data compilations, and proprietary software—are the exclusive intellectual property of Octopus Everlasting Gifts or its certified content suppliers. These assets are protected under the Indian Copyright Act, 1957, as well as international copyright and trademark laws.</p>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">2</span> Delivery &amp; Procurement Timelines (Up to 90 Days)</h2>
+              <p>While ready-stock bottles ordinarily dispatch within 1–2 business days and arrive in 2–5 business days, <strong>delivery of certain imported perfumes, specialty editions, or items sourced from Middle Eastern brand retailers MAY take up to 90 calendar days</strong> due to cross-border procurement, customs clearance, and distributor allocation schedules.</p>
             </div>
             
             <div>
-              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">3</span> Detailed Product Descriptions</h2>
-              <p>While we expend extraordinary effort to ensure the absolute accuracy of all product descriptions, high-definition imagery, and pricing information, the Company does not warrant that product descriptions or other content is completely error-free, current, or reliable. All prices are listed in Indian Rupees (INR) and are inclusive of applicable taxes unless stated otherwise.</p>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">3</span> Strictly No Refunds or Returns (Exchange Only for Damaged / Faulty Products)</h2>
+              <p>All completed sales on <strong>octopusperfume.in</strong> are final. <strong>Monetary refunds and general/change-of-mind returns are strictly NOT applicable on our website.</strong> Once ordered, products are non-refundable.</p>
+              <p>We provide <strong>exchange/replacement only for products that arrive physically damaged in transit or proven factory-faulty upon unboxing</strong>, provided a continuous unedited unboxing video is emailed to <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a> within 7 calendar days of delivery.</p>
             </div>
             
             <div>
-              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">4</span> Bespoke Personalization Policies</h2>
-              <p>As our core offering relies on customization, you are solely responsible for ensuring the absolute accuracy of all personalization inputs (e.g., names, dates, spelling, grammar) submitted during the checkout process. Octopus Everlasting Gifts will not be held liable for typographical errors submitted by the customer.</p>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">4</span> Pricing, Product Accuracy &amp; Intellectual Property</h2>
+              <p>All product prices are listed in Indian Rupees (INR) inclusive of applicable taxes. Brand trademarks, house names, and product photography belong to their respective owners and are displayed strictly for identification of genuine retail stock. All custom layout, software, and curated site text remain the intellectual property of Octopus Perfumes under the Indian Copyright Act, 1957.</p>
             </div>
             
             <div>
-              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">5</span> Customer Support & Contact</h2>
-              <p>For any inquiries, feedback, or assistance regarding our terms or services, please contact our support team at <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.</p>
+              <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">5</span> Customer Support &amp; Dispute Jurisdiction</h2>
+              <p>All orders and disputes are governed by the laws of India with jurisdiction in Rajasthan, India. For any order clarification, damaged-item exchange documentation, or support, contact <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.</p>
             </div>
           </div>
         </>
@@ -173,48 +175,54 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
     case "returns-refund-policy":
       content = (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
             <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
-              <Calendar size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
-              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Return Window</span>
-              <span className="font-bold text-lg text-[#222222]">7 Days</span>
-            </div>
-            <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
-              <RefreshCcw size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
-              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Exchanges</span>
-              <span className="font-bold text-lg text-[#222222]">Accepted</span>
+              <Banknote size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
+              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Refunds</span>
+              <span className="font-bold text-lg text-[#222222]">Not Applicable</span>
             </div>
             <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
               <Box size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
-              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Return Shipping</span>
-              <span className="font-bold text-lg text-[#222222]">Free Return</span>
+              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Returns</span>
+              <span className="font-bold text-lg text-[#222222]">Not Applicable</span>
             </div>
             <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
-              <Banknote size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
-              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Restocking Fee</span>
-              <span className="font-bold text-lg text-[#222222]">Zero Fee</span>
+              <RefreshCcw size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
+              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Damaged / Faulty</span>
+              <span className="font-bold text-lg text-[#222222]">Exchange Only</span>
+            </div>
+            <div className="bg-[#f7f7f7] p-6 rounded-[14px] flex flex-col items-center text-center border border-[#ebebeb]">
+              <Calendar size={32} strokeWidth={1.5} className="text-[#9A7953] mb-3" />
+              <span className="text-[10px] uppercase font-bold text-[#6a6a6a] tracking-wider mb-1">Claim Window</span>
+              <span className="font-bold text-lg text-[#222222]">7 Days</span>
             </div>
           </div>
 
-          <h2>1. Returns &amp; Exchanges Overview</h2>
-          <p>At Octopus Perfumes (octopusperfume.in), you may request a return or exchange within <strong>7 days</strong> of delivery for unopened, factory-sealed items or damaged-in-transit / incorrect orders.</p>
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-8 text-sm text-amber-950">
+            <strong>Important Policy Notice:</strong> Monetary <strong>refunds and general returns are NOT applicable</strong> on octopusperfume.in. Because perfumes are hygiene-sensitive, alcohol-based sealed goods—and many bottles are specially sourced from international importers or Middle Eastern retailers upon order—we strictly operate an <strong>Exchange-Only Policy limited exclusively to transit-damaged or faulty products</strong>.
+          </div>
 
-          <h2>2. Return &amp; Exchange Window</h2>
-          <p>Return or exchange requests must be submitted within <strong>7 calendar days</strong> of confirmed courier delivery. For transit breakage or leakage claims, please share a continuous single-take unboxing video from parcel label to bottle inspection.</p>
+          <h2>1. No Refunds &amp; No General Returns</h2>
+          <p>We do not issue cash, card, UPI, or store-credit refunds, nor accept general returns due to scent preference, blind-buy dissatisfaction, buyer&rsquo;s remorse, or sourcing transit wait times up to 90 days. Please review fragrance notes carefully before placing an order.</p>
 
-          <h2>3. Product Condition Requirements</h2>
-          <p>Returned fragrances must be in <strong>New, unopened condition</strong> with original cellophane outer wrap, box, and intact seals. Used or sprayed bottles cannot be restocked for hygiene and integrity reasons unless physically defective upon unboxing.</p>
+          <h2>2. Eligibility for Exchange (Damaged or Faulty Products Only)</h2>
+          <p>We will gladly provide a replacement <strong>exchange only</strong> under the following verified circumstances:</p>
+          <ul className="list-disc pl-5 space-y-2 mt-3 mb-6">
+            <li><strong>Transit Breakage or Leakage:</strong> The outer glass flacon arrived shattered, cracked, or heavily leaking inside the sealed shipment.</li>
+            <li><strong>Factory-Faulty / Defective Atomizer:</strong> A sealed product exhibits an unusable, jammed, or broken sprayer mechanism right out of the box.</li>
+            <li><strong>Wrong SKU Delivered:</strong> An incorrect fragrance was packed compared to your confirmed Order ID.</li>
+          </ul>
 
-          <h2>4. Return Method &amp; Fee Structure</h2>
-          <p>Eligible returns are collected via courier pickup or prepaid return label at <strong>no return cost</strong> and <strong>zero restocking fees</strong>.</p>
+          <h2>3. Mandatory Unboxing Video Requirement (7-Day Claim Window)</h2>
+          <p>To prevent transit-claim fraud, all damaged or faulty product exchange claims must be reported within <strong>7 calendar days of delivery</strong> accompanied by an <strong>unedited, continuous single-take 360&deg; unboxing video</strong> starting from the intact shipping label on the sealed parcel through bottle inspection. Claims submitted without continuous unboxing video proof cannot be approved for exchange.</p>
 
-          <h2>5. Refund Processing Timeline</h2>
-          <p>Once the returned parcel passes seal inspection at our warehouse, refunds are initiated within 2–3 business days back to the original prepaid payment method (UPI, card, or bank account).</p>
+          <h2>4. Exchange Processing &amp; Replacement Dispatch</h2>
+          <p>Once verified by our quality desk, a pickup is scheduled for the damaged/faulty unit and a fresh replacement unit of the same item is dispatched at no additional cost (subject to our standard imported sourcing window where replenishment from a supplier is required).</p>
 
-          <h2>6. How to Initiate a Return</h2>
+          <h2>5. How to Request a Damaged / Faulty Exchange</h2>
           <div className="bg-stone-50 p-6 rounded-xl border border-stone-200 mt-6">
             <p className="text-sm text-stone-700 mb-0">
-              Email <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a> with your Order ID (`ORD-...`), clear product photos (sealed box or damage details), and preferred pickup address.
+              Email <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a> within 7 days of delivery with your Order ID (<code>ORD-...</code>), clear photos of the damage, and the continuous unboxing video link or attachment.
             </p>
           </div>
         </>
@@ -223,13 +231,13 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
     case "shipping-policy":
       content = (
         <>
-          <div className="flex flex-col md:flex-row justify-between items-center bg-[#f7f7f7] p-8 rounded-[14px] mb-12 gap-6 relative border border-[#ebebeb]">
+          <div className="flex flex-col md:flex-row justify-between items-center bg-[#f7f7f7] p-8 rounded-[14px] mb-10 gap-6 relative border border-[#ebebeb]">
              <div className="flex flex-col items-center text-center max-w-[200px] z-10 relative">
                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 border border-[#ebebeb] shadow-airbnb">
                  <Box size={24} className="text-[#9A7953]" />
                </div>
-               <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">1. Handling</h3>
-               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">1–2 business days dispatch preparation</p>
+               <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">1. Sourcing &amp; Inspection</h3>
+               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">1–2d ready stock · Sourced imports procured on demand</p>
              </div>
 
              <div className="hidden md:block absolute top-16 left-1/4 right-1/4 h-[1px] bg-[#ebebeb] z-0"></div>
@@ -238,24 +246,33 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 border border-[#ebebeb] shadow-airbnb">
                  <Truck size={24} className="text-[#9A7953]" />
                </div>
-               <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">2. Dispatch</h3>
-               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">Shipped pan-India via express couriers</p>
+               <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">2. Pan-India Dispatch</h3>
+               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">Free prepaid insured shipping via express carriers</p>
              </div>
 
              <div className="flex flex-col items-center text-center max-w-[200px] z-10 relative">
                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4 border border-[#ebebeb] shadow-airbnb">
                  <CheckCircle2 size={24} className="text-[#9A7953]" />
                </div>
-               <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">3. Delivery</h3>
-               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">2–5 business days across India</p>
+               <h3 className="font-sans font-bold text-lg text-[#222222] mt-0 mb-2">3. Delivery Window</h3>
+               <p className="text-xs text-[#6a6a6a] leading-relaxed mb-0 font-medium">2–5d ready stock · Up to 90 days for sourced imports</p>
              </div>
+          </div>
+
+          <div className="bg-stone-50 border border-stone-200 rounded-xl p-5 mb-8 text-sm text-stone-800">
+            <strong>Important Sourcing Notice (Up to 90 Days):</strong> Octopus Perfumes <strong>sources rather than manufactures</strong> international Designer, Niche, and Middle Eastern perfumes (with many bottles imported from overseas suppliers or procured directly through retail partners of Middle Eastern fragrance houses). While ready-in-stock orders normally arrive in 4–7 days, <strong>delivery of certain imported or specially sourced perfumes MAY take up to 90 days</strong>.
           </div>
 
           <h2>1. Nationwide Coverage &amp; Couriers</h2>
           <p>Octopus Perfumes ships across all serviceable PIN codes in India through major courier partners (including BlueDart, Delhivery, Xpressbees, and Shree Maruti Courier). International shipping outside India is currently unavailable.</p>
 
-          <h2>2. Handling &amp; Transit Timelines</h2>
-          <p>In-stock perfume orders go through seal verification and honeycomb bubble-wrap packing within <strong>1 to 2 business days</strong>. Standard pan-India transit takes <strong>2 to 5 business days</strong> across metro and tier-1/2/3 cities.</p>
+          <h2>2. Standard Stock vs. Sourced / Imported Item Timelines (Up to 90 Days)</h2>
+          <p>Our catalog includes both domestically stocked bottles and specialized fragrances procured globally upon order:</p>
+          <ul className="list-disc pl-5 space-y-2 mt-3 mb-6">
+            <li><strong>Ready-to-Ship Domestic Stock:</strong> Packed in honeycomb cushioning after seal verification within <strong>1 to 2 business days</strong>, with standard pan-India courier transit of <strong>2 to 5 business days</strong>.</li>
+            <li><strong>Imported Perfumes &amp; Middle Eastern Brand Retailer Sourcing:</strong> Because we do not manufacture third-party fragrances ourselves and rely on official importers, overseas stockists, and retail channels of Middle Eastern perfume brands (such as UAE/Saudi releases, niche bottles, and rare flankers), fulfillment and delivery of some items <strong>may take up to 90 calendar days</strong> depending on procurement batch arrival and customs clearance.</li>
+          </ul>
+          <p>Because orders enter active procurement immediately, refunds and general cancellations/returns are not applicable while imported stock is in transit—please see our <Link href="/pages/returns-refund-policy" className="text-[#9A7953] font-semibold underline">Refund &amp; Exchange Policy</Link>.</p>
 
           <h2>3. Shipping Charges</h2>
           <p>Standard pan-India shipping is <strong>free (₹0.00 INR)</strong> on all prepaid fragrance orders across octopusperfume.in.</p>
@@ -289,13 +306,14 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           <p className="lead text-lg font-medium text-stone-500 mb-8">Your privacy is critically important to us. This policy explains how we collect, use, and protect your personal information.</p>
           
           <h2>1. Introduction to Data Privacy</h2>
-          <p>At Octopus Everlasting Gifts, we respect your privacy and are deeply committed to protecting your personal data. This extensive Privacy Policy outlines our rigorous practices regarding the collection, utilization, secure storage, and disclosure of your information when you interact with our platform, octopusperfume.in. By utilizing our services, you grant explicit consent to the data practices described in this document, which complies with the prevailing data protection regulations in India.</p>
+          <p>At Octopus Perfumes (<strong>octopusperfume.in</strong>, operated by Octopus Everlasting Gifts), we respect your privacy and are committed to safeguarding your personal data. This Privacy Policy explains how we collect, store, process, and protect customer information across India in compliance with applicable Indian data protection and e-commerce regulations.</p>
 
           <h2>2. Comprehensive Data Collection Protocols</h2>
-          <p>To provide you with a frictionless, highly personalized e-commerce experience, we systematically collect various categories of data:</p>
+          <p>To fulfill orders—whether dispatched from domestic ready stock or procured via international/Middle Eastern import sourcing—we collect:</p>
           <ul className="list-disc pl-5 space-y-2 mt-4 mb-8">
             <li><strong>Identity and Contact Data:</strong> Includes your full name, billing address, delivery address, email address, and telephone numbers.</li>
-            <li><strong>Financial Data:</strong> Processed securely via our PCI-DSS compliant payment gateways (Razorpay / PayU); we do not store your raw credit card numbers or UPI PINs on our servers.</li>
+            <li><strong>Financial Data:</strong> Processed securely via PCI-DSS compliant payment gateways (Razorpay / PayU); we do not store your raw credit card numbers or UPI PINs on our servers.</li>
+            <li><strong>Order &amp; Verification Data:</strong> Delivery tracking records, unboxing videos/images submitted strictly for damaged or faulty product exchange claims, and customer support correspondence.</li>
             <li><strong>Technical Data:</strong> Encompasses your IP address, browser type and version, time zone setting, location, and operating system.</li>
           </ul>
 
@@ -395,9 +413,16 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           {/* Main Content Area */}
           <div className="w-full lg:w-3/4">
             <div className="bg-white rounded-[14px] p-8 md:p-12 border border-[#ebebeb] shadow-airbnb">
-              <h1 className="font-bold text-2xl md:text-3xl text-[#222222] mb-8 pb-4 border-b border-[#ebebeb]">
-                {title}
-              </h1>
+              <div className="mb-8 pb-4 border-b border-[#ebebeb]">
+                <h1 className="font-bold text-2xl md:text-3xl text-[#222222] mb-2">
+                  {title}
+                </h1>
+                {["privacy-policy", "terms-conditions", "returns-refund-policy", "shipping-policy"].includes(slug) && (
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#9A7953] mb-0">
+                    Last Updated: 29 November 2026
+                  </p>
+                )}
+              </div>
 
               <div className="prose prose-stone prose-lg prose-p:leading-relaxed prose-p:text-justify prose-p:mb-6 prose-headings:font-bold prose-headings:text-[#222222] prose-headings:mt-8 prose-headings:mb-4 max-w-none text-[#3f3f3f]">
                 {content}

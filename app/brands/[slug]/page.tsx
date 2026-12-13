@@ -318,7 +318,7 @@ export default async function BrandCollectionPage({
               Buying Authentic {brand.name} Perfumes in India
             </h2>
             <p className="text-sm text-[#5C5954] leading-relaxed">
-              Every {brand.name} unit stocked at Octopus Perfumes is delivered sealed with matching factory batch codes on the carton and glass bottle. Combine bottles for automatic tiered savings (3% off on 2 items, 5% off on 3+ items) or apply code <strong>OCTOPUS5</strong> on orders ₹5,000+ alongside our 7-day unopened return guarantee.
+              Every {brand.name} unit stocked at Octopus Perfumes is delivered sealed with matching factory batch codes on the carton and glass bottle. Combine bottles for automatic tiered savings (3% off on 2 items, 5% off on 3+ items) or apply code <strong>OCTOPUS5</strong> on orders ₹5,000+ alongside damaged/faulty product exchange coverage (sourced imported bottles may take up to 90 days; refunds and general returns are not applicable).
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Link

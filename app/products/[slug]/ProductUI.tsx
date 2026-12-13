@@ -732,18 +732,18 @@ export default function ProductUI({
               <details className="py-3">
                 <summary className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.1em] text-[#242424] py-1">
                   <span className="flex items-center gap-2">
-                    <Truck size={14} className="text-[#9A7953]" /> Shipping &amp; 7-Day Sealed Returns
+                    <Truck size={14} className="text-[#9A7953]" /> Shipping &amp; Exchange Policy (No Refunds)
                   </span>
                   <ChevronDown size={14} className="text-[#777777]" />
                 </summary>
                 <p className="pt-2 text-xs text-[#5C5954] leading-relaxed">
-                  Dispatched within 1–2 business days and delivered pan-India free of shipping cost in 2–5 business days. Unopened factory-sealed products are eligible for return or exchange within 7 days of delivery. See full{" "}
+                  Ready stock delivers free pan-India in 2–5 business days, while certain imported or Middle Eastern sourced bottles may take up to 90 days. Refunds and general returns are not applicable — only verified damaged or faulty products qualify for exchange within 7 days. See full{" "}
                   <Link href="/pages/shipping-policy" className="text-[#9A7953] underline">
                     Shipping
                   </Link>{" "}
                   &amp;{" "}
                   <Link href="/pages/returns-refund-policy" className="text-[#9A7953] underline">
-                    Returns Policy
+                    Exchange Policy
                   </Link>.
                 </p>
               </details>

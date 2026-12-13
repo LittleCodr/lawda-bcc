@@ -833,7 +833,7 @@ export default function FrenchAvenueEauDeBrunClient({
                 </div>
                 <div className="flex items-center gap-2">
                   <Lock size={14} className="text-[#5E574C] shrink-0" />
-                  <span>Razorpay Prepaid · 7d Returns</span>
+                  <span>Razorpay Prepaid · Exchange Only</span>
                 </div>
               </div>
             </div>

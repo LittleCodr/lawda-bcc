@@ -239,9 +239,9 @@ function SlideCopy({
             aria-hidden="true"
           />
           <span className="text-[10.5px] sm:text-[11px] leading-tight font-medium">
-            Easy
+            Damaged
             <span className="block text-[9.5px] sm:text-[10px] text-[#564E43]">
-              Returns
+              Exchanges Only
             </span>
           </span>
         </Link>

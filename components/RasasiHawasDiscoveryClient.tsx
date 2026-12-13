@@ -908,7 +908,7 @@ export default function RasasiHawasDiscoveryClient({
                   </div>
                   <div className="flex items-center gap-2">
                     <Lock size={14} className="text-[#D1D5DB] shrink-0" />
-                    <span>Razorpay Prepaid · 7d Returns</span>
+                    <span>Razorpay Prepaid · Exchange Only</span>
                   </div>
                 </div>
               </div>
@@ -1310,7 +1310,7 @@ export default function RasasiHawasDiscoveryClient({
             { id: "overview", label: "Product Details" },
             { id: "specifications", label: "Specifications & SKUs" },
             { id: "authenticity", label: "Authenticity & Sourcing" },
-            { id: "shipping", label: "Shipping & 7-Day Returns" },
+            { id: "shipping", label: "Shipping & Exchange Policy" },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -1411,8 +1411,8 @@ export default function RasasiHawasDiscoveryClient({
             <div className="space-y-3">
               <p>
                 Prepaid orders checked out via Razorpay receive{" "}
-                <strong className="text-white">free pan-India express shipping</strong> with
-                1–2 business days handling time and 2–5 business days transit across India.
+                <strong className="text-white">free pan-India shipping</strong> (2–5 business
+                days for ready stock, or up to 90 days for imported/sourced procurement).
               </p>
               <p>
                 Every shipment adheres to our{" "}
@@ -1424,10 +1424,10 @@ export default function RasasiHawasDiscoveryClient({
                   href="/pages/returns-refund-policy"
                   className="text-[#93C5FD] underline"
                 >
-                  7-day unopened return policy
+                  Exchange Policy
                 </Link>
-                . Unopened or transit-damaged packages qualify for replacement or refund after
-                verification within 7 days of delivery.
+                . Refunds and general returns are not applicable; verified transit-damaged or
+                faulty packages qualify for replacement exchange within 7 days of delivery.
               </p>
             </div>
           )}

@@ -55,7 +55,7 @@ const FOOTER_COLUMNS = [
       { label: "Shopping Bag", href: "/cart" },
       { label: "Search Perfumes", href: "/search" },
       { label: "Shipping Policy", href: "/pages/shipping-policy" },
-      { label: "Returns & Refunds", href: "/pages/returns-refund-policy" },
+      { label: "Exchange & Refund Policy", href: "/pages/returns-refund-policy" },
       { label: "Privacy Policy", href: "/pages/privacy-policy" },
       { label: "Terms & Conditions", href: "/pages/terms-conditions" },
     ],
@@ -77,7 +77,7 @@ export default function Footer() {
             {
               icon: Truck,
               title: "Free Pan-India Shipping",
-              desc: "Complimentary express delivery across India (1–2 days handling, 2–5 days transit)",
+              desc: "Ready stock 2–5 days · Sourced imported & Middle Eastern items may take up to 90 days",
             },
             {
               icon: Gift,
@@ -86,8 +86,8 @@ export default function Footer() {
             },
             {
               icon: Lock,
-              title: "Encrypted Prepaid Razorpay",
-              desc: "UPI, Credit/Debit Cards, Wallets & NetBanking with 7-day sealed returns",
+              title: "Prepaid Razorpay · Exchange Only",
+              desc: "No refunds or general returns — exchanges apply only to damaged or faulty items",
             },
           ].map((pillar) => {
             const Icon = pillar.icon;

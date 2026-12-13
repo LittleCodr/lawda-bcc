@@ -88,7 +88,7 @@ const COLLECTION_CTR_OVERRIDES: Record<
   "gift-sets": {
     title: "Buy Luxury Perfume Gift Sets & Coffrets in India | Octopus Perfumes",
     description:
-      "Shop boxed original perfume gift sets and travel spray coffrets for men, women & weddings in India with free express delivery and 7-day sealed returns.",
+      "Shop boxed original perfume gift sets and travel spray coffrets for men, women & weddings in India with free express delivery and damaged/faulty exchange coverage.",
   },
   bestsellers: {
     title: "Bestselling Perfumes in India | Most Wanted Fragrances | Octopus Perfumes",

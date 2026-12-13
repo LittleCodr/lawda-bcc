@@ -151,7 +151,7 @@ export const STANDARD_SHIPPING_DETAILS = {
     transitTime: {
       "@type": "QuantitativeValue",
       minValue: 2,
-      maxValue: 5,
+      maxValue: 90,
       unitCode: "DAY",
     },
   },
@@ -160,11 +160,7 @@ export const STANDARD_SHIPPING_DETAILS = {
 export const STANDARD_RETURN_POLICY = {
   "@type": "MerchantReturnPolicy",
   applicableCountry: "IN",
-  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-  merchantReturnDays: 7,
-  returnMethod: "https://schema.org/ReturnByMail",
-  returnFees: "https://schema.org/FreeReturn",
-  itemCondition: "https://schema.org/NewCondition",
+  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
 };
 
 const HARSH_BENIWAL_PRODUCT_COPY: Record<
@@ -484,7 +480,7 @@ export function buildProductFaqJsonLd(product: EnrichedProduct): Record<string, 
       name: `Is ${product.title} at Octopus Perfumes 100% original and factory sealed?`,
       acceptedAnswer: {
         "@type": "Answer",
-        text: `Yes. ${product.title} by ${product.brand} ships in factory-sealed original packaging with matching batch codes and a 7-day unopened return policy across India.`,
+        text: `Yes. ${product.title} by ${product.brand} ships in factory-sealed original packaging with matching batch codes. Refunds and general returns are not applicable; verified transit-damaged or faulty items qualify for exchange within 7 days.`,
       },
     },
   ];
@@ -773,7 +769,7 @@ export function buildBrandSeoProfile(brand: BrandInfo, products: ProductSummary[
     },
     {
       q: `How fast are ${brand.name} orders delivered across India?`,
-      a: `All prepaid ${brand.name} orders qualify for complimentary pan-India shipping (1–2 business days dispatch handling and 2–5 business days transit across metro and tier-2/3 cities) with 7-day unopened returns.`,
+      a: `All prepaid ${brand.name} orders qualify for complimentary pan-India shipping. Ready stock delivers in 2–5 business days, while sourced imported or Middle Eastern retailer bottles may take up to 90 days. Refunds and returns are not applicable (exchanges apply strictly to damaged or faulty products).`,
     },
   ];
 

@@ -105,11 +105,11 @@ const BRUN_FAQS: BrunFaqItem[] = [
   },
   {
     q: "How can I verify that Eau De Brun sold on Octopus Perfumes is 100% original?",
-    a: "Octopus Perfumes ships factory cellophane-sealed retail bottles bearing original manufacturer branding and EAN-13 barcode 6298042004856 printed on packaging. Orders are covered under our 7-day unopened return policy.",
+    a: "Octopus Perfumes ships factory cellophane-sealed retail bottles bearing original manufacturer branding and EAN-13 barcode 6298042004856 printed on packaging. Refunds and general returns are not applicable; damaged or faulty items upon delivery are eligible for replacement exchange.",
   },
   {
     q: "How fast is shipping and what payment methods work in India?",
-    a: "Prepaid orders placed via Razorpay (UPI, Credit/Debit Cards, NetBanking, Wallets) qualify for complimentary pan-India express delivery with 1–2 business days handling and 2–5 business days transit across India.",
+    a: "Prepaid orders placed via Razorpay (UPI, Credit/Debit Cards, NetBanking, Wallets) qualify for complimentary pan-India delivery. Ready stock delivers in 2–5 business days, while certain imported or sourced bottles may take up to 90 days.",
   },
 ];
 

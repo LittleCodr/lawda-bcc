@@ -180,7 +180,7 @@ export default function HarshBeniwalPerfumesPage() {
         name: "Where can I buy original Octopus Perfumes by Harsh Beniwal?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Authentic factory-sealed Octopus Perfumes ship directly from ${CANONICAL_ORIGIN} with a complimentary 7ML Paradox EDP pocket spray and 7-day unopened return protection.`,
+          text: `Authentic factory-sealed Octopus Perfumes ship directly from ${CANONICAL_ORIGIN} with a complimentary 7ML Paradox EDP pocket spray and damaged/faulty product exchange protection (no refunds or general returns).`,
         },
       },
     ],

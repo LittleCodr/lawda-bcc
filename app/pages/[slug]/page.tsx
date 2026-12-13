@@ -3,8 +3,9 @@ import path from "path";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ChevronRight, ShieldCheck, Truck, RefreshCcw, Heart, Info, FileText, Lock, Box, Banknote, Calendar, CheckCircle2, Mail, Phone } from "lucide-react";
+import { ChevronRight, ShieldCheck, Truck, RefreshCcw, Heart, Info, FileText, Lock, Box, Banknote, Calendar, CheckCircle2, Mail } from "lucide-react";
 import ContactFormClient from "@/components/ContactFormClient";
+import OpenLiveChatButton from "@/components/OpenLiveChatButton";
 
 // Pure Static Site Generation (SSG)
 export const dynamicParams = true;
@@ -366,11 +367,23 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             </div>
             
             <div className="bg-[#f7f7f7] p-8 rounded-[14px] border border-[#ebebeb] flex flex-col items-center text-center">
-              <Phone className="text-[#9A7953] mb-4" size={32} />
-              <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Phone Support</h3>
-              <p className="text-sm text-[#6a6a6a] mb-4">Need immediate assistance? Our customer support agents are available Monday to Saturday (10 AM - 6 PM IST):</p>
-              <a href="tel:+919876543210" className="font-semibold text-[#9A7953] text-lg hover:underline">+91 98765 43210</a>
-              <p className="text-xs text-[#929292] mt-4 mb-0">Standard call rates apply.</p>
+              <div className="relative mb-3">
+                <img
+                  src="/images/ayesha-concierge.jpg"
+                  alt="Ayesha — Octopus Perfumes Live Concierge"
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 rounded-full object-cover border-2 border-[#9A7953]/60 shadow-sm"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-2 ring-[#f7f7f7]"
+                />
+              </div>
+              <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Live Chat with Ayesha</h3>
+              <p className="text-sm text-[#6a6a6a] mb-4">Need instant help with fragrance recommendations, sourcing timelines, tracking your order, or exchange rules? Chat live 24/7 with Ayesha, our dedicated Client Concierge.</p>
+              <OpenLiveChatButton label="Chat Live with Ayesha" />
+              <p className="text-xs text-[#929292] mt-4 mb-0">Instant responses · Online now</p>
             </div>
           </div>
           

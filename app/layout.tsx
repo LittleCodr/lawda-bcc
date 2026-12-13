@@ -108,6 +108,7 @@ export const metadata: Metadata = {
 };
 
 import CartDrawer from "@/components/CartDrawer";
+import LiveChatWidget from "@/components/LiveChatWidget";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import MetaPixel from "@/components/MetaPixel";
 import TopProgressBar from "@/components/TopProgressBar";
@@ -218,9 +219,9 @@ export default function RootLayout({
                     },
                     "contactPoint": {
                       "@type": "ContactPoint",
-                      "telephone": "+91-9876543210",
                       "email": "hurkinds@gmail.com",
                       "contactType": "customer service",
+                      "url": "https://octopusperfume.in/pages/contact",
                       "areaServed": "IN",
                       "availableLanguage": ["English", "Hindi"]
                     },
@@ -275,6 +276,7 @@ export default function RootLayout({
           {/* Footer */}
           <Footer />
           <CartDrawer />
+          <LiveChatWidget />
           <Toaster
             position="top-center"
             toastOptions={{

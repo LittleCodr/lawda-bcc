@@ -1,0 +1,425 @@
+"use client";
+
+import { useState, useEffect, useRef, FormEvent, Fragment } from "react";
+import Link from "next/link";
+import { X, Send, RotateCcw, Sparkles, MessageCircle } from "lucide-react";
+
+interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+}
+
+const INITIAL_MESSAGE: ChatMessage = {
+  id: "ayesha-welcome",
+  role: "assistant",
+  content:
+    "Namaste! I'm Ayesha from the Octopus Perfumes Client Concierge Desk. How can I assist you today — recommending a signature scent, checking delivery & sourcing timelines, tracking an order, or clarifying our store policies?",
+};
+
+const QUICK_PROMPTS = [
+  "Sourcing & 90-day delivery timeline",
+  "Exchange policy & unboxing video rules",
+  "Suggest an Oud / Long-lasting perfume",
+  "How do I track my order?",
+];
+
+function renderFormattedText(text: string) {
+  const tokenRegex =
+    /(hurkinds@gmail\.com|https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:product|brands|collections|pages|track|journal|cart|checkout|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
+
+  const lines = text.split("\n");
+
+  return lines.map((line, lineIdx) => {
+    const parts = line.split(tokenRegex);
+    return (
+      <Fragment key={lineIdx}>
+        {parts.map((part, idx) => {
+          if (!part) return null;
+
+          if (part === "hurkinds@gmail.com") {
+            return (
+              <a
+                key={idx}
+                href="mailto:hurkinds@gmail.com"
+                className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+              >
+                {part}
+              </a>
+            );
+          }
+
+          if (part.startsWith("https://octopusperfume.in")) {
+            const rel = part.replace("https://octopusperfume.in", "") || "/";
+            return (
+              <Link
+                key={idx}
+                href={rel}
+                className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+              >
+                {part}
+              </Link>
+            );
+          }
+
+          if (part.startsWith("/")) {
+            const cleanPath = part.replace(/[.,;:!?)]+$/, "");
+            const trailing = part.slice(cleanPath.length);
+            return (
+              <Fragment key={idx}>
+                <Link
+                  href={cleanPath}
+                  className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+                >
+                  {cleanPath}
+                </Link>
+                {trailing}
+              </Fragment>
+            );
+          }
+
+          // Render simple **bold** inline segments cleanly
+          const boldParts = part.split(/(\*\*[^*]+\*\*)/g);
+          return (
+            <Fragment key={idx}>
+              {boldParts.map((bp, bIdx) =>
+                bp.startsWith("**") && bp.endsWith("**") && bp.length > 4 ? (
+                  <strong key={bIdx} className="font-semibold text-[#1F1D1B]">
+                    {bp.slice(2, -2)}
+                  </strong>
+                ) : (
+                  <Fragment key={bIdx}>{bp}</Fragment>
+                )
+              )}
+            </Fragment>
+          );
+        })}
+        {lineIdx < lines.length - 1 && <br />}
+      </Fragment>
+    );
+  });
+}
+
+export default function LiveChatWidget() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
+  const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasUnreadHint, setHasUnreadHint] = useState(true);
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const sendRef = useRef<(rawText: string) => Promise<void>>(async () => {});
+
+  useEffect(() => {
+    if (isOpen) {
+      setHasUnreadHint(false);
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 120);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, isLoading, isOpen]);
+
+  useEffect(() => {
+    sendRef.current = sendMessageText;
+  });
+
+  useEffect(() => {
+    const handleOpenEvent = (event: Event) => {
+      const custom = event as CustomEvent<{ prompt?: string } | undefined>;
+      setIsOpen(true);
+      setHasUnreadHint(false);
+      if (custom?.detail?.prompt) {
+        void sendRef.current(custom.detail.prompt);
+      }
+    };
+
+    window.addEventListener("octopus:open-live-chat", handleOpenEvent);
+    return () => {
+      window.removeEventListener("octopus:open-live-chat", handleOpenEvent);
+    };
+  }, []);
+
+  async function sendMessageText(rawText: string) {
+    const trimmed = rawText.trim();
+    if (!trimmed || isLoading) return;
+
+    const userMsg: ChatMessage = {
+      id: `u-${Date.now()}`,
+      role: "user",
+      content: trimmed,
+    };
+
+    const nextMessages = [...messages, userMsg];
+    setMessages(nextMessages);
+    setInput("");
+    setIsLoading(true);
+
+    try {
+      const apiHistory = nextMessages
+        .filter((m) => m.id !== INITIAL_MESSAGE.id)
+        .map((m) => ({ role: m.role, content: m.content }));
+
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: apiHistory }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data?.reply) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-err-${Date.now()}`,
+            role: "assistant",
+            content:
+              data?.error ||
+              "I'm sorry, I couldn't connect right now. Please reach our concierge desk via /pages/contact or hurkinds@gmail.com.",
+          },
+        ]);
+        return;
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          content: String(data.reply),
+        },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-net-${Date.now()}`,
+          role: "assistant",
+          content:
+            "It looks like there was a quick connection hiccup. Could you try sending that again, or email us at hurkinds@gmail.com?",
+        },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    void sendMessageText(input);
+  }
+
+  function handleReset() {
+    if (isLoading) return;
+    setMessages([INITIAL_MESSAGE]);
+  }
+
+  return (
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[90]">
+      {isOpen ? (
+        <div
+          role="dialog"
+          aria-label="Live Chat with Ayesha"
+          className="flex flex-col w-[calc(100vw-2rem)] sm:w-[390px] h-[540px] max-h-[82vh] rounded-[18px] border border-[#DED9D0] bg-white shadow-2xl overflow-hidden"
+        >
+          {/* Concierge Header */}
+          <div className="bg-[#1F1D1B] text-white px-4 py-3.5 flex items-center justify-between border-b border-[#35312D]">
+            <div className="flex items-center gap-3">
+              <div className="relative shrink-0">
+                <img
+                  src="/images/ayesha-concierge.jpg"
+                  alt="Ayesha"
+                  width={42}
+                  height={42}
+                  className="h-10 w-10 rounded-full object-cover border border-[#9A7953]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#1F1D1B]"
+                />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-sans text-sm font-bold tracking-wide text-white">
+                    Ayesha
+                  </span>
+                  <span className="rounded-full bg-[#9A7953]/25 border border-[#9A7953]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E6C999]">
+                    Live Care
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#B5B0A8] mb-0">
+                  Senior Client Concierge · Octopus Perfumes
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={handleReset}
+                title="Start new conversation"
+                aria-label="Start new conversation"
+                className="p-2 rounded-lg text-[#B5B0A8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <RotateCcw size={15} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close live chat"
+                className="p-2 rounded-lg text-[#B5B0A8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+          </div>
+
+          {/* Messages Stream */}
+          <div
+            ref={scrollRef}
+            className="flex-1 overflow-y-auto bg-[#FAF9F6] px-4 py-4 space-y-4"
+          >
+            {messages.map((msg) =>
+              msg.role === "assistant" ? (
+                <div key={msg.id} className="flex items-start gap-2.5 max-w-[92%]">
+                  <img
+                    src="/images/ayesha-concierge.jpg"
+                    alt="Ayesha"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 rounded-full object-cover border border-[#DED9D0] shrink-0 mt-0.5"
+                  />
+                  <div className="rounded-2xl rounded-tl-sm bg-white border border-[#E8E6E1] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#2D2A26] shadow-xs">
+                    {renderFormattedText(msg.content)}
+                  </div>
+                </div>
+              ) : (
+                <div key={msg.id} className="flex justify-end">
+                  <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#222222] px-3.5 py-2.5 text-[13px] leading-relaxed text-white shadow-xs">
+                    {msg.content}
+                  </div>
+                </div>
+              )
+            )}
+
+            {isLoading && (
+              <div className="flex items-start gap-2.5">
+                <img
+                  src="/images/ayesha-concierge.jpg"
+                  alt="Ayesha"
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 rounded-full object-cover border border-[#DED9D0] shrink-0 mt-0.5"
+                />
+                <div className="rounded-2xl rounded-tl-sm bg-white border border-[#E8E6E1] px-4 py-3 text-xs text-[#777777] flex items-center gap-1.5 shadow-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#9A7953] animate-bounce [animation-delay:-0.2s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#9A7953] animate-bounce [animation-delay:-0.1s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#9A7953] animate-bounce" />
+                  <span className="ml-1 text-[11px] font-medium">Ayesha is typing</span>
+                </div>
+              </div>
+            )}
+
+            {/* Starter Quick Questions when first opened */}
+            {messages.length === 1 && !isLoading && (
+              <div className="pt-1 space-y-2">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8B857C] px-1">
+                  Quick Topics
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_PROMPTS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => void sendMessageText(q)}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#DFD8CE] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#3A3631] hover:border-[#9A7953] hover:text-[#9A7953] transition-colors cursor-pointer text-left"
+                    >
+                      <Sparkles size={11} className="text-[#9A7953] shrink-0" />
+                      <span>{q}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Composer */}
+          <form
+            onSubmit={handleSubmit}
+            className="border-t border-[#E8E6E1] bg-white px-3 py-3 flex items-center gap-2"
+          >
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask Ayesha anything..."
+              disabled={isLoading}
+              className="flex-1 rounded-xl border border-[#DCDCDC] bg-[#FAFAFA] px-3.5 py-2.5 text-[13px] text-[#222222] placeholder:text-[#8E8E8E] focus:border-[#9A7953] focus:bg-white focus:outline-none disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={!input.trim() || isLoading}
+              aria-label="Send message"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#222222] text-white hover:bg-[#9A7953] disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              <Send size={16} />
+            </button>
+          </form>
+
+          <div className="bg-[#F7F6F3] px-3 py-1.5 text-center border-t border-[#ECE9E2]">
+            <p className="text-[10px] text-[#7D7870] mb-0">
+              Octopus Perfumes Concierge ·{" "}
+              <Link href="/pages/contact" className="underline text-[#9A7953] font-medium">
+                Email / Form Support
+              </Link>
+            </p>
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="Open Live Chat with Ayesha"
+          className="group flex items-center gap-3 rounded-full bg-[#1F1D1B] pl-2 pr-4 py-2 text-white shadow-xl border border-[#3B3630] hover:border-[#9A7953] hover:bg-[#2A2622] transition-all cursor-pointer"
+        >
+          <div className="relative shrink-0">
+            <img
+              src="/images/ayesha-concierge.jpg"
+              alt="Ayesha Live Support"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full object-cover border border-[#9A7953]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#1F1D1B]"
+            />
+            {hasUnreadHint && (
+              <span
+                aria-hidden="true"
+                className="absolute -top-0.5 -left-0.5 h-2.5 w-2.5 rounded-full bg-[#9A7953] animate-ping"
+              />
+            )}
+          </div>
+          <div className="text-left leading-tight">
+            <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-white">
+              <span>Live Chat</span>
+              <MessageCircle size={12} className="text-[#E6C999]" />
+            </div>
+            <span className="text-[11px] text-[#CFC9BF] group-hover:text-white transition-colors">
+              Ask Ayesha
+            </span>
+          </div>
+        </button>
+      )}
+    </div>
+  );
+}

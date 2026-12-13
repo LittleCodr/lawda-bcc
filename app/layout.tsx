@@ -139,7 +139,7 @@ export default function RootLayout({
                 appId: "112b9c69-6c71-44be-8b41-6b47147772ae",
                 safari_web_id: "web.onesignal.auto.11512f5d-61af-48e1-99c6-cc09fe5cc2c2",
                 notifyButton: {
-                  enable: true,
+                  enable: false,
                 },
               });
 

@@ -398,3 +398,11 @@ dialog.fc-drawer::backdrop {
     opacity: 1;
   }
 }
+
+/* Ensure OneSignal floating bell icon stays hidden so it never overlaps Live Chat */
+#onesignal-bell-container,
+.onesignal-bell-container {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

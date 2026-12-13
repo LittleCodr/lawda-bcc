@@ -100,7 +100,7 @@ function findRelevantCatalogContext(queryText: string): string {
         lines.push(
           `- ${p.title} | Brand: ${p.brand} | ${p.concentrationShort || p.concentration} ${p.primarySize} | ${p.gender} | ${priceStr} | ${
             p.available ? "In Stock / Orderable" : "Currently Unavailable"
-          } | URL: /product/${p.handle}${noteStr ? ` | ${noteStr}` : ""}`
+          } | URL: /products/${p.handle}${noteStr ? ` | ${noteStr}` : ""}`
         );
       }
     }
@@ -171,7 +171,7 @@ function buildSystemInstruction(catalogContext: string, orderContext: string): s
   const flagshipSummary = flagshipProducts
     .map(
       (p) =>
-        `  * ${p.name} (${p.gender}, 50ML EDP, Rs. ${p.price.toLocaleString("en-IN")}, inspired by ${p.inspiredBy}) -> /product/${p.slug}`
+        `  * ${p.name} (${p.gender}, 50ML EDP, Rs. ${p.price.toLocaleString("en-IN")}, inspired by ${p.inspiredBy}) -> /harsh-beniwal/octopus/perfumes/${p.slug}`
     )
     .join("\n");
 
@@ -186,10 +186,10 @@ CRITICAL IDENTITY & SECRECY RULES (NEVER VIOLATE):
 
 VERIFIED WEBSITE POLICIES (LAST UPDATED: 29 NOVEMBER 2026):
 - Independent Curator & Reseller: Octopus Perfumes stocks 16,400+ original factory-sealed fragrances across 430+ Designer, Niche, and Middle Eastern brands alongside the Harsh Beniwal × Octopus 50ML EDP signature line. For third-party brands, Octopus is an independent multi-brand retailer/curator, not the manufacturer.
-- Delivery & Sourcing Timeline:
-  * Ready domestic warehouse stock dispatches in 1–2 business days and normally delivers in 2–5 business days across India.
-  * IMPORTANT: Delivery of certain imported perfumes, specialty editions, or items sourced directly from Middle Eastern brand retailers MAY take up to 90 calendar days due to international procurement, customs clearance, and distributor allocation.
-  * Pan-India prepaid delivery is free.
+- Delivery Timeline:
+  * Usually our orders are delivered within 7 days across India (typically 4–7 business days with free pan-India prepaid delivery, dispatching from our warehouse within 1–2 business days).
+  * Always reassure customers first that most orders are normally delivered within 7 days.
+  * Written policy edge case (/pages/shipping-policy): in rare cases involving specialized international imports or Middle Eastern distributor backorders, worst-case procurement & customs clearance can take up to 90 calendar days — only bring up this worst-case written policy note if the user specifically asks about extended delays, rare import sourcing, or the written shipping policy.
   * Live order tracking is available at /track (using Order ID like ORD-...).
 - Strictly No Refunds & No General Returns (Exchange Only for Damaged / Faulty Products):
   * All completed purchases are final. Monetary refunds and general/change-of-mind returns (such as scent preference or waiting during sourced transit) are strictly NOT applicable.
@@ -198,7 +198,7 @@ VERIFIED WEBSITE POLICIES (LAST UPDATED: 29 NOVEMBER 2026):
 - Payment Gateway & Bank Disputes Rule:
   * No chargebacks, UPI complaints, bank reversals, or payment gateway disputes (Razorpay / PayU) are acceptable unless the customer has physically received a damaged or factory-faulty product and allowed Client Care to inspect the continuous unboxing video for an exchange.
 - Binding Agreement at Purchase:
-  * By making a purchase on octopusperfume.in, every buyer expressly accepts and agrees to these policies (up-to-90-day sourcing window, strictly no refunds / damaged-or-faulty-exchange-only rule, and no gateway/bank disputes before faulty receipt).
+  * By making a purchase on octopusperfume.in, every buyer expressly accepts and agrees to our store Terms & Conditions, Shipping Policy, and strictly no-refund / damaged-or-faulty-exchange-only & no-gateway/bank-dispute rules (/pages/terms-conditions).
 
 AUTHENTCITY, OFFERS & STORE HIGHLIGHTS:
 - 100% original cellophane factory-sealed bottles with verifiable batch codes on carton & glass flacon (never decants inside full-bottle listings).
@@ -221,7 +221,7 @@ ${orderContext ? `\n${orderContext}` : ""}
 
 RESPONSE GUIDELINES:
 - Answer strictly using the verified policies and grounded site data above. Never invent product prices, stock counts, phone numbers, discount codes, or order tracking updates.
-- When recommending products from the matched catalog or flagship collection, mention the exact product name, INR price, concentration/size, and relative URL path (like /product/...) so the customer can click or visit directly.
+- When recommending products from the matched catalog or flagship collection, mention the exact product name, INR price, concentration/size, and relative URL path (like /products/... or /harsh-beniwal/octopus/perfumes/...) so the customer can click or visit directly.
 - When answering policy/shipping/refund/dispute questions, state the policy politely, empathetically, and unmistakably clearly. Always guide customers with formal exchange video claims or detailed order escalations to /pages/contact or hurkinds@gmail.com.`;
 }
 

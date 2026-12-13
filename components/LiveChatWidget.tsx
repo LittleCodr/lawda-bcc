@@ -15,11 +15,11 @@ const INITIAL_MESSAGE: ChatMessage = {
   id: "ayesha-welcome",
   role: "assistant",
   content:
-    "Namaste! I'm Ayesha from the Octopus Perfumes Client Concierge Desk. How can I assist you today — recommending a signature scent, checking delivery & sourcing timelines, tracking an order, or clarifying our store policies?",
+    "Namaste! I'm Ayesha from the Octopus Perfumes Client Concierge Desk. How can I assist you today — recommending a signature scent, checking delivery timelines, tracking an order, or clarifying our store policies?",
 };
 
 const QUICK_PROMPTS = [
-  "Sourcing & 90-day delivery timeline",
+  "Expected delivery timeline",
   "Exchange policy & unboxing video rules",
   "Suggest an Oud / Long-lasting perfume",
   "How do I track my order?",
@@ -27,7 +27,7 @@ const QUICK_PROMPTS = [
 
 function renderFormattedText(text: string) {
   const tokenRegex =
-    /(\[[^\]]+\]\((?:https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/[a-zA-Z0-9\-._/?#=&%]*)\)|`\/[a-zA-Z0-9\-._/?#=&%]+`|hurkinds@gmail\.com|https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:product|brands|collections|pages|track|journal|cart|checkout|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
+    /(\[[^\]]+\]\((?:https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/[a-zA-Z0-9\-._/?#=&%]*)\)|`\/[a-zA-Z0-9\-._/?#=&%]+`|hurkinds@gmail\.com|https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:products?|brands|collections|pages|track|journal|cart|checkout|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
 
   const lines = text.split("\n");
 

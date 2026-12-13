@@ -23,6 +23,7 @@ export default function OpenLiveChatButton({
   return (
     <button
       type="button"
+      data-open-live-chat="true"
       onClick={() => openLiveChat(prompt)}
       className={
         className ||

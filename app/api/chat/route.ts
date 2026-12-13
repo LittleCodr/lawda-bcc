@@ -1,9 +1,21 @@
 import { NextResponse } from "next/server";
-import { collectionGroup, doc, getDoc, getDocs, query, where } from "firebase/firestore";
+import {
+  collection,
+  collectionGroup,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  setDoc,
+  where,
+} from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { getAllPerfumeSummaries, getBrandSummaries, type ProductSummary } from "@/lib/catalog";
 import { products as flagshipProducts } from "@/lib/products";
 import { computeOrderTracking } from "@/lib/order-tracking";
+import { formatISTDate } from "@/lib/telegram";
 
 export const maxDuration = 30;
 
@@ -286,21 +298,108 @@ async function callGemini(
   throw new Error(lastError);
 }
 
-export async function POST(req: Request) {
+function cleanShort(value: unknown, maxLen: number): string {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, maxLen);
+}
+
+function sanitizeSessionId(value: unknown): string {
+  const raw = cleanShort(value, 64).replace(/[^a-zA-Z0-9_-]/g, "");
+  return raw || `chat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+async function persistChatToFirestore(params: {
+  sessionId: string;
+  userId: string;
+  userEmail: string;
+  userName: string;
+  messages: ClientChatMessage[];
+}) {
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const nowMs = now.getTime();
+  const nowIST = formatISTDate(now);
+  const lastMsg = params.messages[params.messages.length - 1];
+
+  const payload = {
+    sessionId: params.sessionId,
+    userId: params.userId || null,
+    userEmail: params.userEmail || null,
+    userName: params.userName || null,
+    agentName: "Ayesha",
+    messageCount: params.messages.length,
+    lastMessageRole: lastMsg?.role || "user",
+    lastMessage: (lastMsg?.content || "").slice(0, 300),
+    messages: params.messages.slice(-40),
+    updatedAt: nowIso,
+    updatedAtMs: nowMs,
+    updatedAtIST: nowIST,
+  };
+
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
-        {
-          error:
-            "Live chat is temporarily unavailable. Please use our Contact Form or email hurkinds@gmail.com.",
-        },
-        { status: 503 }
+    await setDoc(doc(db, "chat_sessions", params.sessionId), payload, { merge: true });
+    if (params.userId) {
+      await setDoc(
+        doc(db, "users", params.userId, "chats", params.sessionId),
+        payload,
+        { merge: true }
       );
     }
+    return true;
+  } catch (err) {
+    console.warn("[Chat API] Firestore save warning:", err);
+    return false;
+  }
+}
 
+export async function GET(req: Request) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const userId = cleanShort(searchParams.get("userId"), 128).replace(/[^a-zA-Z0-9_-]/g, "");
+    const sessionId = cleanShort(searchParams.get("sessionId"), 64).replace(/[^a-zA-Z0-9_-]/g, "");
+
+    if (userId) {
+      const chatsRef = collection(db, "users", userId, "chats");
+      const q = query(chatsRef, orderBy("updatedAtMs", "desc"), limit(1));
+      const snap = await getDocs(q);
+      if (!snap.empty) {
+        const data = snap.docs[0].data() as Record<string, unknown>;
+        return NextResponse.json({
+          ok: true,
+          sessionId: String(data.sessionId || snap.docs[0].id),
+          messages: Array.isArray(data.messages) ? data.messages : [],
+        });
+      }
+    }
+
+    if (sessionId) {
+      const docSnap = await getDoc(doc(db, "chat_sessions", sessionId));
+      if (docSnap.exists()) {
+        const data = docSnap.data() as Record<string, unknown>;
+        return NextResponse.json({
+          ok: true,
+          sessionId,
+          messages: Array.isArray(data.messages) ? data.messages : [],
+        });
+      }
+    }
+
+    return NextResponse.json({ ok: true, sessionId: sessionId || null, messages: [] });
+  } catch (err) {
+    console.warn("[Chat API] GET history warning:", err);
+    return NextResponse.json({ ok: false, messages: [] }, { status: 200 });
+  }
+}
+
+export async function POST(req: Request) {
+  try {
     const body = await req.json().catch(() => null);
     const rawMessages = Array.isArray(body?.messages) ? body.messages : [];
+    const sessionId = sanitizeSessionId(body?.sessionId);
+    const userId = cleanShort(body?.userId, 128).replace(/[^a-zA-Z0-9_-]/g, "");
+    const userEmail = cleanShort(body?.userEmail, 160).toLowerCase();
+    const userName = cleanShort(body?.userName, 100);
+    const syncOnly = Boolean(body?.syncOnly);
 
     const messages: ClientChatMessage[] = rawMessages
       .filter(
@@ -314,7 +413,32 @@ export async function POST(req: Request) {
         content: m.content.trim().slice(0, 1500),
       }))
       .filter((m: ClientChatMessage) => m.content.length > 0)
-      .slice(-12);
+      .slice(-40);
+
+    if (syncOnly) {
+      if (messages.length === 0) {
+        return NextResponse.json({ ok: true, synced: false });
+      }
+      const synced = await persistChatToFirestore({
+        sessionId,
+        userId,
+        userEmail,
+        userName,
+        messages,
+      });
+      return NextResponse.json({ ok: true, sessionId, synced });
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        {
+          error:
+            "Live chat is temporarily unavailable. Please use our Contact Form or email hurkinds@gmail.com.",
+        },
+        { status: 503 }
+      );
+    }
 
     if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
       return NextResponse.json(
@@ -323,7 +447,8 @@ export async function POST(req: Request) {
       );
     }
 
-    const recentUserText = messages
+    const recentMessagesForModel = messages.slice(-12);
+    const recentUserText = recentMessagesForModel
       .filter((m) => m.role === "user")
       .slice(-2)
       .map((m) => m.content)
@@ -337,10 +462,25 @@ export async function POST(req: Request) {
     ]);
 
     const systemInstruction = buildSystemInstruction(catalogContext, orderContext);
-    const reply = await callGemini(apiKey, systemInstruction, messages);
+    const reply = await callGemini(apiKey, systemInstruction, recentMessagesForModel);
+
+    const updatedMessages: ClientChatMessage[] = [
+      ...messages,
+      { role: "assistant", content: reply },
+    ];
+
+    const savedToFirestore = await persistChatToFirestore({
+      sessionId,
+      userId,
+      userEmail,
+      userName,
+      messages: updatedMessages,
+    });
 
     return NextResponse.json({
       ok: true,
+      sessionId,
+      savedToFirestore,
       agent: {
         name: "Ayesha",
         role: "Senior Client Concierge",

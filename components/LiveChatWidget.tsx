@@ -4,6 +4,14 @@ import { useState, useEffect, useRef, FormEvent, Fragment } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, Send, RotateCcw, Sparkles, MessageCircle } from "lucide-react";
+import { useAuth } from "@/lib/auth-context";
+
+const STORAGE_MESSAGES_KEY = "octopus_ayesha_chat_messages_v1";
+const STORAGE_SESSION_KEY = "octopus_ayesha_chat_session_id";
+
+function createChatSessionId(): string {
+  return `chat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
 
 interface ChatMessage {
   id: string;
@@ -135,15 +143,176 @@ function renderFormattedText(text: string) {
 
 export default function LiveChatWidget() {
   const pathname = usePathname() || "";
+  const { user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [hasUnreadHint, setHasUnreadHint] = useState(true);
+  const [sessionId, setSessionId] = useState<string>("");
+  const [hydrated, setHydrated] = useState(false);
 
+  const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const sendRef = useRef<(rawText: string) => Promise<void>>(async () => {});
+  const lastSyncedUidRef = useRef<string | null>(null);
+
+  // Hydrate saved chat session & messages from localStorage on mount
+  useEffect(() => {
+    try {
+      let storedSid = window.localStorage.getItem(STORAGE_SESSION_KEY) || "";
+      if (!storedSid) {
+        storedSid = createChatSessionId();
+        window.localStorage.setItem(STORAGE_SESSION_KEY, storedSid);
+      }
+      setSessionId(storedSid);
+
+      const rawSaved = window.localStorage.getItem(STORAGE_MESSAGES_KEY);
+      if (rawSaved) {
+        const parsed = JSON.parse(rawSaved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const validSaved: ChatMessage[] = parsed
+            .filter(
+              (m: unknown): m is ChatMessage =>
+                Boolean(m) &&
+                typeof m === "object" &&
+                typeof (m as ChatMessage).content === "string" &&
+                ((m as ChatMessage).role === "user" ||
+                  (m as ChatMessage).role === "assistant")
+            )
+            .slice(-40);
+          if (validSaved.length > 0) {
+            setMessages([
+              INITIAL_MESSAGE,
+              ...validSaved.filter((m) => m.id !== INITIAL_MESSAGE.id),
+            ]);
+            setHasUnreadHint(false);
+          }
+        }
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsers
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
+  // Save conversation updates locally whenever messages change
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      const toPersist = messages.filter(
+        (m) =>
+          m.id !== INITIAL_MESSAGE.id &&
+          !m.id.startsWith("a-err-") &&
+          !m.id.startsWith("a-net-")
+      );
+      if (toPersist.length > 0) {
+        window.localStorage.setItem(
+          STORAGE_MESSAGES_KEY,
+          JSON.stringify(toPersist.slice(-40))
+        );
+      } else {
+        window.localStorage.removeItem(STORAGE_MESSAGES_KEY);
+      }
+    } catch {
+      // Ignore storage quota/access errors
+    }
+  }, [messages, hydrated]);
+
+  // Sync guest chat to signed-in Firestore account OR restore latest account chat
+  useEffect(() => {
+    if (!hydrated) return;
+    if (!user?.uid) {
+      lastSyncedUidRef.current = null;
+      return;
+    }
+    if (!sessionId) return;
+    if (lastSyncedUidRef.current === user.uid) return;
+    lastSyncedUidRef.current = user.uid;
+
+    const currentTurns = messages.filter(
+      (m) =>
+        m.id !== INITIAL_MESSAGE.id &&
+        !m.id.startsWith("a-err-") &&
+        !m.id.startsWith("a-net-")
+    );
+
+    if (currentTurns.length > 0) {
+      void fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          syncOnly: true,
+          sessionId,
+          userId: user.uid,
+          userEmail: user.email || "",
+          userName: user.displayName || "",
+          messages: currentTurns.map((m) => ({ role: m.role, content: m.content })),
+        }),
+      }).catch(() => {});
+      return;
+    }
+
+    void fetch(`/api/chat?userId=${encodeURIComponent(user.uid)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (
+          data?.ok &&
+          Array.isArray(data.messages) &&
+          data.messages.length > 0
+        ) {
+          const restored: ChatMessage[] = data.messages.map(
+            (m: { role?: string; content?: string }, i: number) => ({
+              id: `restored-${i}-${Date.now()}`,
+              role: m.role === "assistant" ? "assistant" : "user",
+              content: String(m.content || ""),
+            })
+          );
+          if (typeof data.sessionId === "string" && data.sessionId) {
+            setSessionId(data.sessionId);
+            try {
+              window.localStorage.setItem(STORAGE_SESSION_KEY, data.sessionId);
+            } catch {
+              // ignore
+            }
+          }
+          setMessages([INITIAL_MESSAGE, ...restored]);
+          setHasUnreadHint(false);
+        }
+      })
+      .catch(() => {});
+  }, [user?.uid, user?.email, user?.displayName, hydrated, sessionId, messages]);
+
+  // Close chatbox when clicking/tapping outside or pressing Escape
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleOutside = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest("[data-open-live-chat='true']")) return;
+      if (containerRef.current && !containerRef.current.contains(target)) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("touchstart", handleOutside, { passive: true });
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("touchstart", handleOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -184,6 +353,17 @@ export default function LiveChatWidget() {
     const trimmed = rawText.trim();
     if (!trimmed || isLoading) return;
 
+    let activeSessionId = sessionId;
+    if (!activeSessionId) {
+      activeSessionId = createChatSessionId();
+      setSessionId(activeSessionId);
+      try {
+        window.localStorage.setItem(STORAGE_SESSION_KEY, activeSessionId);
+      } catch {
+        // ignore
+      }
+    }
+
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
       role: "user",
@@ -197,13 +377,24 @@ export default function LiveChatWidget() {
 
     try {
       const apiHistory = nextMessages
-        .filter((m) => m.id !== INITIAL_MESSAGE.id)
+        .filter(
+          (m) =>
+            m.id !== INITIAL_MESSAGE.id &&
+            !m.id.startsWith("a-err-") &&
+            !m.id.startsWith("a-net-")
+        )
         .map((m) => ({ role: m.role, content: m.content }));
 
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: apiHistory }),
+        body: JSON.stringify({
+          sessionId: activeSessionId,
+          userId: user?.uid || "",
+          userEmail: user?.email || "",
+          userName: user?.displayName || "",
+          messages: apiHistory,
+        }),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -252,7 +443,15 @@ export default function LiveChatWidget() {
 
   function handleReset() {
     if (isLoading) return;
+    const freshSid = createChatSessionId();
+    setSessionId(freshSid);
     setMessages([INITIAL_MESSAGE]);
+    try {
+      window.localStorage.setItem(STORAGE_SESSION_KEY, freshSid);
+      window.localStorage.removeItem(STORAGE_MESSAGES_KEY);
+    } catch {
+      // ignore
+    }
   }
 
   const hasCheckoutStickyBar = pathname.startsWith("/checkout");
@@ -272,7 +471,7 @@ export default function LiveChatWidget() {
     : "bottom-4 right-4 sm:bottom-6 sm:right-6";
 
   return (
-    <div className={`fixed z-[90] ${positionClass}`}>
+    <div ref={containerRef} className={`fixed z-[90] ${positionClass}`}>
       {isOpen ? (
         <div
           role="dialog"

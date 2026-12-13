@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";

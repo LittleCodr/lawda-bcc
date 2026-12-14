@@ -1,7 +1,8 @@
-import { GET as getFeed } from "@/app/feed.xml/route";
+import { NextResponse } from "next/server";
+import { CANONICAL_ORIGIN } from "@/lib/seo";
 
 export const revalidate = false;
 
-export async function GET(request: Request) {
-  return getFeed(request);
+export async function GET() {
+  return NextResponse.redirect(`${CANONICAL_ORIGIN}/feed.xml`, 308);
 }

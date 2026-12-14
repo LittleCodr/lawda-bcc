@@ -367,6 +367,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: '/feed.xml',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/xml; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800',
+          },
+        ],
+      },
+      {
         source: '/:path(search|track|account|auth|cart|checkout|payu-proxy|razorpay-proxy)/:sub*',
         headers: [
           {

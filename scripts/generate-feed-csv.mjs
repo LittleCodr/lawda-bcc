@@ -7,7 +7,8 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
 const productsPath = path.join(rootDir, "lib", "data", "products.json");
-const outputPath = path.join(rootDir, "public", "feed.csv");
+const csvOutputPath = path.join(rootDir, "public", "feed.csv");
+const xmlOutputPath = path.join(rootDir, "public", "feed.xml");
 
 const DOMAIN = "https://octopusperfume.in";
 
@@ -38,6 +39,23 @@ function escapeCsvField(val) {
   return str;
 }
 
+function stripControlChars(str) {
+  return String(str || "").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "");
+}
+
+function escapeXml(val) {
+  return stripControlChars(val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function wrapCdata(val) {
+  return `<![CDATA[${stripControlChars(val).replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
+}
+
 function cleanDescription(html, fallbackTitle) {
   if (!html) {
     return `${fallbackTitle} 100% authentic luxury perfume with free pan-India express shipping.`;
@@ -57,12 +75,12 @@ function cleanDescription(html, fallbackTitle) {
     .replace(/\s+/g, " ")
     .trim();
 
-  // Strip competitor URLs
+  // Strip competitor URLs and names
   text = text.replace(/https?:\/\/[^\s]+/gi, "");
   text = text.replace(/Perfume Network\s*India|Perfume\s*Palace|Friday\s*Charm|Belvish/gi, "Octopus Perfumes");
 
-  if (text.length > 900) {
-    text = text.substring(0, 897) + "...";
+  if (text.length > 850) {
+    text = text.substring(0, 847) + "...";
   }
   return text || `${fallbackTitle} 100% authentic luxury perfume with free pan-India express shipping.`;
 }
@@ -77,10 +95,6 @@ function detectGender(title, tags) {
 
 function normalizeBrand(rawVendor, handle) {
   const vendor = (rawVendor || "").trim();
-  const HB_HANDLES = new Set([
-    "overlord", "paradox", "rhapsody", "your-move", "somersault",
-    "promised", "outlaw", "mirage", "darling-women"
-  ]);
 
   if (vendor === "Octopus Perfumes by Harsh Beniwal" || HB_HANDLES.has(handle)) {
     return "Octopus Perfumes by Harsh Beniwal";
@@ -112,7 +126,7 @@ function isPerfume(p) {
 }
 
 async function main() {
-  console.log("🚀 Generating full Google Merchant Center feed.csv for ALL perfumes...");
+  console.log("🚀 Generating full Google Merchant Center feed.csv and feed.xml for ALL perfumes...");
   const rawProducts = JSON.parse(fs.readFileSync(productsPath, "utf8"));
   console.log(`📦 Loaded ${rawProducts.length} total catalog products from products.json`);
 
@@ -144,6 +158,7 @@ async function main() {
   ];
 
   const rows = [headers.join(",")];
+  const xmlItems = [];
   let totalRows = 0;
 
   for (const product of perfumes) {
@@ -159,13 +174,13 @@ async function main() {
       .map((img) => {
         const src = img.local_src || img.localPath || img.src || "";
         if (!src) return "";
-        return src.startsWith("http") ? src : `${DOMAIN}${src}`;
+        return src.startsWith("http") ? src : `${DOMAIN}${src.startsWith("/") ? "" : "/"}${src}`;
       })
-      .filter(Boolean);
+      .filter((src) => Boolean(src) && !/\.svg$/i.test(src));
 
-    const mainImage = allImages.find((src) => !/\.svg$/i.test(src)) || "";
-    if (!mainImage) continue;
-    const additionalImages = allImages.filter((src) => src !== mainImage && !/\.svg$/i.test(src)).slice(0, 9).join(",");
+    const mainImage = allImages[0] || `${DOMAIN}/logo.png`;
+    const additionalImageList = allImages.filter((src) => src !== mainImage).slice(0, 9);
+    const additionalImagesCsv = additionalImageList.join(",");
 
     const variants = product.variants;
     const isMultiVariant = variants.length > 1;
@@ -207,7 +222,7 @@ async function main() {
         escapeCsvField(desc),
         escapeCsvField(variantUrl),
         escapeCsvField(mainImage),
-        escapeCsvField(additionalImages),
+        escapeCsvField(additionalImagesCsv),
         escapeCsvField(availability),
         escapeCsvField(priceStr),
         escapeCsvField(salePriceStr),
@@ -224,20 +239,73 @@ async function main() {
         escapeCsvField(gender),
         "adult",
       ];
-
       rows.push(row.join(","));
+
+      const xmlLines = [
+        "    <item>",
+        `      <g:id>${escapeXml(itemId)}</g:id>`,
+        `      <g:title>${wrapCdata(fullTitle)}</g:title>`,
+        `      <g:description>${wrapCdata(desc)}</g:description>`,
+        `      <g:link>${escapeXml(variantUrl)}</g:link>`,
+        `      <g:image_link>${escapeXml(mainImage)}</g:image_link>`,
+        ...additionalImageList.map(
+          (img) => `      <g:additional_image_link>${escapeXml(img)}</g:additional_image_link>`
+        ),
+        "      <g:condition>new</g:condition>",
+        `      <g:availability>${availability}</g:availability>`,
+        `      <g:price>${priceStr}</g:price>`,
+        ...(hasDiscount ? [`      <g:sale_price>${salePriceStr}</g:sale_price>`] : []),
+        `      <g:brand>${wrapCdata(brand)}</g:brand>`,
+        "      <g:google_product_category>479</g:google_product_category>",
+        "      <g:product_type><![CDATA[Health & Beauty > Personal Care > Cosmetics > Perfume & Cologne]]></g:product_type>",
+        ...(isMultiVariant ? [`      <g:item_group_id>${escapeXml(String(product.id))}</g:item_group_id>`] : []),
+        ...(volumeAttr ? [`      <g:size>${wrapCdata(volumeAttr)}</g:size>`] : []),
+        `      <g:gender>${gender}</g:gender>`,
+        "      <g:age_group>adult</g:age_group>",
+        `      <g:identifier_exists>${identifierExists}</g:identifier_exists>`,
+        ...(gtin ? [`      <g:gtin>${escapeXml(gtin)}</g:gtin>`] : []),
+        ...(gtin && realSku ? [`      <g:mpn>${escapeXml(realSku)}</g:mpn>`] : []),
+        "      <g:shipping>",
+        "        <g:country>IN</g:country>",
+        "        <g:service>Standard</g:service>",
+        "        <g:price>0.00 INR</g:price>",
+        "      </g:shipping>",
+        "    </item>",
+      ];
+      xmlItems.push(xmlLines.join("\n"));
       totalRows++;
     }
   }
 
-  console.log(`Writing ${totalRows} perfume items to ${outputPath}...`);
-  fs.writeFileSync(outputPath, rows.join("\n"), "utf8");
+  console.log(`Writing ${totalRows} perfume items to ${csvOutputPath} and ${xmlOutputPath}...`);
+  fs.writeFileSync(csvOutputPath, rows.join("\n"), "utf8");
 
-  const stat = fs.statSync(outputPath);
-  const sizeMb = (stat.size / (1024 * 1024)).toFixed(2);
-  console.log(`✅ Successfully generated public/feed.csv!`);
-  console.log(`📊 Total Items in Feed: ${totalRows} (from ${perfumes.length} perfume products)`);
-  console.log(`📁 File Size: ${sizeMb} MB`);
+  const xmlHeader = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">',
+    "  <channel>",
+    "    <title>Octopus Perfumes India — Complete Product Feed</title>",
+    `    <link>${DOMAIN}</link>`,
+    "    <description>Factory-sealed authentic designer, Middle Eastern, niche, and Octopus Perfumes by Harsh Beniwal in India.</description>",
+  ].join("\n");
+  const xmlFooter = "\n  </channel>\n</rss>\n";
+
+  const fd = fs.openSync(xmlOutputPath, "w");
+  fs.writeSync(fd, xmlHeader + "\n", null, "utf8");
+  for (let i = 0; i < xmlItems.length; i += 500) {
+    const chunk = xmlItems.slice(i, i + 500).join("\n") + "\n";
+    fs.writeSync(fd, chunk, null, "utf8");
+  }
+  fs.writeSync(fd, xmlFooter, null, "utf8");
+  fs.closeSync(fd);
+
+  const csvMb = (fs.statSync(csvOutputPath).size / (1024 * 1024)).toFixed(2);
+  const xmlMb = (fs.statSync(xmlOutputPath).size / (1024 * 1024)).toFixed(2);
+  console.log(`✅ Successfully generated public/feed.csv (${csvMb} MB) and public/feed.xml (${xmlMb} MB)!`);
+  console.log(`📊 Total Items in Feeds: ${totalRows} (from ${perfumes.length} perfume products)`);
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error("❌ Feed generation failed:", err);
+  process.exit(1);
+});

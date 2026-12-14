@@ -50,6 +50,7 @@ scripts/catalog-enrichment/competitor_research_staging.json
 
 # generated Google Merchant feeds (auto-generated during prebuild)
 public/feed.csv
+public/feed.xml
 
 
 

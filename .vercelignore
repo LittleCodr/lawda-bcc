@@ -1,7 +1,6 @@
 # Exclude scratch, scripts and media
 /scratch/
 /scripts/
-!scripts/generate-feed-csv.mjs
 /data/migration/
 *.mp4
 
@@ -14,6 +13,7 @@
 *.mjs
 !eslint.config.mjs
 !postcss.config.mjs
+!scripts/generate-feed-csv.mjs
 
 # Root utility, scraper & test scripts
 apply_random_prices2.js

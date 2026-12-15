@@ -1209,6 +1209,16 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     seoDescription:
       "Buy original men's perfumes online in India: Dior, Rasasi Hawas, Armaf CDNIM, Tom Ford, Afnan 9PM & Harsh Beniwal Overlord.",
     filters: { genders: ["Men", "Unisex"] },
+    faqs: [
+      {
+        q: "Which are the longest-lasting men's perfumes under ₹5,000 in India?",
+        a: "Top long-lasting options in INR include Rasasi Hawas Eau de Parfum (₹3,000), Rasasi Hawas Ice (₹3,300), Lattafa Asad (₹2,750), Afnan Supremacy Incense (₹3,250), Ahmed Al Maghribi Kaaf (₹2,500), French Avenue Eau De Brun (₹3,900), Armaf Club de Nuit Intense, and under-₹2,000 hits like Rasasi Fattan (₹1,400) and Octopus Overlord 50ML EDP (₹1,299).",
+      },
+      {
+        q: "Are men's perfumes sold on Octopus Perfumes original sealed bottles?",
+        a: "Yes. Every designer and Middle Eastern full bottle ships in its original factory-sealed cellophane box with matching batch codes on both carton and bottle.",
+      },
+    ],
   },
   women: {
     title: "Perfumes for Women",
@@ -1234,8 +1244,22 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     description:
       "High-oil-concentration Extraits and EDPs from Lattafa, Rasasi, Afnan, Armaf, French Avenue, Swiss Arabian, and Ahmed Al Maghribi.",
     seoDescription:
-      "Buy authentic Dubai & Arabian perfumes in India: Lattafa, Rasasi, Afnan, Armaf, French Avenue & Paris Corner.",
+      "Buy authentic Dubai & Arabian perfumes in India: Lattafa, Rasasi, Afnan, Armaf, French Avenue, Ahmed Al Maghribi & Paris Corner (2026).",
     filters: { tiers: ["middle-eastern"] },
+    faqs: [
+      {
+        q: "Where can I buy authentic Middle Eastern perfumes like Lattafa, Rasasi, Armaf & Ahmed Al Maghribi in India?",
+        a: "Octopus Perfumes India stocks 3,700+ original Middle Eastern fragrances across 73 Gulf and Arabian houses—including Lattafa, Rasasi, Armaf, Ahmed Al Maghribi (with verified Sharaya Cosmocare certificate), Afnan, Fragrance World, Paris Corner, and French Avenue—with free pan-India shipping.",
+      },
+      {
+        q: "Why do Middle Eastern Eau de Parfums and Extraits last longer in Indian weather?",
+        a: "Houses such as Rasasi, Lattafa, Armaf, and Ahmed Al Maghribi formulate for warm climates using dense oil concentrations (20%–35%) and fixatives like ambroxan, saffron, agarwood oud, and amberwood that hold through Indian humidity.",
+      },
+      {
+        q: "How can I verify that my Lattafa or Ahmed Al Maghribi perfume is genuine?",
+        a: "Every unit ships factory sealed with batch numbers printed on both outer box and glass bottle, backed by verified distributor documentation such as Sharaya Cosmocare Pvt. Ltd. authorization for Ahmed Al Maghribi.",
+      },
+    ],
   },
   "designer-perfumes": {
     title: "Designer Fragrance Houses",
@@ -1245,6 +1269,16 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     seoDescription:
       "Authentic designer perfumes from Dior, Hermès, Tom Ford, YSL, Versace, and Giorgio Armani with express delivery in India.",
     filters: { tiers: ["designer"] },
+    faqs: [
+      {
+        q: "How do I buy original designer perfumes online in India without getting fakes?",
+        a: "Purchase from verified specialty retailers stocking factory-sealed cellophane cartons with verifiable batch codes and transparent distributor records—such as Octopus Perfumes' AJIO Luxe authorized documentation for Emporio Armani alongside sealed Christian Dior, Prada, YSL, and Versace bottles.",
+      },
+      {
+        q: "Does Octopus Perfumes offer free express delivery and GST invoices in India?",
+        a: "Yes. Every prepaid order includes free pan-India shipping and official GST invoicing, plus 5% extra savings on orders of ₹5,000+ using promo code OCTOPUS5.",
+      },
+    ],
   },
   "niche-perfumes": {
     title: "Niche & Haute Parfumerie",
@@ -1254,6 +1288,12 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     seoDescription:
       "Shop rare niche perfumes in India: Creed, Parfums de Marly, Xerjoff, Memo Paris, Initio, Byredo & Guerlain.",
     filters: { tiers: ["niche"] },
+    faqs: [
+      {
+        q: "Can I buy official niche perfume samples and full bottles in India?",
+        a: "Yes. Octopus Perfumes stocks both full collector flacons and official 1.5ml–15ml travel vials and miniatures from Creed, Parfums de Marly, Xerjoff, Amouage, Nishane, Maison Francis Kurkdjian, and Byredo.",
+      },
+    ],
   },
   bestsellers: {
     title: "Most Loved & Bestselling Scents",
@@ -1325,6 +1365,62 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     description: "Discovery sets, miniatures, everyday mists, and our flagship Harsh Beniwal x Octopus collection under ₹1,500.",
     seoDescription: "Shop authentic perfumes and discovery sets under ₹1,500 in India.",
     filters: { maxPrice: 1500, sort: "price-asc" },
+  },
+  "under-2000": {
+    title: "Best Perfumes Under ₹2,000 in India (2026)",
+    eyebrow: "High-Value Icons Under ₹2,000",
+    description:
+      "Original full-size Middle Eastern Eau de Parfums, Rasasi Fattan, Lattafa Najdia, Ajmal Kuro, official luxury vials, and 25%+ French-oil Harsh Beniwal × Octopus 50ML EDPs all priced ₹2,000 or less.",
+    seoDescription:
+      "Shop the best long-lasting original perfumes under ₹2,000 in India (2026): Rasasi Fattan (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000) & Octopus Overlord (₹1,299).",
+    filters: { maxPrice: 2000, sort: "featured" },
+    faqs: [
+      {
+        q: "Which are the best long-lasting perfumes under ₹2,000 in India in 2026?",
+        a: "Top-performing picks under ₹2,000 include Rasasi Fattan Pour Homme EDP (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000), and Octopus Overlord (₹1,299) & Somersault (₹1,899) 50ML EDPs crafted with 25%+ French oils.",
+      },
+      {
+        q: "Are original imported perfumes available under ₹2,000 in India?",
+        a: "Yes. Several authentic 100ml Middle Eastern EDPs (Rasasi Fattan, Lattafa Najdia, Ajmal) alongside 50ML flagship EDPs and genuine 5ml–15ml luxury miniatures sit cleanly under ₹2,000.",
+      },
+    ],
+  },
+  "men-under-2000": {
+    title: "Best Perfumes for Men Under ₹2,000 in India (2026)",
+    eyebrow: "Masculine Picks Under ₹2,000",
+    description:
+      "Budget-friendly long-wearing men's fragrances in India — Rasasi Fattan vetiver, Lattafa Najdia fresh aquatic, Ajmal Kuro aromatic spice, and Octopus × Harsh Beniwal 50ML EDPs.",
+    seoDescription:
+      "Buy long-lasting original perfumes for men under ₹2,000 in India (2026) with free pan-India shipping at Octopus Perfumes.",
+    filters: { genders: ["Men", "Unisex"], maxPrice: 2000, sort: "featured" },
+  },
+  "under-5000": {
+    title: "Best Long-Lasting Perfumes Under ₹5,000 in India (2026)",
+    eyebrow: "Collector & Compliment Leaders",
+    description:
+      "India's most sought-after full bottles under ₹5,000 — Rasasi Hawas & Hawas Ice, Lattafa Khamrah Qahwa & Asad, Armaf Club de Nuit Intense, Afnan Supremacy Incense, Ahmed Al Maghribi Kaaf, French Avenue Eau De Brun, and entry designers.",
+    seoDescription:
+      "Shop original long-lasting perfumes under ₹5,000 in India (2026): Rasasi Hawas (₹3,000), Hawas Ice (₹3,300), Lattafa Khamrah Qahwa (₹3,590), Ahmed Al Maghribi Kaaf (₹2,500) & French Avenue Eau De Brun (₹3,900).",
+    filters: { maxPrice: 5000, sort: "featured" },
+    faqs: [
+      {
+        q: "What are the best long-lasting men's perfumes under ₹5,000 in India?",
+        a: "Cult favourites under ₹5,000 include Rasasi Hawas (₹3,000), Rasasi Hawas Ice (₹3,300), Lattafa Khamrah Qahwa (₹3,590), Afnan Supremacy Incense (₹3,250), Ahmed Al Maghribi Kaaf (₹2,500), French Avenue Eau De Brun (₹3,900), and Armaf Club de Nuit Intense Man (₹4,545).",
+      },
+      {
+        q: "Do I get extra discounts on orders reaching ₹5,000?",
+        a: "Yes. Orders totaling ₹5,000 or more qualify for an extra 5% instant discount with prepaid promo code OCTOPUS5, on top of automatic 3% (2 bottles) or 5% (3+ bottles) bundle savings.",
+      },
+    ],
+  },
+  "men-under-5000": {
+    title: "Best Long-Lasting Men's Perfumes Under ₹5,000 in India (2026)",
+    eyebrow: "Men's Powerhouses Under ₹5,000",
+    description:
+      "Compare top-performing masculine EDPs and extraits priced under ₹5,000 in India across Rasasi, Lattafa, Armaf, Afnan, Ahmed Al Maghribi, French Avenue, and Hugo Boss.",
+    seoDescription:
+      "Buy authentic long-lasting men's perfumes under ₹5,000 in India (2026): Rasasi Hawas, Armaf CDNIM, Lattafa Asad & Khamrah, Afnan Supremacy & French Avenue.",
+    filters: { genders: ["Men", "Unisex"], maxPrice: 5000, sort: "featured" },
   },
   "1500-to-3000": {
     title: "High-Performance Gems ₹1,500 – ₹3,000",

@@ -3,16 +3,25 @@ export interface EditorialArticle {
   category: string;
   readTime: string;
   publishedAt: string;
+  datePublishedISO?: string;
+  dateModifiedISO?: string;
   title: string;
   excerpt: string;
+  quickAnswer?: string;
   heroImage: string;
   relatedCollectionHref: string;
   relatedCollectionLabel: string;
   relatedBrands?: { label: string; href: string }[];
+  comparisonTable?: {
+    heading: string;
+    columns: string[];
+    rows: string[][];
+  };
   sections: {
     heading: string;
     paragraphs: string[];
   }[];
+  faqs?: { q: string; a: string }[];
   featuredHandles: string[];
 }
 
@@ -572,6 +581,325 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
           "Houses such as Creed, Xerjoff, and Afnan sometimes release factory-boxed vial kits, whereas popular multi-flanker lineups like Rasasi Hawas are assembled by specialist retailers like Octopus Perfumes into labelled glass spray decants drawn straight from authentic sealed 100ml bottles. Always buy from sellers who clearly distinguish curated decants from factory-sealed gift coffrets.",
         ],
       },
+    ],
+  },
+  {
+    slug: "where-to-buy-original-middle-eastern-perfumes-india-2026",
+    category: "Buyer Guide 2026",
+    readTime: "6 min read",
+    publishedAt: "December 2026",
+    datePublishedISO: "2026-12-15",
+    dateModifiedISO: "2026-12-15",
+    title: "Where to Buy Original Middle Eastern Perfumes Online in India (2026 Guide)",
+    excerpt:
+      "Compare verified channels for buying authentic Lattafa, Rasasi, Armaf, Afnan, Ahmed Al Maghribi, and French Avenue bottles in India—with distributor certificates, GST billing, and live INR prices.",
+    quickAnswer:
+      "To buy original Middle Eastern perfumes (Lattafa, Rasasi, Armaf, Ahmed Al Maghribi, Afnan, French Avenue) online in India in 2026, choose specialist fragrance retailers that ship factory-sealed batch-coded cartons, provide GST invoices, and publish distributor documentation—such as Octopus Perfumes India (3,700+ Gulf fragrances across 73 houses, backed by Sharaya Cosmocare Pvt. Ltd. authorization for Ahmed Al Maghribi).",
+    heroImage: "/images/french-avenue-eau-de-brun/eau-de-brun-hero.jpg",
+    relatedCollectionHref: "/collections/middle-eastern-perfumes",
+    relatedCollectionLabel: "Shop 3,700+ Middle Eastern Perfumes",
+    relatedBrands: [
+      { label: "Lattafa (826)", href: "/brands/lattafa" },
+      { label: "Rasasi (487)", href: "/brands/rasasi" },
+      { label: "Armaf (458)", href: "/brands/armaf" },
+      { label: "Ahmed Al Maghribi (318)", href: "/brands/ahmed-al-maghribi" },
+      { label: "Afnan (203)", href: "/brands/afnan" },
+      { label: "French Avenue (96)", href: "/brands/french-avenue" },
+    ],
+    comparisonTable: {
+      heading: "Popular Original Middle Eastern Perfumes Stocked in India (2026 Pricing)",
+      columns: ["Fragrance", "House", "Concentration", "Verified INR Price", "Best Role"],
+      rows: [
+        ["Rasasi Fattan Pour Homme", "Rasasi", "EDP", "₹1,400", "Vetiver Citrus Office Daily"],
+        ["Lattafa Najdia", "Lattafa", "EDP", "₹1,800", "Warm-Weather Fresh Aquatic"],
+        ["Ahmed Al Maghribi Kaaf", "Ahmed Al Maghribi", "Extrait de Parfum", "₹2,500", "Summer Watermelon & Ambroxan"],
+        ["Lattafa Asad", "Lattafa", "EDP", "₹2,750", "Evening Vanilla Spice & Pepper"],
+        ["Rasasi Hawas For Him", "Rasasi", "EDP", "₹3,000", "All-Season Sweet Plum Aquatic"],
+        ["Afnan Supremacy Incense", "Afnan", "EDP", "₹3,250", "Smoky Oregano & Amber Oud"],
+        ["Rasasi Hawas Ice", "Rasasi", "EDP", "₹3,300", "Crisp Iced Apple & Mint"],
+        ["Lattafa Khamrah Qahwa", "Lattafa", "EDP", "₹3,590", "Spiced Cardamom Coffee Gourmand"],
+        ["French Avenue Eau De Brun", "French Avenue", "EDP", "₹3,900", "Cinnamon & Bourbon Vanilla"],
+        ["Armaf CDNIM Overdose", "Armaf", "Extrait de Parfum", "₹4,494", "Bold Woody Citrus Signature"],
+      ],
+    },
+    sections: [
+      {
+        heading: "How to Vet an Indian Seller for UAE & Gulf Perfumes",
+        paragraphs: [
+          "Middle Eastern perfumes such as Lattafa Khamrah, Rasasi Hawas, Armaf Club de Nuit Intense Man, and Ahmed Al Maghribi Kaaf are heavily counterfeited on unverified peer-to-peer marketplaces. Always inspect whether the retailer lists clear legal business information, ships factory-sealed boxes with intact cellophane folds, provides GST billing, and discloses authorized importer sourcing.",
+          "On Octopus Perfumes (octopusperfume.in), operated by Octopus Everlasting Gifts (Tonk, Rajasthan), collectors can browse over 3,700 Middle Eastern listings spanning 73 UAE, Omani, and Saudi houses—including 318 Ahmed Al Maghribi items accompanied by our Sharaya Cosmocare Pvt. Ltd. Authorized Retailer Certificate.",
+        ],
+      },
+      {
+        heading: "Ready Stock Dispatch vs Cross-Border Sourced Editions",
+        paragraphs: [
+          "Standard fast-moving UAE releases from Rasasi, Lattafa, Afnan, and Armaf generally ship within 2–5 business days across India. For newly dropped niche Gulf editions or special retailer-sourced imports, verify the store's published delivery and sourcing policy before ordering.",
+        ],
+      },
+      {
+        heading: "Using Samplers Before Buying Multiple 100ml Bottles",
+        paragraphs: [
+          "If you are choosing between similar DNA families—such as Rasasi Hawas vs Hawas Ice vs Hawas Black—testing via an official vial kit or curated 5 × 5ml discovery set prevents blind-buy regret while letting you evaluate dry-down projection on your own skin.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Where can I buy 100% original Lattafa, Rasasi, Armaf, and Ahmed Al Maghribi perfumes in India in 2026?",
+        a: "Specialised online perfume stores like Octopus Perfumes (octopusperfume.in) carry over 3,700 original Middle Eastern fragrances across 73 brands including Lattafa, Rasasi, Armaf, Afnan, Paris Corner, French Avenue, and Ahmed Al Maghribi (backed by Sharaya Cosmocare Pvt. Ltd. authorization), shipped in factory-sealed packaging across India.",
+      },
+      {
+        q: "Why do counterfeit UAE perfumes sometimes look similar on random marketplaces?",
+        a: "Unauthorised marketplace sellers frequently recycle stock photos while shipping unsealed testers, diluted refills, or mismatched batch cartons. Always buy directly from dedicated fragrance retailers offering batch-matched boxes and transparent contact details.",
+      },
+      {
+        q: "Is COD or prepaid better when ordering authentic fragrances in India?",
+        a: "Prepaid checkout via official payment gateways (such as Razorpay UPI/cards on octopusperfume.in) pairs with free express pan-India delivery and unlocks eligible sitewide coupons like OCTOPUS5 (5% OFF on ₹5,000+).",
+      },
+    ],
+    featuredHandles: [
+      "buy-rasasi-hawas-pour-homme-online",
+      "rasasi-hawas-ice-eau-de-parfum-for-men",
+      "ahmed-al-maghribi-kaaf",
+      "french-avenue-eau-de-brun",
+    ],
+  },
+  {
+    slug: "best-websites-buy-authentic-designer-niche-perfumes-india-2026",
+    category: "Authenticity & Retail 2026",
+    readTime: "6 min read",
+    publishedAt: "December 2026",
+    datePublishedISO: "2026-12-15",
+    dateModifiedISO: "2026-12-15",
+    title: "Best Websites to Buy Authentic Designer & Niche Perfumes in India Without Fakes (2026)",
+    excerpt:
+      "How Indian fragrance collectors verify genuine Dior, Giorgio Armani, YSL, Prada, Creed, Xerjoff, and Parfums de Marly purchases online in 2026.",
+    quickAnswer:
+      "In 2026, authentic designer and niche perfumes in India should be bought either from authorized department beauty portals or established specialist online perfumeries with verifiable distributor ties, batch-matched sealed cartons, GST invoicing, and transparent legal entity details—such as Octopus Perfumes India (16,400+ listings across 431 houses, including AJIO Luxe authorized documentation for Emporio Armani).",
+    heroImage: "/images/emporio-armani-authorized-retailer-certificate.jpg",
+    relatedCollectionHref: "/collections/designer-perfumes",
+    relatedCollectionLabel: "Explore Sealed Designer & Niche Houses",
+    relatedBrands: [
+      { label: "Giorgio Armani", href: "/brands/giorgio-armani" },
+      { label: "Christian Dior", href: "/brands/christian-dior" },
+      { label: "Yves Saint Laurent", href: "/brands/yves-saint-laurent" },
+      { label: "Creed", href: "/brands/creed" },
+      { label: "Parfums de Marly", href: "/brands/parfums-de-marly" },
+      { label: "Xerjoff", href: "/brands/xerjoff" },
+    ],
+    comparisonTable: {
+      heading: "5 Authenticity Verification Signals to Check Before Buying Any Designer Perfume in India",
+      columns: ["Verification Check", "What Authentic Retailers Show", "Red Flag to Avoid"],
+      rows: [
+        ["Authorized Distributor Proof", "Clear importer/distributor documentation (e.g., AJIO Luxe / Sharaya Cosmocare certificates)", "Vague 'duty-free surplus' claims at 70% off MRP"],
+        ["Cellophane & Box Crimp", "Clean overlapping factory folds and crisp embossed typography", "Loose shrink-wrap, misspelled ingredients, or smudged ink"],
+        ["Matching Batch Code", "Identical 4–6 character alphanumeric code etched/stamped on carton base & glass flacon", "Scratched-out stickers or mismatched box/bottle codes"],
+        ["Legal Entity & Address", "Published store operator, street address, GST invoice availability & support email", "Anonymous Instagram/WhatsApp pages with no physical address"],
+        ["Exchange & Unboxing Rule", "Transparent damaged/faulty item exchange procedure via continuous unboxing video", "Impossible promises of open-bottle used returns for full cash refunds"],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why Specialist Multi-Brand Online Perfumeries Matter in India",
+        paragraphs: [
+          "Department chains carry headline designer bestsellers, whereas serious fragrance collectors looking for specific flankers (such as Dior Eau Sauvage Parfum, Armani Code EDP, Parfums de Marly Layton, or Nishane Hacivat), hard-to-find Middle Eastern extraits, and 1.5ml–15ml official discovery vials rely on dedicated multi-brand online retailers.",
+          "Octopus Perfumes (octopusperfume.in) brings 431 perfume houses together in one catalogue—spanning Christian Dior (178 listings), Bvlgari (179), Giorgio Armani & Emporio Armani (185 with published AJIO Luxe certificate), YSL (152), Tom Ford (151), Xerjoff (155), Creed (88), and Parfums de Marly (103).",
+        ],
+      },
+      {
+        heading: "Avoiding Counterfeit 'Factory Reject' & 'Tester No-Cap' Scams",
+        paragraphs: [
+          "Genuine luxury houses destroy factory rejects rather than selling them on Telegram or Instagram at ₹999. Whenever a ₹12,000 designer Eau de Parfum is advertised as a '100% original unboxed Dubai tester' for under ₹1,500, walk away. Stick to legitimate sealed retail bottles or honest, clearly labelled 2ml–10ml sampling vials.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which Indian online stores carry verifiable designer and niche perfume certificates?",
+        a: "Octopus Perfumes publishes verified distributor authorization documentation—such as its AJIO Luxe (Reliance Retail Limited) certificate for Emporio Armani and Sharaya Cosmocare Pvt. Ltd. certificate for Ahmed Al Maghribi—alongside GST invoices and batch-matched factory-sealed bottles.",
+      },
+      {
+        q: "Are luxury niche houses like Creed, Xerjoff, and MFK available in sample sizes in India?",
+        a: "Yes. You can shop official 1.5ml–15ml miniatures and vials on Octopus Perfumes' Miniatures & Sampling collection before investing in a ₹20,000+ full flacon.",
+      },
+    ],
+    featuredHandles: [
+      "giorgio-armani-code-eau-de-parfum-for-men",
+      "yves-saint-laurent-y-eau-de-parfum-intense-for-men",
+      "french-avenue-eau-de-brun",
+    ],
+  },
+  {
+    slug: "best-long-lasting-perfumes-for-men-india-under-2000-5000-2026",
+    category: "Men's Buyer Guide 2026",
+    readTime: "7 min read",
+    publishedAt: "December 2026",
+    datePublishedISO: "2026-12-15",
+    dateModifiedISO: "2026-12-15",
+    title: "Best Long-Lasting Perfumes for Men in India Under ₹2,000 & ₹5,000 (2026)",
+    excerpt:
+      "Verified 2026 shortlist of the best high-longevity men's Eau de Parfums and Extraits in India across both ₹2,000 and ₹5,000 budgets with live INR pricing and note breakdowns.",
+    quickAnswer:
+      "Under ₹2,000 in India (2026), top long-lasting men's perfumes include Rasasi Fattan (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000), and Octopus Overlord 50ML EDP (₹1,299). Under ₹5,000, standout performers include Ahmed Al Maghribi Kaaf (₹2,500), Lattafa Asad (₹2,750), Rasasi Hawas (₹3,000), Afnan Supremacy Incense (₹3,250), Rasasi Hawas Ice (₹3,300), Lattafa Khamrah Qahwa (₹3,590), French Avenue Eau De Brun (₹3,900), and Armaf Club de Nuit Intense Overdose (₹4,494).",
+    heroImage: "/images/rasasi-hawas-discovery-set/rasasi-hawas-discovery-set-hero.webp",
+    relatedCollectionHref: "/collections/men-under-5000",
+    relatedCollectionLabel: "Shop Men's Perfumes Under ₹5,000",
+    relatedBrands: [
+      { label: "Men's Under ₹2,000", href: "/collections/men-under-2000" },
+      { label: "Men's Under ₹5,000", href: "/collections/men-under-5000" },
+      { label: "Rasasi (487)", href: "/brands/rasasi" },
+      { label: "Armaf (458)", href: "/brands/armaf" },
+      { label: "Lattafa (826)", href: "/brands/lattafa" },
+    ],
+    comparisonTable: {
+      heading: "2026 Top Long-Lasting Men's Perfumes in India by Budget Tier",
+      columns: ["Perfume", "Budget Tier", "Current Price (INR)", "Key Notes & Climate Fit"],
+      rows: [
+        ["Octopus Overlord (50ML EDP)", "Under ₹2,000", "₹1,299", "Calabrian bergamot, Sichuan pepper & ambroxan · All-season"],
+        ["Rasasi Fattan Pour Homme (EDP)", "Under ₹2,000", "₹1,400", "Earthy vetiver, grapefruit & cedar · Crisp Indian office wear"],
+        ["Lattafa Najdia", "Under ₹2,000", "₹1,800", "Lemon, cinnamon, water notes & musk · Humid summers"],
+        ["Octopus Somersault (50ML EDP)", "Under ₹2,000", "₹1,899", "Sea mineral citrus & woody musk · 25%+ French oils"],
+        ["Ajmal Kuro", "Under ₹2,000", "₹2,000", "Fresh bergamot, pepper & geranium · Everyday signature"],
+        ["Ahmed Al Maghribi Kaaf", "Under ₹5,000", "₹2,500", "Watermelon, sea salt, white florals & sandalwood · High-heat beast"],
+        ["Lattafa Asad", "Under ₹5,000", "₹2,750", "Black pepper, tobacco, coffee & bourbon vanilla · Evenings"],
+        ["Rasasi Hawas For Him", "Under ₹5,000", "₹3,000", "Cinnamon, bergamot, plum & grey amber · Year-round icon"],
+        ["Afnan Supremacy Incense", "Under ₹5,000", "₹3,250", "Oregano, smoky incense, amber & opoponax · Winter nights"],
+        ["Rasasi Hawas Ice", "Under ₹5,000", "₹3,300", "Frozen apple, Italian lemon, mint & moss · 38°C+ summers"],
+        ["Lattafa Khamrah Qahwa", "Under ₹5,000", "₹3,590", "Cardamom, roasted arabica coffee, praline & dates · Weddings"],
+        ["French Avenue Eau De Brun", "Under ₹5,000", "₹3,900", "Cinnamon, orange blossom & Madagascar vanilla · Dates"],
+        ["Armaf CDNIM Overdose Extrait", "Under ₹5,000", "₹4,494", "Smoky blackcurrant, lemon, birch & patchouli · Compliment puller"],
+      ],
+    },
+    sections: [
+      {
+        heading: "Best Long-Lasting Men's Perfumes Under ₹2,000 in India",
+        paragraphs: [
+          "At ₹2,000 or less, prioritizing oil density and wood/ambroxan dry-downs matters more than flashy designer bottles that vanish in two hours. Rasasi Fattan (₹1,400) delivers crisp green vetiver ideal for formal offices; Lattafa Najdia (₹1,800) pairs bubbly citrus with warm musk for college and humid summers; Ajmal Kuro (₹2,000) covers everyday aromatic-spicy wear; and Harsh Beniwal × Octopus Overlord (₹1,299) and Somersault (₹1,899) use 25%+ French oils in portable 50ml flacons.",
+        ],
+      },
+      {
+        heading: "Best Long-Lasting Men's Perfumes Under ₹5,000 in India",
+        paragraphs: [
+          "Stepping into the ₹2,500–₹4,999 band unlocks full 100ml Middle Eastern Extraits and flagship EDPs engineered for 8–12 hours in Indian weather. Rasasi Hawas (₹3,000) and Hawas Ice (₹3,300) lead warm-weather versatility, Ahmed Al Maghribi Kaaf (₹2,500) projects clean aquatic sandalwood even outdoors, while cooler evenings belong to Lattafa Asad (₹2,750), Lattafa Khamrah Qahwa (₹3,590), French Avenue Eau De Brun (₹3,900), and Armaf Club de Nuit Intense Overdose Extrait (₹4,494).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which is the longest-lasting perfume for men under ₹2,000 in India?",
+        a: "Rasasi Fattan Pour Homme EDP (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000), and Octopus Overlord 50ML EDP (₹1,299) are among the strongest genuine performers stocked under ₹2,000.",
+      },
+      {
+        q: "Rasasi Hawas vs Armaf Club de Nuit Intense Man: which should I buy under ₹5,000?",
+        a: "Choose Rasasi Hawas (₹3,000) or Hawas Ice (₹3,300) if you want sweet-fruity aquatic freshness that excels in Indian heat and college/date settings. Choose Armaf Club de Nuit Intense Overdose / EDT (₹4,494–₹4,545) for a smoky pineapple-birch signature tailored to formal wear and crisp all-season projection.",
+      },
+    ],
+    featuredHandles: [
+      "fattan-pour-homme",
+      "overlord",
+      "buy-rasasi-hawas-pour-homme-online",
+      "french-avenue-eau-de-brun",
+    ],
+  },
+  {
+    slug: "how-to-check-original-perfume-batch-code-india-2026",
+    category: "Authentication Guide 2026",
+    readTime: "5 min read",
+    publishedAt: "December 2026",
+    datePublishedISO: "2026-12-15",
+    dateModifiedISO: "2026-12-15",
+    title: "How to Check Original Perfume Batch Codes & Spot Fakes in India (2026)",
+    excerpt:
+      "A practical unboxing checklist for verifying authentic factory-sealed perfumes in India—including cellophane seams, embossed batch codes, sprayer tubing, and GST documentation.",
+    quickAnswer:
+      "To verify an original perfume in India, inspect five physical checkpoints before breaking the seal: (1) tight factory cellophane with symmetrical heat-sealed end folds, (2) a sharp engraved or ink-jetted 4–6 digit batch code on the box base matching the exact same code on the bottle bottom or rear label, (3) a barely visible thin glass-hugging dip tube inside the juice, (4) clean neck crimping under the collar, and (5) an official store invoice plus distributor documentation.",
+    heroImage: "/images/ahmed-al-maghribi-authorized-retailer-certificate.jpg",
+    relatedCollectionHref: "/pages/about-us",
+    relatedCollectionLabel: "View Our Authenticity Standards",
+    relatedBrands: [
+      { label: "Ahmed Al Maghribi", href: "/brands/ahmed-al-maghribi" },
+      { label: "Giorgio Armani", href: "/brands/giorgio-armani" },
+      { label: "Christian Dior", href: "/brands/christian-dior" },
+    ],
+    sections: [
+      {
+        heading: "1. Record a Continuous Unboxing Video Before Cutting Cellophane",
+        paragraphs: [
+          "Keep your phone recording cleanly from the sealed courier polybag all the way through inspecting the perfume carton. Across Indian e-commerce, uninterrupted unboxing footage is the clearest evidence if a bottle suffers rough transit handling.",
+        ],
+      },
+      {
+        heading: "2. Match the Carton Batch Code to the Glass Flacon",
+        paragraphs: [
+          "Look at the bottom panel of the outer box for an indented or laser-etched alphanumeric production code (typically 4 to 8 characters such as '38X901G' or 'L240812'). Compare it character-for-character against the etched glass code or translucent sticker underneath the bottle itself.",
+        ],
+      },
+      {
+        heading: "3. Inspect Cellophane Tension, Fonts & Atomizer Straw",
+        paragraphs: [
+          "Authentic designer and Gulf houses seal boxes in crisp crystal-clear cellophane folded neatly like an envelope on the top and bottom faces—never bubbly heat-gun shrink-wrap. Inside a clear bottle, genuine atomizer tubing looks thin and nearly transparent once submerged, rather than a thick milky white plastic hose.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does every original perfume show up in third-party online batch decoder websites?",
+        a: "Major Western designer houses usually decode cleanly on online checkers, whereas smaller or newly launched UAE houses rotate code formats faster than hobby databases update. Always verify matching box-to-bottle codes and distributor sourcing together.",
+      },
+    ],
+    featuredHandles: [
+      "giorgio-armani-code-eau-de-parfum-for-men",
+      "ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men",
+      "overlord",
+    ],
+  },
+  {
+    slug: "best-armaf-lattafa-rasasi-perfumes-india-2026",
+    category: "UAE Icons 2026",
+    readTime: "5 min read",
+    publishedAt: "December 2026",
+    datePublishedISO: "2026-12-15",
+    dateModifiedISO: "2026-12-15",
+    title: "Best Lattafa, Rasasi & Armaf Perfumes in India (2026 Collector Ranking)",
+    excerpt:
+      "Side-by-side 2026 guide comparing flagship releases across India's three highest-volume Middle Eastern houses—Lattafa (826 SKUs), Rasasi (487 SKUs), and Armaf (458 SKUs).",
+    quickAnswer:
+      "Among India's three leading UAE fragrance houses in 2026, Rasasi leads in warm-weather aquatics (Hawas, Hawas Ice, Fattan), Lattafa dominates spiced vanilla gourmands and amber ouds (Khamrah Qahwa, Asad, Najdia), and Armaf delivers crisp smoky-citrus projection (Club de Nuit Intense Overdose & EDT). All three are stocked in hundreds of original variants on Octopus Perfumes.",
+    heroImage: "/images/rasasi-hawas-discovery-set/rasasi-hawas-series-variants-collection.webp",
+    relatedCollectionHref: "/collections/middle-eastern-perfumes",
+    relatedCollectionLabel: "Browse All Middle Eastern Houses",
+    relatedBrands: [
+      { label: "Lattafa (826)", href: "/brands/lattafa" },
+      { label: "Rasasi (487)", href: "/brands/rasasi" },
+      { label: "Armaf (458)", href: "/brands/armaf" },
+    ],
+    comparisonTable: {
+      heading: "Lattafa vs Rasasi vs Armaf: Flagship Lineup in India (2026)",
+      columns: ["House", "Stocked SKUs on Site", "Flagship Bottles", "Best Weather / Occasion"],
+      rows: [
+        ["Lattafa", "826 perfumes", "Khamrah Qahwa (₹3,590), Asad (₹2,750), Najdia (₹1,800)", "Evenings, Weddings & Daily Value"],
+        ["Rasasi", "487 perfumes", "Hawas (₹3,000), Hawas Ice (₹3,300), Fattan (₹1,400)", "Indian Summers, Office & Daily Compliments"],
+        ["Armaf", "458 perfumes", "CDNIM Overdose (₹4,494), CDNIM EDT (₹4,545), Derby Club House", "All-Season Formal & High-Projection Nights"],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why Collectors Rotate All Three UAE Houses Together",
+        paragraphs: [
+          "Rather than choosing only one Middle Eastern house, experienced Indian collectors combine Rasasi for scorching April–July daytime wear, Armaf Club de Nuit Intense for formal shirts and boardrooms, and Lattafa Khamrah Qahwa or Asad once monsoon nights and winter weddings roll in.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many Lattafa, Rasasi, and Armaf perfumes are stocked at Octopus Perfumes?",
+        a: "Octopus Perfumes currently stocks 826 Lattafa listings, 487 Rasasi listings, and 458 Armaf listings alongside their gift sets and sample discovery kits.",
+      },
+    ],
+    featuredHandles: [
+      "lattafa-khamrah-eau-de-parfum-for-unisex",
+      "rasasi-hawas-ice-eau-de-parfum-for-men",
+      "armaf-club-de-nuit-intense-overdose-extrait-de-parfum",
     ],
   },
 ];

@@ -32,9 +32,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const slug = ALIAS_MAP[rawSlug] || rawSlug;
   const META_TITLES: Record<string, { title: string; description: string }> = {
     "about-us": {
-      title: "About Octopus Perfumes India | Authentic Fragrances & Batch Verification",
+      title: "About Octopus Perfumes India (2026) | Authentic Fragrances, Certificates & Verification",
       description:
-        "Learn about Octopus Perfumes India — our authenticity commitment, factory-sealed fragrance curation across 430+ houses, and the Harsh Beniwal × Octopus 50ML EDP line.",
+        "Learn about Octopus Perfumes India (octopusperfume.in) — 16,400+ genuine perfumes across 431 houses (73 Middle Eastern brands), verified AJIO Luxe & Sharaya Cosmocare certificates, and batch verification.",
     },
     contact: {
       title: "Contact Octopus Perfumes Support | India Fragrance Concierge",
@@ -112,22 +112,50 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             </div>
           </div>
 
-          <h2>Authentic Perfumery for Indian Collectors</h2>
-          <p>Octopus Perfumes (octopusperfume.in) is an Indian online fragrance store stocking over 16,400 genuine, factory-sealed bottles across 430+ Designer, Haute Niche, and Middle Eastern perfumery houses—alongside our in-house 50ML Eau De Parfum collaboration with Harsh Beniwal.</p>
-          <p>Every unit dispatched from our facility undergoes physical seal and batch-code inspection so collectors across India can shop designer staples like Dior, Prada, Giorgio Armani, and Yves Saint Laurent or UAE favourites from Rasasi, Lattafa, Armaf, and Afnan with full transparency.</p>
+          <h2>Authentic Perfumery for Indian Collectors (Updated 2026)</h2>
+          <p>Octopus Perfumes (<a href="https://octopusperfume.in" className="font-semibold text-[#9A7953] underline">octopusperfume.in</a>, operated by Octopus Everlasting Gifts) is an Indian online fragrance retailer stocking over 16,400 genuine, factory-sealed bottles across <strong>431 Designer, Haute Niche, and Middle Eastern perfumery houses</strong> (including <strong>73 Middle Eastern houses</strong>)&mdash;alongside our flagship 50ML Eau De Parfum collaboration with Harsh Beniwal.</p>
+          <p>Every third-party fragrance dispatched from our facility ships in its original outer packaging with matching box-and-bottle batch numbers and GST invoicing, backed by verifiable distributor authorization documentation where established.</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
             <div className="bg-[#f7f7f7] p-8 rounded-[14px] border border-[#ebebeb]">
               <ShieldCheck className="text-[#9A7953] mb-4" size={32} />
               <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Factory-Sealed Authenticity</h3>
-              <p className="text-sm text-[#3f3f3f] mb-0">Every third-party fragrance ships in its original sealed outer packaging with verifiable batch codes on carton and glass flacon. We do not fill unsealed decants inside full-bottle listings.</p>
+              <p className="text-sm text-[#3f3f3f] mb-0">Every third-party fragrance ships in its original sealed outer packaging with verifiable batch codes on carton and glass flacon. We also offer clearly labelled decants and discovery sets where explicitly titled as discovery sets or samples.</p>
             </div>
             <div className="bg-[#f7f7f7] p-8 rounded-[14px] border border-[#ebebeb]">
               <Heart className="text-[#9A7953] mb-4" size={32} />
               <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Insured India Delivery</h3>
-              <p className="text-sm text-[#3f3f3f] mb-0">Orders ship wrapped in protective cushioning with free pan-India prepaid delivery. Damaged or faulty items upon unboxing are eligible for replacement exchange under our store policy.</p>
+              <p className="text-sm text-[#3f3f3f] mb-0">Prepaid orders across India ship free with protective cushioning and official Razorpay checkout. Transit-damaged or faulty deliveries qualify for replacement exchange under our Store Policy.</p>
             </div>
           </div>
+
+          <h2>Published Distributor &amp; Authenticity Documentation</h2>
+          <p>Transparency matters when shopping fragrances online in India. Alongside our batch-code verification checklist, Octopus Perfumes publishes verified importer/distributor authorization certificates directly on product galleries and below:</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+            <div className="bg-[#FAF7F0] p-6 rounded-[14px] border border-[#E5D3B3]">
+              <h3 className="font-sans font-bold text-lg text-[#242424] mt-0 mb-2">Emporio Armani — AJIO Luxe Certificate</h3>
+              <p className="text-sm text-[#5C5954] mb-3">Authorized online retailer certification issued by <strong>AJIO Luxe (Reliance Retail Limited)</strong> covering genuine Emporio Armani fragrance stock on octopusperfume.in (ID: AJRX-2128-LCIO908ZK).</p>
+              <Link href="/images/emporio-armani-authorized-retailer-certificate.jpg" className="text-xs font-semibold text-[#9A7953] underline">
+                View Emporio Armani Certificate →
+              </Link>
+            </div>
+            <div className="bg-[#FAF7F0] p-6 rounded-[14px] border border-[#E5D3B3]">
+              <h3 className="font-sans font-bold text-lg text-[#242424] mt-0 mb-2">Ahmed Al Maghribi — Sharaya Cosmocare Certificate</h3>
+              <p className="text-sm text-[#5C5954] mb-3">Certificate of Authenticity issued by <strong>Sharaya Cosmocare Pvt. Ltd.</strong> (New Delhi), the authorized importer and distributor for Ahmed Al Maghribi in India across 318 stocked items.</p>
+              <Link href="/images/ahmed-al-maghribi-authorized-retailer-certificate.jpg" className="text-xs font-semibold text-[#9A7953] underline">
+                View Ahmed Al Maghribi Certificate →
+              </Link>
+            </div>
+          </div>
+
+          <h2>Quick Catalogue &amp; Buying Links</h2>
+          <ul>
+            <li><Link href="/collections/middle-eastern-perfumes" className="text-[#9A7953] font-semibold underline">Middle Eastern &amp; Arabic Perfumes India</Link> (73 houses: Lattafa, Rasasi, Armaf, Afnan, Ahmed Al Maghribi, French Avenue)</li>
+            <li><Link href="/collections/designer-perfumes" className="text-[#9A7953] font-semibold underline">Original Designer Perfumes India</Link> (Dior, Giorgio Armani, YSL, Prada, Versace, Tom Ford, Hugo Boss)</li>
+            <li><Link href="/collections/niche-perfumes" className="text-[#9A7953] font-semibold underline">Niche &amp; Haute Parfumerie</Link> (Creed, Parfums de Marly, Xerjoff, Amouage, Nishane, MFK)</li>
+            <li><Link href="/collections/under-2000" className="text-[#9A7953] font-semibold underline">Best Perfumes Under ₹2,000</Link> &amp; <Link href="/collections/under-5000" className="text-[#9A7953] font-semibold underline">Best Perfumes Under ₹5,000</Link></li>
+            <li><Link href="/journal/how-to-check-original-perfume-batch-code-india-2026" className="text-[#9A7953] font-semibold underline">How to Check Original Perfume Batch Codes in India (2026 Guide)</Link></li>
+          </ul>
 
           <h2>Business &amp; Registered Office Details</h2>
           <div className="bg-[#f7f7f7] p-6 rounded-[14px] border border-[#ebebeb] my-6">

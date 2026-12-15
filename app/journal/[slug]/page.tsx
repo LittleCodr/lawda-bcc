@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { EDITORIAL_ARTICLES, getArticleBySlug } from "@/lib/editorial";
 import { getProductByHandle, toGridSummary, toProductSummary } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";
@@ -54,12 +54,15 @@ export default async function JournalArticlePage({
     "@type": "BlogPosting",
     headline: article.title,
     description: article.excerpt,
+    datePublished: article.datePublishedISO || "2026-12-15",
+    dateModified: article.dateModifiedISO || "2026-12-15",
     image: article.heroImage.startsWith("http")
       ? article.heroImage
       : `${baseUrl}${article.heroImage}`,
     author: {
       "@type": "Organization",
       name: "Octopus Fragrance Editorial Desk",
+      url: `${baseUrl}/pages/about-us`,
     },
     publisher: {
       "@type": "Organization",
@@ -68,6 +71,22 @@ export default async function JournalArticlePage({
     },
     mainEntityOfPage: `${baseUrl}/journal/${article.slug}`,
   };
+
+  const faqSchema =
+    article.faqs && article.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: article.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.a,
+            },
+          })),
+        }
+      : null;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -94,6 +113,12 @@ export default async function JournalArticlePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="text-xs text-[#777777] mb-6 flex items-center gap-2">
@@ -131,7 +156,55 @@ export default async function JournalArticlePage({
           />
         </div>
 
+        {article.quickAnswer && (
+          <div className="mb-10 rounded-[10px] border border-[#E5D3B3] bg-[#FAF7F0] p-5 sm:p-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1.5">
+              Quick Summary (2026)
+            </p>
+            <p className="text-sm sm:text-[15px] text-[#242424] leading-relaxed mb-0">
+              {article.quickAnswer}
+            </p>
+          </div>
+        )}
+
         <div className="space-y-8 border-b border-[#E8E6E1] pb-10">
+          {article.comparisonTable && (
+            <section className="space-y-3">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
+                {article.comparisonTable.heading}
+              </h2>
+              <div className="overflow-x-auto rounded-[10px] border border-[#E8E6E1]">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#F7F6F3] border-b border-[#E8E6E1]">
+                      {article.comparisonTable.columns.map((col) => (
+                        <th key={col} className="px-4 py-3 font-semibold text-[#242424]">
+                          {col}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {article.comparisonTable.rows.map((row, idx) => (
+                      <tr key={idx} className="border-b border-[#F0EEE9] last:border-b-0">
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={`px-4 py-3 ${
+                              cIdx === 0 ? "font-semibold text-[#242424]" : "text-[#5C5954]"
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
           {article.sections.map((sec) => (
             <section key={sec.heading} className="space-y-3">
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
@@ -173,6 +246,27 @@ export default async function JournalArticlePage({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
               {featuredProducts.map((p, idx) => (
                 <ProductCard key={p.id} product={p} index={idx} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {article.faqs && article.faqs.length > 0 && (
+          <section className="pt-10 pb-10 border-b border-[#E8E6E1]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424] mb-5">
+              Frequently Asked Questions
+            </h2>
+            <div className="fc-accordion border-t border-[#E8E6E1]">
+              {article.faqs.map((faq, idx) => (
+                <details key={idx} className="py-3.5" open={idx === 0}>
+                  <summary className="flex items-center justify-between gap-3 text-sm sm:text-base font-semibold text-[#242424] py-1 cursor-pointer">
+                    <span>{faq.q}</span>
+                    <ChevronDown size={15} className="text-[#777777] shrink-0" />
+                  </summary>
+                  <p className="pt-2 text-sm text-[#5C5954] leading-relaxed">
+                    {faq.a}
+                  </p>
+                </details>
               ))}
             </div>
           </section>

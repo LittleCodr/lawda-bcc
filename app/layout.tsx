@@ -92,9 +92,6 @@ export const metadata: Metadata = {
   other: {
     "country": "India",
     "target_country": "IN",
-    "citation_title": "OCTOPUS Perfumes by Harsh Beniwal Official Flagship Store",
-    "citation_author": "Harsh Beniwal",
-    "citation_publication_date": "2024",
     "rating": "General",
     "distribution": "Global",
   },

@@ -51,34 +51,54 @@ const COLLECTION_CTR_OVERRIDES: Record<
       "Browse India's largest catalogue of 16,400+ factory-sealed original perfumes across 430+ houses. Filter by brand, notes, size, and budget with free pan-India shipping.",
   },
   men: {
-    title: "Buy Men's Perfumes Online in India | Original EDPs & EDTs | Octopus Perfumes",
+    title: "Best Original Men's Perfumes Online in India (2026) | Octopus Perfumes",
     description:
-      "Shop original perfumes for men in India — fresh aquatics, office woods, oud extraits & evening classics from Dior, Armani, Prada, Rasasi, Afnan & Octopus Overlord.",
+      "Shop original perfumes for men in India (2026) — fresh aquatics, office woods, oud extraits & evening classics from Dior, Armani, Prada, Rasasi Hawas, Armaf, Afnan & Octopus Overlord.",
   },
   women: {
-    title: "Buy Women's Perfumes Online in India | Luxury & Floral EDPs | Octopus Perfumes",
+    title: "Buy Women's Perfumes Online in India (2026) | Luxury & Floral EDPs | Octopus Perfumes",
     description:
       "Explore authentic perfumes for women in India — rose, jasmine, vanilla, fruity chypres & designer icons from Lancôme, Burberry, Carolina Herrera, Prada & Octopus Darling.",
   },
   unisex: {
-    title: "Buy Unisex Perfumes Online in India | Shared Signature EDPs | Octopus Perfumes",
+    title: "Buy Unisex Perfumes Online in India (2026) | Shared Signature EDPs | Octopus Perfumes",
     description:
       "Discover original unisex fragrances in India spanning citrus teas, saffron-amber, sandalwood & agarwood oud. Sealed factory bottles with free express India shipping.",
   },
   "middle-eastern-perfumes": {
-    title: "Buy Middle Eastern & Arabic Perfumes Online India | Lattafa, Rasasi, Afnan | Octopus",
+    title: "Buy Original Middle Eastern & Arabic Perfumes in India (2026) | Lattafa, Rasasi, Armaf, Ahmed Al Maghribi | Octopus Perfumes",
     description:
-      "Shop authentic UAE & Arabic perfumes in India — Lattafa Khamrah, Rasasi Hawas, Armaf Club de Nuit, Afnan & French Avenue. Sealed batch-coded bottles with free India delivery.",
+      "Shop 3,700+ authentic UAE & Arabic perfumes across 73 houses in India — Lattafa, Rasasi Hawas, Armaf CDNIM, Ahmed Al Maghribi (authorized certificate), Afnan & French Avenue. Sealed batch-coded stock with free India delivery.",
   },
   "designer-perfumes": {
-    title: "Buy Original Designer Perfumes Online in India | Dior, Armani, Prada, YSL | Octopus",
+    title: "Buy Authentic Designer Perfumes Online in India (2026) | Dior, Armani, Prada, YSL | Octopus Perfumes",
     description:
-      "Explore 100% genuine sealed designer perfumes in India including Christian Dior, Giorgio Armani, Prada, Hugo Boss, Versace & Yves Saint Laurent. Free pan-India shipping.",
+      "Explore 100% genuine factory-sealed designer perfumes in India including Christian Dior, Giorgio Armani, Emporio Armani (AJIO Luxe certificate), Prada, Hugo Boss, Versace & Yves Saint Laurent.",
   },
   "niche-perfumes": {
-    title: "Buy Authentic Niche Perfumes Online in India | Creed, Amouage, Xerjoff | Octopus",
+    title: "Buy Authentic Niche Perfumes Online in India (2026) | Creed, Amouage, Xerjoff, PDM | Octopus Perfumes",
     description:
-      "Shop original niche & haute parfumerie bottles and vials in India — Creed, Parfums de Marly, Amouage, Nishane, Xerjoff, MFK & Byredo with free express shipping.",
+      "Shop original niche & haute parfumerie full bottles and official vials in India — Creed, Parfums de Marly, Amouage, Nishane, Xerjoff, MFK & Byredo with free express shipping.",
+  },
+  "under-2000": {
+    title: "Best Original Perfumes Under ₹2,000 in India (2026) | Rasasi, Lattafa, Octopus | Octopus Perfumes",
+    description:
+      "Shop long-lasting original perfumes under ₹2,000 in India (2026): Rasasi Fattan (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000) & Harsh Beniwal Octopus 50ML EDPs from ₹799.",
+  },
+  "men-under-2000": {
+    title: "Best Long-Lasting Men's Perfumes Under ₹2,000 in India (2026) | Octopus Perfumes",
+    description:
+      "Discover original long-lasting men's fragrances under ₹2,000 in India — Rasasi Fattan, Lattafa Najdia, Ajmal Kuro & Octopus Overlord 50ML EDP with free pan-India shipping.",
+  },
+  "under-5000": {
+    title: "Best Long-Lasting Perfumes Under ₹5,000 in India (2026) | Hawas, Khamrah, CDNIM | Octopus Perfumes",
+    description:
+      "Shop authentic long-lasting perfumes under ₹5,000 in India (2026): Rasasi Hawas (₹3,000), Hawas Ice (₹3,300), Lattafa Khamrah Qahwa (₹3,590), Ahmed Al Maghribi Kaaf (₹2,500) & French Avenue Eau De Brun (₹3,900).",
+  },
+  "men-under-5000": {
+    title: "Best Long-Lasting Perfumes for Men Under ₹5,000 in India (2026) | Octopus Perfumes",
+    description:
+      "Compare India's top-performing men's perfumes under ₹5,000 (2026) from Rasasi, Lattafa, Armaf, Afnan, Ahmed Al Maghribi & designer houses. 100% original sealed stock.",
   },
   miniatures: {
     title: "Buy Perfume Miniatures, Samples & Vials Online in India | Octopus Perfumes",
@@ -179,6 +199,8 @@ const RELATED_DISCOVERY_LINKS = [
   { label: "Middle Eastern", href: "/collections/middle-eastern-perfumes" },
   { label: "Designer Houses", href: "/collections/designer-perfumes" },
   { label: "Haute Niche", href: "/collections/niche-perfumes" },
+  { label: "Under ₹2,000", href: "/collections/under-2000" },
+  { label: "Under ₹5,000", href: "/collections/under-5000" },
   { label: "For Men", href: "/collections/men" },
   { label: "For Women", href: "/collections/women" },
   { label: "Unisex", href: "/collections/unisex" },
@@ -224,6 +246,19 @@ export default async function CollectionPage({
       toGridSummary
     );
     const serverFacets = useServerPagination ? getFacetCounts(scoped) : undefined;
+
+    const brandCountMap = new Map<string, { name: string; slug: string; count: number }>();
+    let minScopedPrice = Infinity;
+    for (const item of scoped) {
+      if (item.price > 0 && item.price < minScopedPrice) minScopedPrice = item.price;
+      const existing = brandCountMap.get(item.brandSlug);
+      if (existing) existing.count += 1;
+      else brandCountMap.set(item.brandSlug, { name: item.brand, slug: item.brandSlug, count: 1 });
+    }
+    const topScopedBrands = Array.from(brandCountMap.values())
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 8);
+    const startingPriceINR = Number.isFinite(minScopedPrice) ? Math.round(minScopedPrice) : null;
 
     const baseUrl = CANONICAL_ORIGIN;
 
@@ -326,9 +361,27 @@ export default async function CollectionPage({
             <p className="text-sm sm:text-base text-[#5C5954] max-w-3xl leading-relaxed">
               {def.description}{" "}
               <strong className="text-[#242424]">
-                ({scoped.length.toLocaleString("en-IN")} stocked fragrances)
+                ({scoped.length.toLocaleString("en-IN")} stocked fragrances
+                {startingPriceINR ? ` starting at ₹${startingPriceINR.toLocaleString("en-IN")}` : ""})
               </strong>
             </p>
+
+            {topScopedBrands.length > 0 && (
+              <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-[#5C5954]">
+                <span className="font-semibold text-[#242424]">Stocked houses:</span>
+                {topScopedBrands.map((b, i) => (
+                  <span key={b.slug} className="inline-flex items-center">
+                    <Link
+                      href={getCanonicalBrandPath(b.slug)}
+                      className="underline decoration-[#D4CFC7] underline-offset-2 hover:text-[#9A7953]"
+                    >
+                      {b.name} ({b.count})
+                    </Link>
+                    {i < topScopedBrands.length - 1 && <span className="mx-1.5 text-[#C8C2B8]">·</span>}
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* Quick Collection Discovery Strip */}
             <div className="mt-5 pt-4 border-t border-[#E8E6E1] flex flex-wrap gap-2">

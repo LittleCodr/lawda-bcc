@@ -5,6 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
 import {
+  getSeededRecentPurchaseCount,
+  getRandomRecentPurchaseCount,
+} from "@/lib/recent-purchases";
+import {
   ShoppingBag,
   Minus,
   Plus,
@@ -64,23 +68,6 @@ interface ProductUIProps {
   sameBrandProducts: ProductSummary[];
 }
 
-const MIN_RECENT_PURCHASES = 233;
-const MAX_RECENT_PURCHASES = 429;
-const RECENT_PURCHASES_SPAN = MAX_RECENT_PURCHASES - MIN_RECENT_PURCHASES + 1;
-
-/**
- * Deterministic initial count in [233, 429] so SSR HTML and initial client
- * hydration match cleanly without layout shift before client randomization.
- */
-function getSeededRecentPurchaseCount(seed: string): number {
-  let hash = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    hash ^= seed.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return MIN_RECENT_PURCHASES + ((hash >>> 0) % RECENT_PURCHASES_SPAN);
-}
-
 export default function ProductUI({
   product,
   summary,
@@ -107,9 +94,7 @@ export default function ProductUI({
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
-      setRecentPurchaseCount(
-        MIN_RECENT_PURCHASES + Math.floor(Math.random() * RECENT_PURCHASES_SPAN)
-      );
+      setRecentPurchaseCount(getRandomRecentPurchaseCount());
     });
     return () => cancelAnimationFrame(id);
   }, [product.handle]);

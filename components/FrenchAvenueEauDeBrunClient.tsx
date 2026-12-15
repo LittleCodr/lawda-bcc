@@ -8,6 +8,7 @@ import {
   getSeededRecentPurchaseCount,
   getRandomRecentPurchaseCount,
 } from "@/lib/recent-purchases";
+import CouponTicketCard from "@/components/CouponTicketCard";
 import {
   ShoppingBag,
   Minus,
@@ -678,32 +679,35 @@ export default function FrenchAvenueEauDeBrunClient({
               </div>
             </div>
 
-            {/* Pricing Panel */}
-            <div className="p-4 sm:p-5 rounded-[12px] bg-white border border-[#E7E1D7] space-y-2.5 shadow-sm">
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-3xl font-bold text-[#1D1B18] tabular-nums">
-                  {formatPriceINR(unitPrice)}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-[4px] bg-[#F5EFE6] border border-[#E5D3B3] text-[#7D5725] text-[11px] font-semibold uppercase tracking-wider">
-                  India Sealed Stock
-                </span>
+            {/* Pricing Panel & Coupon Offer */}
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <div className="flex items-baseline gap-2.5 flex-wrap">
+                  <span className="text-3xl sm:text-[34px] font-bold text-[#1D1B18] tabular-nums tracking-tight">
+                    {formatPriceINR(unitPrice)}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-[4px] bg-[#F5EFE6] border border-[#E5D3B3] text-[#7D5725] text-[11px] font-semibold uppercase tracking-wider">
+                    India Sealed Stock
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between text-xs gap-2 flex-wrap">
+                  <span className="text-[#5E574C]">
+                    (Inclusive of all Indian GST taxes) · Free Express Delivery
+                  </span>
+                  <span className="font-semibold text-[#347A54]">
+                    In Stock &amp; Ready to Ship
+                  </span>
+                </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs gap-2 flex-wrap">
-                <span className="text-[#5E574C]">
-                  Inclusive of all Indian GST taxes · Free Express Delivery
-                </span>
-                <span className="font-semibold text-[#347A54]">
-                  In Stock &amp; Ready to Ship
-                </span>
-              </div>
+              <CouponTicketCard unitPrice={unitPrice} />
 
-              <div className="pt-2 border-t border-[#EFECE6] text-xs text-[#5E574C] flex items-center gap-1.5">
+              <div className="text-xs text-[#5E574C] flex items-center gap-1.5 px-0.5">
                 <Sparkles size={13} className="text-[#9A6E34] shrink-0" />
                 <span>
-                  Buy 2 bottles save <strong className="text-[#1D1B18]">3%</strong> · Buy 3+ save{" "}
-                  <strong className="text-[#1D1B18]">5%</strong> · Code{" "}
-                  <strong className="text-[#1D1B18]">OCTOPUS5</strong> on orders ₹5,000+
+                  Bundle &amp; Save: Buy 2 bottles save <strong className="text-[#1D1B18]">3%</strong> · Buy 3+ save{" "}
+                  <strong className="text-[#1D1B18]">5%</strong>
                 </span>
               </div>
             </div>

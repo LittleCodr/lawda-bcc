@@ -8,6 +8,7 @@ import {
   getSeededRecentPurchaseCount,
   getRandomRecentPurchaseCount,
 } from "@/lib/recent-purchases";
+import CouponTicketCard from "@/components/CouponTicketCard";
 import {
   ShoppingBag,
   Minus,
@@ -486,45 +487,50 @@ export default function ProductUI({
               </div>
             </div>
 
-            {/* Pricing Panel */}
-            <div className="p-4 sm:p-5 rounded-[10px] bg-[#F7F6F3] border border-[#E8E6E1] space-y-2">
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-3xl font-bold text-[#242424] tabular-nums">
-                  {formatPriceINR(unitPrice)}
-                </span>
-                {compareAt && compareAt > unitPrice && (
-                  <span className="text-lg text-[#96928B] line-through tabular-nums">
-                    {formatPriceINR(compareAt)}
+            {/* Pricing Panel & Coupon Offer */}
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <div className="flex items-baseline gap-2.5 flex-wrap">
+                  <span className="text-3xl sm:text-[34px] font-bold text-[#242424] tabular-nums tracking-tight">
+                    {formatPriceINR(unitPrice)}
                   </span>
-                )}
-                {variantDiscountPct > 0 && (
-                  isBlackFriday ? (
-                    <span className="bf-badge-glow px-2.5 py-0.5 rounded-[4px] bg-[#141210] text-[#D4AF7A] border text-[11px] font-bold uppercase tracking-wider">
-                      Black Friday · Save {variantDiscountPct}%
+                  {compareAt && compareAt > unitPrice && (
+                    <span className="text-base sm:text-lg text-[#96928B] line-through tabular-nums">
+                      MRP: {formatPriceINR(compareAt)}
                     </span>
-                  ) : (
-                    <span className="px-2 py-0.5 rounded-[4px] bg-[#B83232] text-white text-[11px] font-bold uppercase tracking-wider">
-                      Save {variantDiscountPct}%
-                    </span>
-                  )
-                )}
+                  )}
+                  {variantDiscountPct > 0 && (
+                    isBlackFriday ? (
+                      <span className="bf-badge-glow px-2.5 py-0.5 rounded-[4px] bg-[#141210] text-[#D4AF7A] border text-[11px] font-bold uppercase tracking-wider">
+                        Black Friday · {variantDiscountPct}% off
+                      </span>
+                    ) : (
+                      <span className="text-base sm:text-[17px] font-medium text-[#5C5954] tabular-nums">
+                        {variantDiscountPct}% off
+                      </span>
+                    )
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
+                  <span className="text-[#6F6B64]">(Inclusive of all taxes) · Free Express Delivery</span>
+                  <span
+                    className={`font-semibold ${
+                      inStock ? "text-[#347A54]" : "text-[#B83232]"
+                    }`}
+                  >
+                    {inStock ? "In Stock & Ready to Ship" : "Currently Sold Out"}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[#5C5954]">Inclusive of all taxes · Free Express Delivery</span>
-                <span
-                  className={`font-semibold ${
-                    inStock ? "text-[#347A54]" : "text-[#B83232]"
-                  }`}
-                >
-                  {inStock ? "In Stock & Ready to Ship" : "Currently Sold Out"}
-                </span>
-              </div>
+              <CouponTicketCard unitPrice={unitPrice} />
 
-              <div className="pt-2 border-t border-[#E8E6E1] text-xs text-[#5C5954] flex items-center gap-1.5">
+              <div className="text-xs text-[#6F6B64] flex items-center gap-1.5 px-0.5">
                 <Sparkles size={13} className="text-[#9A7953] shrink-0" />
                 <span>
-                  Use <strong className="text-[#242424]">OCTOPUS5</strong> for 5% OFF on ₹5,000+ · Buy 2 get 3% / 3+ get 5%
+                  Bundle &amp; Save: Buy 2 get <strong className="text-[#242424]">3% off</strong> · Buy 3+ get{" "}
+                  <strong className="text-[#242424]">5% off</strong>
                 </span>
               </div>
             </div>

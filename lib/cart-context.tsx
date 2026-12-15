@@ -5,6 +5,7 @@ import type { Product } from "./products";
 import { useAuth } from "./auth-context";
 import { db } from "./firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
+import { STORE_COUPON_RULES, evaluateCheckoutPromo } from "./coupon-offers";
 
 export type CartItem = {
   slug: string;
@@ -111,8 +112,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [user]);
 
   const applyCoupon = useCallback((code: string) => {
-    const codeUpper = code.toUpperCase();
-    if (["OCTOPUS5", "LUXURY5", "GARVIT250", "SECRET250", "VIP250", "HAWAS250", "PORTBLAIR250", "VENOM250", "DELHI250", "LION250", "RAYHAAN250", "KHRISH250", "MUSAMAM250", "YASEEN250", "BINSHAIKH250", "AHMED250", "SORRY500", "APOLOGY500", "GOODWILL500", "VIP500", "PATRON500"].includes(codeUpper)) {
+    const codeUpper = code.trim().toUpperCase();
+    if (STORE_COUPON_RULES[codeUpper] || ["OCTOPUS5", "LUXURY5"].includes(codeUpper)) {
       setCouponCode(codeUpper);
       return true;
     }
@@ -219,14 +220,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [couponCode, subtotal]);
 
   const discount = useMemo(() => {
-    if (["TF1000", "VISHWAJEET1000", "OUDWOOD1000", "LUXURY1000"].includes(couponCode || "") && subtotal >= 10000) {
-      return Math.min(1000, subtotal);
-    }
-    if (["SORRY500", "APOLOGY500", "GOODWILL500", "VIP500", "PATRON500"].includes(couponCode || "")) {
-      return Math.min(500, subtotal);
-    }
-    if (["GARVIT250", "SECRET250", "VIP250", "HAWAS250", "PORTBLAIR250", "VENOM250", "DELHI250", "LION250", "RAYHAAN250", "KHRISH250", "MUSAMAM250", "YASEEN250", "BINSHAIKH250", "AHMED250"].includes(couponCode || "")) {
-      return Math.min(250, subtotal);
+    if (couponCode && (STORE_COUPON_RULES[couponCode] || ["OCTOPUS5", "LUXURY5"].includes(couponCode))) {
+      return evaluateCheckoutPromo(couponCode, subtotal).discountAmount;
     }
     return Math.floor(subtotal * (discountPercentage / 100));
   }, [subtotal, discountPercentage, couponCode]);

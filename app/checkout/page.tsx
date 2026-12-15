@@ -14,6 +14,7 @@ import { getCartSessionId } from "@/lib/cart-tracker";
 import { doc, setDoc } from "firebase/firestore";
 import { CheckoutSkeleton } from "@/components/Skeleton";
 import ShimmerImage from "@/components/ShimmerImage";
+import { evaluateCheckoutPromo } from "@/lib/coupon-offers";
 
 interface BoltTxnResponse {
   txnStatus?: string;
@@ -184,20 +185,8 @@ export default function CheckoutPage() {
   const cartAutoDiscount = getAutoDiscountAmount ? getAutoDiscountAmount() : 0;
   const cartDiscountPercent = getAutoDiscountPercentage ? getAutoDiscountPercentage() : 0;
   const deliveryFee = deliveryMethod === "international" ? 1500 : 0;
-  const isFlat250Coupon = ["GARVIT250", "SECRET250", "VIP250", "HAWAS250", "PORTBLAIR250", "VENOM250", "DELHI250", "LION250", "RAYHAAN250", "KHRISH250", "MUSAMAM250", "YASEEN250", "BINSHAIKH250", "AHMED250"].includes(promoCode.trim().toUpperCase());
-  const isFlat500Coupon = ["SORRY500", "APOLOGY500", "GOODWILL500", "VIP500", "PATRON500"].includes(promoCode.trim().toUpperCase());
-  const isFlat1000Coupon = ["TF1000", "VISHWAJEET1000", "OUDWOOD1000", "LUXURY1000"].includes(promoCode.trim().toUpperCase());
-  const promoDiscountAmount = promoApplied
-    ? isFlat1000Coupon
-      ? Math.min(1000, baseTotal)
-      : isFlat500Coupon
-      ? Math.min(500, baseTotal)
-      : isFlat250Coupon
-      ? Math.min(250, baseTotal)
-      : baseTotal >= 5000
-      ? Math.floor(baseTotal * 0.05)
-      : 0
-    : 0;
+  const evaluatedPromo = promoApplied ? evaluateCheckoutPromo(promoCode, baseTotal) : null;
+  const promoDiscountAmount = evaluatedPromo?.valid ? evaluatedPromo.discountAmount : 0;
   const totalDiscount = cartAutoDiscount + promoDiscountAmount;
   const isAdmin = user?.email && ["littlecodr@gmail.com", "srijanrai966@gmail.com", "coderdracwound@gmail.com"].includes(user.email.toLowerCase());
   const finalTotal = isAdmin ? 1 : Math.max(0, baseTotal - totalDiscount + deliveryFee);
@@ -207,26 +196,22 @@ export default function CheckoutPage() {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const urlCode = (params.get("coupon") || params.get("code") || "").trim().toUpperCase();
-    if (!urlCode) return;
+    let pendingCode = "";
+    try {
+      pendingCode = (window.localStorage.getItem("octopus_pending_coupon") || "").trim().toUpperCase();
+    } catch {
+      pendingCode = "";
+    }
+    const candidateCode = urlCode || pendingCode;
+    if (!candidateCode) return;
+
+    const result = evaluateCheckoutPromo(candidateCode, baseTotal);
+    if (!result.valid) return;
 
     const raf = requestAnimationFrame(() => {
-      if (["TF1000", "VISHWAJEET1000", "OUDWOOD1000", "LUXURY1000"].includes(urlCode) && baseTotal >= 10000) {
-        setPromoCode(urlCode);
-        setPromoApplied(true);
-        setPromoError("");
-      } else if (["SORRY500", "APOLOGY500", "GOODWILL500", "VIP500", "PATRON500"].includes(urlCode)) {
-        setPromoCode(urlCode);
-        setPromoApplied(true);
-        setPromoError("");
-      } else if (["GARVIT250", "SECRET250", "VIP250", "HAWAS250", "PORTBLAIR250", "VENOM250", "DELHI250", "LION250", "RAYHAAN250", "KHRISH250", "MUSAMAM250", "YASEEN250", "BINSHAIKH250", "AHMED250"].includes(urlCode)) {
-        setPromoCode(urlCode);
-        setPromoApplied(true);
-        setPromoError("");
-      } else if (["OCTOPUS5", "LUXURY5"].includes(urlCode) && baseTotal >= 5000) {
-        setPromoCode(urlCode);
-        setPromoApplied(true);
-        setPromoError("");
-      }
+      setPromoCode(result.code);
+      setPromoApplied(true);
+      setPromoError("");
     });
     return () => cancelAnimationFrame(raf);
   }, [baseTotal]);
@@ -1099,35 +1084,14 @@ export default function CheckoutPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        const cleanCode = promoCode.trim().toUpperCase();
-                        if (["TF1000", "VISHWAJEET1000", "OUDWOOD1000", "LUXURY1000"].includes(cleanCode)) {
-                          if (baseTotal < 10000) {
-                            setPromoError(`Code ${cleanCode} is an exclusive voucher for full luxury bottles (minimum order ₹10,000).`);
-                            return;
-                          }
-                          setPromoCode(cleanCode);
-                          setPromoApplied(true);
-                          setPromoError("");
-                        } else if (["SORRY500", "APOLOGY500", "GOODWILL500", "VIP500", "PATRON500"].includes(cleanCode)) {
-                          setPromoCode(cleanCode);
-                          setPromoApplied(true);
-                          setPromoError("");
-                        } else if (["GARVIT250", "SECRET250", "VIP250", "HAWAS250", "PORTBLAIR250", "VENOM250", "DELHI250", "LION250", "RAYHAAN250", "KHRISH250", "MUSAMAM250", "YASEEN250", "BINSHAIKH250", "AHMED250"].includes(cleanCode)) {
-                          setPromoCode(cleanCode);
-                          setPromoApplied(true);
-                          setPromoError("");
-                        } else if (["OCTOPUS5", "LUXURY5"].includes(cleanCode)) {
-                          if (baseTotal < 5000) {
-                            const shortfall = (5000 - baseTotal).toLocaleString("en-IN");
-                            setPromoError(`Minimum order of ₹5,000 required for ${cleanCode}. Add ₹${shortfall} more to unlock 5% OFF.`);
-                            return;
-                          }
-                          setPromoCode(cleanCode);
-                          setPromoApplied(true);
-                          setPromoError("");
-                        } else {
-                          setPromoError("Invalid or expired coupon. Please check the code and try again.");
+                        const result = evaluateCheckoutPromo(promoCode, baseTotal);
+                        if (!result.valid) {
+                          setPromoError(result.error);
+                          return;
                         }
+                        setPromoCode(result.code);
+                        setPromoApplied(true);
+                        setPromoError("");
                       }}
                       className="bg-[#222222] hover:bg-black text-white rounded-lg px-6 text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer"
                     >
@@ -1139,6 +1103,12 @@ export default function CheckoutPage() {
                       onClick={() => {
                         setPromoApplied(false);
                         setPromoCode("");
+                        setPromoError("");
+                        try {
+                          window.localStorage.removeItem("octopus_pending_coupon");
+                        } catch {
+                          // ignore storage restrictions
+                        }
                       }}
                       className="bg-[#FFF5F5] text-[#B83232] border border-[#E8C5C5] rounded-[6px] px-5 text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer"
                     >
@@ -1147,19 +1117,15 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 {promoError && <p className="text-[#B83232] font-semibold text-xs mt-2">{promoError}</p>}
-                {promoApplied && (
-                  <p className="text-[#347A54] font-semibold text-xs mt-2 flex items-center gap-1.5 bg-[#F2F8F5] border border-[#CBE4D7] px-3 py-1.5 rounded-[6px] w-fit">
-                    <CheckCircle2 size={14} className="text-[#347A54]" />
-                    <span>
-                      {isFlat1000Coupon
-                        ? "₹1,000 Luxury Bottle Discount Applied!"
-                        : isFlat250Coupon
-                        ? "₹250 Secret VIP Discount Applied!"
-                        : baseTotal >= 5000
-                        ? "5% OFF Promo Applied!"
-                        : "Apply ₹5,000+ total to activate 5% OFF"}
-                    </span>
-                  </p>
+                {promoApplied && evaluatedPromo && (
+                  evaluatedPromo.valid ? (
+                    <p className="text-[#347A54] font-semibold text-xs mt-2 flex items-center gap-1.5 bg-[#F2F8F5] border border-[#CBE4D7] px-3 py-1.5 rounded-[6px] w-fit">
+                      <CheckCircle2 size={14} className="text-[#347A54]" />
+                      <span>{evaluatedPromo.label}</span>
+                    </p>
+                  ) : (
+                    <p className="text-[#B83232] font-semibold text-xs mt-2">{evaluatedPromo.error}</p>
+                  )
                 )}
               </div>
 

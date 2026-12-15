@@ -8,6 +8,7 @@ import {
   getSeededRecentPurchaseCount,
   getRandomRecentPurchaseCount,
 } from "@/lib/recent-purchases";
+import CouponTicketCard from "@/components/CouponTicketCard";
 import {
   ShoppingBag,
   Minus,
@@ -700,43 +701,46 @@ export default function RasasiHawasDiscoveryClient({
                 </div>
               </div>
 
-              {/* Pricing Card */}
-              <div className="p-4 sm:p-5 rounded-[12px] bg-gradient-to-br from-[#161624] to-[#111119] border border-white/10 space-y-2.5">
-                <div className="flex items-baseline gap-3 flex-wrap">
-                  <span className="text-3xl font-bold text-white tabular-nums">
-                    {formatPriceINR(unitPrice)}
-                  </span>
-                  {compareAt && compareAt > unitPrice && (
-                    <span className="text-lg text-[#6B7280] line-through tabular-nums">
-                      {formatPriceINR(compareAt)}
+              {/* Pricing Card & Coupon Offer */}
+              <div className="space-y-3">
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline gap-2.5 flex-wrap">
+                    <span className="text-3xl sm:text-[34px] font-bold text-white tabular-nums tracking-tight">
+                      {formatPriceINR(unitPrice)}
                     </span>
-                  )}
-                  {variantDiscountPct > 0 && (
-                    <span className="px-2.5 py-0.5 rounded-[4px] bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
-                      Save {variantDiscountPct}%
+                    {compareAt && compareAt > unitPrice && (
+                      <span className="text-base sm:text-lg text-[#9CA3AF] line-through tabular-nums">
+                        MRP: {formatPriceINR(compareAt)}
+                      </span>
+                    )}
+                    {variantDiscountPct > 0 && (
+                      <span className="text-base sm:text-[17px] font-medium text-emerald-300 tabular-nums">
+                        {variantDiscountPct}% off
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs gap-2 flex-wrap">
+                    <span className="text-[#9CA3AF]">
+                      (Inclusive of all taxes) · Free Express Shipping across India
                     </span>
-                  )}
+                    <span
+                      className={`font-semibold ${
+                        inStock ? "text-emerald-400" : "text-rose-400"
+                      }`}
+                    >
+                      {inStock ? "In Stock & Ready to Ship" : "Currently Unavailable"}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs gap-2 flex-wrap">
-                  <span className="text-[#9CA3AF]">
-                    Inclusive of all taxes · Free Express Shipping across India
-                  </span>
-                  <span
-                    className={`font-semibold ${
-                      inStock ? "text-emerald-400" : "text-rose-400"
-                    }`}
-                  >
-                    {inStock ? "In Stock & Ready to Ship" : "Currently Unavailable"}
-                  </span>
-                </div>
+                <CouponTicketCard unitPrice={unitPrice} dark />
 
-                <div className="pt-2 border-t border-white/10 text-xs text-[#C7C9D1] flex items-center gap-1.5">
+                <div className="text-xs text-[#C7C9D1] flex items-center gap-1.5 px-0.5">
                   <Sparkles size={13} className="text-[#A78BFA] shrink-0" />
                   <span>
-                    Save <strong className="text-white">3% on 2+ sets</strong> ·{" "}
-                    <strong className="text-white">5% on 3+ sets</strong> ·{" "}
-                    Use <strong className="text-white">OCTOPUS5</strong> on orders ₹5,000+
+                    Bundle &amp; Save: <strong className="text-white">3% off on 2+ sets</strong> ·{" "}
+                    <strong className="text-white">5% off on 3+ sets</strong>
                   </span>
                 </div>
               </div>

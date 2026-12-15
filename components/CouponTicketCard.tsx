@@ -31,9 +31,9 @@ export default function CouponTicketCard({
       }
       setCopied(true);
       toast.success(
-        `Code ${offer.code} copied! Extra ₹${offer.discountAmount.toLocaleString(
-          "en-IN"
-        )} off will apply at checkout.`
+        offer.eligibleNow
+          ? `Code ${offer.code} copied! Extra ₹${offer.discountAmount.toLocaleString("en-IN")} (5%) off will apply at checkout.`
+          : `Code ${offer.code} copied! Apply on orders of ₹${offer.minOrder.toLocaleString("en-IN")}+ for 5% off.`
       );
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -60,7 +60,11 @@ export default function CouponTicketCard({
           type="button"
           onClick={handleCopyCode}
           className="flex items-center gap-2 text-left cursor-pointer group"
-          aria-label={`Copy coupon ${offer.code} to get for ₹${offer.finalPrice.toLocaleString("en-IN")}`}
+          aria-label={
+            offer.eligibleNow
+              ? `Copy coupon ${offer.code} to get for ₹${offer.finalPrice.toLocaleString("en-IN")}`
+              : `Copy coupon ${offer.code} for extra 5% off on ₹${offer.minOrder.toLocaleString("en-IN")}+ orders`
+          }
         >
           <Tag
             size={15}
@@ -73,14 +77,25 @@ export default function CouponTicketCard({
               dark ? "text-[#E7E2D8]" : "text-[#5C5954]"
             }`}
           >
-            Get for{" "}
-            <strong
-              className={`text-lg sm:text-[19px] font-bold tabular-nums ml-0.5 ${
-                dark ? "text-white" : "text-[#242424]"
-              }`}
-            >
-              ₹{offer.finalPrice.toLocaleString("en-IN")}
-            </strong>
+            {offer.eligibleNow ? (
+              <>
+                Get for{" "}
+                <strong
+                  className={`text-lg sm:text-[19px] font-bold tabular-nums ml-0.5 ${
+                    dark ? "text-white" : "text-[#242424]"
+                  }`}
+                >
+                  ₹{offer.finalPrice.toLocaleString("en-IN")}
+                </strong>
+              </>
+            ) : (
+              <>
+                Extra <strong className={dark ? "text-white" : "text-[#242424]"}>5% Off</strong> on orders{" "}
+                <strong className={`tabular-nums ${dark ? "text-white" : "text-[#242424]"}`}>
+                  ₹{offer.minOrder.toLocaleString("en-IN")}+
+                </strong>
+              </>
+            )}
           </span>
         </button>
 

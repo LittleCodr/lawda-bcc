@@ -1,7 +1,9 @@
 export interface CouponTierOffer {
   code: string;
   discountAmount: number;
+  discountPercent: number;
   minOrder: number;
+  eligibleNow: boolean;
   finalPrice: number;
   label: string;
 }
@@ -14,37 +16,6 @@ export interface StoreCouponRule {
 }
 
 export const STORE_COUPON_RULES: Record<string, StoreCouponRule> = {
-  // Tiered promotional codes shown on product pages
-  SAVE1000: {
-    code: "SAVE1000",
-    discountAmount: 1000,
-    minSubtotal: 10000,
-    label: "₹1,000 Luxury Perfume Voucher Applied!",
-  },
-  SAVE500: {
-    code: "SAVE500",
-    discountAmount: 500,
-    minSubtotal: 5000,
-    label: "₹500 Instant Savings Applied!",
-  },
-  SAVE250: {
-    code: "SAVE250",
-    discountAmount: 250,
-    minSubtotal: 2500,
-    label: "₹250 Instant Savings Applied!",
-  },
-  SAVE100: {
-    code: "SAVE100",
-    discountAmount: 100,
-    minSubtotal: 750,
-    label: "₹100 Instant Savings Applied!",
-  },
-  SAVE50: {
-    code: "SAVE50",
-    discountAmount: 50,
-    minSubtotal: 250,
-    label: "₹50 Instant Savings Applied!",
-  },
   // Legacy ₹1,000 vouchers (₹10,000+)
   TF1000: { code: "TF1000", discountAmount: 1000, minSubtotal: 10000, label: "₹1,000 Luxury Bottle Discount Applied!" },
   VISHWAJEET1000: { code: "VISHWAJEET1000", discountAmount: 1000, minSubtotal: 10000, label: "₹1,000 Luxury Bottle Discount Applied!" },
@@ -76,52 +47,20 @@ export const STORE_COUPON_RULES: Record<string, StoreCouponRule> = {
 export function getBestProductCoupon(unitPrice: number): CouponTierOffer | null {
   if (!Number.isFinite(unitPrice) || unitPrice <= 0) return null;
 
-  if (unitPrice >= 10000) {
-    return {
-      code: "SAVE1000",
-      discountAmount: 1000,
-      minOrder: 10000,
-      finalPrice: unitPrice - 1000,
-      label: "Extra ₹1,000 Off",
-    };
-  }
-  if (unitPrice >= 5000) {
-    return {
-      code: "SAVE500",
-      discountAmount: 500,
-      minOrder: 5000,
-      finalPrice: unitPrice - 500,
-      label: "Extra ₹500 Off",
-    };
-  }
-  if (unitPrice >= 2500) {
-    return {
-      code: "SAVE250",
-      discountAmount: 250,
-      minOrder: 2500,
-      finalPrice: unitPrice - 250,
-      label: "Extra ₹250 Off",
-    };
-  }
-  if (unitPrice >= 750) {
-    return {
-      code: "SAVE100",
-      discountAmount: 100,
-      minOrder: 750,
-      finalPrice: unitPrice - 100,
-      label: "Extra ₹100 Off",
-    };
-  }
-  if (unitPrice >= 250) {
-    return {
-      code: "SAVE50",
-      discountAmount: 50,
-      minOrder: 250,
-      finalPrice: unitPrice - 50,
-      label: "Extra ₹50 Off",
-    };
-  }
-  return null;
+  const eligibleNow = unitPrice >= 5000;
+  const discountAmount = eligibleNow ? Math.floor(unitPrice * 0.05) : 0;
+
+  return {
+    code: "OCTOPUS5",
+    discountAmount,
+    discountPercent: 5,
+    minOrder: 5000,
+    eligibleNow,
+    finalPrice: eligibleNow ? unitPrice - discountAmount : unitPrice,
+    label: eligibleNow
+      ? `Extra ₹${discountAmount.toLocaleString("en-IN")} Off`
+      : "Extra 5% Off",
+  };
 }
 
 export function evaluateCheckoutPromo(

@@ -716,8 +716,9 @@ function buildCatalog(): EnrichedProduct[] {
     const bottleImg = images.find((im) => im.type === "bottle" || /_bottle\./i.test(im.src));
     const heroImg = images.find((im) => im.type === "hero" || /_hero\./i.test(im.src));
     const primaryImage = (bottleImg || images[0])?.src || "/placeholder.svg";
+    const nonCertSecond = images.find((im) => im.src !== primaryImage && im.type !== "certificate");
     const secondaryImage =
-      (bottleImg ? (heroImg || images.find((im) => im.src !== primaryImage)) : images[1])?.src ||
+      (bottleImg ? (heroImg || nonCertSecond) : (images[1]?.type !== "certificate" ? images[1] : nonCertSecond))?.src ||
       null;
 
     const cleanHtml = sanitizeProductHtml(raw.body_html);

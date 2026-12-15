@@ -147,6 +147,26 @@ const MIDDLE_EASTERN_BRANDS = new Set([
   "Al Rehab",
   "Ministry Of Oud",
   "Nylaa By Rasasi",
+  "Nylaa",
+  "AL-Fakhr",
+  "Amaran",
+  "Al Alif",
+  "Azha",
+  "Alezz Oud",
+  "Ard Al Khaleej",
+  "Al Nuaim",
+  "Al Hunaidi",
+  "Mamlakat Al Oud",
+  "Athoor Al Alam",
+  "Al Qasr",
+  "Al-Qissah",
+  "Al Jawdah",
+  "Al Fares",
+  "Oud Kalakas",
+  "Arabian Aroma",
+  "Faisal Abdul Rehman",
+  "Louis Cardin",
+  "Shirley May",
 ]);
 
 const NICHE_BRANDS = new Set([
@@ -216,6 +236,8 @@ const NICHE_BRANDS = new Set([
   "Eight&Bob",
   "Eze Perfume",
   "Eze",
+  "Fragrance Du Bois",
+  "Ramon Monegal",
 ]);
 
 const IN_HOUSE_BRAND = "Octopus Perfumes by Harsh Beniwal";

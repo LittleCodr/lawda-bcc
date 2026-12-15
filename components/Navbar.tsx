@@ -122,6 +122,18 @@ const FEATURED_ME_BRANDS = [
   "swiss-arabian",
   "khadlaj",
   "fragrance-world",
+  "maison-alhambra",
+  "riiffs",
+  "arabiyat-prestige",
+  "zimaya",
+  "rayhaan",
+  "naseem",
+  "hamidi",
+  "ibraheem-al-qurashi",
+  "taif-al-emarat",
+  "nusuk",
+  "ard-al-zaafaran",
+  "reef",
 ];
 
 const FEATURED_POPULAR_SLUGS = [
@@ -130,22 +142,39 @@ const FEATURED_POPULAR_SLUGS = [
   "giorgio-armani",
   "tom-ford",
   "yves-saint-laurent",
-  "eze-perfume",
+  "bvlgari",
+  "jean-paul-gaultier",
+  "paco-rabanne",
+  "carolina-herrera",
+  "hugo-boss",
+  "calvin-klein",
+  "gucci",
+  "dolce-and-gabbana",
+  "hermes",
+  "prada",
+  "burberry",
+  "azzaro",
+  "givenchy",
   "lattafa",
   "rasasi",
   "afnan",
   "armaf",
+  "ahmed-al-maghribi",
   "ajmal",
   "paris-corner",
+  "fragrance-world",
+  "maison-alhambra",
+  "creed",
+  "parfums-de-marly",
+  "xerjoff",
+  "maison-francis-kurkdjian",
+  "initio",
+  "amouage",
+  "kilian",
   "mancera",
   "montale",
-  "xerjoff",
   "nishane",
-  "creed",
-  "hermes",
-  "prada",
-  "carolina-herrera",
-  "paco-rabanne",
+  "eze-perfume",
 ];
 
 const DISCOVER_LINKS = [
@@ -230,7 +259,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
   const alphabeticalBrands = [...topBrands]
     .filter((b) => !b.slug.includes("octopus"))
     .sort((a, b) => a.name.localeCompare(b.name))
-    .slice(0, 24);
+    .slice(0, 60);
   const meBrands = FEATURED_ME_BRANDS.map((s) => brandBySlug.get(s)).filter(
     (b): b is NavBrandItem => Boolean(b)
   );

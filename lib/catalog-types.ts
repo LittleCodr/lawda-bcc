@@ -185,6 +185,10 @@ export const BRAND_ALIASES: Record<string, string> = {
   Eze: "Eze Perfume",
   "EZE Perfume": "Eze Perfume",
   "IncredibleIndriya Beauty Essentials PVT LTD.": "Eze Perfume",
+  EVERLASTING: "Everlasting",
+  "Al-Rehab": "Al Rehab",
+  "AL Qasar": "Al Qasr",
+  "FRAGRANCE DU BOIS": "Fragrance Du Bois",
 };
 
 export function formatPriceINR(amount: number): string {

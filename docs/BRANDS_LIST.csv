@@ -1,0 +1,432 @@
+rank,brand_name,brand_slug,category,is_popular,product_count,min_price_inr,max_price_inr,has_certificate,certificate_image,brand_url
+1,Lattafa,lattafa,Middle Eastern,Yes,826,249,5800,No,,https://octopusperfume.in/brands/lattafa
+2,Fragrance World,fragrance-world,Middle Eastern,Yes,532,299,18399,No,,https://octopusperfume.in/brands/fragrance-world
+3,Paris Corner,paris-corner,Middle Eastern,Yes,530,295,3899,No,,https://octopusperfume.in/brands/paris-corner
+4,Rasasi,rasasi,Middle Eastern,Yes,487,249,12250,No,,https://octopusperfume.in/brands/rasasi
+5,Armaf,armaf,Middle Eastern,Yes,458,295,8990,No,,https://octopusperfume.in/brands/armaf
+6,Ahmed Al Maghribi,ahmed-al-maghribi,Middle Eastern,Yes,318,249,11199,Yes,/images/ahmed-al-maghribi-authorized-retailer-certificate.jpg,https://octopusperfume.in/brands/ahmed-al-maghribi
+7,Al Haramain,al-haramain,Middle Eastern,Yes,310,350,19999,No,,https://octopusperfume.in/brands/al-haramain
+8,Ajmal,ajmal,Middle Eastern,Yes,286,160,20000,No,,https://octopusperfume.in/brands/ajmal
+9,Maison Alhambra,maison-alhambra,Middle Eastern,Yes,286,299,3350,No,,https://octopusperfume.in/brands/maison-alhambra
+10,Swiss Arabian,swiss-arabian,Middle Eastern,Yes,229,399,6999,No,,https://octopusperfume.in/brands/swiss-arabian
+11,Everlasting,everlasting,Designer,No,217,199,299,No,,https://octopusperfume.in/brands/everlasting
+12,RiiFFS,riiffs,Middle Eastern,Yes,208,275,4860,No,,https://octopusperfume.in/brands/riiffs
+13,Afnan,afnan,Middle Eastern,Yes,203,399,7999,No,,https://octopusperfume.in/brands/afnan
+14,Arabiyat Prestige,arabiyat-prestige,Middle Eastern,Yes,203,199,4750,No,,https://octopusperfume.in/brands/arabiyat-prestige
+15,Bvlgari,bvlgari,Designer,Yes,179,299,37249,No,,https://octopusperfume.in/brands/bvlgari
+16,Khadlaj,khadlaj,Middle Eastern,Yes,179,349,4990,No,,https://octopusperfume.in/brands/khadlaj
+17,Christian Dior,christian-dior,Designer,Yes,178,490,49500,No,,https://octopusperfume.in/brands/christian-dior
+18,Naseem,naseem,Middle Eastern,Yes,171,249,3949,No,,https://octopusperfume.in/brands/naseem
+19,Birra,birra,Designer,No,169,200,18000,No,,https://octopusperfume.in/brands/birra
+20,Hamidi,hamidi,Middle Eastern,Yes,168,369,4299,No,,https://octopusperfume.in/brands/hamidi
+21,Giorgio Armani,giorgio-armani,Designer,Yes,161,380,34000,Yes,/images/emporio-armani-authorized-retailer-certificate.jpg,https://octopusperfume.in/brands/giorgio-armani
+22,Xerjoff,xerjoff,Haute Niche,Yes,155,490,51300,No,,https://octopusperfume.in/brands/xerjoff
+23,Yves Saint Laurent,yves-saint-laurent,Designer,Yes,152,385,30500,No,,https://octopusperfume.in/brands/yves-saint-laurent
+24,Tom Ford,tom-ford,Designer,Yes,151,570,41900,No,,https://octopusperfume.in/brands/tom-ford
+25,Albait Aldimashqi,albait-aldimashqi,Middle Eastern,Yes,150,249,3499,No,,https://octopusperfume.in/brands/albait-aldimashqi
+26,Amouage,amouage,Haute Niche,Yes,148,550,134500,No,,https://octopusperfume.in/brands/amouage
+27,Mancera,mancera,Haute Niche,Yes,148,399,11500,No,,https://octopusperfume.in/brands/mancera
+28,Khalis,khalis,Middle Eastern,Yes,145,1199,1999,No,,https://octopusperfume.in/brands/khalis
+29,Paco Rabanne,paco-rabanne,Designer,Yes,140,350,16800,No,,https://octopusperfume.in/brands/paco-rabanne
+30,Mykonos,mykonos,Designer,No,138,349,4950,No,,https://octopusperfume.in/brands/mykonos
+31,Carolina Herrera,carolina-herrera,Designer,Yes,137,399,28500,No,,https://octopusperfume.in/brands/carolina-herrera
+32,Zimaya,zimaya,Middle Eastern,Yes,137,299,3499,No,,https://octopusperfume.in/brands/zimaya
+33,Hermes,hermes,Designer,Yes,136,399,20400,No,,https://octopusperfume.in/brands/hermes
+34,Calvin Klein,calvin-klein,Designer,Yes,125,349,7646,No,,https://octopusperfume.in/brands/calvin-klein
+35,Memo Paris,memo-paris,Haute Niche,Yes,117,425,51800,No,,https://octopusperfume.in/brands/memo-paris
+36,Rayhaan,rayhaan,Middle Eastern,Yes,116,349,3850,No,,https://octopusperfume.in/brands/rayhaan
+37,Hugo Boss,hugo-boss,Designer,Yes,115,399,15950,No,,https://octopusperfume.in/brands/hugo-boss
+38,Gucci,gucci,Designer,Yes,113,299,24500,No,,https://octopusperfume.in/brands/gucci
+39,Versace,versace,Designer,Yes,113,349,21499,No,,https://octopusperfume.in/brands/versace
+40,Dolce & Gabbana,dolce-and-gabbana,Designer,Yes,111,399,40000,No,,https://octopusperfume.in/brands/dolce-and-gabbana
+41,Ibraheem al Qurashi,ibraheem-al-qurashi,Middle Eastern,Yes,110,599,15500,No,,https://octopusperfume.in/brands/ibraheem-al-qurashi
+42,Issey Miyake,issey-miyake,Designer,Yes,109,399,12300,No,,https://octopusperfume.in/brands/issey-miyake
+43,Guerlain,guerlain,Haute Niche,No,107,295,42500,No,,https://octopusperfume.in/brands/guerlain
+44,Arabiyat,arabiyat,Middle Eastern,No,106,299,4500,No,,https://octopusperfume.in/brands/arabiyat
+45,Taif Al Emarat,taif-al-emarat,Middle Eastern,Yes,104,3519,51358,No,,https://octopusperfume.in/brands/taif-al-emarat
+46,Parfums de Marly,parfums-de-marly,Haute Niche,Yes,103,399,84949,No,,https://octopusperfume.in/brands/parfums-de-marly
+47,Jean Paul Gaultier,jean-paul-gaultier,Designer,Yes,102,380,14900,No,,https://octopusperfume.in/brands/jean-paul-gaultier
+48,Montale,montale,Haute Niche,Yes,101,399,17400,No,,https://octopusperfume.in/brands/montale
+49,Salvatore Ferragamo,salvatore-ferragamo,Designer,No,101,375,8850,No,,https://octopusperfume.in/brands/salvatore-ferragamo
+50,Acqua di Parma,acqua-di-parma,Designer,No,96,399,40600,No,,https://octopusperfume.in/brands/acqua-di-parma
+51,French Avenue,french-avenue,Middle Eastern,Yes,96,499,19999,No,,https://octopusperfume.in/brands/french-avenue
+52,Nishane,nishane,Haute Niche,Yes,94,490,33000,No,,https://octopusperfume.in/brands/nishane
+53,Burberry,burberry,Designer,Yes,91,425,15050,No,,https://octopusperfume.in/brands/burberry
+54,Nusuk,nusuk,Middle Eastern,Yes,90,299,4859,No,,https://octopusperfume.in/brands/nusuk
+55,Maison Francis Kurkdjian,maison-francis-kurkdjian,Haute Niche,Yes,89,650,72500,No,,https://octopusperfume.in/brands/maison-francis-kurkdjian
+56,Creed,creed,Haute Niche,Yes,88,550,99000,No,,https://octopusperfume.in/brands/creed
+57,Mont Blanc,mont-blanc,Designer,Yes,88,399,14999,No,,https://octopusperfume.in/brands/mont-blanc
+58,Flavia,flavia,Middle Eastern,No,80,1149,6500,No,,https://octopusperfume.in/brands/flavia
+59,Byredo,byredo,Haute Niche,Yes,77,499,35000,No,,https://octopusperfume.in/brands/byredo
+60,Kilian,kilian,Haute Niche,Yes,77,549,66600,No,,https://octopusperfume.in/brands/kilian
+61,Ard Al Zaafaran,ard-al-zaafaran,Middle Eastern,Yes,76,249,4399,No,,https://octopusperfume.in/brands/ard-al-zaafaran
+62,Abdul Samad Al Qurashi,abdul-samad-al-qurashi,Middle Eastern,No,73,4000,159900,No,,https://octopusperfume.in/brands/abdul-samad-al-qurashi
+63,Roja Parfums,roja-parfums,Haute Niche,Yes,69,20000,257000,No,,https://octopusperfume.in/brands/roja-parfums
+64,Initio,initio,Haute Niche,Yes,67,549,35820,No,,https://octopusperfume.in/brands/initio
+65,Prada,prada,Designer,Yes,66,399,14715,No,,https://octopusperfume.in/brands/prada
+66,Dunhill,dunhill,Designer,No,65,399,12900,No,,https://octopusperfume.in/brands/dunhill
+67,Azzaro,azzaro,Designer,Yes,64,449,8925,No,,https://octopusperfume.in/brands/azzaro
+68,Chanel,chanel,Designer,No,63,299,37500,No,,https://octopusperfume.in/brands/chanel
+69,Narciso Rodriguez,narciso-rodriguez,Designer,No,63,320,15500,No,,https://octopusperfume.in/brands/narciso-rodriguez
+70,Chopard,chopard,Designer,No,62,399,24200,No,,https://octopusperfume.in/brands/chopard
+71,ParisBelle,parisbelle,Designer,No,62,349,2849,No,,https://octopusperfume.in/brands/parisbelle
+72,Ralph Lauren,ralph-lauren,Designer,No,62,1190,9450,No,,https://octopusperfume.in/brands/ralph-lauren
+73,La French,la-french,Designer,No,61,349,660,No,,https://octopusperfume.in/brands/la-french
+74,Givenchy,givenchy,Designer,Yes,58,350,25900,No,,https://octopusperfume.in/brands/givenchy
+75,Davidoff,davidoff,Designer,No,57,499,6840,No,,https://octopusperfume.in/brands/davidoff
+76,Franck Boclet,franck-boclet,Haute Niche,No,57,299,23500,No,,https://octopusperfume.in/brands/franck-boclet
+77,Eze Perfume,eze-perfume,Haute Niche,Yes,56,449,2560,No,,https://octopusperfume.in/brands/eze-perfume
+78,Thierry Mugler,thierry-mugler,Designer,No,52,1549,11295,No,,https://octopusperfume.in/brands/thierry-mugler
+79,Jimmy Choo,jimmy-choo,Designer,No,51,425,12400,No,,https://octopusperfume.in/brands/jimmy-choo
+80,Maison De Fouzdar,maison-de-fouzdar,Designer,No,51,899,11199,No,,https://octopusperfume.in/brands/maison-de-fouzdar
+81,Lancome,lancome,Designer,No,50,399,19900,No,,https://octopusperfume.in/brands/lancome
+82,Louis Vuitton,louis-vuitton,Designer,Yes,50,1150,47000,No,,https://octopusperfume.in/brands/louis-vuitton
+83,Fragrance World EE,fragrance-world-ee,Designer,No,49,349,4499,No,,https://octopusperfume.in/brands/fragrance-world-ee
+84,Maison Margiela,maison-margiela,Designer,No,49,790,16000,No,,https://octopusperfume.in/brands/maison-margiela
+85,Guess,guess,Designer,No,48,990,5625,No,,https://octopusperfume.in/brands/guess
+86,Mercedes Benz,mercedes-benz,Designer,No,48,1050,14799,No,,https://octopusperfume.in/brands/mercedes-benz
+87,Rue Broca,rue-broca,Middle Eastern,No,48,349,3099,No,,https://octopusperfume.in/brands/rue-broca
+88,Al Wataniah,al-wataniah,Middle Eastern,No,46,349,3850,No,,https://octopusperfume.in/brands/al-wataniah
+89,Maison Asrar,maison-asrar,Middle Eastern,No,44,399,5999,No,,https://octopusperfume.in/brands/maison-asrar
+90,Coach,coach,Designer,No,43,890,11200,No,,https://octopusperfume.in/brands/coach
+91,Le Chameau,le-chameau,Middle Eastern,No,43,699,5599,No,,https://octopusperfume.in/brands/le-chameau
+92,Elizabeth Arden,elizabeth-arden,Designer,No,42,999,5999,No,,https://octopusperfume.in/brands/elizabeth-arden
+93,Gulf Orchid,gulf-orchid,Middle Eastern,No,42,2749,3849,No,,https://octopusperfume.in/brands/gulf-orchid
+94,United Colors of Benetton,united-colors-of-benetton,Designer,No,42,300,2790,No,,https://octopusperfume.in/brands/united-colors-of-benetton
+95,Elie Saab,elie-saab,Designer,No,40,399,8850,No,,https://octopusperfume.in/brands/elie-saab
+96,Parfums de Nicolai,parfums-de-nicolai,Haute Niche,No,40,499,24900,No,,https://octopusperfume.in/brands/parfums-de-nicolai
+97,Reef,reef,Middle Eastern,No,40,999,17349,No,,https://octopusperfume.in/brands/reef
+98,Valentino,valentino,Designer,No,40,385,15600,No,,https://octopusperfume.in/brands/valentino
+99,XLNC,xlnc,Designer,No,39,299,2999,No,,https://octopusperfume.in/brands/xlnc
+100,Atelier des Ors,atelier-des-ors,Haute Niche,No,38,425,32130,No,,https://octopusperfume.in/brands/atelier-des-ors
+101,BDK Parfums,bdk-parfums,Haute Niche,No,38,399,30200,No,,https://octopusperfume.in/brands/bdk-parfums
+102,Arabian Aroma,arabian-aroma,Middle Eastern,No,37,350,700,No,,https://octopusperfume.in/brands/arabian-aroma
+103,Essential Parfums,essential-parfums,Haute Niche,No,37,399,15500,No,,https://octopusperfume.in/brands/essential-parfums
+104,Bellavita,bellavita,Designer,No,36,449,899,No,,https://octopusperfume.in/brands/bellavita
+105,Cartier,cartier,Designer,No,36,380,16400,No,,https://octopusperfume.in/brands/cartier
+106,Estiara,estiara,Designer,No,36,249,1995,No,,https://octopusperfume.in/brands/estiara
+107,Ex Nihilo,ex-nihilo,Haute Niche,No,36,599,34000,No,,https://octopusperfume.in/brands/ex-nihilo
+108,Fraganote,fraganote,Designer,No,36,999,999,No,,https://octopusperfume.in/brands/fraganote
+109,Lacoste,lacoste,Designer,No,36,1799,12200,No,,https://octopusperfume.in/brands/lacoste
+110,Royal Mirage,royal-mirage,Designer,No,36,299,1499,No,,https://octopusperfume.in/brands/royal-mirage
+111,Al Majed Oud,al-majed-oud,Middle Eastern,No,35,999,7449,No,,https://octopusperfume.in/brands/al-majed-oud
+112,Lomani,lomani,Designer,No,35,249,1999,No,,https://octopusperfume.in/brands/lomani
+113,MPF,mpf,Designer,No,35,1299,2499,No,,https://octopusperfume.in/brands/mpf
+114,Maison Crivelli,maison-crivelli,Haute Niche,No,35,575,39900,No,,https://octopusperfume.in/brands/maison-crivelli
+115,Nike,nike,Designer,No,35,299,1399,No,,https://octopusperfume.in/brands/nike
+116,Neesh,neesh,Designer,No,34,1299,7850,No,,https://octopusperfume.in/brands/neesh
+117,Ormonde Jayne,ormonde-jayne,Haute Niche,No,34,9450,37800,No,,https://octopusperfume.in/brands/ormonde-jayne
+118,Ahuja,ahuja,Designer,No,33,2700,5500,No,,https://octopusperfume.in/brands/ahuja
+119,Ferrari,ferrari,Designer,No,33,480,4990,No,,https://octopusperfume.in/brands/ferrari
+120,Rave,rave,Middle Eastern,No,33,249,2799,No,,https://octopusperfume.in/brands/rave
+121,AL-Fakhr,al-fakhr,Middle Eastern,No,32,369,899,No,,https://octopusperfume.in/brands/al-fakhr
+122,Amouroud,amouroud,Designer,No,32,450,26100,No,,https://octopusperfume.in/brands/amouroud
+123,Casamorati,casamorati,Haute Niche,No,32,499,22410,No,,https://octopusperfume.in/brands/casamorati
+124,Gissah,gissah,Middle Eastern,No,32,9450,13999,No,,https://octopusperfume.in/brands/gissah
+125,Jaguar,jaguar,Designer,No,32,790,3549,No,,https://octopusperfume.in/brands/jaguar
+126,Juliette Has A Gun,juliette-has-a-gun,Haute Niche,No,32,399,10950,No,,https://octopusperfume.in/brands/juliette-has-a-gun
+127,Arabian Oud,arabian-oud,Middle Eastern,No,31,6200,21300,No,,https://octopusperfume.in/brands/arabian-oud
+128,Nasomatto,nasomatto,Haute Niche,No,31,449,15600,No,,https://octopusperfume.in/brands/nasomatto
+129,Viktor & Rolf,viktor-and-rolf,Designer,No,31,380,10200,No,,https://octopusperfume.in/brands/viktor-and-rolf
+130,Goldfield & Banks,goldfield-and-banks,Haute Niche,No,30,499,15500,No,,https://octopusperfume.in/brands/goldfield-and-banks
+131,Laverne,laverne,Middle Eastern,No,30,2300,6850,No,,https://octopusperfume.in/brands/laverne
+132,Penhaligon's,penhaligon-s,Haute Niche,No,30,750,27200,No,,https://octopusperfume.in/brands/penhaligon-s
+133,Victoria's Secret,victoria-s-secret,Designer,No,30,1850,12999,No,,https://octopusperfume.in/brands/victoria-s-secret
+134,Orto Parisi,orto-parisi,Haute Niche,No,29,370,20100,No,,https://octopusperfume.in/brands/orto-parisi
+135,Anfar,anfar,Middle Eastern,No,28,2250,3949,No,,https://octopusperfume.in/brands/anfar
+136,Etat Libre d’Orange,etat-libre-d-orange,Haute Niche,No,28,350,16500,No,,https://octopusperfume.in/brands/etat-libre-d-orange
+137,Cepora,cepora,Designer,No,27,849,1299,No,,https://octopusperfume.in/brands/cepora
+138,Clive Christian,clive-christian,Haute Niche,No,27,15500,69300,No,,https://octopusperfume.in/brands/clive-christian
+139,Frederic Malle,frederic-malle,Haute Niche,No,27,799,115000,No,,https://octopusperfume.in/brands/frederic-malle
+140,Lalique,lalique,Designer,No,27,375,9300,No,,https://octopusperfume.in/brands/lalique
+141,Faisal Abdul Rehman,faisal-abdul-rehman,Middle Eastern,No,26,749,7499,No,,https://octopusperfume.in/brands/faisal-abdul-rehman
+142,RP Paris,rp-paris,Designer,No,26,2099,7499,No,,https://octopusperfume.in/brands/rp-paris
+143,Thameen,thameen,Haute Niche,No,26,3550,26300,No,,https://octopusperfume.in/brands/thameen
+144,Thomas Kosmala,thomas-kosmala,Haute Niche,No,26,450,27500,No,,https://octopusperfume.in/brands/thomas-kosmala
+145,Bath & Body Works,bath-and-body-works,Designer,No,25,1275,1275,No,,https://octopusperfume.in/brands/bath-and-body-works
+146,Diptyque,diptyque,Haute Niche,No,25,499,25999,No,,https://octopusperfume.in/brands/diptyque
+147,Emporio Armani,emporio-armani,Designer,Yes,24,390,12000,Yes,/images/emporio-armani-authorized-retailer-certificate.jpg,https://octopusperfume.in/brands/emporio-armani
+148,Nina Ricci,nina-ricci,Designer,No,24,699,11250,No,,https://octopusperfume.in/brands/nina-ricci
+149,Caneza,caneza,Designer,No,23,4499,5250,No,,https://octopusperfume.in/brands/caneza
+150,Franck Olivier,franck-olivier,Designer,No,23,590,2700,No,,https://octopusperfume.in/brands/franck-olivier
+151,Amaran,amaran,Middle Eastern,No,22,2099,2499,No,,https://octopusperfume.in/brands/amaran
+152,Bravo,bravo,Designer,No,22,949,1499,No,,https://octopusperfume.in/brands/bravo
+153,DKNY,dkny,Designer,No,22,499,7455,No,,https://octopusperfume.in/brands/dkny
+154,IKOS,ikos,Designer,No,22,849,2799,No,,https://octopusperfume.in/brands/ikos
+155,Police,police,Designer,No,22,1100,3299,No,,https://octopusperfume.in/brands/police
+156,Shirley May,shirley-may,Middle Eastern,No,22,649,649,No,,https://octopusperfume.in/brands/shirley-may
+157,Antonio Banderas,antonio-banderas,Designer,No,21,488,5400,No,,https://octopusperfume.in/brands/antonio-banderas
+158,Francesca Bianchi,francesca-bianchi,Designer,No,21,7250,9550,No,,https://octopusperfume.in/brands/francesca-bianchi
+159,Michael Kors,michael-kors,Designer,No,21,4200,10350,No,,https://octopusperfume.in/brands/michael-kors
+160,Tiziana Terenzi,tiziana-terenzi,Haute Niche,No,21,11499,64800,No,,https://octopusperfume.in/brands/tiziana-terenzi
+161,Alexandre J,alexandre-j,Haute Niche,No,20,3400,12300,No,,https://octopusperfume.in/brands/alexandre-j
+162,Boucheron,boucheron,Designer,No,20,3850,13500,No,,https://octopusperfume.in/brands/boucheron
+163,D.S. & Durga,d-s-and-durga,Haute Niche,No,20,12200,24500,No,,https://octopusperfume.in/brands/d-s-and-durga
+164,Emper,emper,Middle Eastern,No,20,1400,2919,No,,https://octopusperfume.in/brands/emper
+165,Jo Malone London,jo-malone-london,Haute Niche,No,20,1100,14385,No,,https://octopusperfume.in/brands/jo-malone-london
+166,Titan,titan,Designer,No,20,450,4199,No,,https://octopusperfume.in/brands/titan
+167,Al Alif,al-alif,Middle Eastern,No,19,349,1999,No,,https://octopusperfume.in/brands/al-alif
+168,Bentley,bentley,Designer,No,19,1450,10500,No,,https://octopusperfume.in/brands/bentley
+169,Chloe,chloe,Designer,No,19,549,12345,No,,https://octopusperfume.in/brands/chloe
+170,Electimuss,electimuss,Haute Niche,No,19,16400,35600,No,,https://octopusperfume.in/brands/electimuss
+171,Floris London,floris-london,Haute Niche,No,19,9900,18000,No,,https://octopusperfume.in/brands/floris-london
+172,Laurent Mazzone,laurent-mazzone,Haute Niche,No,19,8800,31600,No,,https://octopusperfume.in/brands/laurent-mazzone
+173,Nautica,nautica,Designer,No,19,399,3749,No,,https://octopusperfume.in/brands/nautica
+174,Roberto Cavalli,roberto-cavalli,Designer,No,19,3000,27800,No,,https://octopusperfume.in/brands/roberto-cavalli
+175,Tad Angel,tad-angel,Designer,No,19,1949,3999,No,,https://octopusperfume.in/brands/tad-angel
+176,Asdaaf,asdaaf,Middle Eastern,No,18,349,2499,No,,https://octopusperfume.in/brands/asdaaf
+177,David Beckham,david-beckham,Designer,No,18,475,3190,No,,https://octopusperfume.in/brands/david-beckham
+178,Estee Lauder,estee-lauder,Designer,No,18,1899,12500,No,,https://octopusperfume.in/brands/estee-lauder
+179,Goutal Paris,goutal-paris,Haute Niche,No,18,299,19800,No,,https://octopusperfume.in/brands/goutal-paris
+180,Jenny Glow,jenny-glow,Designer,No,18,1250,3120,No,,https://octopusperfume.in/brands/jenny-glow
+181,Kayali,kayali,Designer,No,18,2150,10500,No,,https://octopusperfume.in/brands/kayali
+182,Louis Cardin,louis-cardin,Middle Eastern,No,18,1549,4399,No,,https://octopusperfume.in/brands/louis-cardin
+183,My Perfumes,my-perfumes,Middle Eastern,No,18,1149,2499,No,,https://octopusperfume.in/brands/my-perfumes
+184,Nylaa By Rasasi,nylaa-by-rasasi,Middle Eastern,No,18,2900,3200,No,,https://octopusperfume.in/brands/nylaa-by-rasasi
+185,Bla Bli Blu,bla-bli-blu,Designer,No,17,575,825,No,,https://octopusperfume.in/brands/bla-bli-blu
+186,Kenzo,kenzo,Designer,No,17,1990,7850,No,,https://octopusperfume.in/brands/kenzo
+187,Serge Lutens,serge-lutens,Haute Niche,No,17,495,17850,No,,https://octopusperfume.in/brands/serge-lutens
+188,Vurv,vurv,Middle Eastern,No,17,349,1749,No,,https://octopusperfume.in/brands/vurv
+189,Al Rehab,al-rehab,Middle Eastern,No,16,299,1950,No,,https://octopusperfume.in/brands/al-rehab
+190,Atkinson 1799,atkinson-1799,Designer,No,16,8800,15200,No,,https://octopusperfume.in/brands/atkinson-1799
+191,Azha,azha,Middle Eastern,No,16,2449,3649,No,,https://octopusperfume.in/brands/azha
+192,Bond No. 9,bond-no-9,Haute Niche,No,16,370,46100,No,,https://octopusperfume.in/brands/bond-no-9
+193,Creation Lamis,creation-lamis,Designer,No,16,249,1199,No,,https://octopusperfume.in/brands/creation-lamis
+194,Fragrance Du Bois,fragrance-du-bois,Haute Niche,No,16,10000,62800,No,,https://octopusperfume.in/brands/fragrance-du-bois
+195,Ramon Monegal,ramon-monegal,Haute Niche,No,16,11600,29000,No,,https://octopusperfume.in/brands/ramon-monegal
+196,Rosendo Mateu,rosendo-mateu,Haute Niche,No,16,1650,17500,No,,https://octopusperfume.in/brands/rosendo-mateu
+197,Eight&Bob,eightandbob,Haute Niche,No,15,350,13770,No,,https://octopusperfume.in/brands/eightandbob
+198,Juicy Couture,juicy-couture,Designer,No,15,3150,7500,No,,https://octopusperfume.in/brands/juicy-couture
+199,Moschino,moschino,Designer,No,15,1190,8190,No,,https://octopusperfume.in/brands/moschino
+200,Profumum Roma,profumum-roma,Haute Niche,No,15,20800,24950,No,,https://octopusperfume.in/brands/profumum-roma
+201,Scentstory,scentstory,Designer,No,15,1790,5400,No,,https://octopusperfume.in/brands/scentstory
+202,Alezz Oud,alezz-oud,Middle Eastern,No,14,649,6450,No,,https://octopusperfume.in/brands/alezz-oud
+203,Ard Al Khaleej,ard-al-khaleej,Middle Eastern,No,14,2248,4099,No,,https://octopusperfume.in/brands/ard-al-khaleej
+204,Boulevard Paris,boulevard-paris,Designer,No,14,1389,1575,No,,https://octopusperfume.in/brands/boulevard-paris
+205,Costume National,costume-national,Designer,No,14,1950,10800,No,,https://octopusperfume.in/brands/costume-national
+206,Diesel,diesel,Designer,No,14,1100,5250,No,,https://octopusperfume.in/brands/diesel
+207,Dumont Paris,dumont-paris,Middle Eastern,No,14,499,5249,No,,https://octopusperfume.in/brands/dumont-paris
+208,John Varvatos,john-varvatos,Designer,No,14,3550,6250,No,,https://octopusperfume.in/brands/john-varvatos
+209,Matiere premiere,matiere-premiere,Designer,No,14,17500,27500,No,,https://octopusperfume.in/brands/matiere-premiere
+210,Reyane Tradition,reyane-tradition,Middle Eastern,No,14,425,6499,No,,https://octopusperfume.in/brands/reyane-tradition
+211,Rochas,rochas,Designer,No,14,3799,10250,No,,https://octopusperfume.in/brands/rochas
+212,Tommy Hilfiger,tommy-hilfiger,Designer,No,14,399,5940,No,,https://octopusperfume.in/brands/tommy-hilfiger
+213,Banana Republic,banana-republic,Designer,No,13,4425,10900,No,,https://octopusperfume.in/brands/banana-republic
+214,Berdoues,berdoues,Designer,No,13,8000,10500,No,,https://octopusperfume.in/brands/berdoues
+215,Karacious,karacious,Designer,No,13,299,2399,No,,https://octopusperfume.in/brands/karacious
+216,Oman Luxury,oman-luxury,Designer,No,13,16500,39500,No,,https://octopusperfume.in/brands/oman-luxury
+217,Sospiro,sospiro,Haute Niche,No,13,19200,24800,No,,https://octopusperfume.in/brands/sospiro
+218,Stephane Humbert Lucas,stephane-humbert-lucas,Haute Niche,No,13,12849,21500,No,,https://octopusperfume.in/brands/stephane-humbert-lucas
+219,The Merchant of Venice,the-merchant-of-venice,Designer,No,13,9500,21500,No,,https://octopusperfume.in/brands/the-merchant-of-venice
+220,Vertus,vertus,Haute Niche,No,13,14999,19900,No,,https://octopusperfume.in/brands/vertus
+221,Addison Rae,addison-rae,Designer,No,12,2069,3999,No,,https://octopusperfume.in/brands/addison-rae
+222,Adilqadri,adilqadri,Designer,No,12,399,399,No,,https://octopusperfume.in/brands/adilqadri
+223,Arqus,arqus,Designer,No,12,949,999,No,,https://octopusperfume.in/brands/arqus
+224,Colour Me,colour-me,Designer,No,12,625,2200,No,,https://octopusperfume.in/brands/colour-me
+225,Giardini Di Toscana,giardini-di-toscana,Haute Niche,No,12,11000,16800,No,,https://octopusperfume.in/brands/giardini-di-toscana
+226,Marc Jacobs,marc-jacobs,Designer,No,12,5400,9750,No,,https://octopusperfume.in/brands/marc-jacobs
+227,Nobile 1942,nobile-1942,Designer,No,12,8800,17900,No,,https://octopusperfume.in/brands/nobile-1942
+228,Nylaa,nylaa,Middle Eastern,No,12,1999,1999,No,,https://octopusperfume.in/brands/nylaa
+229,Akro,akro,Designer,No,11,499,22400,No,,https://octopusperfume.in/brands/akro
+230,Assaf,assaf,Designer,No,11,2240,5999,No,,https://octopusperfume.in/brands/assaf
+231,Guy Laroche,guy-laroche,Designer,No,11,1400,4950,No,,https://octopusperfume.in/brands/guy-laroche
+232,Mizensir,mizensir,Designer,No,11,13599,18500,No,,https://octopusperfume.in/brands/mizensir
+233,Sapil,sapil,Middle Eastern,No,11,999,1559,No,,https://octopusperfume.in/brands/sapil
+234,Surrati,surrati,Designer,No,11,2850,5800,No,,https://octopusperfume.in/brands/surrati
+235,Trussardi,trussardi,Designer,No,11,950,6950,No,,https://octopusperfume.in/brands/trussardi
+236,Zoya,zoya,Designer,No,11,299,1600,No,,https://octopusperfume.in/brands/zoya
+237,Al Nuaim,al-nuaim,Middle Eastern,No,10,249,349,No,,https://octopusperfume.in/brands/al-nuaim
+238,Argos,argos,Designer,No,10,14500,34500,No,,https://octopusperfume.in/brands/argos
+239,Carner Barcelona,carner-barcelona,Designer,No,10,10500,11250,No,,https://octopusperfume.in/brands/carner-barcelona
+240,Dear Diary,dear-diary,Designer,No,10,539,2599,No,,https://octopusperfume.in/brands/dear-diary
+241,Ermenegildo Zegna,ermenegildo-zegna,Designer,No,10,10500,20000,No,,https://octopusperfume.in/brands/ermenegildo-zegna
+242,God Concept,god-concept,Designer,No,10,499,599,No,,https://octopusperfume.in/brands/god-concept
+243,Jacques Bogart,jacques-bogart,Designer,No,10,472,4350,No,,https://octopusperfume.in/brands/jacques-bogart
+244,Jul Et Mad,jul-et-mad,Designer,No,10,6000,38800,No,,https://octopusperfume.in/brands/jul-et-mad
+245,Kenneth Cole,kenneth-cole,Designer,No,10,1499,5500,No,,https://octopusperfume.in/brands/kenneth-cole
+246,Le Labo,le-labo,Haute Niche,No,10,2999,34999,No,,https://octopusperfume.in/brands/le-labo
+247,Loris,loris,Designer,No,10,4999,9999,No,,https://octopusperfume.in/brands/loris
+248,Masque Milano,masque-milano,Designer,No,10,8600,11000,No,,https://octopusperfume.in/brands/masque-milano
+249,Rubera,rubera,Designer,No,10,1799,1799,No,,https://octopusperfume.in/brands/rubera
+250,The House of Oud,the-house-of-oud,Designer,No,10,15200,15200,No,,https://octopusperfume.in/brands/the-house-of-oud
+251,Unique'e Luxury,unique-e-luxury,Haute Niche,No,10,13850,31500,No,,https://octopusperfume.in/brands/unique-e-luxury
+252,Abercrombie & Fitch,abercrombie-and-fitch,Designer,No,9,890,6500,No,,https://octopusperfume.in/brands/abercrombie-and-fitch
+253,Aramis,aramis,Designer,No,9,2400,8500,No,,https://octopusperfume.in/brands/aramis
+254,Clinique,clinique,Designer,No,9,1249,9700,No,,https://octopusperfume.in/brands/clinique
+255,Eternal Love,eternal-love,Designer,No,9,349,1949,No,,https://octopusperfume.in/brands/eternal-love
+256,JOOP!,joop,Designer,No,9,1950,7000,No,,https://octopusperfume.in/brands/joop
+257,Jawhara,jawhara,Middle Eastern,No,9,3450,3949,No,,https://octopusperfume.in/brands/jawhara
+258,Liquides Imaginaires,liquides-imaginaires,Haute Niche,No,9,1990,23500,No,,https://octopusperfume.in/brands/liquides-imaginaires
+259,Octopus Perfumes by Harsh Beniwal,octopus-perfumes-by-harsh-beniwal,In-House,Yes,9,799,1899,No,,https://octopusperfume.in/brands/octopus-perfumes-by-harsh-beniwal
+260,Parfum The Lab,parfum-the-lab,Designer,No,9,6649,6649,No,,https://octopusperfume.in/brands/parfum-the-lab
+261,Riggs London,riggs-london,Designer,No,9,1249,1249,No,,https://octopusperfume.in/brands/riggs-london
+262,Superz Budapest,superz-budapest,Designer,No,9,11800,15200,No,,https://octopusperfume.in/brands/superz-budapest
+263,Ariana Grande,ariana-grande,Designer,No,8,6950,8950,No,,https://octopusperfume.in/brands/ariana-grande
+264,Bujairami,bujairami,Middle Eastern,No,8,5850,6450,No,,https://octopusperfume.in/brands/bujairami
+265,Clensta,clensta,Designer,No,8,199,549,No,,https://octopusperfume.in/brands/clensta
+266,Houbigant,houbigant,Designer,No,8,399,15500,No,,https://octopusperfume.in/brands/houbigant
+267,JD Collection,jd-collection,Designer,No,8,389,430,No,,https://octopusperfume.in/brands/jd-collection
+268,Jeroboam,jeroboam,Designer,No,8,7110,7110,No,,https://octopusperfume.in/brands/jeroboam
+269,Marc Antoine Barrois,marc-antoine-barrois,Designer,No,8,799,23500,No,,https://octopusperfume.in/brands/marc-antoine-barrois
+270,Missoni,missoni,Designer,No,8,1149,7500,No,,https://octopusperfume.in/brands/missoni
+271,Monotheme,monotheme,Designer,No,8,1699,1699,No,,https://octopusperfume.in/brands/monotheme
+272,Pantheon Roma,pantheon-roma,Designer,No,8,12800,22500,No,,https://octopusperfume.in/brands/pantheon-roma
+273,State of Mind,state-of-mind,Haute Niche,No,8,350,360,No,,https://octopusperfume.in/brands/state-of-mind
+274,7 Scents,7-scents,Designer,No,7,1145,1145,No,,https://octopusperfume.in/brands/7-scents
+275,Asreh Perfumes,asreh-perfumes,Designer,No,7,1199,1599,No,,https://octopusperfume.in/brands/asreh-perfumes
+276,ECHT Kolnisch Wasser,echt-kolnisch-wasser,Designer,No,7,489,4250,No,,https://octopusperfume.in/brands/echt-kolnisch-wasser
+277,English Blazer,english-blazer,Designer,No,7,249,1125,No,,https://octopusperfume.in/brands/english-blazer
+278,Escentric Molecules,escentric-molecules,Haute Niche,No,7,3420,9000,No,,https://octopusperfume.in/brands/escentric-molecules
+279,Faan,faan,Designer,No,7,5990,5990,No,,https://octopusperfume.in/brands/faan
+280,Jovoy,jovoy,Haute Niche,No,7,12500,15900,No,,https://octopusperfume.in/brands/jovoy
+281,Les Indemodables,les-indemodables,Designer,No,7,3599,3999,No,,https://octopusperfume.in/brands/les-indemodables
+282,M. Micallef,m-micallef,Haute Niche,No,7,7499,22500,No,,https://octopusperfume.in/brands/m-micallef
+283,Remy Marquis,remy-marquis,Designer,No,7,299,2349,No,,https://octopusperfume.in/brands/remy-marquis
+284,S.T. Dupont,s-t-dupont,Designer,No,7,4900,6550,No,,https://octopusperfume.in/brands/s-t-dupont
+285,Van Cleef & Arpels,van-cleef-and-arpels,Designer,No,7,11900,16500,No,,https://octopusperfume.in/brands/van-cleef-and-arpels
+286,Zadig and Voltaire,zadig-and-voltaire,Designer,No,7,4449,8500,No,,https://octopusperfume.in/brands/zadig-and-voltaire
+287,Al Hunaidi,al-hunaidi,Middle Eastern,No,6,1849,1849,No,,https://octopusperfume.in/brands/al-hunaidi
+288,Bebe,bebe,Designer,No,6,799,4000,No,,https://octopusperfume.in/brands/bebe
+289,Being Indian,being-indian,Designer,No,6,205,205,No,,https://octopusperfume.in/brands/being-indian
+290,Billie Eilish,billie-eilish,Designer,No,6,2250,6350,No,,https://octopusperfume.in/brands/billie-eilish
+291,Borouj,borouj,Designer,No,6,5249,5249,No,,https://octopusperfume.in/brands/borouj
+292,Brioni,brioni,Designer,No,6,7950,10500,No,,https://octopusperfume.in/brands/brioni
+293,Cosmo,cosmo,Designer,No,6,649,649,No,,https://octopusperfume.in/brands/cosmo
+294,Dsquared2,dsquared2,Designer,No,6,6545,7785,No,,https://octopusperfume.in/brands/dsquared2
+295,Grandeur Elite,grandeur-elite,Designer,No,6,1899,2499,No,,https://octopusperfume.in/brands/grandeur-elite
+296,Halloween,halloween,Designer,No,6,1449,4999,No,,https://octopusperfume.in/brands/halloween
+297,Havex,havex,Designer,No,6,899,1100,No,,https://octopusperfume.in/brands/havex
+298,Jennifer Lopez,jennifer-lopez,Designer,No,6,2200,5350,No,,https://octopusperfume.in/brands/jennifer-lopez
+299,Jovan,jovan,Designer,No,6,999,2500,No,,https://octopusperfume.in/brands/jovan
+300,Lanvin,lanvin,Designer,No,6,3799,5250,No,,https://octopusperfume.in/brands/lanvin
+301,Lolita Lempicka,lolita-lempicka,Designer,No,6,2299,7199,No,,https://octopusperfume.in/brands/lolita-lempicka
+302,Luxury Club,luxury-club,Designer,No,6,480,1499,No,,https://octopusperfume.in/brands/luxury-club
+303,Revlon,revlon,Designer,No,6,575,849,No,,https://octopusperfume.in/brands/revlon
+304,Room 1015,room-1015,Designer,No,6,14900,17500,No,,https://octopusperfume.in/brands/room-1015
+305,Scentologia,scentologia,Designer,No,6,13990,19990,No,,https://octopusperfume.in/brands/scentologia
+306,The Spirit of Dubai,the-spirit-of-dubai,Designer,No,6,19999,20700,No,,https://octopusperfume.in/brands/the-spirit-of-dubai
+307,Tumi,tumi,Designer,No,6,4920,6900,No,,https://octopusperfume.in/brands/tumi
+308,Caron,caron,Designer,No,5,399,33000,No,,https://octopusperfume.in/brands/caron
+309,Embark,embark,Designer,No,5,676,1516,No,,https://octopusperfume.in/brands/embark
+310,Flavia Marble,flavia-marble,Designer,No,5,2850,2850,No,,https://octopusperfume.in/brands/flavia-marble
+311,Just Jack,just-jack,Middle Eastern,No,5,1999,2499,No,,https://octopusperfume.in/brands/just-jack
+312,Mufasa Man,mufasa-man,Designer,No,5,1032,2205,No,,https://octopusperfume.in/brands/mufasa-man
+313,Pardevo,pardevo,Designer,No,5,2000,2000,No,,https://octopusperfume.in/brands/pardevo
+314,Paris,paris,Designer,No,5,949,949,No,,https://octopusperfume.in/brands/paris
+315,Santa Maria,santa-maria,Designer,No,5,15400,29600,No,,https://octopusperfume.in/brands/santa-maria
+316,Spagnolo,spagnolo,Designer,No,5,899,2299,No,,https://octopusperfume.in/brands/spagnolo
+317,The Woods Collection,the-woods-collection,Designer,No,5,3850,5290,No,,https://octopusperfume.in/brands/the-woods-collection
+318,Albane Noble,albane-noble,Designer,No,4,399,2449,No,,https://octopusperfume.in/brands/albane-noble
+319,Anna Sui,anna-sui,Designer,No,4,1450,4449,No,,https://octopusperfume.in/brands/anna-sui
+320,Beardo,beardo,Designer,No,4,549,899,No,,https://octopusperfume.in/brands/beardo
+321,Britney Spears,britney-spears,Designer,No,4,3500,3950,No,,https://octopusperfume.in/brands/britney-spears
+322,Cerruti,cerruti,Designer,No,4,1850,3850,No,,https://octopusperfume.in/brands/cerruti
+323,Cristiano Ronaldo,cristiano-ronaldo,Designer,No,4,2450,5920,No,,https://octopusperfume.in/brands/cristiano-ronaldo
+324,Damishq,damishq,Designer,No,4,950,1199,No,,https://octopusperfume.in/brands/damishq
+325,Designer Fragrance House,designer-fragrance-house,Designer,No,4,699,6249,No,,https://octopusperfume.in/brands/designer-fragrance-house
+326,Efe,efe,Designer,No,4,3490,3490,No,,https://octopusperfume.in/brands/efe
+327,Etienne Aigner,etienne-aigner,Designer,No,4,850,4500,No,,https://octopusperfume.in/brands/etienne-aigner
+328,Gisada,gisada,Designer,No,4,6875,22500,No,,https://octopusperfume.in/brands/gisada
+329,Khalta,khalta,Designer,No,4,2499,2499,No,,https://octopusperfume.in/brands/khalta
+330,Mamlakat Al Oud,mamlakat-al-oud,Middle Eastern,No,4,1999,2249,No,,https://octopusperfume.in/brands/mamlakat-al-oud
+331,Miu Miu,miu-miu,Designer,No,4,350,6840,No,,https://octopusperfume.in/brands/miu-miu
+332,NEW NB,new-nb,Designer,No,4,549,549,No,,https://octopusperfume.in/brands/new-nb
+333,Perris Monte Carlo,perris-monte-carlo,Designer,No,4,299,12800,No,,https://octopusperfume.in/brands/perris-monte-carlo
+334,Sarah Jessica Parker,sarah-jessica-parker,Designer,No,4,3500,4150,No,,https://octopusperfume.in/brands/sarah-jessica-parker
+335,Shakira,shakira,Designer,No,4,3099,3099,No,,https://octopusperfume.in/brands/shakira
+336,Tiffany & Co,tiffany-and-co,Designer,No,4,1999,10400,No,,https://octopusperfume.in/brands/tiffany-and-co
+337,Tocca,tocca,Designer,No,4,350,350,No,,https://octopusperfume.in/brands/tocca
+338,Ulric De Varens,ulric-de-varens,Designer,No,4,989,1249,No,,https://octopusperfume.in/brands/ulric-de-varens
+339,Acqua Di Parisis,acqua-di-parisis,Designer,No,3,2195,25100,No,,https://octopusperfume.in/brands/acqua-di-parisis
+340,Adyan,adyan,Designer,No,3,2250,3550,No,,https://octopusperfume.in/brands/adyan
+341,Al Qasr,al-qasr,Middle Eastern,No,3,1749,2499,No,,https://octopusperfume.in/brands/al-qasr
+342,Aquolina,aquolina,Designer,No,3,2499,2999,No,,https://octopusperfume.in/brands/aquolina
+343,Beverly Hill,beverly-hill,Designer,No,3,349,349,No,,https://octopusperfume.in/brands/beverly-hill
+344,Blend Oud,blend-oud,Designer,No,3,6500,14800,No,,https://octopusperfume.in/brands/blend-oud
+345,Boadicea the Victorious,boadicea-the-victorious,Haute Niche,No,3,20500,40000,No,,https://octopusperfume.in/brands/boadicea-the-victorious
+346,Brut,brut,Designer,No,3,949,949,No,,https://octopusperfume.in/brands/brut
+347,Cabochard,cabochard,Designer,No,3,1949,2399,No,,https://octopusperfume.in/brands/cabochard
+348,Escada,escada,Designer,No,3,4499,5449,No,,https://octopusperfume.in/brands/escada
+349,Gars Parfums,gars-parfums,Designer,No,3,3999,4999,No,,https://octopusperfume.in/brands/gars-parfums
+350,Gianni Venturi,gianni-venturi,Designer,No,3,299,1399,No,,https://octopusperfume.in/brands/gianni-venturi
+351,Grandeur,grandeur,Designer,No,3,1999,2350,No,,https://octopusperfume.in/brands/grandeur
+352,HRX,hrx,Designer,No,3,900,2100,No,,https://octopusperfume.in/brands/hrx
+353,Kernlo,kernlo,Designer,No,3,395,595,No,,https://octopusperfume.in/brands/kernlo
+354,Ministry Of Oud,ministry-of-oud,Middle Eastern,No,3,349,2850,No,,https://octopusperfume.in/brands/ministry-of-oud
+355,Perfumers Club,perfumers-club,Designer,No,3,890,890,No,,https://octopusperfume.in/brands/perfumers-club
+356,Titto Bluni,titto-bluni,Designer,No,3,899,2299,No,,https://octopusperfume.in/brands/titto-bluni
+357,Al Jawdah,al-jawdah,Middle Eastern,No,2,2499,2499,No,,https://octopusperfume.in/brands/al-jawdah
+358,Al-Qissah,al-qissah,Middle Eastern,No,2,2999,2999,No,,https://octopusperfume.in/brands/al-qissah
+359,Antonio Puig,antonio-puig,Designer,No,2,1949,2049,No,,https://octopusperfume.in/brands/antonio-puig
+360,Atelier Cologne,atelier-cologne,Designer,No,2,5699,8500,No,,https://octopusperfume.in/brands/atelier-cologne
+361,Athoor Al Alam,athoor-al-alam,Middle Eastern,No,2,2999,2999,No,,https://octopusperfume.in/brands/athoor-al-alam
+362,Baldessarini,baldessarini,Designer,No,2,2850,2850,No,,https://octopusperfume.in/brands/baldessarini
+363,Balenciaga,balenciaga,Designer,No,2,5850,7450,No,,https://octopusperfume.in/brands/balenciaga
+364,Elizabeth Taylor,elizabeth-taylor,Designer,No,2,3450,4700,No,,https://octopusperfume.in/brands/elizabeth-taylor
+365,Fumeri,fumeri,Designer,No,2,1599,1599,No,,https://octopusperfume.in/brands/fumeri
+366,Geoffrey Beene,geoffrey-beene,Designer,No,2,2949,3250,No,,https://octopusperfume.in/brands/geoffrey-beene
+367,Havoc,havoc,Designer,No,2,999,1299,No,,https://octopusperfume.in/brands/havoc
+368,JB Loves,jb-loves,Designer,No,2,2499,2499,No,,https://octopusperfume.in/brands/jb-loves
+369,JD Collections,jd-collections,Designer,No,2,430,549,No,,https://octopusperfume.in/brands/jd-collections
+370,Juliette,juliette,Designer,No,2,8550,9500,No,,https://octopusperfume.in/brands/juliette
+371,Just Call Me Maxi,just-call-me-maxi,Designer,No,2,299,1599,No,,https://octopusperfume.in/brands/just-call-me-maxi
+372,Karl Lagerfeld,karl-lagerfeld,Designer,No,2,3150,3450,No,,https://octopusperfume.in/brands/karl-lagerfeld
+373,Moncler,moncler,Designer,No,2,14800,16000,No,,https://octopusperfume.in/brands/moncler
+374,Moresque,moresque,Haute Niche,No,2,499,799,No,,https://octopusperfume.in/brands/moresque
+375,NY&C,nyandc,Designer,No,2,19500,28000,No,,https://octopusperfume.in/brands/nyandc
+376,Nikos,nikos,Designer,No,2,2550,3550,No,,https://octopusperfume.in/brands/nikos
+377,Olfa,olfa,Designer,No,2,3250,3250,No,,https://octopusperfume.in/brands/olfa
+378,Philipp Plein,philipp-plein,Designer,No,2,3750,5999,No,,https://octopusperfume.in/brands/philipp-plein
+379,Playboy,playboy,Designer,No,2,743,792,No,,https://octopusperfume.in/brands/playboy
+380,Reebok,reebok,Designer,No,2,1390,1499,No,,https://octopusperfume.in/brands/reebok
+381,Robert Graham,robert-graham,Designer,No,2,7250,9850,No,,https://octopusperfume.in/brands/robert-graham
+382,Sean John,sean-john,Designer,No,2,3449,4599,No,,https://octopusperfume.in/brands/sean-john
+383,Tabac,tabac,Designer,No,2,890,1789,No,,https://octopusperfume.in/brands/tabac
+384,Acqua Colonia,acqua-colonia,Designer,No,1,9500,9500,No,,https://octopusperfume.in/brands/acqua-colonia
+385,Al Fares,al-fares,Middle Eastern,No,1,1789,1789,No,,https://octopusperfume.in/brands/al-fares
+386,Amour,amour,Designer,No,1,20100,20100,No,,https://octopusperfume.in/brands/amour
+387,Areej,areej,Designer,No,1,48500,48500,No,,https://octopusperfume.in/brands/areej
+388,BN,bn,Designer,No,1,390,390,No,,https://octopusperfume.in/brands/bn
+389,BORNTOSTANDOUT,borntostandout,Designer,No,1,14900,14900,No,,https://octopusperfume.in/brands/borntostandout
+390,Bohoboco,bohoboco,Designer,No,1,13200,13200,No,,https://octopusperfume.in/brands/bohoboco
+391,Bottega Veneta,bottega-veneta,Designer,No,1,8450,8450,No,,https://octopusperfume.in/brands/bottega-veneta
+392,Bourjois,bourjois,Designer,No,1,1150,1150,No,,https://octopusperfume.in/brands/bourjois
+393,Brunt,brunt,Designer,No,1,949,949,No,,https://octopusperfume.in/brands/brunt
+394,Cacharel,cacharel,Designer,No,1,3960,3960,No,,https://octopusperfume.in/brands/cacharel
+395,Carrera,carrera,Designer,No,1,1499,1499,No,,https://octopusperfume.in/brands/carrera
+396,Coty,coty,Designer,No,1,1249,1249,No,,https://octopusperfume.in/brands/coty
+397,Eclat,eclat,Designer,No,1,2720,2720,No,,https://octopusperfume.in/brands/eclat
+398,Favonius,favonius,Designer,No,1,21500,21500,No,,https://octopusperfume.in/brands/favonius
+399,Fendi,fendi,Designer,No,1,1349,1349,No,,https://octopusperfume.in/brands/fendi
+400,Flavia E'Lan,flavia-e-lan,Designer,No,1,3500,3500,No,,https://octopusperfume.in/brands/flavia-e-lan
+401,FlaviaI,flaviai,Designer,No,1,1799,1799,No,,https://octopusperfume.in/brands/flaviai
+402,Giorgio,giorgio,Designer,No,1,1949,1949,No,,https://octopusperfume.in/brands/giorgio
+403,Gres,gres,Designer,No,1,2450,2450,No,,https://octopusperfume.in/brands/gres
+404,Hacket London,hacket-london,Designer,No,1,749,749,No,,https://octopusperfume.in/brands/hacket-london
+405,Histoires de Parfums,histoires-de-parfums,Haute Niche,No,1,8499,8499,No,,https://octopusperfume.in/brands/histoires-de-parfums
+406,Ikos Noir,ikos-noir,Designer,No,1,2699,2699,No,,https://octopusperfume.in/brands/ikos-noir
+407,Imaginary Authors,imaginary-authors,Haute Niche,No,1,11800,11800,No,,https://octopusperfume.in/brands/imaginary-authors
+408,Jadeed,jadeed,Designer,No,1,3999,3999,No,,https://octopusperfume.in/brands/jadeed
+409,Jean Philippe,jean-philippe,Designer,No,1,590,590,No,,https://octopusperfume.in/brands/jean-philippe
+410,Kajal,kajal,Haute Niche,No,1,1799,1799,No,,https://octopusperfume.in/brands/kajal
+411,Kim Kardashian,kim-kardashian,Designer,No,1,3149,3149,No,,https://octopusperfume.in/brands/kim-kardashian
+412,Majestic,majestic,Designer,No,1,1999,1999,No,,https://octopusperfume.in/brands/majestic
+413,Mandarina Duck,mandarina-duck,Designer,No,1,2950,2950,No,,https://octopusperfume.in/brands/mandarina-duck
+414,Olfa Calming,olfa-calming,Designer,No,1,3250,3250,No,,https://octopusperfume.in/brands/olfa-calming
+415,Open,open,Designer,No,1,1649,1649,No,,https://octopusperfume.in/brands/open
+416,Oud Kalakas,oud-kalakas,Middle Eastern,No,1,2499,2499,No,,https://octopusperfume.in/brands/oud-kalakas
+417,Paloma Picasso,paloma-picasso,Designer,No,1,5449,5449,No,,https://octopusperfume.in/brands/paloma-picasso
+418,Perfumer’s Workshop,perfumer-s-workshop,Designer,No,1,1000,1500,No,,https://octopusperfume.in/brands/perfumer-s-workshop
+419,Perry Ellis,perry-ellis,Designer,No,1,3150,3150,No,,https://octopusperfume.in/brands/perry-ellis
+420,Prince Matchbelli,prince-matchbelli,Designer,No,1,1099,1099,No,,https://octopusperfume.in/brands/prince-matchbelli
+421,Rebecca Minkoff,rebecca-minkoff,Designer,No,1,7100,7100,No,,https://octopusperfume.in/brands/rebecca-minkoff
+422,Remy Latour,remy-latour,Designer,No,1,1499,1499,No,,https://octopusperfume.in/brands/remy-latour
+423,Rihanna,rihanna,Designer,No,1,3999,3999,No,,https://octopusperfume.in/brands/rihanna
+424,Roger & Gallet,roger-and-gallet,Designer,No,1,1999,1999,No,,https://octopusperfume.in/brands/roger-and-gallet
+425,Sheikh Zayed,sheikh-zayed,Designer,No,1,3799,3799,No,,https://octopusperfume.in/brands/sheikh-zayed
+426,Ted Lapidus,ted-lapidus,Designer,No,1,3850,3850,No,,https://octopusperfume.in/brands/ted-lapidus
+427,Trescho,trescho,Designer,No,1,399,399,No,,https://octopusperfume.in/brands/trescho
+428,UDV,udv,Designer,No,1,999,999,No,,https://octopusperfume.in/brands/udv
+429,V Canto,v-canto,Haute Niche,No,1,12500,12500,No,,https://octopusperfume.in/brands/v-canto
+430,Wejdan,wejdan,Designer,No,1,1149,1149,No,,https://octopusperfume.in/brands/wejdan
+431,Yves De Sistelle,yves-de-sistelle,Designer,No,1,2499,2499,No,,https://octopusperfume.in/brands/yves-de-sistelle

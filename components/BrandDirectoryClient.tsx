@@ -11,22 +11,92 @@ interface BrandDirectoryClientProps {
   brands: BrandSummary[];
 }
 
-const TIER_TABS: { value: "all" | BrandTier; label: string }[] = [
+const TIER_TABS: { value: "all" | "popular" | BrandTier; label: string }[] = [
   { value: "all", label: "All Houses" },
+  { value: "popular", label: "Popular Brands" },
   { value: "middle-eastern", label: "Middle Eastern" },
   { value: "designer", label: "Designer" },
   { value: "niche", label: "Haute Niche" },
   { value: "in-house", label: "Octopus × Harsh Beniwal" },
 ];
 
+const POPULAR_BRAND_SLUGS = new Set([
+  "octopus-perfumes-by-harsh-beniwal",
+  "lattafa",
+  "fragrance-world",
+  "paris-corner",
+  "rasasi",
+  "armaf",
+  "ahmed-al-maghribi",
+  "al-haramain",
+  "ajmal",
+  "maison-alhambra",
+  "swiss-arabian",
+  "riiffs",
+  "afnan",
+  "arabiyat-prestige",
+  "khadlaj",
+  "naseem",
+  "hamidi",
+  "albait-aldimashqi",
+  "khalis",
+  "zimaya",
+  "rayhaan",
+  "ibraheem-al-qurashi",
+  "taif-al-emarat",
+  "french-avenue",
+  "nusuk",
+  "ard-al-zaafaran",
+  "christian-dior",
+  "giorgio-armani",
+  "emporio-armani",
+  "bvlgari",
+  "yves-saint-laurent",
+  "tom-ford",
+  "paco-rabanne",
+  "carolina-herrera",
+  "hermes",
+  "calvin-klein",
+  "hugo-boss",
+  "versace",
+  "gucci",
+  "dolce-and-gabbana",
+  "issey-miyake",
+  "jean-paul-gaultier",
+  "burberry",
+  "mont-blanc",
+  "prada",
+  "azzaro",
+  "givenchy",
+  "xerjoff",
+  "mancera",
+  "amouage",
+  "memo-paris",
+  "parfums-de-marly",
+  "montale",
+  "nishane",
+  "maison-francis-kurkdjian",
+  "creed",
+  "byredo",
+  "kilian",
+  "roja-parfums",
+  "initio",
+  "louis-vuitton",
+  "eze-perfume",
+]);
+
 export default function BrandDirectoryClient({ brands }: BrandDirectoryClientProps) {
   const [query, setQuery] = useState("");
-  const [tier, setTier] = useState<"all" | BrandTier>("all");
+  const [tier, setTier] = useState<"all" | "popular" | BrandTier>("all");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return brands.filter((b) => {
-      if (tier !== "all" && b.tier !== tier) return false;
+      if (tier === "popular") {
+        if (!POPULAR_BRAND_SLUGS.has(b.slug)) return false;
+      } else if (tier !== "all" && b.tier !== tier) {
+        return false;
+      }
       if (q && !b.name.toLowerCase().includes(q)) return false;
       return true;
     });

@@ -20,10 +20,21 @@ export const db = getFirestore(app);
 
 // Initialize Analytics only on the client side
 export let analytics: any = null;
+const pendingAnalyticsEvents: Array<{ eventName: string; eventParams?: any }> = [];
+const pendingUserProperties: Array<any> = [];
+
 if (typeof window !== "undefined") {
   isSupported().then((supported) => {
     if (supported) {
       analytics = getAnalytics(app);
+      while (pendingUserProperties.length > 0) {
+        const props = pendingUserProperties.shift();
+        if (props) setUserProperties(analytics, props);
+      }
+      while (pendingAnalyticsEvents.length > 0) {
+        const queued = pendingAnalyticsEvents.shift();
+        if (queued) logEvent(analytics, queued.eventName, queued.eventParams);
+      }
     }
   });
 }
@@ -32,13 +43,17 @@ export const logAppEvent = (eventName: string, eventParams?: any) => {
   // 1. Google Analytics (Firebase)
   if (analytics) {
     logEvent(analytics, eventName, eventParams);
+  } else if (typeof window !== "undefined") {
+    pendingAnalyticsEvents.push({ eventName, eventParams });
   }
   // 2. Meta Pixel Tracking
   if (typeof window !== "undefined" && (window as any).fbq) {
     const fbq = (window as any).fbq;
     switch (eventName) {
       case 'page_view':
-        fbq('track', 'PageView');
+        if (!eventParams?.skip_meta_pageview) {
+          fbq('track', 'PageView');
+        }
         break;
       case 'view_item':
         fbq('track', 'ViewContent', {
@@ -91,5 +106,7 @@ export const logAppEvent = (eventName: string, eventParams?: any) => {
 export const setAppUserProperties = (properties: any) => {
   if (analytics) {
     setUserProperties(analytics, properties);
+  } else if (typeof window !== "undefined") {
+    pendingUserProperties.push(properties);
   }
 };

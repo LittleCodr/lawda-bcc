@@ -5,9 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, Send, RotateCcw, Sparkles, MessageCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { logAppEvent } from "@/lib/firebase";
 
 const STORAGE_MESSAGES_KEY = "octopus_ayesha_chat_messages_v1";
 const STORAGE_SESSION_KEY = "octopus_ayesha_chat_session_id";
+const AYESHA_CHAT_PAGE_TITLE = "Ayesha Live Chat — Octopus Perfumes Concierge";
+const AYESHA_CHAT_PAGE_PATH = "/ayesha-concierge-chat";
+const AYESHA_CHAT_SCREEN_CLASS = "AyeshaLiveChat";
 
 function createChatSessionId(): string {
   return `chat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
@@ -155,8 +159,33 @@ export default function LiveChatWidget() {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const sendRef = useRef<(rawText: string) => Promise<void>>(async () => {});
+  const sendRef = useRef<(rawText: string, source?: "quick_prompt" | "composer" | "external") => Promise<void>>(async () => {});
   const lastSyncedUidRef = useRef<string | null>(null);
+  const prevIsOpenRef = useRef(false);
+  const openedAtRef = useRef<number>(0);
+  const openSourceRef = useRef<string>("floating_button");
+
+  const getChatAnalyticsContext = () => {
+    const fromPath = pathname || "/";
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "https://octopusperfume.in";
+    return {
+      page_title: AYESHA_CHAT_PAGE_TITLE,
+      screen_name: AYESHA_CHAT_PAGE_TITLE,
+      page_path: AYESHA_CHAT_PAGE_PATH,
+      page_location: `${origin}${AYESHA_CHAT_PAGE_PATH}?from=${encodeURIComponent(fromPath)}`,
+      from_path: fromPath,
+      chat_session_id: sessionId || "guest",
+    };
+  };
+
+  const trackAyeshaEvent = (eventName: string, extra?: Record<string, unknown>) => {
+    if (typeof window === "undefined") return;
+    logAppEvent(eventName, {
+      ...getChatAnalyticsContext(),
+      ...extra,
+    });
+  };
 
   // Hydrate saved chat session & messages from localStorage on mount
   useEffect(() => {
@@ -315,12 +344,43 @@ export default function LiveChatWidget() {
   }, [isOpen]);
 
   useEffect(() => {
-    if (isOpen) {
-      setHasUnreadHint(false);
+    const wasOpen = prevIsOpenRef.current;
+    prevIsOpenRef.current = isOpen;
+
+    if (!wasOpen && isOpen) {
+      openedAtRef.current = Date.now();
+      const ctx = getChatAnalyticsContext();
+      const openSource = openSourceRef.current || "floating_button";
+
+      // Emit virtual page_view & screen_view so GA4 populates "Page title and screen name" and "Page path and screen class"
+      logAppEvent("page_view", {
+        ...ctx,
+        open_source: openSource,
+        skip_meta_pageview: true,
+      });
+      logAppEvent("screen_view", {
+        firebase_screen: AYESHA_CHAT_PAGE_TITLE,
+        firebase_screen_class: AYESHA_CHAT_SCREEN_CLASS,
+        ...ctx,
+        open_source: openSource,
+      });
+      logAppEvent("ayesha_chat_opened", {
+        ...ctx,
+        open_source: openSource,
+      });
+
       setTimeout(() => {
         inputRef.current?.focus();
       }, 120);
+    } else if (wasOpen && !isOpen) {
+      const durationMs = openedAtRef.current > 0 ? Date.now() - openedAtRef.current : 0;
+      openedAtRef.current = 0;
+      logAppEvent("ayesha_chat_closed", {
+        ...getChatAnalyticsContext(),
+        duration_ms: durationMs,
+      });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   useEffect(() => {
@@ -336,10 +396,13 @@ export default function LiveChatWidget() {
   useEffect(() => {
     const handleOpenEvent = (event: Event) => {
       const custom = event as CustomEvent<{ prompt?: string } | undefined>;
+      openSourceRef.current = custom?.detail?.prompt
+        ? "external_prompt_trigger"
+        : "contact_page_button";
       setIsOpen(true);
       setHasUnreadHint(false);
       if (custom?.detail?.prompt) {
-        void sendRef.current(custom.detail.prompt);
+        void sendRef.current(custom.detail.prompt, "external");
       }
     };
 
@@ -349,7 +412,10 @@ export default function LiveChatWidget() {
     };
   }, []);
 
-  async function sendMessageText(rawText: string) {
+  async function sendMessageText(
+    rawText: string,
+    inputSource: "quick_prompt" | "composer" | "external" = "composer"
+  ) {
     const trimmed = rawText.trim();
     if (!trimmed || isLoading) return;
 
@@ -363,6 +429,17 @@ export default function LiveChatWidget() {
         // ignore
       }
     }
+
+    const userTurnCount =
+      messages.filter((m) => m.role === "user").length + 1;
+
+    trackAyeshaEvent("ayesha_chat_message_sent", {
+      chat_session_id: activeSessionId,
+      input_source: inputSource,
+      message_length: trimmed.length,
+      user_turn_count: userTurnCount,
+      topic_preview: trimmed.slice(0, 60),
+    });
 
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
@@ -413,6 +490,11 @@ export default function LiveChatWidget() {
         return;
       }
 
+      trackAyeshaEvent("ayesha_chat_reply_received", {
+        chat_session_id: activeSessionId,
+        reply_length: String(data.reply).length,
+      });
+
       setMessages((prev) => [
         ...prev,
         {
@@ -443,6 +525,9 @@ export default function LiveChatWidget() {
 
   function handleReset() {
     if (isLoading) return;
+    trackAyeshaEvent("ayesha_chat_reset", {
+      message_count: messages.length,
+    });
     const freshSid = createChatSessionId();
     setSessionId(freshSid);
     setMessages([INITIAL_MESSAGE]);
@@ -587,7 +672,7 @@ export default function LiveChatWidget() {
                     <button
                       key={q}
                       type="button"
-                      onClick={() => void sendMessageText(q)}
+                      onClick={() => void sendMessageText(q, "quick_prompt")}
                       className="inline-flex items-center gap-1 rounded-full border border-[#DFD8CE] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#3A3631] hover:border-[#9A7953] hover:text-[#9A7953] transition-colors cursor-pointer text-left"
                     >
                       <Sparkles size={11} className="text-[#9A7953] shrink-0" />
@@ -635,7 +720,11 @@ export default function LiveChatWidget() {
       ) : (
         <button
           type="button"
-          onClick={() => setIsOpen(true)}
+          onClick={() => {
+            openSourceRef.current = "floating_button";
+            setHasUnreadHint(false);
+            setIsOpen(true);
+          }}
           aria-label="Open Live Chat with Ayesha"
           className="group flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#1F1D1B] pl-1.5 pr-3 py-1.5 sm:pl-2 sm:pr-4 sm:py-2 text-white shadow-xl border border-[#3B3630] hover:border-[#9A7953] hover:bg-[#2A2622] transition-all cursor-pointer"
         >

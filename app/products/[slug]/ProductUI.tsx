@@ -27,6 +27,7 @@ import {
   Compass,
   Clock,
   Loader2,
+  ExternalLink,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import {
@@ -43,6 +44,7 @@ import { trackEcommerceEvent } from "@/lib/analytics";
 import { useBlackFridayActive } from "@/lib/black-friday";
 import {
   formatPriceINR,
+  getOfficialBuyOctopusUrl,
   type EnrichedProduct,
   type ProductSummary,
 } from "@/lib/catalog-types";
@@ -524,15 +526,27 @@ export default function ProductUI({
                 </div>
               </div>
 
-              <CouponTicketCard unitPrice={unitPrice} />
+              {!product.isFlagship ? (
+                <>
+                  <CouponTicketCard unitPrice={unitPrice} />
 
-              <div className="text-xs text-[#6F6B64] flex items-center gap-1.5 px-0.5">
-                <Sparkles size={13} className="text-[#9A7953] shrink-0" />
-                <span>
-                  Bundle &amp; Save: Buy 2 get <strong className="text-[#242424]">3% off</strong> · Buy 3+ get{" "}
-                  <strong className="text-[#242424]">5% off</strong>
-                </span>
-              </div>
+                  <div className="text-xs text-[#6F6B64] flex items-center gap-1.5 px-0.5">
+                    <Sparkles size={13} className="text-[#9A7953] shrink-0" />
+                    <span>
+                      Bundle &amp; Save: Buy 2 get <strong className="text-[#242424]">3% off</strong> · Buy 3+ get{" "}
+                      <strong className="text-[#242424]">5% off</strong>
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <div className="p-3.5 rounded-[8px] border border-[#E5D3B3] bg-[#FAF7F0] text-xs text-[#5C5954] flex items-center gap-2">
+                  <ShieldCheck size={14} className="text-[#9A7953] shrink-0" />
+                  <span>
+                    Official <strong className="text-[#242424]">Harsh Beniwal × Octopus Perfume</strong> edition — sold exclusively on{" "}
+                    <strong className="text-[#242424]">buyoctopus.com</strong>.
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Bottle Size / Variant Selection */}
@@ -569,85 +583,104 @@ export default function ProductUI({
             )}
 
             {/* Quantity & Primary Purchase CTAs */}
-            <div ref={primaryActionRef} className="space-y-3">
-              <div className="flex items-stretch gap-3">
-                <div className="flex items-center border border-[#D4CFC7] rounded-[6px] bg-[#F7F6F3] px-1">
+            {product.isFlagship ? (
+              <div ref={primaryActionRef} className="space-y-3">
+                <a
+                  href={getOfficialBuyOctopusUrl(product.handle)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full btn-luxury-primary py-4 text-xs tracking-[0.18em] inline-flex items-center justify-center gap-2"
+                >
+                  <span>Buy on Official Store (buyoctopus.com) — {formatPriceINR(unitPrice)}</span>
+                  <ExternalLink size={14} />
+                </a>
+                <p className="text-[11px] text-[#6F6B64] text-center">
+                  Official Harsh Beniwal × Octopus Perfumes are not sold internally here — clicking above opens buyoctopus.com.
+                </p>
+              </div>
+            ) : (
+              <>
+                <div ref={primaryActionRef} className="space-y-3">
+                  <div className="flex items-stretch gap-3">
+                    <div className="flex items-center border border-[#D4CFC7] rounded-[6px] bg-[#F7F6F3] px-1">
+                      <button
+                        type="button"
+                        onClick={() => setQty((q) => Math.max(1, q - 1))}
+                        aria-label="Decrease quantity"
+                        className="p-2.5 text-[#5C5954] hover:text-[#242424] cursor-pointer"
+                      >
+                        <Minus size={14} />
+                      </button>
+                      <span className="w-9 text-center text-sm font-bold text-[#242424] tabular-nums">
+                        {qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setQty((q) => q + 1)}
+                        aria-label="Increase quantity"
+                        className="p-2.5 text-[#5C5954] hover:text-[#242424] cursor-pointer"
+                      >
+                        <Plus size={14} />
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={!inStock}
+                      onClick={() => handleAddToCart(true)}
+                      className="flex-1 btn-luxury-secondary py-3.5 px-5 text-xs uppercase tracking-[0.14em] disabled:opacity-45 disabled:cursor-not-allowed"
+                    >
+                      {addedFeedback ? (
+                        <>
+                          <Check size={15} className="text-[#347A54]" /> Added to Bag
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingBag size={15} /> {inStock ? "Add to Cart" : "Out of Stock"}
+                        </>
+                      )}
+                    </button>
+                  </div>
+
                   <button
                     type="button"
-                    onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    aria-label="Decrease quantity"
-                    className="p-2.5 text-[#5C5954] hover:text-[#242424] cursor-pointer"
+                    disabled={!inStock || buyingNow}
+                    onClick={handleBuyNow}
+                    className="w-full btn-luxury-primary py-4 text-xs tracking-[0.18em] disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <Minus size={14} />
-                  </button>
-                  <span className="w-9 text-center text-sm font-bold text-[#242424] tabular-nums">
-                    {qty}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => q + 1)}
-                    aria-label="Increase quantity"
-                    className="p-2.5 text-[#5C5954] hover:text-[#242424] cursor-pointer"
-                  >
-                    <Plus size={14} />
+                    {buyingNow ? (
+                      <>
+                        <Loader2 size={15} className="animate-spin" />
+                        <span>Opening Checkout...</span>
+                      </>
+                    ) : inStock ? (
+                      `Buy Now — ${formatPriceINR(unitPrice * qty)}`
+                    ) : (
+                      "Currently Unavailable"
+                    )}
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  disabled={!inStock}
-                  onClick={() => handleAddToCart(true)}
-                  className="flex-1 btn-luxury-secondary py-3.5 px-5 text-xs uppercase tracking-[0.14em] disabled:opacity-45 disabled:cursor-not-allowed"
-                >
-                  {addedFeedback ? (
-                    <>
-                      <Check size={15} className="text-[#347A54]" /> Added to Bag
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag size={15} /> {inStock ? "Add to Cart" : "Out of Stock"}
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <button
-                type="button"
-                disabled={!inStock || buyingNow}
-                onClick={handleBuyNow}
-                className="w-full btn-luxury-primary py-4 text-xs tracking-[0.18em] disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {buyingNow ? (
-                  <>
-                    <Loader2 size={15} className="animate-spin" />
-                    <span>Opening Checkout...</span>
-                  </>
-                ) : inStock ? (
-                  `Buy Now — ${formatPriceINR(unitPrice * qty)}`
-                ) : (
-                  "Currently Unavailable"
-                )}
-              </button>
-            </div>
-
-            {/* Complimentary Tester Highlight */}
-            <div className="p-3.5 rounded-[8px] border border-[#E8E6E1] bg-white flex items-center gap-3">
-              <div className="w-11 h-11 rounded-[6px] bg-[#F7F6F3] p-1 shrink-0 flex items-center justify-center">
-                <img
-                  src="/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png"
-                  alt="Complimentary Paradox 7ML EDP"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7953] flex items-center gap-1">
-                  <Gift size={12} /> Complimentary Bonus
-                </p>
-                <p className="text-xs font-medium text-[#242424]">
-                  Free 7ML Paradox EDP pocket spray added automatically with this order.
-                </p>
-              </div>
-            </div>
+                {/* Complimentary Tester Highlight */}
+                <div className="p-3.5 rounded-[8px] border border-[#E8E6E1] bg-white flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-[6px] bg-[#F7F6F3] p-1 shrink-0 flex items-center justify-center">
+                    <img
+                      src="/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png"
+                      alt="Complimentary Paradox 7ML EDP"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7953] flex items-center gap-1">
+                      <Gift size={12} /> Complimentary Bonus
+                    </p>
+                    <p className="text-xs font-medium text-[#242424]">
+                      Free 7ML Paradox EDP pocket spray added automatically with this order.
+                    </p>
+                  </div>
+                </div>
+              </>
+            )}
 
             {/* Real PIN Code Serviceability Estimator */}
             <div className="p-4 rounded-[8px] border border-[#E8E6E1] bg-white space-y-2.5">
@@ -1260,16 +1293,28 @@ export default function ProductUI({
               {activeVariant?.title || product.primarySize}
             </p>
             <p className="text-base font-bold text-[#242424] tabular-nums">
-              {formatPriceINR(unitPrice * qty)}
+              {formatPriceINR(product.isFlagship ? unitPrice : unitPrice * qty)}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => handleAddToCart(true)}
-            className="btn-luxury-primary px-5 py-2.5 text-xs shrink-0"
-          >
-            <ShoppingBag size={14} /> Add to Cart
-          </button>
+          {product.isFlagship ? (
+            <a
+              href={getOfficialBuyOctopusUrl(product.handle)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-luxury-primary px-5 py-2.5 text-xs shrink-0 inline-flex items-center gap-1.5"
+            >
+              <span>Buy on BuyOctopus</span>
+              <ExternalLink size={13} />
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => handleAddToCart(true)}
+              className="btn-luxury-primary px-5 py-2.5 text-xs shrink-0"
+            >
+              <ShoppingBag size={14} /> Add to Cart
+            </button>
+          )}
         </div>
       )}
     </div>

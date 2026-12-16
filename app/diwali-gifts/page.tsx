@@ -18,6 +18,7 @@ import {
   Minus
 } from "lucide-react";
 import scrapedPerfumes from "@/harsh-beniwal/octopus/perfumes/scraped_products.json";
+import { getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
 
 export const metadata: Metadata = {
   title: "Diwali Perfume Gifts 2026 | Luxury Festive Fragrance Hampers | Octopus",
@@ -359,12 +360,14 @@ export default function DiwaliGiftsPage() {
                     <span className="text-[10px] text-amber-800 block font-semibold">5% OFF ₹5,000+ (OCTOPUS5)</span>
                   </div>
 
-                  <Link
-                    href={`/harsh-beniwal/octopus/perfumes/${perfume.handle}`}
-                    className="px-4 py-2 bg-[#ff385c] hover:bg-[#e00b41] text-white rounded-lg text-xs font-bold shadow-xs active:scale-95"
+                  <a
+                    href={getOfficialBuyOctopusUrl(perfume.handle)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 bg-[#1F1D1B] hover:bg-[#9A7953] text-white rounded-lg text-xs font-bold shadow-xs active:scale-95 transition-colors"
                   >
-                    Buy Now
-                  </Link>
+                    Buy on BuyOctopus ↗
+                  </a>
                 </div>
               </div>
             </div>

@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag, Check } from "lucide-react";
+import { ShoppingBag, Check, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import type { ProductSummary } from "@/lib/catalog-types";
-import { formatPriceINR } from "@/lib/catalog-types";
+import { formatPriceINR, getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
 import { getCanonicalProductPath, getCanonicalBrandPath } from "@/lib/seo";
 import type { Product as LegacyProduct } from "@/lib/products";
 import { useCartStore } from "@/lib/store";
@@ -231,9 +231,19 @@ export default function ProductCard({
           )}
         </div>
 
-        {/* Quick Add CTA */}
+        {/* Quick Add / Official Redirect CTA */}
         <div className="mt-3">
-          {p.available && p.price > 0 ? (
+          {p.isFlagship ? (
+            <a
+              href={getOfficialBuyOctopusUrl(p.handle)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2 px-3 rounded-[6px] text-[11px] font-semibold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-1.5 border bg-[#1F1D1B] text-white border-[#1F1D1B] hover:bg-[#9A7953] hover:border-[#9A7953] transition-colors touch-manipulation"
+            >
+              <span>Buy on BuyOctopus</span>
+              <ExternalLink size={12} />
+            </a>
+          ) : p.available && p.price > 0 ? (
             <button
               type="button"
               onClick={handleQuickAdd}

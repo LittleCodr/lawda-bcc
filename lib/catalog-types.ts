@@ -210,3 +210,9 @@ export function slugifyBrandName(name: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+export function getOfficialBuyOctopusUrl(handle: string): string {
+  const raw = (handle || "").trim().toLowerCase();
+  const resolved = raw === "darling" ? "darling-women" : raw;
+  return resolved ? `https://buyoctopus.com/products/${resolved}` : "https://buyoctopus.com/";
+}
+

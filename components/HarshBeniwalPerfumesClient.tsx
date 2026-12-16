@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, Star, ShieldCheck, Flame, ShoppingBag, ArrowRight, Heart, CheckCircle2, ChevronDown } from "lucide-react";
-import { useCartStore } from "@/lib/store";
-import toast from "react-hot-toast";
+import { ChevronDown, ExternalLink } from "lucide-react";
+import { getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
 
 interface Perfume {
   id: number;
@@ -50,7 +49,6 @@ interface HarshBeniwalPerfumesClientProps {
 export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPerfumesClientProps) {
   const [filter, setFilter] = useState<string>("all");
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const { addItem } = useCartStore();
 
   const filteredPerfumes = perfumes.filter((p) => {
     if (filter === "all") return true;
@@ -59,27 +57,6 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
     if (filter === "unisex") return p.gender.toLowerCase().includes("unisex");
     return true;
   });
-
-  const handleAddToCart = (perfume: Perfume) => {
-    const primaryImg = perfume.images?.[0]?.localPath || perfume.images?.[0]?.url || "/logo.png";
-    addItem({
-      id: perfume.id.toString(),
-      title: `${perfume.title} - 50ML EDP`,
-      price: perfume.price,
-      image: primaryImg,
-      quantity: 1,
-      variantId: `${perfume.id}-edp`,
-      variantTitle: "50ML - Eau De Parfum",
-    });
-    toast.success(`Added ${perfume.title} (50ML EDP) to cart!`, {
-      icon: "✨",
-      style: {
-        background: "#1c1917",
-        color: "#fef3c7",
-        border: "1px solid #78350f",
-      },
-    });
-  };
 
   const faqs = [
     {
@@ -177,14 +154,17 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
                   />
                 </Link>
 
-                {/* Quick Add CTA Bar (Desktop) */}
+                {/* Quick Official Buy CTA Bar (Desktop) */}
                 <div className="absolute inset-x-3 bottom-3 translate-y-[120%] group-hover:translate-y-0 transition-transform duration-200 z-20 hidden sm:block">
-                  <button
-                    onClick={() => handleAddToCart(perfume)}
-                    className="w-full bg-[#ff385c] hover:bg-[#e00b41] active:scale-95 text-white py-2.5 rounded-[8px] text-[13px] font-semibold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                  <a
+                    href={getOfficialBuyOctopusUrl(perfume.handle)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-[#1F1D1B] hover:bg-[#9A7953] active:scale-95 text-white py-2.5 rounded-[8px] text-[13px] font-semibold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                   >
-                    <ShoppingBag size={14} /> Add to Cart
-                  </button>
+                    <span>Buy on BuyOctopus.com</span>
+                    <ExternalLink size={14} />
+                  </a>
                 </div>
               </div>
 
@@ -222,13 +202,15 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
 
                 {/* Mobile Direct Action Buttons */}
                 <div className="mt-2.5 flex items-center gap-2 sm:hidden">
-                  <button
-                    onClick={() => handleAddToCart(perfume)}
-                    className="flex-1 bg-[#ff385c] active:bg-[#e00b41] text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-xs cursor-pointer"
+                  <a
+                    href={getOfficialBuyOctopusUrl(perfume.handle)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 bg-[#1F1D1B] active:bg-[#9A7953] text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-xs"
                   >
-                    <ShoppingBag size={13} />
-                    <span>Add to Cart</span>
-                  </button>
+                    <span>Buy on BuyOctopus</span>
+                    <ExternalLink size={13} />
+                  </a>
                   <Link
                     href={`/harsh-beniwal/octopus/perfumes/${perfume.handle}`}
                     className="px-3.5 py-2 bg-white text-[#222222] border border-[#dddddd] rounded-lg text-xs font-semibold active:scale-95 transition-all text-center"

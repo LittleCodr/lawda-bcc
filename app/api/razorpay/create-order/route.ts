@@ -61,21 +61,13 @@ export async function POST(req: Request) {
       },
     });
 
+    const deviceInfo = parseRequestDevice(req, body.clientInfo);
+
     // Attach razorpayOrderId to Firestore order for lookup / webhook correlation
     if (!skipExternalNotify) {
-    try {
-      await setDoc(
-        doc(db, "orders", orderId),
-        {
-          razorpayOrderId: rzpOrder.id,
-          paymentMethod: "razorpay",
-          updatedAt: new Date(),
-        },
-        { merge: true }
-      );
-      if (userId && !userId.startsWith("guest_")) {
+      try {
         await setDoc(
-          doc(db, "users", userId, "orders", orderId),
+          doc(db, "orders", orderId),
           {
             razorpayOrderId: rzpOrder.id,
             paymentMethod: "razorpay",
@@ -83,54 +75,63 @@ export async function POST(req: Request) {
           },
           { merge: true }
         );
+        if (userId && !userId.startsWith("guest_")) {
+          await setDoc(
+            doc(db, "users", userId, "orders", orderId),
+            {
+              razorpayOrderId: rzpOrder.id,
+              paymentMethod: "razorpay",
+              updatedAt: new Date(),
+            },
+            { merge: true }
+          );
+        }
+      } catch (dbErr) {
+        console.error("Failed to attach razorpayOrderId in Firestore:", dbErr);
       }
-    } catch (dbErr) {
-      console.error("Failed to attach razorpayOrderId in Firestore:", dbErr);
-    }
 
-    const deviceInfo = parseRequestDevice(req, body.clientInfo);
-    const timeIST = formatISTDate();
-    const addressLine = [
-      shipping.address,
-      shipping.city,
-      shipping.state,
-      shipping.pincode ? `PIN: ${shipping.pincode}` : "",
-    ]
-      .filter(Boolean)
-      .join(", ");
+      const timeIST = formatISTDate();
+      const addressLine = [
+        shipping.address,
+        shipping.city,
+        shipping.state,
+        shipping.pincode ? `PIN: ${shipping.pincode}` : "",
+      ]
+        .filter(Boolean)
+        .join(", ");
 
-    const itemsSummary =
-      items.length > 0
-        ? items
-            .map(
-              (i: { title?: string; variantTitle?: string; quantity?: number; price?: number }) =>
-                `• ${i.title || "Perfume"}${i.variantTitle ? ` (${i.variantTitle})` : ""} x ${i.quantity || 1} - ₹${(i.price || 0) * (i.quantity || 1)}`
-            )
-            .join("\n")
-        : `• ${productinfo}`;
+      const itemsSummary =
+        items.length > 0
+          ? items
+              .map(
+                (i: { title?: string; variantTitle?: string; quantity?: number; price?: number }) =>
+                  `• ${i.title || "Perfume"}${i.variantTitle ? ` (${i.variantTitle})` : ""} x ${i.quantity || 1} - ₹${(i.price || 0) * (i.quantity || 1)}`
+              )
+              .join("\n")
+          : `• ${productinfo}`;
 
-    const tgMessage =
-      `🟠 *Payment Initiated! (Razorpay Checkout)*\n\n` +
-      `🆔 *Order ID:* \`${orderId}\`\n` +
-      `🧾 *Razorpay Order:* \`${rzpOrder.id}\`\n` +
-      `💵 *Payable Amount:* ₹${payableInr.toLocaleString("en-IN")}\n` +
-      `💳 *Mode:* Razorpay In-Page (UPI / Cards / NetBanking)\n\n` +
-      `👤 *Customer Details:*\n` +
-      `• *Name:* ${name}\n` +
-      `• *Phone:* ${phone || "N/A"}\n` +
-      `• *Email:* ${email || "N/A"}\n` +
-      (addressLine ? `• *Destination:* ${addressLine}\n\n` : `\n`) +
-      `🛍 *Products:*\n` +
-      `${itemsSummary}\n\n` +
-      `📱 *Device:* ${deviceInfo.deviceDisplay}\n` +
-      `📐 *Screen:* ${deviceInfo.screen || "N/A"}\n` +
-      `🌐 *IP:* \`${deviceInfo.ip}\`\n` +
-      `📍 *Location:* ${deviceInfo.locationDisplay}\n` +
-      `⏱ *Time:* ${timeIST}`;
+      const tgMessage =
+        `🟠 *Payment Initiated! (Razorpay Checkout)*\n\n` +
+        `🆔 *Order ID:* \`${orderId}\`\n` +
+        `🧾 *Razorpay Order:* \`${rzpOrder.id}\`\n` +
+        `💵 *Payable Amount:* ₹${payableInr.toLocaleString("en-IN")}\n` +
+        `💳 *Mode:* Razorpay In-Page (UPI / Cards / NetBanking)\n\n` +
+        `👤 *Customer Details:*\n` +
+        `• *Name:* ${name}\n` +
+        `• *Phone:* ${phone || "N/A"}\n` +
+        `• *Email:* ${email || "N/A"}\n` +
+        (addressLine ? `• *Destination:* ${addressLine}\n\n` : `\n`) +
+        `🛍 *Products:*\n` +
+        `${itemsSummary}\n\n` +
+        `📱 *Device:* ${deviceInfo.deviceDisplay}\n` +
+        `📐 *Screen:* ${deviceInfo.screen || "N/A"}\n` +
+        `🌐 *IP:* \`${deviceInfo.ip}\`\n` +
+        `📍 *Location:* ${deviceInfo.locationDisplay}\n` +
+        `⏱ *Time:* ${timeIST}`;
 
-    sendTelegramMessage(tgMessage).catch((err) =>
-      console.error("Razorpay TG initiate alert error:", err)
-    );
+      sendTelegramMessage(tgMessage).catch((err) =>
+        console.error("Razorpay TG initiate alert error:", err)
+      );
     }
 
     if (sessionId) {

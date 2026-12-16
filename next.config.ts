@@ -327,7 +327,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'self' * https://*.shophyphen.in https://shophyphen.in https://www.shophyphen.in http://localhost:*",
+            value: "frame-ancestors 'self' * https://*.balunbyspeed.store https://balunbyspeed.store https://www.balunbyspeed.store https://*.shophyphen.in https://shophyphen.in https://www.shophyphen.in http://localhost:*",
           },
           {
             key: "Access-Control-Allow-Origin",
@@ -340,7 +340,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'self' * https://*.shophyphen.in https://shophyphen.in https://www.shophyphen.in http://localhost:*",
+            value: "frame-ancestors 'self' * https://*.balunbyspeed.store https://balunbyspeed.store https://www.balunbyspeed.store https://*.shophyphen.in https://shophyphen.in https://www.shophyphen.in http://localhost:*",
           },
           {
             key: "Access-Control-Allow-Origin",

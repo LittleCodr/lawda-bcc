@@ -92,6 +92,8 @@ function RazorpayProxyContent() {
   const brandLogo = searchParams.get("brandLogo") || "https://shophyphen.in/icon-512x512.png";
   const themeColor = searchParams.get("themeColor") || "#121212";
   const returnUrl = searchParams.get("returnUrl");
+  const isOrganic = searchParams.get("organic") === "1" || searchParams.get("embed") === "true";
+  const brandSlug = searchParams.get("brand") || "octopusperfumes";
 
   const postToParent = useCallback(
     (payload: Record<string, unknown>) => {
@@ -140,6 +142,8 @@ function RazorpayProxyContent() {
             email: customerEmail,
             phone: customerPhone,
             productinfo: description,
+            storefront: brandSlug,
+            skipExternalNotify: isOrganic,
           }),
         });
 
@@ -278,6 +282,10 @@ function RazorpayProxyContent() {
     launchedRef.current = true;
     void launchRazorpay();
   }, [launchRazorpay]);
+
+  if (isOrganic && (status === "initializing" || status === "open" || status === "verifying")) {
+    return <div className="fixed inset-0 bg-transparent pointer-events-none" aria-hidden="true" />;
+  }
 
   return (
     <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#121212]/75 px-4 backdrop-blur-sm">

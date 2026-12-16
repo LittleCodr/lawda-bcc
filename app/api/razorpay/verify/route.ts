@@ -51,6 +51,15 @@ export async function POST(req: Request) {
         );
       }
 
+      if (body.verifyOnly) {
+        return NextResponse.json({
+          success: true,
+          orderId,
+          razorpayOrderId,
+          razorpayPaymentId,
+        });
+      }
+
       const result = await finalizeVerifiedRazorpayOrder({
         orderId,
         razorpayOrderId,

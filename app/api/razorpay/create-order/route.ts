@@ -17,7 +17,9 @@ export async function POST(req: Request) {
     const email = String(body.email || "").trim();
     const phone = String(body.phone || "").replace(/\D/g, "").slice(-10);
     const name = String(body.name || body.firstname || "Customer").trim() || "Customer";
-    const productinfo = String(body.productinfo || body.cartSummary || "Octopus Perfumes Order").trim();
+    const storefront = String(body.storefront || "octopusperfumes").trim();
+    const skipExternalNotify = Boolean(body.skipExternalNotify);
+    const productinfo = String(body.productinfo || body.cartSummary || `${storefront} Order`).trim();
     const userId = String(body.userId || "").trim();
     const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
     const shipping = (body.shipping || {}) as {
@@ -33,7 +35,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid order amount" }, { status: 400 });
     }
 
-    const isAdmin = email.toLowerCase() === "littlecodr@gmail.com";
+    const isAdmin =
+      email.toLowerCase() === "littlecodr@gmail.com" ||
+      email.toLowerCase() === "hurkinds@gmail.com";
     const payableInr = isAdmin ? 1 : rawAmount;
     const amountPaise = Math.max(100, Math.round(payableInr * 100));
 
@@ -47,7 +51,7 @@ export async function POST(req: Request) {
         receipt: orderId.slice(0, 40),
         notes: {
           orderId,
-          store: "octopusperfumes",
+          store: storefront,
           userId,
           customerName: name.slice(0, 120),
           customerEmail: email.slice(0, 120),
@@ -58,6 +62,7 @@ export async function POST(req: Request) {
     });
 
     // Attach razorpayOrderId to Firestore order for lookup / webhook correlation
+    if (!skipExternalNotify) {
     try {
       await setDoc(
         doc(db, "orders", orderId),
@@ -126,6 +131,7 @@ export async function POST(req: Request) {
     sendTelegramMessage(tgMessage).catch((err) =>
       console.error("Razorpay TG initiate alert error:", err)
     );
+    }
 
     if (sessionId) {
       saveCartSessionQuotaOptimized(

@@ -47,7 +47,7 @@ interface BoltPayload {
 }
 
 const ACTIVE_GATEWAY: "razorpay" | "payu" =
-  process.env.NEXT_PUBLIC_PAYMENT_GATEWAY === "payu" ? "payu" : "razorpay";
+  process.env.NEXT_PUBLIC_PAYMENT_GATEWAY === "razorpay" ? "razorpay" : "payu";
 
 interface BoltSDK {
   launch: (

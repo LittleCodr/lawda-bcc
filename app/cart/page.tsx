@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   ShoppingBag,
@@ -17,6 +18,8 @@ import { formatPriceINR } from "@/lib/catalog-types";
 import ShimmerImage from "@/components/ShimmerImage";
 import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
 
+const emptySubscribe = () => () => {};
+
 export default function CartPage() {
   const {
     items,
@@ -30,11 +33,13 @@ export default function CartPage() {
     discountedTotal,
   } = useCartStore();
 
-  const count = totalItems();
-  const subtotal = totalPrice();
-  const discountPct = autoDiscountPercentage();
-  const discountAmt = autoDiscountAmount();
-  const finalTotal = discountedTotal();
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const displayItems = mounted ? items : [];
+  const count = mounted ? totalItems() : 0;
+  const subtotal = mounted ? totalPrice() : 0;
+  const discountPct = mounted ? autoDiscountPercentage() : 0;
+  const discountAmt = mounted ? autoDiscountAmount() : 0;
+  const finalTotal = mounted ? discountedTotal() : 0;
 
   return (
     <div className="bg-white min-h-[70vh] py-10 sm:py-14">
@@ -49,7 +54,7 @@ export default function CartPage() {
               Your Shopping Bag ({count})
             </h1>
           </div>
-          {items.length > 0 && (
+          {displayItems.length > 0 && (
             <button
               type="button"
               onClick={clearCart}
@@ -60,7 +65,7 @@ export default function CartPage() {
           )}
         </div>
 
-        {items.length === 0 ? (
+        {displayItems.length === 0 ? (
           <div className="bg-[#F7F6F3] border border-[#E8E6E1] rounded-[12px] p-10 sm:p-16 text-center max-w-2xl mx-auto">
             <div className="w-16 h-16 rounded-full bg-white border border-[#E8E6E1] mx-auto flex items-center justify-center mb-5">
               <ShoppingBag size={26} className="text-[#9A7953]" />
@@ -105,7 +110,7 @@ export default function CartPage() {
               </div>
 
               <div className="border border-[#E8E6E1] rounded-[10px] divide-y divide-[#E8E6E1] bg-white overflow-hidden">
-                {items.map((item) => {
+                {displayItems.map((item) => {
                   const key = item.cartItemId || item.id;
                   return (
                     <div

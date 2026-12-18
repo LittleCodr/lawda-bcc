@@ -171,7 +171,7 @@ export default function Footer() {
           </div>
 
           <div className="mt-12 pt-6 border-t border-[#35312D] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#96928B]">
-            <p>© {new Date().getFullYear()} Octopus Perfumes India. All rights reserved.</p>
+            <p>© 2026 Octopus Perfumes India. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-4">
               <span>Support: <a href="mailto:hurkinds@gmail.com" className="text-[#D4AF7A] hover:underline font-medium">hurkinds@gmail.com</a></span>
               <Link href="/sitemap.xml" className="hover:text-white transition-colors">

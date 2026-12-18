@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
@@ -22,6 +22,8 @@ import { trackEcommerceEvent } from "@/lib/analytics";
 import ShimmerImage from "@/components/ShimmerImage";
 import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
 
+const emptySubscribe = () => () => {};
+
 export default function CartDrawer() {
   const {
     items,
@@ -40,6 +42,7 @@ export default function CartDrawer() {
   const topLoader = useTopLoader();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [navigatingCheckout, setNavigatingCheckout] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -51,11 +54,12 @@ export default function CartDrawer() {
     }
   }, [isOpen]);
 
-  const subtotal = totalPrice();
-  const count = totalItems();
-  const discountPct = autoDiscountPercentage();
-  const discountAmt = autoDiscountAmount();
-  const finalTotal = discountedTotal();
+  const displayItems = mounted ? items : [];
+  const subtotal = mounted ? totalPrice() : 0;
+  const count = mounted ? totalItems() : 0;
+  const discountPct = mounted ? autoDiscountPercentage() : 0;
+  const discountAmt = mounted ? autoDiscountAmount() : 0;
+  const finalTotal = mounted ? discountedTotal() : 0;
 
   const handleCheckout = () => {
     setNavigatingCheckout(true);
@@ -112,7 +116,7 @@ export default function CartDrawer() {
         </div>
 
         {/* Tiered Bundle Progress Bar */}
-        {items.length > 0 && (
+        {displayItems.length > 0 && (
           <div className="px-5 sm:px-6 py-3 bg-[#F5EFE6] border-b border-[#E8E6E1] text-xs text-[#242424]">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="font-semibold flex items-center gap-1.5">
@@ -138,7 +142,7 @@ export default function CartDrawer() {
 
         {/* Drawer Body */}
         <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-4">
-          {items.length === 0 ? (
+          {displayItems.length === 0 ? (
             <div className="py-12 text-center space-y-5">
               <div className="w-14 h-14 mx-auto rounded-full bg-[#F7F6F3] border border-[#E8E6E1] flex items-center justify-center">
                 <ShoppingBag size={24} className="text-[#9A7953]" />
@@ -172,7 +176,7 @@ export default function CartDrawer() {
             <>
               {/* Cart Line Items */}
               <div className="divide-y divide-[#E8E6E1]">
-                {items.map((item) => {
+                {displayItems.map((item) => {
                   const key = item.cartItemId || item.id;
                   return (
                     <div key={key} className="py-4 first:pt-0 flex gap-3.5 items-start">
@@ -288,7 +292,7 @@ export default function CartDrawer() {
         </div>
 
         {/* Drawer Footer */}
-        {items.length > 0 && (
+        {displayItems.length > 0 && (
           <div className="px-5 sm:px-6 py-4 border-t border-[#E8E6E1] bg-[#F7F6F3] space-y-3">
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-[#5C5954]">

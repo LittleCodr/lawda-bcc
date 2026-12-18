@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Zap, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/lib/store";
 
+const emptySubscribe = () => () => {};
+
 export default function MobileStickyShopBar() {
   const pathname = usePathname();
   const { totalItems, setIsOpen } = useCartStore();
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const bagCount = mounted ? totalItems() : 0;
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -65,9 +69,9 @@ export default function MobileStickyShopBar() {
               aria-label="View Cart"
             >
               <ShoppingBag size={18} />
-              {totalItems() > 0 && (
+              {bagCount > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#ff385c] text-white text-[9px] font-bold flex items-center justify-center">
-                  {totalItems()}
+                  {bagCount}
                 </span>
               )}
             </button>

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-plus-jakarta: "Plus Jakarta Sans";
+  --font-cormorant: "Cormorant Garamond";
   /* FridayCharm-Inspired Quiet Luxury Palette */
   --bg-canvas: #ffffff;
   --bg-surface: #f7f6f3;

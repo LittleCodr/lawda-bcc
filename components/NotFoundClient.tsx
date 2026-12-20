@@ -120,9 +120,7 @@ export default function NotFoundClient() {
               <ShimmerImage
                 src={product.image}
                 alt={product.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-contain p-6"
+                className="w-full h-full object-contain p-6"
                 priority
               />
             </div>

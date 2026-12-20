@@ -402,7 +402,8 @@ export async function handlePayuVerify(req: Request, env: Env): Promise<Response
       verifyOnly?: boolean;
     };
     const rawOrderId = String(body.orderId || body.txnid || "").trim();
-    const cleanOrderId = rawOrderId.replace(/_PREPAY_\d+$/, "");
+    const baseOrderMatch = rawOrderId.match(/(ORD-\d{13})/);
+    const cleanOrderId = baseOrderMatch ? baseOrderMatch[1] : rawOrderId.replace(/_PREPAY_\d+$/, "");
     if (!rawOrderId) {
       return jsonResponse({ success: false, error: "Missing orderId or txnid" }, 400);
     }
@@ -432,21 +433,36 @@ export async function handlePayuVerify(req: Request, env: Env): Promise<Response
       transaction_details?: Record<string, Record<string, string>>;
     };
 
-    const tx = data?.transaction_details?.[rawOrderId];
-    if ((data.status === 1 || data.status === true) && tx && tx.status === "success") {
+    const tx = data?.transaction_details?.[rawOrderId] || data?.transaction_details?.[cleanOrderId];
+    const isSuccess =
+      (data.status === 1 || data.status === true) &&
+      tx &&
+      tx.status === "success" &&
+      (tx.unmappedstatus === "captured" ||
+        tx.unmappedstatus === "success" ||
+        !tx.unmappedstatus ||
+        tx.field9?.includes("SUCCESS"));
+
+    if (isSuccess && tx) {
+      const netPaid = Number(tx.amt || tx.net_amount_debit || 0);
+      const grossOrderAmt = Number(tx.transaction_amount || tx.amt || 0);
+      const gatewayDiscount = Number(tx.disc || 0);
+      const resolvedAmount = Math.max(grossOrderAmt, netPaid + gatewayDiscount, netPaid) || 1;
+      const resolvedMode = tx.mode || "UPI";
+
       if (body.verifyOnly) {
         return jsonResponse({
           success: true,
+          orderId: cleanOrderId,
+          txnid: rawOrderId,
+          paymentId: tx.mihpayid || rawOrderId,
+          amount: resolvedAmount,
+          netAmountPaid: netPaid || 1,
+          gatewayDiscount,
+          paymentMode: resolvedMode,
           status: "Paid",
           verifiedOnly: true,
-          transaction: {
-            payuId: tx.mihpayid || "",
-            amount: Number(tx.amt) || 0,
-            mode: tx.mode || "Prepaid",
-            bankRefNum: tx.bank_ref_num || "",
-            email: tx.email || "",
-            firstname: tx.firstname || "",
-          },
+          transaction: tx,
         });
       }
 

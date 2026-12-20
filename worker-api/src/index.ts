@@ -21,7 +21,11 @@ import {
 import { handleChatGet, handleChatPost } from "./routes/chat";
 
 export default {
-  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(
+    req: Request,
+    env: Env,
+    ctx: { waitUntil(promise: Promise<unknown>): void }
+  ): Promise<Response> {
     void ctx;
 
     if (req.method === "OPTIONS") {

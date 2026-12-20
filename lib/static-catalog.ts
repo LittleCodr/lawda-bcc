@@ -1,4 +1,5 @@
 import type {
+  BrandSummary,
   BrandTier,
   Concentration,
   FacetCounts,
@@ -128,24 +129,13 @@ export async function searchStaticCatalog(query: string, limit = 10) {
       query: "",
       total: catalog.length,
       products: catalog.slice(0, limit),
-      brands: [] as Array<{ name: string; slug: string; count: number; minPrice: number }>,
+      brands: [] as BrandSummary[],
     };
   }
 
   const tokens = q.split(/\s+/).filter(Boolean);
   const scored: Array<{ p: ProductSummary; score: number }> = [];
-  const brandMap = new Map<
-    string,
-    {
-      name: string;
-      slug: string;
-      tier: BrandTier;
-      count: number;
-      minPrice: number;
-      maxPrice: number;
-      sampleImage: string;
-    }
-  >();
+  const brandMap = new Map<string, BrandSummary>();
 
   for (const p of catalog) {
     const bLower = p.brand.toLowerCase();

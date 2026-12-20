@@ -2,10 +2,14 @@ import type {
   BrandSummary,
   BrandTier,
   Concentration,
+  EnrichedProduct,
   FacetCounts,
   FacetOption,
   FragranceGender,
+  FragranceNotes,
+  ProductImageItem,
   ProductSummary,
+  ProductVariantSummary,
   SizeBucket,
 } from "./catalog-types";
 
@@ -184,6 +188,101 @@ export async function searchStaticCatalog(query: string, limit = 10) {
     total: scored.length,
     products: scored.slice(0, limit).map((x) => x.p),
     brands,
+  };
+}
+
+export function hashHandleShard(handle: string): number {
+  let h = 2166136261;
+  const s = handle.toLowerCase();
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) % 128;
+}
+
+interface ProductDetailShardEntry {
+  rv?: string;
+  pt?: string;
+  tg?: string[];
+  im?: ProductImageItem[];
+  ch?: string;
+  pd?: string;
+  nt?: FragranceNotes | null;
+  or?: string;
+  ip?: string;
+  mf?: string;
+  mk?: string;
+  vr?: ProductVariantSummary[];
+}
+
+export async function loadFullProductByHandle(handle: string): Promise<{
+  product: EnrichedProduct;
+  summary: ProductSummary;
+  similarProducts: ProductSummary[];
+  sameBrandProducts: ProductSummary[];
+} | null> {
+  const clean = handle.trim().toLowerCase();
+  const shardIdx = hashHandleShard(clean);
+
+  const [catalog, shardRes] = await Promise.all([
+    loadStaticCatalog(),
+    fetch(`/data/pd/${shardIdx}.json`, { cache: "force-cache" }),
+  ]);
+
+  const summary = catalog.find((p) => p.handle.toLowerCase() === clean);
+  if (!summary) return null;
+
+  let shardMap: Record<string, ProductDetailShardEntry> = {};
+  if (shardRes.ok) {
+    shardMap = (await shardRes.json()) as Record<string, ProductDetailShardEntry>;
+  }
+  const d = shardMap[summary.handle] || shardMap[clean] || {};
+
+  const enriched: EnrichedProduct = {
+    ...summary,
+    variants: Array.isArray(d.vr) && d.vr.length > 0 ? d.vr : summary.variants,
+    notes: d.nt ?? summary.notes,
+    rawVendor: d.rv || summary.brand,
+    productType: d.pt || "Perfume",
+    tags: Array.isArray(d.tg) ? d.tg : [],
+    images:
+      Array.isArray(d.im) && d.im.length > 0
+        ? d.im
+        : [{ src: summary.image, alt: summary.title }],
+    cleanHtml: d.ch || "",
+    plainDescription: d.pd || `${summary.title} by ${summary.brand}`,
+    origin: d.or,
+    importer: d.ip,
+    manufacturer: d.mf,
+    marketedBy: d.mk,
+  };
+
+  const targetFamSet = new Set(summary.families);
+  const similarProducts = catalog
+    .filter(
+      (p) =>
+        p.handle !== summary.handle &&
+        p.available &&
+        p.brandSlug !== summary.brandSlug &&
+        (p.gender === summary.gender || p.families.some((f) => targetFamSet.has(f)))
+    )
+    .slice(0, 10);
+
+  const sameBrandProducts = catalog
+    .filter(
+      (p) =>
+        p.brandSlug === summary.brandSlug &&
+        p.handle !== summary.handle &&
+        p.available
+    )
+    .slice(0, 10);
+
+  return {
+    product: enriched,
+    summary,
+    similarProducts,
+    sameBrandProducts,
   };
 }
 

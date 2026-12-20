@@ -33,6 +33,11 @@ export async function generateStaticParams() {
         p.handle !== "rasasi-hawas-discovery-set" &&
         p.handle !== "french-avenue-eau-de-brun"
     )
+    .sort((a, b) => {
+      if (a.available !== b.available) return a.available ? -1 : 1;
+      if (a.isBestseller !== b.isBestseller) return a.isBestseller ? -1 : 1;
+      return b.discountPct - a.discountPct;
+    })
     .slice(0, 3000)
     .map((p) => ({ slug: p.handle }));
 }

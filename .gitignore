@@ -52,6 +52,7 @@ scripts/catalog-enrichment/competitor_research_staging.json
 public/feed.csv
 public/feed.xml
 public/data/catalog-index.json
+public/data/pd/
 public/sitemap_perfumes*.xml
 public/sitemap-perfumes.xml
 .static_export_backup/

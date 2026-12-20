@@ -27,7 +27,7 @@ const PATH_REDIRECTS: Record<string, string> = {
 export default function NotFoundClient() {
   const router = useRouter();
   const addItem = useCartStore((s) => s.addItem);
-  const openCart = useCartStore((s) => s.openCart);
+  const setCartOpen = useCartStore((s) => s.setIsOpen);
 
   const [checking, setChecking] = useState(true);
   const [product, setProduct] = useState<ProductSummary | null>(null);
@@ -86,21 +86,19 @@ export default function NotFoundClient() {
     const handleAdd = (buyNow = false) => {
       addItem({
         id: product.id,
-        slug: product.handle,
         title: product.title,
         price: activePrice,
         image: product.image,
         quantity: 1,
         variantId: activeVariant?.id,
         variantTitle: activeVariant?.title || product.primarySize,
-        brand: product.brand,
       });
       setAdded(true);
       setTimeout(() => setAdded(false), 1400);
       if (buyNow) {
         router.push("/checkout");
       } else {
-        openCart();
+        setCartOpen(true);
       }
     };
 

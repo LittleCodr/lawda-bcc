@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { apiUrl } from "@/lib/api";
 import {
   Truck,
   Package,
@@ -67,7 +68,7 @@ function TrackOrderContent() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`/api/track?q=${encodeURIComponent(searchVal.trim())}`);
+      const res = await fetch(apiUrl(`/api/track?q=${encodeURIComponent(searchVal.trim())}`));
       const data = await res.json();
       if (!res.ok || !data.success) {
         setError(data.error || "Shipment not found. Please verify your reference number.");

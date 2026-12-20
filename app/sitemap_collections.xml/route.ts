@@ -1,5 +1,6 @@
 import { SITE_URL, escapeXml, getValidCollectionSlugs } from "@/lib/sitemap-helpers";
 
+export const dynamic = "force-static";
 export const revalidate = false;
 
 export async function GET() {

@@ -8,7 +8,7 @@ import ContactFormClient from "@/components/ContactFormClient";
 import OpenLiveChatButton from "@/components/OpenLiveChatButton";
 
 // Pure Static Site Generation (SSG)
-export const dynamicParams = true;
+export const dynamicParams = false;
 export const revalidate = false;
 
 export function generateStaticParams() {

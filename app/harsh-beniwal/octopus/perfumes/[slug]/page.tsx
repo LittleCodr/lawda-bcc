@@ -18,7 +18,7 @@ import {
 } from "@/lib/seo";
 
 // Pure Static Site Generation (SSG)
-export const dynamicParams = true;
+export const dynamicParams = false;
 export const revalidate = false;
 
 interface ScrapedHBItem {
@@ -40,9 +40,11 @@ interface ScrapedHBItem {
 }
 
 export function generateStaticParams() {
-  return (scrapedPerfumes as ScrapedHBItem[]).map((p) => ({
-    slug: p.handle,
-  }));
+  return (scrapedPerfumes as ScrapedHBItem[])
+    .filter((p) => p.handle !== "darling")
+    .map((p) => ({
+      slug: p.handle,
+    }));
 }
 
 function getScrapedProduct(slug: string): ScrapedHBItem | null {

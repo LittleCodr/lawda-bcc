@@ -5,6 +5,7 @@
  */
 
 import type { CartItem } from "./store";
+import { apiUrl } from "./api";
 
 function getOrCreateCartSessionId(): string {
   if (typeof window === "undefined") return "";
@@ -69,7 +70,7 @@ export function trackAddToCart(
   if (debounceTimer) clearTimeout(debounceTimer);
   debounceTimer = setTimeout(() => {
     try {
-      fetch("/api/cart/event", {
+      fetch(apiUrl("/api/cart/event"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

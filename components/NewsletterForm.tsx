@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Mail, CheckCircle2, ArrowRight } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -22,7 +23,7 @@ export default function NewsletterForm() {
     setStatus("submitting");
     setFeedback("");
     try {
-      const res = await fetch("/api/newsletter", {
+      const res = await fetch(apiUrl("/api/newsletter"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: trimmed, source: "storefront_newsletter" }),

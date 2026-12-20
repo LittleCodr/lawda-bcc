@@ -33,7 +33,7 @@ interface RawCollection {
 }
 
 // Pure Static Site Generation (SSG) - Serves 100% from Vercel Global Edge CDN with zero ISR cost
-export const dynamicParams = true;
+export const dynamicParams = false;
 export const revalidate = false;
 
 const COLLECTION_CTR_OVERRIDES: Record<
@@ -118,8 +118,16 @@ const COLLECTION_CTR_OVERRIDES: Record<
 };
 
 export async function generateStaticParams() {
+  const brandSlugs = new Set(getBrandSummaries().map((b) => b.slug));
   return getAllCollectionSlugs()
-    .filter((slug) => !COLLECTION_CONSOLIDATION_REDIRECTS[slug])
+    .filter((slug) => {
+      const clean = slug.toLowerCase().trim();
+      if (COLLECTION_CONSOLIDATION_REDIRECTS[clean]) return false;
+      const strippedBrand = clean.replace(/-perfumes$/, "").replace(/^perfumes-/, "");
+      const matchesBrand = brandSlugs.has(clean) || brandSlugs.has(strippedBrand);
+      if (matchesBrand && !isLegacyNonIndexableCollection(clean)) return false;
+      return true;
+    })
     .map((slug) => ({ slug }));
 }
 
@@ -407,6 +415,7 @@ export default async function CollectionPage({
           <CatalogExplorer
             products={explorerProducts}
             initialFilters={def.filters.sort ? { sort: def.filters.sort } : {}}
+            collectionBaseFilters={def.filters}
             totalCount={useServerPagination ? scoped.length : undefined}
             serverFacets={serverFacets}
             serverCollectionSlug={useServerPagination ? slug : undefined}

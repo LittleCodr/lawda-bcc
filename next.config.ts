@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
+const isStaticExport = process.env.STATIC_EXPORT === "1";
+
 const nextConfig: NextConfig = {
+  ...(isStaticExport ? { output: "export" as const } : {}),
   compress: true,
   images: {
+    ...(isStaticExport ? { unoptimized: true } : {}),
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000, // Cache optimized images for 1 year to minimize Vercel Image writes/bandwidth
     deviceSizes: [640, 750, 828, 1080, 1200],
@@ -95,7 +99,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async redirects() {
+  ...(!isStaticExport
+    ? {
+        async redirects() {
     return [
       // Redirect old domain → new primary domain
       {
@@ -399,6 +405,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+      }
+    : {}),
 };
 
 export default nextConfig;

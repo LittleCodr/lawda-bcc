@@ -24,11 +24,16 @@ import {
 } from "@/lib/seo";
 import CatalogExplorer from "@/components/CatalogExplorer";
 
+export const dynamicParams = false;
 export const revalidate = false;
 
 export async function generateStaticParams() {
   return getBrandSummaries()
-    .filter((b) => normalizeBrandSlug(b.slug) !== "octopus-perfumes-by-harsh-beniwal")
+    .filter((b) => {
+      const clean = b.slug.toLowerCase().trim();
+      const norm = normalizeBrandSlug(clean);
+      return norm !== "octopus-perfumes-by-harsh-beniwal" && clean === norm;
+    })
     .map((b) => ({ slug: b.slug }));
 }
 

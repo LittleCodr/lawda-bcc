@@ -3,6 +3,7 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AlertCircle, Lock, RefreshCw, ShieldCheck } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 type RazorpayWidgetInstance = {
   open: () => void;
@@ -132,7 +133,7 @@ function RazorpayProxyContent() {
             ? Math.max(1, Number((activeAmountPaise / 100).toFixed(2)))
             : Math.max(1, Number(rawAmountParam || 1));
 
-        const res = await fetch("/api/razorpay/create-order", {
+        const res = await fetch(apiUrl("/api/razorpay/create-order"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

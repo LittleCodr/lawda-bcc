@@ -13,10 +13,12 @@ import type {
 } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";
 import { ProductCardSkeleton } from "@/components/Skeleton";
+import { loadStaticCatalog } from "@/lib/static-catalog";
 
 interface CatalogExplorerProps {
   products: ProductSummary[];
   initialFilters?: CatalogFilters;
+  collectionBaseFilters?: CatalogFilters;
   hideBrandFilter?: boolean;
   emptyTitle?: string;
   emptyDescription?: string;
@@ -118,6 +120,7 @@ function applyClientFilters(
 export default function CatalogExplorer({
   products,
   initialFilters = {},
+  collectionBaseFilters,
   hideBrandFilter = false,
   emptyTitle = "No matching fragrances found",
   emptyDescription = "Try removing a filter or widening your price bracket.",
@@ -141,6 +144,7 @@ export default function CatalogExplorer({
   const [loadingServer, setLoadingServer] = useState(false);
   const [loadingMode, setLoadingMode] = useState<"filter" | "more" | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const fullFilteredRef = useRef<ProductSummary[] | null>(null);
 
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
 
@@ -151,61 +155,48 @@ export default function CatalogExplorer({
     else if (!mobileOpen && dialog.open) dialog.close();
   }, [mobileOpen]);
 
-  const buildCatalogUrl = (
+  const computeStaticCollectionPool = async (
     activeFilters: CatalogFilters,
-    activeSort: SortKey,
-    offset: number,
-    limit: number
-  ) => {
-    const sp = new URLSearchParams();
-    if (serverCollectionSlug) sp.set("collection", serverCollectionSlug);
-    if (serverSearchQuery) sp.set("q", serverSearchQuery);
-    else if (activeFilters.query) sp.set("q", activeFilters.query);
-    if (activeSort) sp.set("sort", activeSort);
-    if (activeFilters.brands?.length) sp.set("brands", activeFilters.brands.join(","));
-    if (activeFilters.tiers?.length) sp.set("tiers", activeFilters.tiers.join(","));
-    if (activeFilters.genders?.length) sp.set("genders", activeFilters.genders.join(","));
-    if (activeFilters.concentrations?.length)
-      sp.set("concentrations", activeFilters.concentrations.join(","));
-    if (activeFilters.sizes?.length) sp.set("sizes", activeFilters.sizes.join(","));
-    if (activeFilters.families?.length) sp.set("families", activeFilters.families.join(","));
-    if (activeFilters.occasions?.length) sp.set("occasions", activeFilters.occasions.join(","));
-    if (activeFilters.seasons?.length) sp.set("seasons", activeFilters.seasons.join(","));
-    if (activeFilters.minPrice !== undefined) sp.set("minPrice", String(activeFilters.minPrice));
-    if (activeFilters.maxPrice !== undefined) sp.set("maxPrice", String(activeFilters.maxPrice));
-    if (activeFilters.inStockOnly) sp.set("inStockOnly", "1");
-    if (activeFilters.discountedOnly) sp.set("discountedOnly", "1");
-    sp.set("offset", String(offset));
-    sp.set("limit", String(limit));
-    return `/api/catalog?${sp.toString()}`;
+    activeSort: SortKey
+  ): Promise<ProductSummary[]> => {
+    const allCatalog = await loadStaticCatalog();
+    let pool = collectionBaseFilters
+      ? applyClientFilters(allCatalog, collectionBaseFilters, activeSort)
+      : allCatalog;
+    if (serverCollectionSlug === "bestsellers") {
+      pool = pool.filter((p) => p.isBestseller || p.isFlagship || p.discountPct >= 30);
+    }
+    const mergedQuery =
+      serverSearchQuery !== undefined ? serverSearchQuery : activeFilters.query;
+    return applyClientFilters(pool, { ...activeFilters, query: mergedQuery }, activeSort);
   };
 
   useEffect(() => {
     if (!isServerBacked || !hasInteracted) return;
-    const controller = new AbortController();
+    let cancelled = false;
     const timer = setTimeout(async () => {
       setLoadingServer(true);
       setLoadingMode("filter");
       try {
-        const res = await fetch(buildCatalogUrl(filters, sort, 0, 48), {
-          signal: controller.signal,
-        });
-        if (!res.ok) return;
-        const data = (await res.json()) as { items?: ProductSummary[]; total?: number };
-        setServerItems(Array.isArray(data.items) ? data.items : []);
-        setServerTotal(typeof data.total === "number" ? data.total : 0);
+        const filtered = await computeStaticCollectionPool(filters, sort);
+        if (cancelled) return;
+        fullFilteredRef.current = filtered;
+        setServerItems(filtered.slice(0, 48));
+        setServerTotal(filtered.length);
         setVisibleCount(PAGE_SIZE);
       } catch {
-        // Ignore aborted fetches
+        // Ignore transient static load failures
       } finally {
-        setLoadingServer(false);
-        setLoadingMode(null);
+        if (!cancelled) {
+          setLoadingServer(false);
+          setLoadingMode(null);
+        }
       }
-    }, 120);
+    }, 80);
 
     return () => {
+      cancelled = true;
       clearTimeout(timer);
-      controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, sort, isServerBacked, serverCollectionSlug, serverSearchQuery]);
@@ -269,16 +260,11 @@ export default function CatalogExplorer({
     setLoadingServer(true);
     setLoadingMode("more");
     try {
-      const res = await fetch(
-        buildCatalogUrl(filters, sort, localFilteredProducts.length, 48)
-      );
-      if (res.ok) {
-        const data = (await res.json()) as { items?: ProductSummary[]; total?: number };
-        if (Array.isArray(data.items) && data.items.length > 0) {
-          setServerItems((prev) => [...prev, ...data.items!]);
-          if (typeof data.total === "number") setServerTotal(data.total);
-        }
-      }
+      const pool =
+        fullFilteredRef.current || (await computeStaticCollectionPool(filters, sort));
+      fullFilteredRef.current = pool;
+      setServerItems(pool.slice(0, Math.max(nextVisible + 24, localFilteredProducts.length + 48)));
+      setServerTotal(pool.length);
       setVisibleCount(nextVisible);
     } finally {
       setLoadingServer(false);

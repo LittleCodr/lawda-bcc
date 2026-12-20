@@ -9,6 +9,7 @@ import { formatPriceINR, type ProductSummary, type BrandSummary } from "@/lib/ca
 import ShimmerImage from "@/components/ShimmerImage";
 import { SearchResultsSkeleton } from "@/components/Skeleton";
 import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
+import { searchStaticCatalog } from "@/lib/static-catalog";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -64,30 +65,25 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     const trimmed = query.trim();
     if (trimmed.length < 2) return;
 
-    const controller = new AbortController();
+    let cancelled = false;
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        const res = await fetch(
-          `/api/search?q=${encodeURIComponent(trimmed)}&limit=8`,
-          { signal: controller.signal }
-        );
-        const data = await res.json();
-        setResults(Array.isArray(data.results) ? data.results : []);
-        setBrands(Array.isArray(data.brands) ? data.brands : []);
-        setTotal(Number(data.total) || 0);
-      } catch (err) {
-        if ((err as Error).name !== "AbortError") {
-          setResults([]);
-        }
+        const data = await searchStaticCatalog(trimmed, 8);
+        if (cancelled) return;
+        setResults(data.products);
+        setBrands(data.brands);
+        setTotal(data.total);
+      } catch {
+        if (!cancelled) setResults([]);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
-    }, 220);
+    }, 150);
 
     return () => {
+      cancelled = true;
       clearTimeout(timer);
-      controller.abort();
     };
   }, [query]);
 

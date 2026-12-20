@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { CANONICAL_ORIGIN } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   // Keep /search, /track, /account, /auth crawlable so search engines can process their noindex directives
   const disallow = ["/api/", "/checkout/", "/payu-proxy/"];

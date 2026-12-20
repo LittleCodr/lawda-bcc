@@ -153,7 +153,7 @@ export default function RootLayout({
                   const subscriptionId = OneSignal.User.PushSubscription.id;
                   if (subscriptionId) {
                     try {
-                      await fetch('/api/onesignal/welcome', {
+                      await fetch('${(process.env.NEXT_PUBLIC_API_BASE || "").replace(/\/+$/, "")}/api/onesignal/welcome', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ subscriptionId })

@@ -2,6 +2,7 @@ import { EDITORIAL_ARTICLES } from "@/lib/editorial";
 import { CANONICAL_ORIGIN } from "@/lib/seo";
 import { toSafeDate } from "@/lib/sitemap-helpers";
 
+export const dynamic = "force-static";
 export const revalidate = false;
 
 export async function GET() {

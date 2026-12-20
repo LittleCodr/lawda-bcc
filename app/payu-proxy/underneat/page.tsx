@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { apiUrl } from "@/lib/api";
 
 function ProxyForm() {
   const searchParams = useSearchParams();
@@ -26,7 +27,7 @@ function ProxyForm() {
 
     const getHash = async () => {
       try {
-        const response = await fetch("/api/payu/hash", {
+        const response = await fetch(apiUrl("/api/payu/hash"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

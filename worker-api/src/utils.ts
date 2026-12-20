@@ -1,0 +1,369 @@
+import type { Env } from "./types";
+import { fsGetDoc, fsSetMerge } from "./firestore";
+
+export const CORS_HEADERS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Razorpay-Signature",
+};
+
+export function jsonResponse(
+  data: unknown,
+  status = 200,
+  extraHeaders: Record<string, string> = {}
+): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...CORS_HEADERS,
+      ...extraHeaders,
+    },
+  });
+}
+
+export async function sha512Hex(input: string): Promise<string> {
+  const bytes = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest("SHA-512", bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+export async function hmacSha256Hex(secret: string, message: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+export function timingSafeEqualHex(a: string, b: string): boolean {
+  const aNorm = a.toLowerCase();
+  const bNorm = b.toLowerCase();
+  if (!aNorm || aNorm.length !== bNorm.length) return false;
+  let diff = 0;
+  for (let i = 0; i < aNorm.length; i++) {
+    diff |= aNorm.charCodeAt(i) ^ bNorm.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+export function formatISTDate(date: Date = new Date()): string {
+  return date.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+}
+
+export async function sendTelegramMessage(
+  env: Env,
+  text: string,
+  botTokenOverride?: string
+): Promise<boolean> {
+  const botToken = botTokenOverride || env.TELEGRAM_BOT_TOKEN;
+  const chatId = env.TELEGRAM_CHAT_ID || "5804733110";
+  if (!botToken) return false;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: "Markdown",
+        disable_web_page_preview: true,
+      }),
+    });
+    return res.ok;
+  } catch (err) {
+    console.error("Telegram error:", err);
+    return false;
+  }
+}
+
+export interface ParsedDeviceInfo {
+  ip: string;
+  city: string;
+  region: string;
+  country: string;
+  locationDisplay: string;
+  deviceType: string;
+  os: string;
+  browser: string;
+  deviceDisplay: string;
+  screen?: string;
+}
+
+export function parseRequestDevice(
+  req: Request,
+  clientInfo?: Record<string, unknown>
+): ParsedDeviceInfo {
+  const h = req.headers;
+  const ip =
+    h.get("cf-connecting-ip") ||
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    h.get("x-real-ip") ||
+    "Unknown IP";
+
+  const cf = (req as Request & { cf?: Record<string, unknown> }).cf || {};
+  const city = String(h.get("cf-ipcity") || cf.city || "").trim();
+  const region = String(h.get("cf-region") || cf.region || "").trim();
+  const country = String(h.get("cf-ipcountry") || cf.country || "IN").trim();
+
+  const locationDisplay = [city, region, country].filter(Boolean).join(", ") || country || "Unknown Location";
+
+  const ua = h.get("user-agent") || String(clientInfo?.userAgent || "");
+  let deviceType = "Desktop";
+  if (/iPad|Tablet/i.test(ua)) deviceType = "Tablet";
+  else if (/Mobi|Android|iPhone/i.test(ua)) deviceType = "Mobile";
+
+  let os = "Unknown OS";
+  if (/iPhone|iPad|iOS/i.test(ua)) os = "iOS";
+  else if (/Android/i.test(ua)) os = "Android";
+  else if (/Mac OS X/i.test(ua)) os = "macOS";
+  else if (/Windows NT/i.test(ua)) os = "Windows";
+  else if (/Linux/i.test(ua)) os = "Linux";
+
+  let browser = "Browser";
+  if (/Edg\//i.test(ua)) browser = "Edge";
+  else if (/OPR\//i.test(ua)) browser = "Opera";
+  else if (/Chrome\//i.test(ua)) browser = "Chrome";
+  else if (/Safari\//i.test(ua) && !/Chrome/i.test(ua)) browser = "Safari";
+  else if (/Firefox\//i.test(ua)) browser = "Firefox";
+
+  return {
+    ip,
+    city,
+    region,
+    country,
+    locationDisplay,
+    deviceType,
+    os,
+    browser,
+    deviceDisplay: `${deviceType} • ${os} (${browser})`,
+    screen: typeof clientInfo?.screen === "string" ? clientInfo.screen : undefined,
+  };
+}
+
+export function pickValidEmail(...candidates: Array<unknown>): string {
+  for (const raw of candidates) {
+    if (typeof raw !== "string") continue;
+    const email = raw.trim();
+    if (!email || email.includes("placeholder@") || email.includes("noreply@")) continue;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return email;
+  }
+  return "";
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+interface OrderEmailItem {
+  title?: string;
+  name?: string;
+  variantTitle?: string;
+  quantity?: number;
+  price?: number;
+  isFree?: boolean;
+}
+
+export async function dispatchVerifiedOrderConfirmation(
+  env: Env,
+  params: {
+    orderId: string;
+    payuEmail?: string;
+    payuName?: string;
+    amountPaid: number | string;
+    productInfo?: string;
+    paymentMode?: string;
+    transactionId?: string;
+    fallbackUserId?: string;
+  }
+): Promise<{ sent: boolean; reason?: string; email?: string }> {
+  const { orderId, payuEmail, payuName, amountPaid, productInfo, paymentMode, transactionId, fallbackUserId } =
+    params;
+  if (!orderId) return { sent: false, reason: "missing_order_id" };
+  if (!env.BREVO_API_KEY) return { sent: false, reason: "missing_brevo_key" };
+
+  try {
+    const orderPath = `orders/${orderId}`;
+    const snap = await fsGetDoc(orderPath);
+    const data = snap.exists ? snap.data : {};
+
+    if (data.confirmationEmailSent === true) {
+      return { sent: false, reason: "already_sent" };
+    }
+
+    const shipping = (data.shippingDetails || {}) as Record<string, string | undefined>;
+    const resolvedEmail = pickValidEmail(payuEmail, shipping.email, data.email);
+    if (!resolvedEmail) return { sent: false, reason: "missing_email" };
+
+    const resolvedName =
+      (payuName && payuName !== "Customer" ? payuName : "") ||
+      shipping.name ||
+      String(data.name || "") ||
+      "Valued Patron";
+
+    const targetUserId = String(data.userId || fallbackUserId || "");
+    const addressParts = [shipping.address, shipping.city, shipping.state, shipping.zip, shipping.country]
+      .filter(Boolean)
+      .join(", ");
+
+    // Mark claimed immediately before sending to prevent duplicate parallel email dispatches
+    await fsSetMerge(orderPath, {
+      confirmationEmailSent: true,
+      confirmationEmailSentAt: new Date(),
+    });
+
+    const items = Array.isArray(data.items) ? (data.items as OrderEmailItem[]) : [];
+    const numericPaid = Number(amountPaid || data.amountPaid || data.total || 0);
+    const itemsHtml =
+      items.length > 0
+        ? items
+            .map((it) => {
+              const title = escapeHtml(String(it.title || it.name || "Signature Eau De Parfum"));
+              const variant = it.variantTitle ? ` (${escapeHtml(it.variantTitle)})` : "";
+              const qty = Number(it.quantity || 1);
+              const priceStr = it.isFree
+                ? "FREE"
+                : `Rs. ${(Number(it.price || 0) * qty).toLocaleString("en-IN")}`;
+              return `<tr><td style="padding:10px 0;border-bottom:1px solid #ece6da;color:#111111;font-size:14px;">${title}${variant} x ${qty}</td><td style="padding:10px 0;border-bottom:1px solid #ece6da;color:#111111;font-size:14px;text-align:right;">${priceStr}</td></tr>`;
+            })
+            .join("")
+        : `<tr><td style="padding:10px 0;color:#111111;font-size:14px;">${escapeHtml(
+            productInfo || "Octopus Perfumes Order"
+          )}</td><td style="padding:10px 0;text-align:right;font-size:14px;">Rs. ${numericPaid.toLocaleString(
+            "en-IN"
+          )}</td></tr>`;
+
+    const htmlContent = `
+<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:0;background:#f7f5f0;font-family:Georgia,serif;color:#171717;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid #e6dfd1;">
+        <tr><td style="background:#0f0f0f;padding:28px 32px;text-align:center;">
+          <div style="font-size:11px;letter-spacing:4px;color:#d4af37;text-transform:uppercase;font-family:Arial,sans-serif;">Octopus Perfumes India</div>
+          <h1 style="margin:10px 0 0;color:#ffffff;font-size:24px;font-weight:normal;">Order Confirmed</h1>
+        </td></tr>
+        <tr><td style="padding:32px;">
+          <p style="font-size:16px;margin:0 0 14px;">Dear ${escapeHtml(resolvedName)},</p>
+          <p style="font-size:14px;line-height:1.65;color:#44403c;margin:0 0 22px;font-family:Arial,sans-serif;">
+            Thank you for ordering with Octopus Perfumes. Your payment of <strong>Rs. ${numericPaid.toLocaleString(
+              "en-IN"
+            )}</strong> has been verified and your factory-sealed fragrance order is queued for dispatch.
+          </p>
+          <table width="100%" cellspacing="0" cellpadding="0" style="background:#faf8f4;border:1px solid #ece6da;padding:16px;margin-bottom:22px;font-family:Arial,sans-serif;font-size:13px;">
+            <tr><td style="padding:4px 0;color:#78716c;">Order ID</td><td style="padding:4px 0;text-align:right;font-weight:bold;">${escapeHtml(orderId)}</td></tr>
+            ${transactionId ? `<tr><td style="padding:4px 0;color:#78716c;">Payment Ref</td><td style="padding:4px 0;text-align:right;">${escapeHtml(transactionId)}</td></tr>` : ""}
+            ${paymentMode ? `<tr><td style="padding:4px 0;color:#78716c;">Method</td><td style="padding:4px 0;text-align:right;">${escapeHtml(paymentMode)}</td></tr>` : ""}
+            ${addressParts ? `<tr><td style="padding:4px 0;color:#78716c;">Delivery Address</td><td style="padding:4px 0;text-align:right;">${escapeHtml(addressParts)}</td></tr>` : ""}
+          </table>
+          <table width="100%" cellspacing="0" cellpadding="0" style="font-family:Arial,sans-serif;margin-bottom:20px;">
+            ${itemsHtml}
+            <tr><td style="padding:14px 0 0;font-weight:bold;font-size:15px;">Total Paid</td><td style="padding:14px 0 0;font-weight:bold;font-size:15px;text-align:right;">Rs. ${numericPaid.toLocaleString("en-IN")}</td></tr>
+          </table>
+          <p style="font-size:13px;line-height:1.6;color:#57534e;font-family:Arial,sans-serif;margin:0 0 20px;">
+            Estimated delivery is typically 4 to 7 business days across India. Track anytime at <a href="https://octopusperfume.in/track?orderId=${encodeURIComponent(
+              orderId
+            )}" style="color:#b48a1e;">octopusperfume.in/track</a>.
+          </p>
+          <p style="font-size:12px;color:#78716c;font-family:Arial,sans-serif;margin:0;">Need assistance? Reply to this email or write to <a href="mailto:hurkinds@gmail.com" style="color:#b48a1e;">hurkinds@gmail.com</a>.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+    const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": env.BREVO_API_KEY,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: "Octopus Perfumes", email: "orders@octopusperfume.in" },
+        replyTo: { name: "Octopus Perfumes Support", email: "hurkinds@gmail.com" },
+        to: [{ email: resolvedEmail, name: resolvedName }],
+        subject: `Order Confirmed #${orderId} - Octopus Perfumes`,
+        htmlContent,
+        textContent: `Dear ${resolvedName}, thank you for your Octopus Perfumes order #${orderId} (Rs. ${numericPaid}). Track your shipment at https://octopusperfume.in/track?orderId=${orderId}. Support: hurkinds@gmail.com`,
+      }),
+    });
+
+    if (!brevoRes.ok) {
+      await fsSetMerge(orderPath, { confirmationEmailSent: false }).catch(() => {});
+      return { sent: false, reason: `brevo_status_${brevoRes.status}` };
+    }
+
+    if (targetUserId) {
+      await fsSetMerge(`users/${targetUserId}/orders/${orderId}`, {
+        confirmationEmailSent: true,
+        confirmationEmailSentAt: new Date(),
+      }).catch(() => {});
+    }
+
+    return { sent: true, email: resolvedEmail };
+  } catch (err) {
+    console.error("dispatchVerifiedOrderConfirmation error:", err);
+    return { sent: false, reason: "dispatch_error" };
+  }
+}
+
+export async function razorpayRequest<T>(
+  env: Env,
+  path: string,
+  options: { method?: "GET" | "POST"; body?: Record<string, unknown> } = {}
+): Promise<T> {
+  if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) {
+    throw new Error("Missing Razorpay credentials");
+  }
+  const authHeader = "Basic " + btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
+  const res = await fetch(`https://api.razorpay.com/v1${path}`, {
+    method: options.method || "GET",
+    headers: {
+      Authorization: authHeader,
+      "Content-Type": "application/json",
+    },
+    body: options.body ? JSON.stringify(options.body) : undefined,
+  });
+
+  const text = await res.text();
+  let parsed: unknown = {};
+  try {
+    parsed = text ? JSON.parse(text) : {};
+  } catch {
+    parsed = { message: text };
+  }
+  if (!res.ok) {
+    const errObj = parsed as { error?: { description?: string; reason?: string }; message?: string };
+    throw new Error(
+      errObj?.error?.description ||
+        errObj?.error?.reason ||
+        errObj?.message ||
+        `Razorpay API failed (${res.status})`
+    );
+  }
+  return parsed as T;
+}

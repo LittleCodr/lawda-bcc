@@ -15,6 +15,7 @@ import { doc, setDoc } from "firebase/firestore";
 import { CheckoutSkeleton } from "@/components/Skeleton";
 import ShimmerImage from "@/components/ShimmerImage";
 import { evaluateCheckoutPromo } from "@/lib/coupon-offers";
+import { apiUrl } from "@/lib/api";
 
 interface BoltTxnResponse {
   txnStatus?: string;
@@ -508,7 +509,7 @@ export default function CheckoutPage() {
       };
 
       if (ACTIVE_GATEWAY === "razorpay") {
-        const rzpRes = await fetch("/api/razorpay/create-order", {
+        const rzpRes = await fetch(apiUrl("/api/razorpay/create-order"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(gatewayPayload),
@@ -587,7 +588,7 @@ export default function CheckoutPage() {
         return;
       }
 
-      const hashRes = await fetch("/api/payu/hash", {
+      const hashRes = await fetch(apiUrl("/api/payu/hash"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(gatewayPayload),

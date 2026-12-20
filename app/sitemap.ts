@@ -10,6 +10,7 @@ import {
   toSafeDate,
 } from "@/lib/sitemap-helpers";
 
+export const dynamic = "force-static";
 export const revalidate = false;
 
 export default function sitemap(): MetadataRoute.Sitemap {

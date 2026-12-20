@@ -22,7 +22,7 @@ import {
 import ProductUI from "@/app/products/[slug]/ProductUI";
 
 // Pure Static Site Generation (SSG) - Serves 100% from Vercel Global Edge CDN with zero ISR cost
-export const dynamicParams = true;
+export const dynamicParams = false;
 export const revalidate = false;
 
 export async function generateStaticParams() {
@@ -33,7 +33,7 @@ export async function generateStaticParams() {
         p.handle !== "rasasi-hawas-discovery-set" &&
         p.handle !== "french-avenue-eau-de-brun"
     )
-    .slice(0, 2000)
+    .slice(0, 3000)
     .map((p) => ({ slug: p.handle }));
 }
 

@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { X, Send, RotateCcw, Sparkles, MessageCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { logAppEvent } from "@/lib/firebase";
+import { apiUrl } from "@/lib/api";
+import { searchStaticCatalog } from "@/lib/static-catalog";
 
 const STORAGE_MESSAGES_KEY = "octopus_ayesha_chat_messages_v1";
 const STORAGE_SESSION_KEY = "octopus_ayesha_chat_session_id";
@@ -269,7 +271,7 @@ export default function LiveChatWidget() {
     );
 
     if (currentTurns.length > 0) {
-      void fetch("/api/chat", {
+      void fetch(apiUrl("/api/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -284,7 +286,7 @@ export default function LiveChatWidget() {
       return;
     }
 
-    void fetch(`/api/chat?userId=${encodeURIComponent(user.uid)}`)
+    void fetch(apiUrl(`/api/chat?userId=${encodeURIComponent(user.uid)}`))
       .then((res) => res.json())
       .then((data) => {
         if (
@@ -462,7 +464,33 @@ export default function LiveChatWidget() {
         )
         .map((m) => ({ role: m.role, content: m.content }));
 
-      const res = await fetch("/api/chat", {
+      let catalogContext = "";
+      try {
+        const cleanedQuery = trimmed
+          .replace(/[^a-zA-Z0-9\s]/g, " ")
+          .replace(/\b(?:order|status|track|delivery|shipping|refund|return|exchange|hi|hello|price|cost|offer)\b/gi, " ")
+          .trim();
+        if (cleanedQuery.length >= 2) {
+          const matched = await searchStaticCatalog(cleanedQuery, 6);
+          if (matched.products.length > 0) {
+            catalogContext =
+              "MATCHING PRODUCTS FROM LIVE CATALOG:\n" +
+              matched.products
+                .map((p) => {
+                  const mrp =
+                    p.compareAtPrice && p.compareAtPrice > p.price
+                      ? ` (MRP Rs. ${p.compareAtPrice.toLocaleString("en-IN")})`
+                      : "";
+                  return `- ${p.title} | Brand: ${p.brand} | ${p.concentrationShort || p.concentration} ${p.primarySize} | ${p.gender} | Rs. ${p.price.toLocaleString("en-IN")}${mrp} | ${p.available ? "In Stock / Orderable" : "Currently Unavailable"} | URL: /products/${p.handle}`;
+                })
+                .join("\n");
+          }
+        }
+      } catch {
+        // Non-fatal: continue chat without extra catalog matches
+      }
+
+      const res = await fetch(apiUrl("/api/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -471,6 +499,7 @@ export default function LiveChatWidget() {
           userEmail: user?.email || "",
           userName: user?.displayName || "",
           messages: apiHistory,
+          catalogContext,
         }),
       });
 

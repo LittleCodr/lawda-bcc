@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/lib/store";
 import { logAppEvent } from "@/lib/firebase";
+import { apiUrl } from "@/lib/api";
 import { useBlackFridayActive } from "@/lib/black-friday";
 import {
   downloadOrderInvoicePDF,
@@ -197,7 +198,7 @@ function SuccessContent() {
       };
 
       const verifyWithRazorpay = async () => {
-        const res = await fetch("/api/razorpay/verify", {
+        const res = await fetch(apiUrl("/api/razorpay/verify"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -252,7 +253,7 @@ function SuccessContent() {
       };
 
       const verifyWithPayU = async () => {
-        const res = await fetch("/api/payu/verify", {
+        const res = await fetch(apiUrl("/api/payu/verify"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ orderId: rawOrderId || effectiveOrderId }),

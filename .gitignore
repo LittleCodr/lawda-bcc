@@ -48,9 +48,15 @@ scripts/catalog-enrichment/.cache_raw_sources.json
 scripts/catalog-enrichment/.cache_all_3_sources.json
 scripts/catalog-enrichment/competitor_research_staging.json
 
-# generated Google Merchant feeds (auto-generated during prebuild)
+# generated Google Merchant feeds & static indexes (auto-generated during prebuild)
 public/feed.csv
 public/feed.xml
+public/data/catalog-index.json
+public/sitemap_perfumes*.xml
+.static_export_backup/
+worker-api/.wrangler/
+worker-api/node_modules/
+worker-api/worker-configuration.d.ts
 
 
 

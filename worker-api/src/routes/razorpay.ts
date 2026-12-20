@@ -329,6 +329,14 @@ export async function handleRazorpayVerify(req: Request, env: Env): Promise<Resp
       if (!timingSafeEqualHex(expected, rzpSignature)) {
         return jsonResponse({ success: false, error: "Payment signature mismatch" }, 400);
       }
+      if ((body as { verifyOnly?: boolean }).verifyOnly) {
+        return jsonResponse({
+          success: true,
+          orderId,
+          razorpayOrderId: rzpOrderId,
+          razorpayPaymentId: rzpPaymentId,
+        });
+      }
     }
 
     let resolvedPaymentId = rzpPaymentId;

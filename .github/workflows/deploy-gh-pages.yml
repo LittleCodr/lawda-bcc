@@ -38,14 +38,16 @@ jobs:
           NEXT_PUBLIC_PAYMENT_GATEWAY: payu
           NODE_OPTIONS: --max-old-space-size=6144
         run: |
-          # Move server-only API routes & query-param perfume sitemap out during static export build
+          # Move server-only API routes & query-param perfume sitemaps out during static export build
           mkdir -p .static_export_backup
           if [ -d app/api ]; then mv app/api .static_export_backup/api; fi
           if [ -d app/sitemap_perfumes.xml ]; then mv app/sitemap_perfumes.xml .static_export_backup/sitemap_perfumes.xml; fi
+          if [ -d app/sitemap-perfumes.xml ]; then mv app/sitemap-perfumes.xml .static_export_backup/sitemap-perfumes.xml; fi
 
           restore() {
             if [ -d .static_export_backup/api ]; then mv .static_export_backup/api app/api; fi
             if [ -d .static_export_backup/sitemap_perfumes.xml ]; then mv .static_export_backup/sitemap_perfumes.xml app/sitemap_perfumes.xml; fi
+            if [ -d .static_export_backup/sitemap-perfumes.xml ]; then mv .static_export_backup/sitemap-perfumes.xml app/sitemap-perfumes.xml; fi
             rmdir .static_export_backup 2>/dev/null || true
           }
           trap restore EXIT

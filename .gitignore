@@ -53,6 +53,7 @@ public/feed.csv
 public/feed.xml
 public/data/catalog-index.json
 public/sitemap_perfumes*.xml
+public/sitemap-perfumes.xml
 .static_export_backup/
 worker-api/.wrangler/
 worker-api/node_modules/

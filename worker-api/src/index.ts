@@ -20,6 +20,7 @@ import {
   handleTrack,
 } from "./routes/store";
 import { handleChatGet, handleChatPost } from "./routes/chat";
+import { handleAdminOverview, handleAdminUserDetail } from "./routes/admin";
 
 export default {
   async fetch(
@@ -85,6 +86,13 @@ export default {
     if (path === "/api/chat") {
       if (req.method === "GET") return handleChatGet(req);
       if (req.method === "POST") return handleChatPost(req, env);
+    }
+
+    if (path === "/api/admin/overview" && req.method === "GET") {
+      return handleAdminOverview(req);
+    }
+    if (path === "/api/admin/user-detail" && req.method === "GET") {
+      return handleAdminUserDetail(req);
     }
 
     return jsonResponse({ error: "Not found" }, 404);

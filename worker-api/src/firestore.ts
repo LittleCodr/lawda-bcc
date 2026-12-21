@@ -155,6 +155,53 @@ export async function fsRunQuery(
   return results;
 }
 
+export async function fsListCollection(
+  collectionPath: string,
+  pageSize = 300,
+  maxPages = 4
+): Promise<Array<{ id: string; docPath: string; data: Record<string, unknown>; createTime?: string; updateTime?: string }>> {
+  const cleanCol = collectionPath.replace(/^\/+|\/+$/g, "");
+  const out: Array<{ id: string; docPath: string; data: Record<string, unknown>; createTime?: string; updateTime?: string }> = [];
+  const prefix = "projects/octopusperfumes/databases/(default)/documents/";
+  let pageToken = "";
+
+  for (let page = 0; page < maxPages; page++) {
+    const params = new URLSearchParams({ pageSize: String(pageSize) });
+    if (pageToken) params.set("pageToken", pageToken);
+
+    const res = await fetch(`${FIRESTORE_BASE}/${cleanCol}?${params.toString()}`, {
+      method: "GET",
+    });
+    if (!res.ok) {
+      if (res.status === 404) return out;
+      const errText = await res.text().catch(() => "");
+      throw new Error(`Firestore LIST ${cleanCol} failed (${res.status}): ${errText.slice(0, 150)}`);
+    }
+    const json = (await res.json()) as {
+      documents?: Array<FirestoreDoc & { createTime?: string; updateTime?: string }>;
+      nextPageToken?: string;
+    };
+
+    for (const doc of json.documents || []) {
+      if (!doc.name) continue;
+      const relPath = doc.name.startsWith(prefix) ? doc.name.slice(prefix.length) : doc.name;
+      const parts = relPath.split("/");
+      out.push({
+        id: parts[parts.length - 1] || "",
+        docPath: relPath,
+        data: decodeFields(doc.fields),
+        createTime: doc.createTime,
+        updateTime: doc.updateTime,
+      });
+    }
+
+    if (!json.nextPageToken) break;
+    pageToken = json.nextPageToken;
+  }
+
+  return out;
+}
+
 export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResult {
   const currentDate = now || new Date();
   const diffDays = (currentDate.getTime() - createdAt.getTime()) / (1000 * 60 * 60 * 24);

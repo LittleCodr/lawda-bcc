@@ -67,7 +67,7 @@ export default function DiwaliPopup() {
             Light Up Diwali With Luxury Fragrances
           </h2>
           <p className="text-[12px] text-amber-100 mt-0.5">
-            Harsh Beniwal&apos;s 100% Original 50ML Eau De Parfums
+            Octopus Perfume's 100% Original 50ML Eau De Parfums
           </p>
 
           {/* Close Button */}

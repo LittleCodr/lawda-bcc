@@ -35,7 +35,7 @@ export default function FeaturedProductCarousel() {
         >
           <Image 
             src={perfumeImages[currentIndex]} 
-            alt="Harsh Beniwal Octopus Eau De Parfum" 
+            alt="Octopus Perfume Eau De Parfum" 
             fill 
             unoptimized 
             className="object-contain p-4 group-hover:scale-105 transition-transform duration-700" 

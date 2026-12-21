@@ -507,7 +507,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                     : "bg-[#F5EFE6] text-[#242424] border-[#D4CFC7] hover:border-[#9A7953]"
                 }`}
               >
-                Harsh Beniwal
+                50ML Signature EDPs
               </Link>
               <Link
                 href="/harsh-beniwal/octopus/perfumes"
@@ -521,7 +521,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                     : "bg-[#1F1D1B] text-white border-[#1F1D1B] hover:bg-[#35312D]"
                 }`}
               >
-                Octopus Perfumes
+                Octopus Perfume
               </Link>
             </div>
 
@@ -710,7 +710,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       Featured Signature
                     </span>
                     <h3 className="font-serif text-xl font-semibold mt-0.5">
-                      Harsh Beniwal × Octopus
+                      Octopus Perfume
                     </h3>
                     <p className="text-[11px] text-[#B8B2A9] mt-1">
                       9 signature 50ML Eau de Parfums crafted with 25%+ French oils.
@@ -1045,7 +1045,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           </div>
         )}
 
-        {/* MEGA PANEL 6: HARSH BENIWAL & OCTOPUS PERFUMES HIGHLIGHTS */}
+        {/* MEGA PANEL 6: OCTOPUS PERFUME HIGHLIGHTS */}
         {activeMega === "highlights" && (
           <div
             id="mega-highlights"
@@ -1058,7 +1058,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                   Flagship Collaboration
                 </span>
                 <h3 className="font-serif text-2xl font-semibold text-white">
-                  Harsh Beniwal × Octopus Perfumes
+                  Octopus Perfume
                 </h3>
                 <p className="text-xs text-[#C7C1B8] leading-relaxed">
                   Crafted with 25%+ imported French fragrance oils across nine 50ML Eau de Parfums—engineered for 12-hour trail and IFRA skin safety.
@@ -1069,7 +1069,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                     onClick={closeAllDesktop}
                     className="px-4 py-2 rounded-[6px] bg-[#D4AF7A] text-[#141210] text-xs font-semibold"
                   >
-                    Harsh Beniwal Edit
+                    Octopus Perfume Edit
                   </Link>
                   <Link
                     href="/harsh-beniwal/octopus/perfumes"
@@ -1242,7 +1242,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                   Signature Edit
                 </span>
                 <span className="text-xs font-bold text-[#242424] mt-1">
-                  Harsh Beniwal →
+                  50ML EDPs →
                 </span>
               </Link>
               <Link
@@ -1253,7 +1253,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-[#D4AF7A]">
                   25%+ French Oil
                 </span>
-                <span className="text-xs font-bold mt-1">Octopus Perfumes →</span>
+                <span className="text-xs font-bold mt-1">Octopus Perfume →</span>
               </Link>
             </div>
 

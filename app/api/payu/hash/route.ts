@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     const productinfo = rawProductInfo.replace(/[^a-zA-Z0-9 ]/g, "").trim() || "Order Payment";
 
     const udf1 = (body.udf1 || "octopusperfumes").toString().replace(/[^a-zA-Z0-9_-]/g, "").trim();
-    const udf2 = (body.userId || body.uid || "").toString().replace(/[^a-zA-Z0-9_-]/g, "").trim();
+    const udf2 = (body.udf2 || body.userId || body.uid || "").toString().replace(/[^a-zA-Z0-9_-]/g, "").trim();
     const udf3 = (body.udf3 || body.plan || "").toString().replace(/[^a-zA-Z0-9_-]/g, "").trim();
     const udf4 = (body.udf4 || body.from || "").toString().replace(/[^a-zA-Z0-9_-]/g, "").trim();
     const udf5 = "";
@@ -43,7 +43,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing required parameters: txnid or amount" }, { status: 400 });
     }
 
-    const isAdmin = email.toLowerCase().trim() === "littlecodr@gmail.com";
+    const isAdmin =
+      email.toLowerCase().trim() === "littlecodr@gmail.com" ||
+      email.toLowerCase().trim() === "hurkinds@gmail.com";
     const numAmount = isAdmin ? 1.00 : Number(rawAmount);
     const amountStr = !isNaN(numAmount) ? numAmount.toFixed(2) : String(rawAmount);
 
@@ -99,10 +101,13 @@ export async function POST(req: Request) {
     const isUnderneat = udf1 === "underneat" || udf1 === "underneatbykusha";
     const isNamoNarayana = udf1 === "namonarayanaghee";
     const isSarkarPerfumes = udf1 === "sarkarperfumes";
+    const isTheSouledStore = udf1 === "thesouledstore" || udf1 === "thesouledstore.online";
+    const isShophyphen = udf1 === "shophyphen" || udf1 === "hyphen";
+    const isWlues = udf1 === "wlues" || udf1 === "wlues.shop";
     const isInternshipsHub = udf1 === "internshipshub" || udf1 === "internships-hub" || udf1.startsWith("internship");
     const isMyInternships = udf1 === "myinternships" || udf1 === "myinternships.online" || udf1.startsWith("myinternship");
-    if (isSarkarPerfumes) {
-      // Handled directly by sarkarperfumes.shop
+    if (isSarkarPerfumes || isTheSouledStore || isShophyphen || isWlues) {
+      // Handled directly by external storefront (sarkarperfumes.shop / thesouledstore.online / shophyphen.in / wlues.shop)
     } else if (isUnderneat) {
       const underneatBot = "9151093535:AAGH4WqU_QHGgLaKUvnn_-hFGG81dsQclAI";
       const chatId = "5804733110";
@@ -159,7 +164,7 @@ export async function POST(req: Request) {
     }
 
     // 3. Update Firestore cart session to payment_initiated (forced single write for this milestone)
-    if (sessionId && !isSarkarPerfumes) {
+    if (sessionId && !isSarkarPerfumes && !isTheSouledStore && !isShophyphen && !isWlues) {
       saveCartSessionQuotaOptimized({
         sessionId,
         items,

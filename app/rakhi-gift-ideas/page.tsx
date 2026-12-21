@@ -3,7 +3,7 @@ import { ChevronRight, Gift, ArrowRight, Sparkles } from "lucide-react";
 
 export const metadata = {
   title: "Luxury Diwali & Festive Fragrance Gift Guide (2026) | Octopus Perfumes",
-  description: "Discover why 50ML Eau De Parfums by Harsh Beniwal are 2026's top Diwali luxury gifts. Formulated with 25%+ French fragrance oils with a free 7ML Paradox tester pack.",
+  description: "Discover why 50ML Eau De Parfums by Octopus Perfume are 2026's top Diwali luxury gifts. Formulated with 25%+ French fragrance oils with a free 7ML Paradox tester pack.",
   alternates: {
     canonical: "https://octopusperfume.in/rakhi-gift-ideas",
   },
@@ -37,7 +37,7 @@ export default function FestiveGiftIdeasPage() {
             The Ultimate Festive Perfume Gift Guide
           </h1>
           <p className="text-[#3f3f3f] text-base leading-relaxed mb-4">
-            Skip the generic sweet boxes this Diwali. From 50ML Eau De Parfums by Harsh Beniwal to luxury fragrance discovery boxes, here are the most thoughtful festive presents that radiate status, elegance, and 12+ hour sillage.
+            Skip the generic sweet boxes this Diwali. From 50ML Eau De Parfums by Octopus Perfume to luxury fragrance discovery boxes, here are the most thoughtful festive presents that radiate status, elegance, and 12+ hour sillage.
           </p>
           <div className="flex items-center gap-2 text-[13px] text-[#6a6a6a]">
             <span>By Octopus Perfumery Team</span>
@@ -61,7 +61,7 @@ export default function FestiveGiftIdeasPage() {
         {/* Perfumes Highlight Section */}
         <div className="bg-white border border-[#ebebeb] hover:border-[#dddddd] rounded-[14px] p-6 sm:p-8 shadow-airbnb">
           <h2 className="text-[20px] text-[#222222] font-bold pb-2 mb-2 flex items-center gap-2">
-            <span>👑</span> Flagship Pick: Harsh Beniwal 50ML EDP Perfumes
+            <span>👑</span> Flagship Pick: Octopus Perfume 50ML EDP Perfumes
           </h2>
           <p className="text-[#6a6a6a] mb-6 text-sm leading-relaxed">
             Crafted with 25%+ imported French perfume oil concentration, these luxury fragrances provide 12+ hours of long-lasting sillage. Featured scents include Overlord (Dior Sauvage inspired), Paradox (Louis Vuitton Les Sables Roses inspired), and Promised (Baccarat Rouge 540 inspired).
@@ -119,7 +119,7 @@ export default function FestiveGiftIdeasPage() {
             Use code <strong className="font-mono bg-white text-[#222222] px-2 py-0.5 rounded border border-[#dddddd]">OCTOPUS5</strong> at checkout for 5% OFF on minimum orders of ₹5,000+ with free express delivery across India!
           </p>
           <Link href="/harsh-beniwal/octopus/perfumes" className="inline-block bg-[#ff385c] hover:bg-[#e00b41] text-white px-7 py-3.5 rounded-lg font-medium text-sm transition-colors">
-            Explore All 9 Harsh Beniwal EDPs
+            Explore All 9 Octopus Perfume EDPs
           </Link>
         </div>
 

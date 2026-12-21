@@ -69,7 +69,10 @@ export function normalizeBrandSlug(slug: string): string {
 
 export function getCanonicalBrandPath(slug: string): string {
   const normalized = normalizeBrandSlug(slug);
-  if (normalized === "octopus-perfumes-by-harsh-beniwal") {
+  if (
+    normalized === "octopus-perfumes-by-harsh-beniwal" ||
+    normalized === "octopus-perfume"
+  ) {
     return "/harsh-beniwal/octopus/perfumes";
   }
   return `/brands/${normalized}`;
@@ -117,7 +120,12 @@ export function isIndexableProduct(p: Pick<EnrichedProduct, "isPerfume" | "price
 
 export function isIndexableBrand(brand: { slug: string; count: number }): boolean {
   const norm = normalizeBrandSlug(brand.slug);
-  if (norm === "octopus-perfumes-by-harsh-beniwal") return false;
+  if (
+    norm === "octopus-perfumes-by-harsh-beniwal" ||
+    norm === "octopus-perfume"
+  ) {
+    return false;
+  }
   if (norm === "perfume-network-india" || norm === "buy-1-get-1-free") return false;
   return brand.count >= BRAND_INDEXATION_MIN_PRODUCTS;
 }
@@ -175,7 +183,7 @@ const HARSH_BENIWAL_PRODUCT_COPY: Record<
   somersault: {
     seoTitle: "Buy Octopus Somersault (Summer Salt) EDP 50ml in India | Octopus Perfumes",
     seoDescription:
-      "Shop original Octopus Somersault (often searched as Octopus Summer Salt) Eau de Parfum 50ml by Harsh Beniwal at ₹1,899. Bright citron, Tunisian neroli, ginger & amber ambroxan with 25%+ French oils and free pan-India shipping.",
+      "Shop original Octopus Somersault (often searched as Octopus Summer Salt) Eau de Parfum 50ml by Octopus Perfume at ₹1,899. Bright citron, Tunisian neroli, ginger & amber ambroxan with 25%+ French oils and free pan-India shipping.",
     alternateNames: [
       "Octopus Somersault",
       "Octopus Somersault Perfume",
@@ -190,63 +198,63 @@ const HARSH_BENIWAL_PRODUCT_COPY: Record<
       "octopus summersalt",
       "octopus summer salt perfume",
       "summer salt by octopus",
-      "harsh beniwal somersault",
+      "octopus perfume somersault",
     ],
   },
   overlord: {
-    seoTitle: "Buy Octopus Overlord EDP 50ml by Harsh Beniwal in India | Octopus Perfumes",
+    seoTitle: "Buy Octopus Overlord EDP 50ml by Octopus Perfume in India | Octopus Perfumes",
     seoDescription:
-      "Buy original Octopus Overlord 50ml Eau de Parfum by Harsh Beniwal at ₹1,299. Calabrian bergamot, Sichuan pepper, French lavender & ambroxan with 25%+ French fragrance oils and free pan-India delivery.",
-    alternateNames: ["Octopus Overlord", "Octopus Overlord Perfume", "Overlord by Harsh Beniwal"],
-    keywords: ["octopus overlord", "overlord perfume", "harsh beniwal overlord"],
+      "Buy original Octopus Overlord 50ml Eau de Parfum by Octopus Perfume at ₹1,299. Calabrian bergamot, Sichuan pepper, French lavender & ambroxan with 25%+ French fragrance oils and free pan-India delivery.",
+    alternateNames: ["Octopus Overlord", "Octopus Overlord Perfume", "Overlord by Octopus Perfume"],
+    keywords: ["octopus overlord", "overlord perfume", "octopus perfume overlord"],
   },
   outlaw: {
-    seoTitle: "Buy Octopus Outlaw EDP 50ml by Harsh Beniwal in India | Octopus Perfumes",
+    seoTitle: "Buy Octopus Outlaw EDP 50ml by Octopus Perfume in India | Octopus Perfumes",
     seoDescription:
-      "Shop original Octopus Outlaw 50ml Eau de Parfum by Harsh Beniwal at ₹1,099. Spiced green cardamom, jasmine sambac, black leather, oakmoss & patchouli with 25%+ French oils and free India delivery.",
-    alternateNames: ["Octopus Outlaw", "Octopus Outlaw Perfume", "Outlaw by Harsh Beniwal"],
-    keywords: ["octopus outlaw", "octopus outlaw perfume", "outlaw perfume harsh beniwal"],
+      "Shop original Octopus Outlaw 50ml Eau de Parfum by Octopus Perfume at ₹1,099. Spiced green cardamom, jasmine sambac, black leather, oakmoss & patchouli with 25%+ French oils and free India delivery.",
+    alternateNames: ["Octopus Outlaw", "Octopus Outlaw Perfume", "Outlaw by Octopus Perfume"],
+    keywords: ["octopus outlaw", "octopus outlaw perfume", "outlaw perfume octopus perfume"],
   },
   mirage: {
-    seoTitle: "Buy Octopus Mirage EDP 50ml by Harsh Beniwal in India | Octopus Perfumes",
+    seoTitle: "Buy Octopus Mirage EDP 50ml by Octopus Perfume in India | Octopus Perfumes",
     seoDescription:
-      "Buy original Octopus Mirage 50ml Eau de Parfum by Harsh Beniwal at ₹999. Raspberry, saffron, Damask rose, benzoin & rare agarwood oud formulated with 25%+ French oils and free India shipping.",
-    alternateNames: ["Octopus Mirage", "Octopus Mirage Perfume", "Mirage by Harsh Beniwal"],
-    keywords: ["octopus mirage", "octopus mirage perfume", "mirage harsh beniwal perfume"],
+      "Buy original Octopus Mirage 50ml Eau de Parfum by Octopus Perfume at ₹999. Raspberry, saffron, Damask rose, benzoin & rare agarwood oud formulated with 25%+ French oils and free India shipping.",
+    alternateNames: ["Octopus Mirage", "Octopus Mirage Perfume", "Mirage by Octopus Perfume"],
+    keywords: ["octopus mirage", "octopus mirage perfume", "mirage octopus perfume perfume"],
   },
   paradox: {
-    seoTitle: "Buy Octopus Paradox EDP 50ml by Harsh Beniwal in India | Octopus Perfumes",
+    seoTitle: "Buy Octopus Paradox EDP 50ml by Octopus Perfume in India | Octopus Perfumes",
     seoDescription:
-      "Order original Octopus Paradox 50ml Eau de Parfum by Harsh Beniwal at ₹1,399. Bulgarian rose, saffron, agarwood oud & warm ambergris with 25%+ French fragrance oils and free express shipping.",
-    alternateNames: ["Octopus Paradox", "Octopus Paradox Perfume", "Paradox by Harsh Beniwal"],
-    keywords: ["octopus paradox", "octopus paradox perfume", "paradox harsh beniwal"],
+      "Order original Octopus Paradox 50ml Eau de Parfum by Octopus Perfume at ₹1,399. Bulgarian rose, saffron, agarwood oud & warm ambergris with 25%+ French fragrance oils and free express shipping.",
+    alternateNames: ["Octopus Paradox", "Octopus Paradox Perfume", "Paradox by Octopus Perfume"],
+    keywords: ["octopus paradox", "octopus paradox perfume", "paradox octopus perfume"],
   },
   promised: {
-    seoTitle: "Buy Octopus Promised EDP 50ml by Harsh Beniwal in India | Octopus Perfumes",
+    seoTitle: "Buy Octopus Promised EDP 50ml by Octopus Perfume in India | Octopus Perfumes",
     seoDescription:
-      "Buy original Octopus Promised 50ml Eau de Parfum by Harsh Beniwal at ₹1,099. Saffron threads, jasmine, amberwood, caramelized resin & cedarwood crafted with 25%+ French oils.",
-    alternateNames: ["Octopus Promised", "Octopus Promised Perfume", "Promised by Harsh Beniwal"],
-    keywords: ["octopus promised", "promised octopus perfume", "harsh beniwal promised"],
+      "Buy original Octopus Promised 50ml Eau de Parfum by Octopus Perfume at ₹1,099. Saffron threads, jasmine, amberwood, caramelized resin & cedarwood crafted with 25%+ French oils.",
+    alternateNames: ["Octopus Promised", "Octopus Promised Perfume", "Promised by Octopus Perfume"],
+    keywords: ["octopus promised", "promised octopus perfume", "octopus perfume promised"],
   },
   rhapsody: {
-    seoTitle: "Buy Octopus Rhapsody EDP 50ml by Harsh Beniwal in India | Octopus Perfumes",
+    seoTitle: "Buy Octopus Rhapsody EDP 50ml by Octopus Perfume in India | Octopus Perfumes",
     seoDescription:
-      "Shop original Octopus Rhapsody 50ml Eau de Parfum by Harsh Beniwal at ₹799. Sparkling lemon, neroli, pink pepper, smoky rum & tobacco vanilla bean with 25%+ French oils.",
-    alternateNames: ["Octopus Rhapsody", "Rhapsody Octopus Perfume", "Rhapsody by Harsh Beniwal"],
+      "Shop original Octopus Rhapsody 50ml Eau de Parfum by Octopus Perfume at ₹799. Sparkling lemon, neroli, pink pepper, smoky rum & tobacco vanilla bean with 25%+ French oils.",
+    alternateNames: ["Octopus Rhapsody", "Rhapsody Octopus Perfume", "Rhapsody by Octopus Perfume"],
     keywords: ["octopus rhapsody", "rhapsody octopus", "rhapsody perfume"],
   },
   "your-move": {
-    seoTitle: "Buy Octopus Your Move EDP 50ml by Harsh Beniwal in India | Octopus Perfumes",
+    seoTitle: "Buy Octopus Your Move EDP 50ml by Octopus Perfume in India | Octopus Perfumes",
     seoDescription:
-      "Buy original Octopus Your Move 50ml Eau de Parfum by Harsh Beniwal at ₹1,199. Rosewood, cardamom, rare agarwood oud, sandalwood & vetiver crafted with 25%+ French fragrance oils.",
-    alternateNames: ["Octopus Your Move", "Your Move Octopus Perfume", "Your Move by Harsh Beniwal"],
+      "Buy original Octopus Your Move 50ml Eau de Parfum by Octopus Perfume at ₹1,199. Rosewood, cardamom, rare agarwood oud, sandalwood & vetiver crafted with 25%+ French fragrance oils.",
+    alternateNames: ["Octopus Your Move", "Your Move Octopus Perfume", "Your Move by Octopus Perfume"],
     keywords: ["octopus your move", "your move octopus perfume"],
   },
   "darling-women": {
-    seoTitle: "Buy Octopus Darling EDP 50ml for Women by Harsh Beniwal | Octopus Perfumes",
+    seoTitle: "Buy Octopus Darling EDP 50ml for Women by Octopus Perfume | Octopus Perfumes",
     seoDescription:
-      "Buy original Octopus Darling 50ml Eau de Parfum for women by Harsh Beniwal at ₹849. Iris, peony, Damascus rose, apricot, peach, sandalwood & vanilla crafted with 25%+ French oils.",
-    alternateNames: ["Octopus Darling", "Octopus Darling Perfume", "Darling by Harsh Beniwal"],
+      "Buy original Octopus Darling 50ml Eau de Parfum for women by Octopus Perfume at ₹849. Iris, peony, Damascus rose, apricot, peach, sandalwood & vanilla crafted with 25%+ French oils.",
+    alternateNames: ["Octopus Darling", "Octopus Darling Perfume", "Darling by Octopus Perfume"],
     keywords: ["octopus darling perfume", "darling octopus", "octopus perfume for women"],
   },
 };
@@ -496,7 +504,7 @@ export function buildProductBreadcrumbJsonLd(product: EnrichedProduct, canonical
   const url = canonicalUrl || getCanonicalProductUrl(product.handle);
   const middleCrumb = HARSH_BENIWAL_HANDLES.has(product.handle)
     ? {
-        name: "Octopus Perfumes by Harsh Beniwal",
+        name: "Octopus Perfume",
         item: `${CANONICAL_ORIGIN}/harsh-beniwal/octopus/perfumes`,
       }
     : {

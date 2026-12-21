@@ -195,7 +195,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     { label: "Niche Perfumery", href: "/collections/niche-perfumes" },
                     { label: "Miniatures & Samples", href: "/collections/miniatures" },
                     { label: "Under ₹1,500", href: "/collections/under-1500" },
-                    { label: "Harsh Beniwal × Octopus", href: "/brands/octopus-perfumes-by-harsh-beniwal" },
+                    { label: "Octopus Perfume", href: "/harsh-beniwal/octopus/perfumes" },
                   ].map((col) => (
                     <Link
                       key={col.href}

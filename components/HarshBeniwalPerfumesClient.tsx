@@ -60,8 +60,8 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
 
   const faqs = [
     {
-      q: "What is Harsh Beniwal's association with Octopus Perfumes?",
-      a: "Harsh Beniwal is the official brand partner and creative ambassador for the Octopus Perfumes collection. Each 50ml EDP fragrance has been specially formulated to deliver luxury niche accords crafted for Indian weather conditions with supreme longevity.",
+      q: "What makes the Octopus Perfume signature collection unique?",
+      a: "Octopus Perfume is our official in-house signature line of 9 fine fragrances. Each 50ml EDP fragrance has been specially formulated to deliver luxury niche accords crafted for Indian weather conditions with supreme longevity.",
     },
     {
       q: "What is the concentration and oil percentage of these perfumes?",
@@ -90,7 +90,7 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
             The Complete 50ML EDP Lineup
           </h2>
           <p className="text-[14px] text-[#6a6a6a] mt-1">
-            Showing all {filteredPerfumes.length} official niche fragrances by Harsh Beniwal
+            Showing all {filteredPerfumes.length} official niche fragrances by Octopus Perfume
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
                 >
                   <Image
                     src={primaryImg}
-                    alt={`${perfume.title} - Harsh Beniwal EDP`}
+                    alt={`${perfume.title} - Octopus Perfume EDP`}
                     fill
                     unoptimized
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -231,7 +231,7 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
             Formulation Standard
           </span>
           <h2 className="text-[26px] md:text-[30px] font-semibold text-[#222222]">
-            Why Harsh Beniwal Formulated Octopus
+            Why Octopus Perfume Stands Apart
           </h2>
           <p className="text-[15px] text-[#6a6a6a] leading-relaxed">
             Every bottle is blended with imported French absolute perfume oils, macerated for maximum depth, and bottled at 25%+ Eau De Parfum concentration to withstand humid Indian conditions with 12+ hours of consistent sillage.
@@ -269,7 +269,7 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
             Frequently Asked Questions
           </h2>
           <p className="text-[14px] text-[#6a6a6a]">
-            Everything you need to know about ordering Harsh Beniwal perfumes
+            Everything you need to know about ordering Octopus Perfume perfumes
           </p>
         </div>
 

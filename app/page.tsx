@@ -26,7 +26,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 export const metadata: Metadata = {
   title: "Octopus Perfumes | Buy 100% Authentic Designer, Niche & Middle Eastern Perfumes in India",
   description:
-    "Shop 16,000+ original sealed perfumes in India: Rasasi, Lattafa, Dior, Tom Ford, Creed, Afnan, French Avenue & Harsh Beniwal × Octopus 25% French oil EDPs. Free pan-India express shipping.",
+    "Shop 16,000+ original sealed perfumes in India: Rasasi, Lattafa, Dior, Tom Ford, Creed, Afnan, French Avenue & Octopus Perfume 25% French oil EDPs. Free pan-India express shipping.",
   alternates: {
     canonical: "https://octopusperfume.in",
   },
@@ -327,9 +327,9 @@ export default function HomePage() {
         products={middleEastern}
       />
 
-      {/* 6A. Dedicated Business Highlight: Harsh Beniwal Flagship Signature Edit */}
+      {/* 6A. Dedicated Business Highlight: Octopus Perfume Flagship Signature Edit */}
       <section
-        aria-label="Harsh Beniwal Signature Perfumes"
+        aria-label="Octopus Perfume Signature Perfumes"
         className="py-12 sm:py-14 bg-[#141210] text-white border-b border-[#2C2722]"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -338,7 +338,7 @@ export default function HomePage() {
               <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-[14px] bg-white/6 border border-white/12 p-5 flex items-center justify-center">
                 <img
                   src="/harsh-beniwal/octopus/perfumes/images/overlord_hero.png"
-                  alt="Harsh Beniwal Signature Overlord 50ML EDP"
+                  alt="Octopus Perfume Signature Overlord 50ML EDP"
                   width={260}
                   height={260}
                   loading="lazy"
@@ -349,10 +349,10 @@ export default function HomePage() {
 
             <div className="lg:col-span-8 space-y-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4AF7A]">
-                Creator Flagship · Harsh Beniwal
+                House Flagship · Octopus Perfume
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white">
-                Harsh Beniwal Signature Edit
+                Octopus Perfume Signature Edit
               </h2>
               <p className="text-sm sm:text-base text-[#D4CFC7] leading-relaxed max-w-2xl">
                 Anchored by Overlord, Outlaw, Rhapsody, and Your Move—bold modern accords formulated with 25%+ imported French oils for unmistakable sillage from morning commute to late evening events.
@@ -362,7 +362,7 @@ export default function HomePage() {
                   href="/harsh-beniwal/octopus/perfumes"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D4AF7A] hover:bg-white text-[#141210] text-xs font-semibold uppercase tracking-wider transition-colors"
                 >
-                  Shop Harsh Beniwal <ArrowRight size={14} />
+                  Shop Octopus Perfume <ArrowRight size={14} />
                 </Link>
                 <span className="inline-flex items-center gap-1.5 text-xs text-[#C7C1B8]">
                   <ShieldCheck size={14} className="text-[#D4AF7A]" />
@@ -425,7 +425,7 @@ export default function HomePage() {
                 Complete Signature Series
               </p>
               <h3 className="font-serif text-[26px] sm:text-[32px] font-semibold text-[#242424]">
-                All 9 Harsh Beniwal × Octopus 50ML EDPs
+                All 9 Octopus Perfume 50ML EDPs
               </h3>
             </div>
             <Link

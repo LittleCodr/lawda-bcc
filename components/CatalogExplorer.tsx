@@ -44,7 +44,7 @@ const TIER_LABELS: Record<BrandTier, string> = {
   "middle-eastern": "Middle Eastern",
   designer: "Designer",
   niche: "Niche & Haute Parfumerie",
-  "in-house": "Octopus × Harsh Beniwal",
+  "in-house": "Octopus Perfume",
   miniatures: "Sampling & Vials",
   keepsakes: "Keepsakes",
 };

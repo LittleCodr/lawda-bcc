@@ -18,6 +18,7 @@ const PATH_REDIRECTS: Record<string, string> = {
   "/collections/women-collection": "/collections/women",
   "/collections/designer": "/collections/designer-perfumes",
   "/brands/bvlagri": "/brands/bvlgari",
+  "/brands/octopus-perfume": "/harsh-beniwal/octopus/perfumes",
   "/brands/octopus-perfumes-by-harsh-beniwal": "/harsh-beniwal/octopus/perfumes",
 };
 

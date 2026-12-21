@@ -11,22 +11,22 @@ export const revalidate = false;
 export const metadata: Metadata = {
   title: "Octopus Perfume Coupon Code & Discounts (2026) | Code OCTOPUS5 (5% OFF ₹5,000+)",
   description:
-    "Verified Octopus perfume coupon codes & bundle tiers. Use coupon code OCTOPUS5 for 5% OFF on minimum orders of ₹5,000+ across Harsh Beniwal 50ML EDPs & 430+ luxury houses, plus Free 7ML Paradox tester & express shipping.",
+    "Verified Octopus perfume coupon codes & bundle tiers. Use coupon code OCTOPUS5 for 5% OFF on minimum orders of ₹5,000+ across Octopus Perfume 50ML EDPs & 430+ luxury houses, plus Free 7ML Paradox tester & express shipping.",
   keywords: [
     "octopus perfume coupon code",
-    "harsh beniwal perfume coupon code",
+    "octopus perfume perfume coupon code",
     "octopus coupon code",
     "octopus perfume discount code",
     "octopus perfume promo code",
     "buy octopus perfume coupon",
     "octopus overlord coupon code",
-    "harsh beniwal perfume offer",
+    "octopus perfume perfume offer",
     "octopus perfume free shipping",
     "octopus perfumes voucher",
     "octopus fragrance coupon",
     "buyoctopus coupon",
     "octopus perfume sale",
-    "harsh beniwal perfume price discount"
+    "octopus perfume perfume price discount"
   ],
   alternates: {
     canonical: PAGE_URL,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     description:
       "Save 5% on minimum orders of ₹5,000+ with verified promo code OCTOPUS5. Includes automatic bundle savings up to 5%, free 7ML Paradox tester pack & pan-India delivery.",
     url: PAGE_URL,
-    siteName: "Octopus Perfumes by Harsh Beniwal",
+    siteName: "Octopus Perfume",
     images: [
       {
         url: "/harsh-beniwal/octopus/perfumes/images/overlord_box.png",
@@ -63,10 +63,10 @@ export default function OctopusPerfumeCouponCodePage() {
     "@type": "WebPage",
     "name": "Octopus Perfume Coupon Code & Discounts",
     "url": PAGE_URL,
-    "description": "Verified promo codes and discounts for Octopus Perfumes by Harsh Beniwal. Save up to 25% on original 50ML Eau De Parfum bottles.",
+    "description": "Verified promo codes and discounts for Octopus Perfume. Save up to 25% on original 50ML Eau De Parfum bottles.",
     "publisher": {
       "@type": "Organization",
-      "name": "Octopus Perfumes by Harsh Beniwal",
+      "name": "Octopus Perfume",
       "url": "https://octopusperfume.in"
     }
   };
@@ -84,7 +84,7 @@ export default function OctopusPerfumeCouponCodePage() {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Octopus Perfumes by Harsh Beniwal",
+        "name": "Octopus Perfume",
         "item": "https://octopusperfume.in/harsh-beniwal/octopus/perfumes"
       },
       {
@@ -110,10 +110,10 @@ export default function OctopusPerfumeCouponCodePage() {
       },
       {
         "@type": "Question",
-        "name": "What is the coupon code for Harsh Beniwal perfume?",
+        "name": "What is the coupon code for Octopus Perfume perfume?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The official coupon code is OCTOPUS5, valid for an extra 5% OFF on orders of ₹5,000 or more across Harsh Beniwal 50ML EDPs (already discounted to ₹1,299 from ₹2,099 MRP) and 430+ luxury houses."
+          "text": "The official coupon code is OCTOPUS5, valid for an extra 5% OFF on orders of ₹5,000 or more across Octopus Perfume 50ML EDPs (already discounted to ₹1,299 from ₹2,099 MRP) and 430+ luxury houses."
         }
       },
       {
@@ -121,7 +121,7 @@ export default function OctopusPerfumeCouponCodePage() {
         "name": "How much can I save on Octopus perfume with a coupon code?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Harsh Beniwal 50ML EDPs are already discounted by ₹800 below ₹2,099 MRP at ₹1,299. Adding multi-bottle tiers saves up to 5% automatically, and applying OCTOPUS5 on ₹5,000+ orders unlocks an extra 5% OFF plus a free 7ML Paradox tester."
+          "text": "Octopus Perfume 50ML EDPs are already discounted by ₹800 below ₹2,099 MRP at ₹1,299. Adding multi-bottle tiers saves up to 5% automatically, and applying OCTOPUS5 on ₹5,000+ orders unlocks an extra 5% OFF plus a free 7ML Paradox tester."
         }
       },
       {
@@ -182,7 +182,7 @@ export default function OctopusPerfumeCouponCodePage() {
             </h1>
 
             <p className="max-w-2xl mx-auto text-sm sm:text-base text-stone-300 leading-relaxed font-normal">
-              Get verified, active discount codes for 100% original Octopus Perfumes by Harsh Beniwal and 430+ luxury houses. Save 5% on minimum orders of ₹5,000+ with code <strong className="font-mono text-amber-300">OCTOPUS5</strong> + complimentary 7ML Paradox tester &amp; free pan-India delivery.
+              Get verified, active discount codes for 100% original Octopus Perfume and 430+ luxury houses. Save 5% on minimum orders of ₹5,000+ with code <strong className="font-mono text-amber-300">OCTOPUS5</strong> + complimentary 7ML Paradox tester &amp; free pan-India delivery.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-amber-200/90 pt-2">
@@ -205,7 +205,7 @@ export default function OctopusPerfumeCouponCodePage() {
           <nav className="flex items-center gap-2 text-xs font-medium text-stone-500 mb-8">
             <Link href="/" className="hover:text-amber-800 transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/harsh-beniwal/octopus/perfumes" className="hover:text-amber-800 transition-colors">Harsh Beniwal Octopus Perfumes</Link>
+            <Link href="/harsh-beniwal/octopus/perfumes" className="hover:text-amber-800 transition-colors">Octopus Perfume Collection</Link>
             <span>/</span>
             <span className="text-stone-900 font-semibold">Coupon Codes</span>
           </nav>
@@ -224,7 +224,7 @@ export default function OctopusPerfumeCouponCodePage() {
                   Octopus Perfume Coupon Codes & Discounts FAQ
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-600 mt-2">
-                  Everything you need to know about redeeming discount vouchers on authentic Harsh Beniwal perfumes.
+                  Everything you need to know about redeeming discount vouchers on authentic Octopus Perfume perfumes.
                 </p>
               </div>
 
@@ -240,10 +240,10 @@ export default function OctopusPerfumeCouponCodePage() {
 
                 <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-2xs">
                   <h3 className="font-serif font-bold text-base text-stone-900 mb-2">
-                    What is the coupon code for Harsh Beniwal perfume?
+                    What is the coupon code for Octopus Perfume perfume?
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    You can apply <strong className="font-mono text-stone-900">OCTOPUS5</strong> at checkout whenever your cart total is ₹5,000 or more. Harsh Beniwal 50ML EDPs are already priced at ₹1,299 (down ₹800 from ₹2,099 MRP).
+                    You can apply <strong className="font-mono text-stone-900">OCTOPUS5</strong> at checkout whenever your cart total is ₹5,000 or more. Octopus Perfume 50ML EDPs are already priced at ₹1,299 (down ₹800 from ₹2,099 MRP).
                   </p>
                 </div>
 

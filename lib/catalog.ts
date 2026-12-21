@@ -240,7 +240,7 @@ const NICHE_BRANDS = new Set([
   "Ramon Monegal",
 ]);
 
-const IN_HOUSE_BRAND = "Octopus Perfumes by Harsh Beniwal";
+const IN_HOUSE_BRAND = "Octopus Perfume";
 
 const BESTSELLER_TERMS = [
   "overlord",
@@ -1131,7 +1131,7 @@ export function getFacetCounts(items: ProductSummary[]): FacetCounts {
     "middle-eastern": "Middle Eastern",
     designer: "Designer",
     niche: "Niche & Haute Parfumerie",
-    "in-house": "Octopus by Harsh Beniwal",
+    "in-house": "Octopus Perfume",
     miniatures: "Sampling & Vials",
     keepsakes: "Gifts & Keepsakes",
   };
@@ -1196,7 +1196,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     title: "All Fine Fragrances",
     eyebrow: "Complete Catalog",
     description:
-      "Explore every fragrance across designer houses, artisanal niche perfumers, Middle Eastern bestsellers, and Octopus by Harsh Beniwal.",
+      "Explore every fragrance across designer houses, artisanal niche perfumers, Middle Eastern bestsellers, and Octopus Perfume.",
     seoDescription:
       "Authentic fine fragrances curated by concentration, family, occasion, and house.",
     filters: {},
@@ -1207,7 +1207,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     description:
       "From crisp bergamot-ambroxan signatures to intense smoky leather and oud extraits tailored for every hour.",
     seoDescription:
-      "Buy original men's perfumes online in India: Dior, Rasasi Hawas, Armaf CDNIM, Tom Ford, Afnan 9PM & Harsh Beniwal Overlord.",
+      "Buy original men's perfumes online in India: Dior, Rasasi Hawas, Armaf CDNIM, Tom Ford, Afnan 9PM & Octopus Perfume Overlord.",
     filters: { genders: ["Men", "Unisex"] },
     faqs: [
       {
@@ -1299,9 +1299,9 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     title: "Most Loved & Bestselling Scents",
     eyebrow: "Customer Favourites",
     description:
-      "Crowd-pleasing icons, compliment magnets, and flagship EDPs from Octopus x Harsh Beniwal, Rasasi, Lattafa, Dior, and Afnan.",
+      "Crowd-pleasing icons, compliment magnets, and flagship EDPs from Octopus Perfume, Rasasi, Lattafa, Dior, and Afnan.",
     seoDescription:
-      "Top bestselling perfumes in India: Harsh Beniwal Overlord, Rasasi Hawas, Lattafa Khamrah, Dior Sauvage & Afnan 9PM.",
+      "Top bestselling perfumes in India: Octopus Perfume Overlord, Rasasi Hawas, Lattafa Khamrah, Dior Sauvage & Afnan 9PM.",
     filters: { sort: "featured" },
   },
   "new-arrivals": {
@@ -1341,7 +1341,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
   "size-50ml": {
     title: "50ml Signature Editions",
     eyebrow: "Shop by Volume",
-    description: "Balanced everyday sizes including all 9 Harsh Beniwal x Octopus Eau de Parfums.",
+    description: "Balanced everyday sizes including all 9 Octopus Perfume Eau de Parfums.",
     seoDescription: "Shop 50ml Eau de Parfum and Extrait bottles across leading fragrance houses.",
     filters: { sizes: ["50ml"] },
   },
@@ -1362,7 +1362,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
   "under-1500": {
     title: "Signature Scents Under ₹1,500",
     eyebrow: "Smart Luxury",
-    description: "Discovery sets, miniatures, everyday mists, and our flagship Harsh Beniwal x Octopus collection under ₹1,500.",
+    description: "Discovery sets, miniatures, everyday mists, and our flagship Octopus Perfume collection under ₹1,500.",
     seoDescription: "Shop authentic perfumes and discovery sets under ₹1,500 in India.",
     filters: { maxPrice: 1500, sort: "price-asc" },
   },
@@ -1370,7 +1370,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     title: "Best Perfumes Under ₹2,000 in India (2026)",
     eyebrow: "High-Value Icons Under ₹2,000",
     description:
-      "Original full-size Middle Eastern Eau de Parfums, Rasasi Fattan, Lattafa Najdia, Ajmal Kuro, official luxury vials, and 25%+ French-oil Harsh Beniwal × Octopus 50ML EDPs all priced ₹2,000 or less.",
+      "Original full-size Middle Eastern Eau de Parfums, Rasasi Fattan, Lattafa Najdia, Ajmal Kuro, official luxury vials, and 25%+ French-oil Octopus Perfume 50ML EDPs all priced ₹2,000 or less.",
     seoDescription:
       "Shop the best long-lasting original perfumes under ₹2,000 in India (2026): Rasasi Fattan (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000) & Octopus Overlord (₹1,299).",
     filters: { maxPrice: 2000, sort: "featured" },
@@ -1389,7 +1389,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     title: "Best Perfumes for Men Under ₹2,000 in India (2026)",
     eyebrow: "Masculine Picks Under ₹2,000",
     description:
-      "Budget-friendly long-wearing men's fragrances in India — Rasasi Fattan vetiver, Lattafa Najdia fresh aquatic, Ajmal Kuro aromatic spice, and Octopus × Harsh Beniwal 50ML EDPs.",
+      "Budget-friendly long-wearing men's fragrances in India — Rasasi Fattan vetiver, Lattafa Najdia fresh aquatic, Ajmal Kuro aromatic spice, and Octopus Perfume 50ML EDPs.",
     seoDescription:
       "Buy long-lasting original perfumes for men under ₹2,000 in India (2026) with free pan-India shipping at Octopus Perfumes.",
     filters: { genders: ["Men", "Unisex"], maxPrice: 2000, sort: "featured" },
@@ -1535,12 +1535,12 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
     filters: { seasons: ["Winter"] },
   },
   "harsh-beniwal": {
-    title: "Harsh Beniwal × Octopus Flagship Collection",
+    title: "Octopus Perfume Flagship Collection",
     eyebrow: "Signature French Oil Collaboration",
     description:
       "All 9 flagship 50ML Eau de Parfums formulated with 25%+ imported French fragrance oils for lasting Indian-climate sillage.",
     seoDescription:
-      "Shop Harsh Beniwal Octopus Perfumes: Overlord, Paradox, Rhapsody, Outlaw, Mirage, Darling & more.",
+      "Shop Octopus Perfume Collection: Overlord, Paradox, Rhapsody, Outlaw, Mirage, Darling & more.",
     filters: { brands: [slugifyBrandName(IN_HOUSE_BRAND)] },
   },
   deals: {
@@ -1553,7 +1553,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
   "eau-de-parfum": {
     title: "Eau de Parfum (EDP) Collection",
     eyebrow: "Shop by Concentration",
-    description: "Long-wearing Eau de Parfums balanced with higher fragrance oil content across designer, UAE, and Harsh Beniwal flagship houses.",
+    description: "Long-wearing Eau de Parfums balanced with higher fragrance oil content across designer, UAE, and Octopus Perfume flagship houses.",
     seoDescription: "Shop 1,000+ original Eau de Parfum (EDP) fragrances online in India.",
     filters: { concentrations: ["Eau de Parfum"] },
   },
@@ -1602,7 +1602,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
   "under-999": {
     title: "Signatures Under ₹999",
     eyebrow: "Price Edit",
-    description: "Harsh Beniwal × Octopus Pocket & Signature EDPs, vials, and official travel formats under ₹999.",
+    description: "Octopus Perfume Pocket & Signature EDPs, vials, and official travel formats under ₹999.",
     seoDescription: "Shop original perfumes and miniatures under ₹999 in India.",
     filters: { maxPrice: 999, sort: "price-asc" },
   },
@@ -1707,7 +1707,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
   exclusive: {
     title: "Octopus Exclusive & Signature Edits",
     eyebrow: "House Flagship",
-    description: "Curated rare niche releases alongside the 25%+ French oil Harsh Beniwal × Octopus collection.",
+    description: "Curated rare niche releases alongside the 25%+ French oil Octopus Perfume collection.",
     seoDescription: "Explore exclusive fine fragrances at Octopus Perfumes India.",
     filters: { tiers: ["in-house", "niche"] },
   },
@@ -1798,7 +1798,7 @@ const STATIC_COLLECTIONS: Record<string, Omit<CollectionMeta, "slug">> = {
   "octopus-perfumes": {
     title: "Octopus Perfumes Official Flagship",
     eyebrow: "In-House Craft",
-    description: "Our signature 25%+ imported French oil 50ML Eau de Parfum collection crafted with Harsh Beniwal.",
+    description: "Our signature 25%+ imported French oil 50ML Eau de Parfum collection crafted by Octopus Perfume.",
     seoDescription: "Shop Official Octopus Perfumes 50ML EDPs in India.",
     filters: { brands: [slugifyBrandName(IN_HOUSE_BRAND)] },
   },

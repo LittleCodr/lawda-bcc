@@ -100,7 +100,7 @@ export function getHarshBeniwalPerfumeHandles(): string[] {
     }>;
     return parsed.map((p) => (p.handle || "").trim()).filter(Boolean);
   } catch (err) {
-    console.error("Error reading Harsh Beniwal handles for sitemap:", err);
+    console.error("Error reading Octopus Perfume handles for sitemap:", err);
     return [];
   }
 }

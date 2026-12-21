@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!enriched && !scraped) {
     return {
-      title: "Perfume Not Found | Octopus Perfumes by Harsh Beniwal",
+      title: "Perfume Not Found | Octopus Perfume",
       robots: { index: false, follow: false },
     };
   }
@@ -105,8 +105,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   const cleanTitle = scraped!.title.replace(/\s*-\s*50ML\s+EDP.*$/gi, "").trim();
-  const title = `Buy Octopus ${cleanTitle} EDP 50ml by Harsh Beniwal in India | Octopus Perfumes`;
-  const description = `Shop original Octopus ${cleanTitle} 50ml Eau de Parfum by Harsh Beniwal in India. Crafted with 25%+ French oils and complimentary pan-India express shipping.`;
+  const title = `Buy Octopus ${cleanTitle} EDP 50ml by Octopus Perfume in India | Octopus Perfumes`;
+  const description = `Shop original Octopus ${cleanTitle} 50ml Eau de Parfum by Octopus Perfume in India. Crafted with 25%+ French oils and complimentary pan-India express shipping.`;
   const rawImg =
     scraped!.images?.[0]?.localPath ||
     scraped!.images?.[0]?.local_src ||
@@ -169,7 +169,7 @@ export default async function HarshBeniwalProductDetailPage({
         name: `What concentration is Octopus ${cleanName} perfume?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Octopus ${cleanName} by Harsh Beniwal is bottled in a 50ML Eau De Parfum (EDP) formulated with 25%+ imported French fragrance oils.`,
+          text: `Octopus ${cleanName} by Octopus Perfume is bottled in a 50ML Eau De Parfum (EDP) formulated with 25%+ imported French fragrance oils.`,
         },
       },
       {

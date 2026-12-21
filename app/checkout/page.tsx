@@ -147,7 +147,7 @@ export default function CheckoutPage() {
       title: "FREE 7ML Paradox EDP Tester Pack",
       price: 0,
       image: "/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png",
-      variantTitle: "Harsh Beniwal 7ML Luxury Pocket Tester (Worth ₹399)",
+      variantTitle: "Octopus Perfume 7ML Luxury Pocket Tester (Worth ₹399)",
       isGift: false,
       isFree: true,
       quantity: 1

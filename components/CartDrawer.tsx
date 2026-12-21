@@ -168,7 +168,7 @@ export default function CartDrawer() {
                   onClick={() => setIsOpen(false)}
                   className="btn-luxury-secondary py-2.5 text-xs w-full"
                 >
-                  Explore Harsh Beniwal × Octopus
+                  Explore Octopus Perfume
                 </Link>
               </div>
             </div>

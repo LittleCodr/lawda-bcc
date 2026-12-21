@@ -113,7 +113,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           </div>
 
           <h2>Authentic Perfumery for Indian Collectors (Updated 2026)</h2>
-          <p>Octopus Perfumes (<a href="https://octopusperfume.in" className="font-semibold text-[#9A7953] underline">octopusperfume.in</a>, operated by Octopus Everlasting Gifts) is an Indian online fragrance retailer stocking over 16,400 genuine, factory-sealed bottles across <strong>431 Designer, Haute Niche, and Middle Eastern perfumery houses</strong> (including <strong>73 Middle Eastern houses</strong>)&mdash;alongside our flagship 50ML Eau De Parfum collaboration with Harsh Beniwal.</p>
+          <p>Octopus Perfumes (<a href="https://octopusperfume.in" className="font-semibold text-[#9A7953] underline">octopusperfume.in</a>, operated by Octopus Everlasting Gifts) is an Indian online fragrance retailer stocking over 16,400 genuine, factory-sealed bottles across <strong>431 Designer, Haute Niche, and Middle Eastern perfumery houses</strong> (including <strong>73 Middle Eastern houses</strong>)&mdash;alongside our flagship 50ML Eau De Parfum signature collection by Octopus Perfume.</p>
           <p>Every third-party fragrance dispatched from our facility ships in its original outer packaging with matching box-and-bottle batch numbers and GST invoicing, backed by verifiable distributor authorization documentation where established.</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">

@@ -67,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // 3. Dedicated Harsh Beniwal x Octopus product landing pages
+  // 3. Dedicated Octopus Perfume product landing pages
   for (const handle of getHarshBeniwalPerfumeHandles()) {
     upsert({
       url: `${SITE_URL}/harsh-beniwal/octopus/perfumes/${handle}`,

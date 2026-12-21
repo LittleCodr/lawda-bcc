@@ -83,7 +83,7 @@ const COLLECTION_CTR_OVERRIDES: Record<
   "under-2000": {
     title: "Best Original Perfumes Under ₹2,000 in India (2026) | Rasasi, Lattafa, Octopus | Octopus Perfumes",
     description:
-      "Shop long-lasting original perfumes under ₹2,000 in India (2026): Rasasi Fattan (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000) & Harsh Beniwal Octopus 50ML EDPs from ₹799.",
+      "Shop long-lasting original perfumes under ₹2,000 in India (2026): Rasasi Fattan (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000) & Octopus Perfume 50ML EDPs from ₹799.",
   },
   "men-under-2000": {
     title: "Best Long-Lasting Men's Perfumes Under ₹2,000 in India (2026) | Octopus Perfumes",

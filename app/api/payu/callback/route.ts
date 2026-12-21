@@ -27,9 +27,12 @@ export async function POST(req: Request) {
     const orderId = baseOrderIdMatch ? baseOrderIdMatch[1] : txnid;
 
     const isSarkarPerfumes = udf1 === 'sarkarperfumes';
+    const isTheSouledStore = udf1 === 'thesouledstore' || udf1 === 'thesouledstore.online';
+    const isShophyphen = udf1 === 'shophyphen' || udf1 === 'hyphen';
+    const isWlues = udf1 === 'wlues' || udf1 === 'wlues.shop';
 
-    // Server-side payment capture to Firestore (skip external stores like sarkarperfumes)
-    if (status === 'success' && orderId && !isSarkarPerfumes) {
+    // Server-side payment capture to Firestore (skip external stores like sarkarperfumes / thesouledstore / shophyphen / wlues)
+    if (status === 'success' && orderId && !isSarkarPerfumes && !isTheSouledStore && !isShophyphen && !isWlues) {
       const paymentUpdate = {
         orderId,
         status: "Paid",
@@ -65,7 +68,7 @@ export async function POST(req: Request) {
       }
 
       // 4. Telegram Notification
-      if (!isSarkarPerfumes) {
+      if (!isSarkarPerfumes && !isTheSouledStore && !isShophyphen && !isWlues) {
       try {
         const isUnderneat = udf1 === "underneat" || udf1 === "underneatbykusha";
         const isNamoNarayana = udf1 === "namonarayanaghee";
@@ -156,17 +159,56 @@ export async function POST(req: Request) {
       redirectUrlStr = status === 'success'
         ? 'https://sarkarperfumes.shop/checkout/success'
         : 'https://sarkarperfumes.shop/checkout/failure';
+    } else if (isTheSouledStore) {
+      redirectUrlStr = status === 'success'
+        ? 'https://www.thesouledstore.online/checkout/success'
+        : 'https://www.thesouledstore.online/checkout';
+    } else if (isShophyphen) {
+      redirectUrlStr = status === 'success'
+        ? 'https://shophyphen.in/checkout/success/'
+        : 'https://shophyphen.in/checkout/';
+    } else if (isWlues) {
+      if (status === 'success') {
+        try {
+          await fetch('https://wlues.shop/api/payu/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderId: udf2 || orderId, txnid }),
+          });
+        } catch (wluesVerifyErr) {
+          console.error('WLUES server-to-server verify trigger failed:', wluesVerifyErr);
+        }
+      }
+      redirectUrlStr = status === 'success'
+        ? 'https://wlues.shop/checkout/success'
+        : 'https://wlues.shop/checkout';
     } else if (udf1 === 'myinternships' || udf1 === 'myinternships.online' || udf1.startsWith('myinternship')) {
       redirectUrlStr = 'https://myinternships.online/thank-you';
     }
     const redirectUrl = new URL(redirectUrlStr);
-    redirectUrl.searchParams.set('id', orderId);
-    redirectUrl.searchParams.set('order_id', orderId);
-    redirectUrl.searchParams.set('orderId', orderId);
+    const resolvedOrderId = (isShophyphen || isWlues) && udf2 ? udf2 : orderId;
+    redirectUrl.searchParams.set('id', resolvedOrderId);
+    redirectUrl.searchParams.set('order_id', resolvedOrderId);
+    redirectUrl.searchParams.set('orderId', resolvedOrderId);
+    redirectUrl.searchParams.set('gatewayOrderId', txnid);
     redirectUrl.searchParams.set('txnid', txnid);
-    redirectUrl.searchParams.set('status', status);
     redirectUrl.searchParams.set('payuid', payuid);
+    if (payuid) redirectUrl.searchParams.set('payment_id', payuid);
     redirectUrl.searchParams.set('amount', amount);
+    if (isTheSouledStore || isShophyphen || isWlues) {
+      redirectUrl.searchParams.set('gateway', 'payu');
+      if (status === 'success') {
+        redirectUrl.searchParams.set('status', 'success');
+      } else {
+        redirectUrl.searchParams.set('status', 'failed');
+        redirectUrl.searchParams.set(
+          'payment_error',
+          error_Message || 'PayU payment was cancelled or failed. Please try again.'
+        );
+      }
+    } else {
+      redirectUrl.searchParams.set('status', status);
+    }
     if (udf3) redirectUrl.searchParams.set('plan', udf3);
     if (udf4) redirectUrl.searchParams.set('from', udf4);
     if (txnid.toLowerCase().includes('prepay')) {

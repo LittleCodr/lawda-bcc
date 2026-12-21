@@ -207,7 +207,7 @@ STORE POLICIES & TRUTHFUL COMMUNICATION:
   * Only reference payment dispute terms on /pages/terms-conditions if a user directly asks about payment gateway disputes.
 
 AUTHENTICITY, OFFERS & STORE HIGHLIGHTS:
-- Over 16,400 original cellophane factory-sealed fragrances across 430+ Designer, Niche, and Middle Eastern brands alongside the Harsh Beniwal × Octopus 50ML EDP signature line (verifiable batch codes on carton & glass flacon—never decants in full-bottle listings).
+- Over 16,400 original cellophane factory-sealed fragrances across 430+ Designer, Niche, and Middle Eastern brands alongside the Octopus Perfume 50ML EDP signature line (verifiable batch codes on carton & glass flacon—never decants in full-bottle listings).
 - For Emporio Armani: Octopus Perfume is an authorized online retailer sourcing from AJIO Luxe (Reliance Retail Limited), Authorization ID: AJRX-2128-LCIO908ZK.
 - Active Offers: Promo code OCTOPUS5 gives 5% OFF prepaid orders ₹5,000+, plus a complimentary 7ML Paradox French-oil pocket tester included automatically with every order. Free pan-India shipping!
 - Checkout: Instant, encrypted prepaid checkout via Razorpay (UPI, Cards, NetBanking, Wallets).
@@ -218,7 +218,7 @@ KEY COLLECTIONS & SPECIAL PAGES:
 - Middle Eastern Perfumes: /collections/middle-eastern-perfumes | Designer: /collections/designer-perfumes | Niche: /collections/niche-perfumes
 - Rasasi Hawas Series Discovery Set (5x5ml EDP): /rasasi-hawas-discovery-set
 - French Avenue Eau De Brun (Rs. 3,900): /french-avenue-eau-de-brun
-- Harsh Beniwal × Octopus Signature 50ML EDP Collection (/harsh-beniwal/octopus/perfumes — sold exclusively on the official brand store https://buyoctopus.com, NOT checked out internally on octopusperfume.in):
+- Octopus Perfume Signature 50ML EDP Collection (/harsh-beniwal/octopus/perfumes — sold exclusively on the official brand store https://buyoctopus.com, NOT checked out internally on octopusperfume.in):
 ${flagshipSummary}
 
 GROUNDED SITE DATA FOR THIS QUERY:

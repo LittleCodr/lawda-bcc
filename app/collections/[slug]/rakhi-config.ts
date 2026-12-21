@@ -6,10 +6,10 @@ export const rakhiConfig: Record<string, {
 }> = {
   "festive-gifts": {
     title: "Diwali & Festive Luxury Fragrance Gifts 2026",
-    description: "Celebrate Diwali with authentic 50ML EDP luxury perfumes by Harsh Beniwal and complimentary 7ML Paradox tester packs in signature gift boxes with fast Pan-India delivery.",
-    copy: "Diwali is the festival of lights, gratitude, and heartfelt celebrations. This festive season, elevate your gifting beyond mundane sweets by choosing thoughtful, everlasting presents: authentic 50ML Eau De Parfum fragrances crafted by Harsh Beniwal with 25%+ French perfume oils. Whether you are looking for an opulent signature scent like Overlord or a mysterious amber oud like Paradox, our collection brings memories that linger for hours. Every order is nestled in our deluxe festive presentation box with express Pan-India shipping and a free 7ML Paradox discovery tester pack.",
+    description: "Celebrate Diwali with authentic 50ML EDP luxury perfumes by Octopus Perfume and complimentary 7ML Paradox tester packs in signature gift boxes with fast Pan-India delivery.",
+    copy: "Diwali is the festival of lights, gratitude, and heartfelt celebrations. This festive season, elevate your gifting beyond mundane sweets by choosing thoughtful, everlasting presents: authentic 50ML Eau De Parfum fragrances crafted by Octopus Perfume with 25%+ French perfume oils. Whether you are looking for an opulent signature scent like Overlord or a mysterious amber oud like Paradox, our collection brings memories that linger for hours. Every order is nestled in our deluxe festive presentation box with express Pan-India shipping and a free 7ML Paradox discovery tester pack.",
     faqs: [
-      { q: "What concentration are the Harsh Beniwal perfumes?", a: "All Harsh Beniwal x Octopus fragrances are concentrated Eau De Parfum (EDP) with 25%+ imported French fragrance oils, delivering 12+ hours longevity." },
+      { q: "What concentration are the Octopus Perfume perfumes?", a: "All Octopus Perfume fragrances are concentrated Eau De Parfum (EDP) with 25%+ imported French fragrance oils, delivering 12+ hours longevity." },
       { q: "What is the complimentary gift with Diwali perfume orders?", a: "Every single order includes a free 7ML Paradox Eau De Parfum discovery tester pack (worth ₹399) inside the gift box." },
       { q: "Do you deliver in time for Diwali celebrations?", a: "Yes, we offer express delivery across India (2-4 days) to all pin codes with 100% secure online prepaid checkout." },
       { q: "Are deluxe festive gift boxes included?", a: "Yes, all our luxury EDP fragrances come packaged in heavy crush-resistant gift boxes ready for festive presentation." },
@@ -18,17 +18,17 @@ export const rakhiConfig: Record<string, {
   },
   "diwali-gifts": {
     title: "Diwali Festive Luxury Fragrances & Gift Boxes",
-    description: "Celebrate Diwali with premium 50ML EDP perfumes by Harsh Beniwal and free 7ML Paradox tester packs. Use code OCTOPUS5 for 5% OFF on ₹5,000+ orders.",
+    description: "Celebrate Diwali with premium 50ML EDP perfumes by Octopus Perfume and free 7ML Paradox tester packs. Use code OCTOPUS5 for 5% OFF on ₹5,000+ orders.",
     copy: "Light up Diwali celebrations with meaningful luxury. From high-projection French Eau De Parfums to elegant presentation sets, Octopus curates the finest festive fragrance gifts for family, friends, and colleagues. Enjoy 5% OFF on ₹5,000+ orders with code OCTOPUS5 and express delivery to every corner of India.",
     faqs: [
-      { q: "What are the best-selling Diwali perfumes this year?", a: "Our Harsh Beniwal 50ML Eau De Parfums (Overlord - Dior Sauvage DNA, Paradox - LV Les Sables Roses DNA, and Promised - Baccarat Rouge DNA) are this season's top favorites." },
+      { q: "What are the best-selling Diwali perfumes this year?", a: "Our Octopus Perfume 50ML Eau De Parfums (Overlord - Dior Sauvage DNA, Paradox - LV Les Sables Roses DNA, and Promised - Baccarat Rouge DNA) are this season's top favorites." },
       { q: "What are the payment options for festive orders?", a: "We support 100% secure prepaid checkout via UPI (Google Pay, PhonePe, Paytm), Credit/Debit cards, and Net Banking." },
       { q: "Is there a festive discount code?", a: "Yes! Use coupon code OCTOPUS5 at checkout for 5% OFF on minimum orders of ₹5,000+." }
     ]
   },
   "rakhi-gifts": {
     title: "Signature Luxury Perfume Gifts",
-    description: "Shop everlasting 50ML Eau De Parfums by Harsh Beniwal and curated festive fragrance sets with express delivery across India.",
+    description: "Shop everlasting 50ML Eau De Parfums by Octopus Perfume and curated festive fragrance sets with express delivery across India.",
     copy: "Every relationship deserves to be celebrated with presence and sophistication. Move beyond generic off-the-shelf items with authentic high-oil EDP fragrances. Crafted with imported French perfume essences and 25%+ oil concentration, our scents are designed to become lifelong memories.",
     faqs: [
       { q: "How long does each perfume bottle last?", a: "Each 50ML bottle delivers over 750+ luxury sprays, lasting 3 to 6 months of daily wear." },
@@ -37,7 +37,7 @@ export const rakhiConfig: Record<string, {
   },
   "rakhi-for-him": {
     title: "Luxury Fragrances for Him",
-    description: "Shop premium 50ML EDP perfumes by Harsh Beniwal for men with 12H+ beast-mode projection.",
+    description: "Shop premium 50ML EDP perfumes by Octopus Perfume for men with 12H+ beast-mode projection.",
     copy: "Discover masculine luxury designed for impact. From seductive woody and spicy fragrances like Overlord and Your Move to rugged leather compositions like Outlaw, our perfumes for him combine commanding presence with all-day performance.",
     faqs: [
       { q: "What is the best perfume for men?", a: "Overlord (citrus & amber ambroxan) and Your Move (rich smoky oud wood) are our top-rated fragrances for men." },
@@ -46,7 +46,7 @@ export const rakhiConfig: Record<string, {
   },
   "rakhi-gifts-for-sister": {
     title: "Luxury Fragrances for Her",
-    description: "Discover seductive floral and amber Eau De Parfums by Harsh Beniwal for women with free 7ML Paradox tester pack.",
+    description: "Discover seductive floral and amber Eau De Parfums by Octopus Perfume for women with free 7ML Paradox tester pack.",
     copy: "Surprise the special woman in your life with fine French perfumery crafted for everyday grace. Hypoallergenic, IFRA-certified skin safe, and beautifully blended, Darling and Promised radiate elegance and charm.",
     faqs: [
       { q: "Are these fragrances safe for skin application?", a: "Yes, 100% IFRA certified and dermatologist tested, formulated with high quality French oils safe for daily skin and fabric wear." }
@@ -54,7 +54,7 @@ export const rakhiConfig: Record<string, {
   },
   "rakhi-gifts-for-brother": {
     title: "Curated Luxury Scents for Him",
-    description: "Shop high-projection 50ML EDP perfumes by Harsh Beniwal for men.",
+    description: "Shop high-projection 50ML EDP perfumes by Octopus Perfume for men.",
     copy: "Celebrate your bond with practical, sophisticated fragrances that command respect everywhere he goes.",
     faqs: [
       { q: "Which scent is best for daily office and gym wear?", a: "Overlord and Somersault provide fresh, crisp, invigorating notes perfect for daytime wear." }
@@ -70,7 +70,7 @@ export const rakhiConfig: Record<string, {
   },
   "rakhi-name-necklaces": {
     title: "Signature Perfume Collection",
-    description: "Handcrafted 50ML Eau De Parfum fragrances by Harsh Beniwal. 25%+ French oils with fast express delivery.",
+    description: "Handcrafted 50ML Eau De Parfum fragrances by Octopus Perfume. 25%+ French oils with fast express delivery.",
     copy: "Our iconic perfume lineup is India's most beloved creator fragrance collaboration. Experience signature aromas that leave an indelible aura.",
     faqs: [
       { q: "Can I gift a perfume to someone directly?", a: "Yes, simply enter the recipient's delivery address at checkout with free gift messaging." }

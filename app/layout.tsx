@@ -9,10 +9,10 @@ import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://octopusperfume.in"),
-  title: "Octopus Perfumes India | Authentic Designer, Niche, Middle Eastern & Harsh Beniwal EDPs",
-  description: "Shop 16,400+ factory-sealed original perfumes in India across Lattafa, Rasasi, Afnan, Dior, Prada, Creed & Octopus by Harsh Beniwal 50ML EDPs. Free pan-India express shipping.",
+  title: "Octopus Perfumes India | Authentic Designer, Niche, Middle Eastern & Octopus Perfume EDPs",
+  description: "Shop 16,400+ factory-sealed original perfumes in India across Lattafa, Rasasi, Afnan, Dior, Prada, Creed & Octopus Perfume 50ML EDPs. Free pan-India express shipping.",
   keywords: [
-    "Harsh Beniwal perfume",
+    "Octopus Perfume perfume",
     "Octopus perfume",
     "buy perfume online India",
     "original perfumes online",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Octopus Perfumes India | Authentic Designer, Niche & Middle Eastern Fragrances",
-    description: "Explore 16,400+ factory-sealed original perfumes in India plus Harsh Beniwal × Octopus 50ML French-oil EDPs. Free pan-India express delivery.",
+    description: "Explore 16,400+ factory-sealed original perfumes in India plus Octopus Perfume 50ML French-oil EDPs. Free pan-India express delivery.",
     url: "https://octopusperfume.in",
     siteName: "Octopus Perfumes",
     images: [
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Octopus Perfumes India | Authentic Designer, Niche & Middle Eastern Fragrances",
-    description: "Explore 16,400+ sealed original perfumes & Harsh Beniwal × Octopus 50ML EDPs with free pan-India shipping.",
+    description: "Explore 16,400+ sealed original perfumes & Octopus Perfume 50ML EDPs with free pan-India shipping.",
     images: ["/harsh-beniwal/octopus/perfumes/images/overlord_box.png"],
   },
   robots: {
@@ -178,8 +178,8 @@ export default function RootLayout({
                     "@id": "https://octopusperfume.in/#organization",
                     "name": "Octopus Perfumes",
                     "alternateName": [
-                      "OCTOPUS Perfumes by Harsh Beniwal",
-                      "Harsh Beniwal Perfumes",
+                      "OCTOPUS Perfume",
+                      "Octopus Perfume",
                       "BuyOctopus"
                     ],
                     "url": "https://octopusperfume.in",
@@ -191,7 +191,7 @@ export default function RootLayout({
                     },
                     "founder": {
                       "@type": "Person",
-                      "name": "Harsh Beniwal",
+                      "name": "Octopus Perfume",
                       "sameAs": [
                         "https://www.youtube.com/@TheHarshBeniwal",
                         "https://www.instagram.com/harshbeniwal"
@@ -217,12 +217,12 @@ export default function RootLayout({
                       "@type": "Country",
                       "name": "India"
                     },
-                    "description": "Indian online fragrance retailer stocking factory-sealed Designer, Middle Eastern, and Haute Niche perfumes alongside our signature Octopus Perfumes by Harsh Beniwal 50ML EDP collection."
+                    "description": "Indian online fragrance retailer stocking factory-sealed Designer, Middle Eastern, and Haute Niche perfumes alongside our signature Octopus Perfume 50ML EDP collection."
                   },
                   {
                     "@type": "Brand",
                     "@id": "https://octopusperfume.in/#brand",
-                    "name": "Octopus Perfumes by Harsh Beniwal",
+                    "name": "Octopus Perfume",
                     "url": "https://octopusperfume.in/harsh-beniwal/octopus/perfumes",
                     "logo": "https://octopusperfume.in/logo.png"
                   },

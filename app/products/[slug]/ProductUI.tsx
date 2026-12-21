@@ -542,7 +542,7 @@ export default function ProductUI({
                 <div className="p-3.5 rounded-[8px] border border-[#E5D3B3] bg-[#FAF7F0] text-xs text-[#5C5954] flex items-center gap-2">
                   <ShieldCheck size={14} className="text-[#9A7953] shrink-0" />
                   <span>
-                    Official <strong className="text-[#242424]">Harsh Beniwal × Octopus Perfume</strong> edition — sold exclusively on{" "}
+                    Official <strong className="text-[#242424]">Octopus Perfume</strong> edition — sold exclusively on{" "}
                     <strong className="text-[#242424]">buyoctopus.com</strong>.
                   </span>
                 </div>
@@ -595,7 +595,7 @@ export default function ProductUI({
                   <ExternalLink size={14} />
                 </a>
                 <p className="text-[11px] text-[#6F6B64] text-center">
-                  Official Harsh Beniwal × Octopus Perfumes are not sold internally here — clicking above opens buyoctopus.com.
+                  Official Octopus Perfume are not sold internally here — clicking above opens buyoctopus.com.
                 </p>
               </div>
             ) : (
@@ -1251,7 +1251,7 @@ export default function ProductUI({
                 : product.brandTier === "niche"
                   ? "Niche Perfumes"
                   : product.brandTier === "in-house"
-                    ? "Octopus × Harsh Beniwal Hub"
+                    ? "Octopus Perfume Hub"
                     : "Designer Perfumes"}
             </Link>
             <Link

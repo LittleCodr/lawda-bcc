@@ -17,10 +17,11 @@ const TIER_TABS: { value: "all" | "popular" | BrandTier; label: string }[] = [
   { value: "middle-eastern", label: "Middle Eastern" },
   { value: "designer", label: "Designer" },
   { value: "niche", label: "Haute Niche" },
-  { value: "in-house", label: "Octopus × Harsh Beniwal" },
+  { value: "in-house", label: "Octopus Perfume" },
 ];
 
 const POPULAR_BRAND_SLUGS = new Set([
+  "octopus-perfume",
   "octopus-perfumes-by-harsh-beniwal",
   "lattafa",
   "fragrance-world",

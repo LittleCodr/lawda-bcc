@@ -84,7 +84,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     relatedCollectionHref: "/collections/eau-de-parfum",
     relatedCollectionLabel: "Browse Eau De Parfums",
     relatedBrands: [
-      { label: "Octopus × Harsh Beniwal", href: "/harsh-beniwal/octopus/perfumes" },
+      { label: "Octopus Perfume", href: "/harsh-beniwal/octopus/perfumes" },
       { label: "Christian Dior", href: "/brands/christian-dior" },
       { label: "Nishane", href: "/brands/nishane" },
     ],
@@ -104,7 +104,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       {
         heading: "Eau de Parfum (EDP) & Extrait de Parfum: Sustained Depth",
         paragraphs: [
-          "Eau de Parfums (generally 15%–25% oil) and Extraits (often 20%–35% oil—including the Octopus × Harsh Beniwal 25%+ French oil 50ML EDP series) anchor richer base resins such as vanilla bean, ambergris, cedar, leather, and oud. Expect slower evaporation, a smoother heart transition, and longer fabric hold.",
+          "Eau de Parfums (generally 15%–25% oil) and Extraits (often 20%–35% oil—including the Octopus Perfume 25%+ French oil 50ML EDP series) anchor richer base resins such as vanilla bean, ambergris, cedar, leather, and oud. Expect slower evaporation, a smoother heart transition, and longer fabric hold.",
         ],
       },
       {
@@ -203,7 +203,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     relatedBrands: [
       { label: "Tom Ford", href: "/brands/tom-ford" },
       { label: "Carolina Herrera", href: "/brands/carolina-herrera" },
-      { label: "Octopus × Harsh Beniwal", href: "/harsh-beniwal/octopus/perfumes" },
+      { label: "Octopus Perfume", href: "/harsh-beniwal/octopus/perfumes" },
     ],
     featuredHandles: [
       "rhapsody",
@@ -451,7 +451,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     relatedCollectionHref: "/collections/gift-sets",
     relatedCollectionLabel: "Shop Perfume Gift Sets",
     relatedBrands: [
-      { label: "Octopus × Harsh Beniwal", href: "/harsh-beniwal/octopus/perfumes" },
+      { label: "Octopus Perfume", href: "/harsh-beniwal/octopus/perfumes" },
       { label: "Lattafa", href: "/brands/lattafa" },
       { label: "Byredo", href: "/brands/byredo" },
     ],
@@ -774,7 +774,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       {
         heading: "Best Long-Lasting Men's Perfumes Under ₹2,000 in India",
         paragraphs: [
-          "At ₹2,000 or less, prioritizing oil density and wood/ambroxan dry-downs matters more than flashy designer bottles that vanish in two hours. Rasasi Fattan (₹1,400) delivers crisp green vetiver ideal for formal offices; Lattafa Najdia (₹1,800) pairs bubbly citrus with warm musk for college and humid summers; Ajmal Kuro (₹2,000) covers everyday aromatic-spicy wear; and Harsh Beniwal × Octopus Overlord (₹1,299) and Somersault (₹1,899) use 25%+ French oils in portable 50ml flacons.",
+          "At ₹2,000 or less, prioritizing oil density and wood/ambroxan dry-downs matters more than flashy designer bottles that vanish in two hours. Rasasi Fattan (₹1,400) delivers crisp green vetiver ideal for formal offices; Lattafa Najdia (₹1,800) pairs bubbly citrus with warm musk for college and humid summers; Ajmal Kuro (₹2,000) covers everyday aromatic-spicy wear; and Octopus Perfume Overlord (₹1,299) and Somersault (₹1,899) use 25%+ French oils in portable 50ml flacons.",
         ],
       },
       {

@@ -6,7 +6,7 @@ import BrandDirectoryClient from "@/components/BrandDirectoryClient";
 export const metadata: Metadata = {
   title: "All Luxury & Middle Eastern Perfume Brands A–Z | Octopus Perfumes India",
   description:
-    "Explore 430+ original fragrance houses: Lattafa, Rasasi, Afnan, Christian Dior, Hermès, Tom Ford, Creed, Xerjoff, Parfums de Marly & Harsh Beniwal × Octopus.",
+    "Explore 430+ original fragrance houses: Lattafa, Rasasi, Afnan, Christian Dior, Hermès, Tom Ford, Creed, Xerjoff, Parfums de Marly & Octopus Perfume.",
   alternates: {
     canonical: "https://octopusperfume.in/brands",
   },
@@ -34,7 +34,7 @@ export default function BrandsPage() {
             Fragrance Houses &amp; Brands A–Z
           </h1>
           <p className="text-sm sm:text-base text-[#5C5954] leading-relaxed">
-            Browse every designer maison, Gulf extrait house, niche perfumery, and our Harsh Beniwal × Octopus collection stocked in sealed original bottles.
+            Browse every designer maison, Gulf extrait house, niche perfumery, and our Octopus Perfume collection stocked in sealed original bottles.
           </p>
         </header>
 

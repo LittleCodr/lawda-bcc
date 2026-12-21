@@ -117,7 +117,7 @@ export default function CouponCodeClient() {
             Latest Octopus Perfume Coupon Codes & Deals
           </h2>
           <p className="text-sm text-stone-600 mt-2">
-            Click &quot;Copy Code&quot; and paste at checkout to receive immediate discounts on original Harsh Beniwal fragrances.
+            Click &quot;Copy Code&quot; and paste at checkout to receive immediate discounts on original Octopus Perfume fragrances.
           </p>
         </div>
 
@@ -269,7 +269,7 @@ export default function CouponCodeClient() {
           </div>
           <h3 className="font-serif font-bold text-base text-stone-900">100% Original Bottles</h3>
           <p className="text-xs text-stone-600">
-            Guaranteed authentic Harsh Beniwal Octopus perfumes directly from the official flagship warehouse.
+            Guaranteed authentic Octopus Perfume perfumes directly from the official flagship warehouse.
           </p>
         </div>
 

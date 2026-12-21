@@ -22,13 +22,13 @@ import { getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
 
 export const metadata: Metadata = {
   title: "Diwali Perfume Gifts 2026 | Luxury Festive Fragrance Hampers | Octopus",
-  description: "Explore 2026's top Diwali perfume gifts and luxury fragrance hampers by Harsh Beniwal. 100% original 50ML EDPs (25%+ French oils, 12H+ sillage). Use code OCTOPUS5 for 5% OFF on ₹5,000+ orders + Free 7ML Paradox tester.",
+  description: "Explore 2026's top Diwali perfume gifts and luxury fragrance hampers by Octopus Perfume. 100% original 50ML EDPs (25%+ French oils, 12H+ sillage). Use code OCTOPUS5 for 5% OFF on ₹5,000+ orders + Free 7ML Paradox tester.",
   keywords: [
     "diwali perfume gifts",
     "diwali gift hampers 2026",
     "luxury diwali gifts india",
     "diwali perfume gift box",
-    "harsh beniwal diwali gifts",
+    "octopus perfume diwali gifts",
     "best diwali gift for boyfriend",
     "best diwali gift for girlfriend",
     "diwali gift for husband",
@@ -44,15 +44,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Diwali Perfume Gifts 2026 | Luxury Festive Fragrance Hampers",
-    description: "Shop authentic 50ML EDP Diwali perfume gift sets by Harsh Beniwal. Free 7ML Paradox tester + 5% OFF on ₹5,000+ with code OCTOPUS5.",
+    description: "Shop authentic 50ML EDP Diwali perfume gift sets by Octopus Perfume. Free 7ML Paradox tester + 5% OFF on ₹5,000+ with code OCTOPUS5.",
     url: "https://octopusperfume.in/diwali-gifts",
-    siteName: "Octopus Perfumes by Harsh Beniwal",
+    siteName: "Octopus Perfume",
     images: [
       {
         url: "/harsh-beniwal/octopus/perfumes/images/overlord_box.png",
         width: 1200,
         height: 630,
-        alt: "Diwali Perfume Gifts 2026 by Harsh Beniwal",
+        alt: "Diwali Perfume Gifts 2026 by Octopus Perfume",
       },
     ],
     locale: "en_IN",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Diwali Perfume Gifts 2026 | Luxury Festive Fragrance Hampers",
-    description: "Shop authentic 50ML EDP Diwali perfume gift sets by Harsh Beniwal. Code OCTOPUS5 for 5% OFF on ₹5,000+.",
+    description: "Shop authentic 50ML EDP Diwali perfume gift sets by Octopus Perfume. Code OCTOPUS5 for 5% OFF on ₹5,000+.",
     images: ["/harsh-beniwal/octopus/perfumes/images/overlord_box.png"],
   },
 };
@@ -222,7 +222,7 @@ export default function DiwaliGiftsPage() {
           </h1>
 
           <p className="text-[15px] sm:text-[17px] text-[#3f3f3f] leading-relaxed max-w-2xl mx-auto mb-6">
-            Replace boring sweet boxes with high-status French Eau De Parfums (25%+ oils) crafted by Harsh Beniwal. Engineered for 12+ hour beast-mode sillage in festive gatherings.
+            Replace boring sweet boxes with high-status French Eau De Parfums (25%+ oils) crafted by Octopus Perfume. Engineered for 12+ hour beast-mode sillage in festive gatherings.
           </p>
 
           {/* Coupon Callout Strip */}

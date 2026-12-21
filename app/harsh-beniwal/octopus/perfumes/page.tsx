@@ -16,14 +16,14 @@ const PAGE_URL = `${CANONICAL_ORIGIN}/harsh-beniwal/octopus/perfumes`;
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Octopus Perfume by Harsh Beniwal | Official 50ML EDP Store & Prices India",
+  title: "Octopus Perfume | Official 50ML EDP Store & Prices India",
   description:
-    "Buy 100% original Octopus Perfumes by Harsh Beniwal in India: Somersault (Summer Salt), Overlord, Outlaw, Mirage, Paradox, Promised, Rhapsody, Your Move & Darling 50ML EDPs with 25%+ French fragrance oils and free pan-India shipping.",
+    "Buy 100% original Octopus Perfume in India: Somersault (Summer Salt), Overlord, Outlaw, Mirage, Paradox, Promised, Rhapsody, Your Move & Darling 50ML EDPs with 25%+ French fragrance oils and free pan-India shipping.",
   keywords: [
     "octopus perfume",
     "buy octopus perfume",
-    "harsh beniwal perfume",
-    "octopus harsh beniwal website",
+    "octopus perfume perfume",
+    "octopus octopus perfume website",
     "octopus somersault perfume",
     "octopus summersalt",
     "octopus outlaw perfume",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: "Octopus Perfume by Harsh Beniwal | Official 50ML EDP Store",
+    title: "Octopus Perfume | Official 50ML EDP Store",
     description:
-      "Shop authentic 50ML Eau de Parfums by Harsh Beniwal × Octopus: Somersault, Overlord, Outlaw, Mirage, Paradox, Promised, Rhapsody, Your Move & Darling. Free India delivery.",
+      "Shop authentic 50ML Eau de Parfums by Octopus Perfume: Somersault, Overlord, Outlaw, Mirage, Paradox, Promised, Rhapsody, Your Move & Darling. Free India delivery.",
     url: PAGE_URL,
     siteName: "Octopus Perfumes",
     images: [
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
         url: "/harsh-beniwal/octopus/perfumes/images/overlord_box.png",
         width: 1200,
         height: 1200,
-        alt: "Octopus Perfumes by Harsh Beniwal",
+        alt: "Octopus Perfume",
       },
     ],
     locale: "en_IN",
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Octopus Perfume by Harsh Beniwal | Official 50ML EDP Store",
+    title: "Octopus Perfume | Official 50ML EDP Store",
     description:
-      "Shop original Octopus Perfumes by Harsh Beniwal (25%+ French fragrance oils, 50ML EDP) with free pan-India express delivery.",
+      "Shop original Octopus Perfume (25%+ French fragrance oils, 50ML EDP) with free pan-India express delivery.",
     images: ["/harsh-beniwal/octopus/perfumes/images/overlord_box.png"],
   },
 };
@@ -82,9 +82,9 @@ export default function HarshBeniwalPerfumesPage() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Octopus Perfumes Collection by Harsh Beniwal",
+    name: "Octopus Perfume Collection",
     description:
-      "The 9 signature 50ML Eau De Parfum fragrances by Octopus Perfumes and Harsh Beniwal.",
+      "The 9 signature 50ML Eau De Parfum fragrances by Octopus Perfume.",
     numberOfItems: perfumes.length,
     itemListElement: perfumes.map((perfume, index) => {
       const productUrl = `${CANONICAL_ORIGIN}/harsh-beniwal/octopus/perfumes/${perfume.handle}`;
@@ -106,7 +106,7 @@ export default function HarshBeniwalPerfumesPage() {
           ...(perfume.sku ? { sku: perfume.sku } : {}),
           brand: {
             "@type": "Brand",
-            name: "Octopus Perfumes by Harsh Beniwal",
+            name: "Octopus Perfume",
           },
           offers: {
             "@type": "Offer",
@@ -141,7 +141,7 @@ export default function HarshBeniwalPerfumesPage() {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Harsh Beniwal Octopus Perfumes",
+        name: "Octopus Perfume Collection",
         item: PAGE_URL,
       },
     ],
@@ -153,10 +153,10 @@ export default function HarshBeniwalPerfumesPage() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Which fragrances are in the Octopus Perfumes by Harsh Beniwal collection?",
+        name: "Which fragrances are in the Octopus Perfume collection?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The 9 signature 50ML Eau de Parfums in the Octopus × Harsh Beniwal line are Somersault (often searched as Summer Salt), Overlord, Outlaw, Mirage, Paradox, Promised, Rhapsody, Your Move, and Darling.",
+          text: "The 9 signature 50ML Eau de Parfums in the Octopus Perfume line are Somersault (often searched as Summer Salt), Overlord, Outlaw, Mirage, Paradox, Promised, Rhapsody, Your Move, and Darling.",
         },
       },
       {
@@ -164,7 +164,7 @@ export default function HarshBeniwalPerfumesPage() {
         name: "What is the concentration of Octopus Perfumes?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Every Octopus Perfumes by Harsh Beniwal bottle is formulated as a 50ML Eau De Parfum (EDP) with 25%+ imported French fragrance oils crafted to hold structure in Indian climate conditions.",
+          text: "Every Octopus Perfume bottle is formulated as a 50ML Eau De Parfum (EDP) with 25%+ imported French fragrance oils crafted to hold structure in Indian climate conditions.",
         },
       },
       {
@@ -177,7 +177,7 @@ export default function HarshBeniwalPerfumesPage() {
       },
       {
         "@type": "Question",
-        name: "Where can I buy original Octopus Perfumes by Harsh Beniwal?",
+        name: "Where can I buy original Octopus Perfume?",
         acceptedAnswer: {
           "@type": "Answer",
           text: `Authentic factory-sealed Octopus Perfumes ship directly from ${CANONICAL_ORIGIN} with a complimentary 7ML Paradox EDP pocket spray and damaged/faulty product exchange protection (no refunds or general returns).`,
@@ -214,7 +214,7 @@ export default function HarshBeniwalPerfumesPage() {
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-stone-50 max-w-4xl mx-auto leading-tight">
               Octopus Perfumes{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200">
-                By Harsh Beniwal
+                Octopus Perfume
               </span>
             </h1>
 
@@ -250,7 +250,7 @@ export default function HarshBeniwalPerfumesPage() {
             </Link>
             <span>/</span>
             <span className="text-stone-900 font-semibold">
-              Harsh Beniwal Octopus Perfumes
+              Octopus Perfume Collection
             </span>
           </nav>
 

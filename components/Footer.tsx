@@ -19,7 +19,7 @@ const FOOTER_COLUMNS = [
     heading: "Fragrance Houses",
     links: [
       { label: "Brands Directory A–Z", href: "/brands" },
-      { label: "Harsh Beniwal × Octopus", href: "/harsh-beniwal/octopus/perfumes" },
+      { label: "Octopus Perfume", href: "/harsh-beniwal/octopus/perfumes" },
       { label: "Rasasi Hawas Discovery Set", href: "/rasasi-hawas-discovery-set" },
       { label: "French Avenue Eau De Brun", href: "/french-avenue-eau-de-brun" },
       { label: "Rasasi Hawas Collection", href: "/collections/rasasi-hawas-collection" },
@@ -134,7 +134,7 @@ export default function Footer() {
                 </p>
               </div>
               <p className="text-xs text-[#B5B0A8] leading-relaxed max-w-sm">
-                India&apos;s destination for factory-sealed Designer, Haute Niche, and Middle Eastern Extraits alongside the 25%+ French oil Harsh Beniwal × Octopus signature series.
+                India&apos;s destination for factory-sealed Designer, Haute Niche, and Middle Eastern Extraits alongside the 25%+ French oil Octopus Perfume signature series.
               </p>
               <div className="inline-flex items-center gap-2 px-3 py-2 rounded-[6px] border border-[#35312D] bg-[#282522] text-xs">
                 <span className="text-[#B5B0A8]">Prepaid Code:</span>

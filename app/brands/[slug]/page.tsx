@@ -32,7 +32,11 @@ export async function generateStaticParams() {
     .filter((b) => {
       const clean = b.slug.toLowerCase().trim();
       const norm = normalizeBrandSlug(clean);
-      return norm !== "octopus-perfumes-by-harsh-beniwal" && clean === norm;
+      return (
+        norm !== "octopus-perfumes-by-harsh-beniwal" &&
+        norm !== "octopus-perfume" &&
+        clean === norm
+      );
     })
     .map((b) => ({ slug: b.slug }));
 }
@@ -94,7 +98,10 @@ export default async function BrandCollectionPage({
   const cleanSlug = slug.toLowerCase().trim();
   const normalized = normalizeBrandSlug(cleanSlug);
 
-  if (normalized === "octopus-perfumes-by-harsh-beniwal") {
+  if (
+    normalized === "octopus-perfumes-by-harsh-beniwal" ||
+    normalized === "octopus-perfume"
+  ) {
     permanentRedirect("/harsh-beniwal/octopus/perfumes");
   }
   if (cleanSlug !== normalized) {

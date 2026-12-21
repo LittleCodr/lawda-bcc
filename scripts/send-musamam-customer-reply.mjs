@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
     sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Concierge", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Perfumes Concierge", email: "hello@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -140,7 +140,7 @@ const htmlContent = `<!DOCTYPE html>
     <p style="margin:24px 0 6px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#777777;">Founder &amp; Concierge Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:12px;color:#999999;">Official Flagship: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a> &middot; Direct Concierge: <a href="mailto:hurkinds@gmail.com" style="color:#777777;">hurkinds@gmail.com</a></p>
+    <p style="margin:4px 0 0 0;font-size:12px;color:#999999;">Official Flagship: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a> &middot; Direct Concierge: <a href="mailto:hello@octopusperfume.in" style="color:#777777;">hello@octopusperfume.in</a></p>
 
   </div>
 </body>
@@ -179,7 +179,7 @@ ${productUrl}
 Warm regards,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-Official Store: https://www.octopusperfume.in · Direct Concierge: hurkinds@gmail.com
+Official Store: https://www.octopusperfume.in · Direct Concierge: hello@octopusperfume.in
 `;
 
 async function main() {
@@ -189,7 +189,7 @@ async function main() {
     to: [{ email: customerEmail, name: customerName }],
     bcc: [
       { email: "littlecodr@gmail.com", name: "Mayank Agrawal" },
-      { email: "hurkinds@gmail.com", name: "Octopus Desk" },
+      { email: "hello@octopusperfume.in", name: "Octopus Desk" },
     ],
     subject,
     htmlContent,

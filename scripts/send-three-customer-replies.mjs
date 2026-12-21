@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent, head
   const payload = {
     sender: { name: "Mayank Agrawal | Octopus Perfumes Grievance Desk", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Executive Support", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Executive Support", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -60,7 +60,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent, head
 
 const bccList = [
   { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-  { email: "hurkinds@gmail.com", name: "Octopus Desk" },
+  { email: "support@octopusperfume.in", name: "Octopus Desk" },
 ];
 
 function emailTemplate(recipientName, orderId, statusBadge, bodyHtml) {
@@ -102,7 +102,7 @@ function emailTemplate(recipientName, orderId, statusBadge, bodyHtml) {
     <p style="margin:22px 0 6px 0;">Sincerely,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:12px;color:#777777;">Founder &amp; Executive Grievance Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Support: <a href="mailto:hurkinds@gmail.com" style="color:#777777;">hurkinds@gmail.com</a> &middot; Official Store: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a> &middot; Official Store: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a></p>
 
   </div>
 </body>
@@ -180,7 +180,7 @@ https://www.octopusperfume.in/track?orderId=ORD-1794749612796
 Sincerely,
 Mayank Agrawal
 Founder & Executive Grievance Lead · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://www.octopusperfume.in`
+support@octopusperfume.in | https://www.octopusperfume.in`
   },
 
   // 2. THEOPHELOUS MUDHLEYO
@@ -240,7 +240,7 @@ If you need any assistance or prefer an immediate refund at any stage, reply dir
 Sincerely,
 Mayank Agrawal
 Founder & Executive Grievance Lead · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://www.octopusperfume.in`
+support@octopusperfume.in | https://www.octopusperfume.in`
   },
 
   // 3. BASAVARAJ KOTI / RAJAT KOTI
@@ -307,7 +307,7 @@ https://www.octopusperfume.in/track?orderId=ORD-1795504070774
 Sincerely,
 Mayank Agrawal
 Founder & Executive Grievance Lead · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://www.octopusperfume.in`
+support@octopusperfume.in | https://www.octopusperfume.in`
   }
 ];
 
@@ -332,7 +332,7 @@ async function main() {
     console.log(`✅ Sent! Message ID: ${res.messageId}`);
   }
 
-  console.log("\n🎉 All 3 customer replies dispatched and BCC'd to littlecodr@gmail.com & hurkinds@gmail.com.");
+  console.log("\n🎉 All 3 customer replies dispatched and BCC'd to littlecodr@gmail.com & support@octopusperfume.in.");
 }
 
 main().catch((err) => {

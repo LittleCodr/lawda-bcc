@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent, headers }
   const payload = {
     sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Support", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -173,14 +173,14 @@ const campaigns = [
     </div>
 
     <p style="margin:0 0 16px 0;font-size:14px;color:#444444;">
-      We have also enabled instant in-page UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside our checkout page so you never have to leave the site. If you prefer a direct UPI QR code instead, just reply to this email or write to <a href="mailto:hurkinds@gmail.com" style="color:#6b4d24;font-weight:600;">hurkinds@gmail.com</a>.
+      We have also enabled instant in-page UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside our checkout page so you never have to leave the site. If you prefer a direct UPI QR code instead, just reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a>.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &middot; Octopus Luxury Perfumes</p>
     <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-      Direct Support: <a href="mailto:hurkinds@gmail.com" style="color:#888888;">hurkinds@gmail.com</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
+      Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
     </p>
 
   </div>
@@ -206,12 +206,12 @@ https://octopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men
 3. Open Checkout with VIP500 pre-applied (₹4,689 total):
 https://octopusperfume.in/checkout?coupon=VIP500
 
-If you prefer completing payment directly via UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or write to hurkinds@gmail.com.
+If you prefer completing payment directly via UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or write to support@octopusperfume.in.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://octopusperfume.in`,
+support@octopusperfume.in | https://octopusperfume.in`,
   },
 
   // --------------------------------------------------------------------------
@@ -316,14 +316,14 @@ hurkinds@gmail.com | https://octopusperfume.in`,
     </div>
 
     <p style="margin:0 0 16px 0;font-size:14px;color:#444444;">
-      We have also upgraded our mobile checkout to support 1-tap UPI (Google Pay, PhonePe, Paytm) right inside the page without timing out. Prefer a direct UPI QR code? Just reply to this email or write to <a href="mailto:hurkinds@gmail.com" style="color:#6b4d24;font-weight:600;">hurkinds@gmail.com</a> and I will send it right away.
+      We have also upgraded our mobile checkout to support 1-tap UPI (Google Pay, PhonePe, Paytm) right inside the page without timing out. Prefer a direct UPI QR code? Just reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a> and I will send it right away.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &middot; Octopus Luxury Perfumes</p>
     <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-      Direct Support: <a href="mailto:hurkinds@gmail.com" style="color:#888888;">hurkinds@gmail.com</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
+      Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
     </p>
 
   </div>
@@ -349,12 +349,12 @@ https://octopusperfume.in/products/ramz-lataffa-silver
 2. Open Checkout with VIP250 pre-applied (₹1,350):
 https://octopusperfume.in/checkout?coupon=VIP250
 
-If you prefer completing payment directly via UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or write to hurkinds@gmail.com.
+If you prefer completing payment directly via UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or write to support@octopusperfume.in.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://octopusperfume.in`,
+support@octopusperfume.in | https://octopusperfume.in`,
   },
 ];
 

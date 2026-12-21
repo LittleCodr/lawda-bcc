@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
     sender: { name: "Octopus Concierge System", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Desk", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Desk", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,

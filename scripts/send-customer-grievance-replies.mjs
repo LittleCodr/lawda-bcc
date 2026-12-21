@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
     sender: { name: "Mayank Agrawal | Octopus Perfumes Grievance Desk", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Executive Support", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Executive Support", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -57,7 +57,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
 
 const bccList = [
   { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-  { email: "hurkinds@gmail.com", name: "Octopus Desk" },
+  { email: "support@octopusperfume.in", name: "Octopus Desk" },
 ];
 
 function emailTemplate(recipientName, orderId, bodyHtml) {
@@ -97,7 +97,7 @@ function emailTemplate(recipientName, orderId, bodyHtml) {
     <p style="margin:22px 0 6px 0;">Sincerely,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:12px;color:#777;">Founder &amp; Executive Grievance Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:11px;color:#999;">Direct Concierge: <a href="mailto:hurkinds@gmail.com" style="color:#777;">hurkinds@gmail.com</a> &middot; Official Store: <a href="https://www.octopusperfume.in" style="color:#777;">octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:11px;color:#999;">Direct Concierge: <a href="mailto:support@octopusperfume.in" style="color:#777;">support@octopusperfume.in</a> &middot; Official Store: <a href="https://www.octopusperfume.in" style="color:#777;">octopusperfume.in</a></p>
 
   </div>
 </body>
@@ -466,7 +466,7 @@ async function main() {
 
   console.log("\n==================================================");
   console.log(`Summary: ${successCount}/${customers.length} emails dispatched successfully via Brevo SMTP.`);
-  console.log("All emails BCC'd to littlecodr@gmail.com and hurkinds@gmail.com.");
+  console.log("All emails BCC'd to littlecodr@gmail.com and support@octopusperfume.in.");
   console.log("==================================================");
 }
 

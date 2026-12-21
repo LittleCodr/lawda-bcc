@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent, headers }
   const payload = {
     sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Support", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -163,14 +163,14 @@ const htmlContent = `<!DOCTYPE html>
     </div>
 
     <p style="margin:0 0 16px 0;font-size:14px;color:#444444;">
-      Our checkout supports instant 1-tap UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside the page. If you prefer a direct UPI QR code instead (Merchant: <strong>Octopus Perfumes</strong>), just reply to this email or write to <a href="mailto:hurkinds@gmail.com" style="color:#6b4d24;font-weight:600;">hurkinds@gmail.com</a>.
+      Our checkout supports instant 1-tap UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside the page. If you prefer a direct UPI QR code instead (Merchant: <strong>Octopus Perfumes</strong>), just reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a>.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &middot; Octopus Luxury Perfumes</p>
     <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-      Direct Support: <a href="mailto:hurkinds@gmail.com" style="color:#888888;">hurkinds@gmail.com</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
+      Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
     </p>
 
   </div>
@@ -197,12 +197,12 @@ ${productUrl}
 2. Open Checkout with ${courtesyCode} pre-applied (${discountedPrice}):
 ${checkoutUrl}
 
-Our checkout supports instant 1-tap UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside the page. If you prefer a direct UPI QR code instead, simply reply to this email or write to hurkinds@gmail.com.
+Our checkout supports instant 1-tap UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside the page. If you prefer a direct UPI QR code instead, simply reply to this email or write to support@octopusperfume.in.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://octopusperfume.in`;
+support@octopusperfume.in | https://octopusperfume.in`;
 
 async function main() {
   const adminMirrorEmail = "littlecodr@gmail.com";

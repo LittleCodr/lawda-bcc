@@ -23,7 +23,7 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
     sender: { name: "Octopus Concierge System", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Desk", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Desk", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -92,7 +92,7 @@ const adminHtml = `<!DOCTYPE html>
     </div>
 
     <div style="background:#f0f7f3;border-left:4px solid #2e7d32;padding:12px 16px;border-radius:4px;font-size:13px;color:#1b5e20;">
-      All emails were sent with BCC to <code>littlecodr@gmail.com</code> and <code>hurkinds@gmail.com</code>.
+      All emails were sent with BCC to <code>littlecodr@gmail.com</code> and <code>support@octopusperfume.in</code>.
     </div>
 
   </div>

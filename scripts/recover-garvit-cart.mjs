@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
     sender: { name: "Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Support", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -146,13 +146,13 @@ const emailHtml = `<!DOCTYPE html>
     </div>
 
     <p style="margin:0 0 16px 0;">
-      If you ran into an issue with the payment gateway, or if you prefer to complete payment directly via UPI QR code (Google Pay, PhonePe, or Paytm), please reply to this email or reach us at <a href="mailto:hurkinds@gmail.com" style="color:#6b4d24;font-weight:600;">hurkinds@gmail.com</a>. I will personally share the QR code with you.
+      If you ran into an issue with the payment gateway, or if you prefer to complete payment directly via UPI QR code (Google Pay, PhonePe, or Paytm), please reply to this email or reach us at <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a>. I will personally share the QR code with you.
     </p>
 
     <p style="margin:20px 0 4px 0;">Best regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Concierge Team · Octopus Luxury Perfumes</p>
-    <p style="margin:2px 0 0 0;font-size:12px;color:#888888;">Direct Support: hurkinds@gmail.com · <a href="https://www.octopusperfume.in" style="color:#888888;">octopusperfume.in</a></p>
+    <p style="margin:2px 0 0 0;font-size:12px;color:#888888;">Direct Support: support@octopusperfume.in · <a href="https://www.octopusperfume.in" style="color:#888888;">octopusperfume.in</a></p>
 
   </div>
 </body>
@@ -179,12 +179,12 @@ ${productUrl}
 To review your shopping bag:
 ${cartUrl}
 
-If you ran into an issue with the payment gateway, or if you prefer to complete payment directly via UPI QR code (Google Pay, PhonePe, or Paytm), simply reply to this email or reach us at hurkinds@gmail.com.
+If you ran into an issue with the payment gateway, or if you prefer to complete payment directly via UPI QR code (Google Pay, PhonePe, or Paytm), simply reply to this email or reach us at support@octopusperfume.in.
 
 Best regards,
 Mayank Agrawal
 Concierge Team · Octopus Luxury Perfumes
-Direct Support: hurkinds@gmail.com | octopusperfume.in`;
+Direct Support: support@octopusperfume.in | octopusperfume.in`;
 
 async function main() {
   const recipients = [

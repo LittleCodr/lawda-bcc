@@ -28,7 +28,7 @@ async function sendBrevoEmail({ sender, to, bcc, replyTo, subject, htmlContent, 
   const payload = {
     sender: sender || { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
     to,
-    replyTo: replyTo || { name: "Octopus Perfumes Support", email: "hurkinds@gmail.com" },
+    replyTo: replyTo || { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -180,14 +180,14 @@ const customerHtml = `<!DOCTYPE html>
     </p>
 
     <p style="margin:0 0 18px 0;font-size:14px;color:#444444;">
-      If you prefer paying directly via a verified UPI QR code (merchant name: <strong>Octopus Perfumes</strong>), just reply to this email or write to <a href="mailto:hurkinds@gmail.com" style="color:#6b4d24;font-weight:600;">hurkinds@gmail.com</a> and I will send it right away.
+      If you prefer paying directly via a verified UPI QR code (merchant name: <strong>Octopus Perfumes</strong>), just reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a> and I will send it right away.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &middot; Octopus Luxury Perfumes</p>
     <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-      Direct Support: <a href="mailto:hurkinds@gmail.com" style="color:#888888;">hurkinds@gmail.com</a> &middot; <a href="https://www.octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
+      Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a> &middot; <a href="https://www.octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
     </p>
 
   </div>
@@ -216,12 +216,12 @@ ${checkoutUrl}
 
 Payment tip: Debit cards sometimes block online purchases unless e-commerce limits are enabled in your banking app. For instant approval, try UPI (Google Pay, PhonePe, Paytm) or NetBanking on PayU.
 
-If you would prefer a direct UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or message hurkinds@gmail.com and I will send it right away.
+If you would prefer a direct UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or message support@octopusperfume.in and I will send it right away.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://www.octopusperfume.in`;
+support@octopusperfume.in | https://www.octopusperfume.in`;
 
 // --------------------------------------------------------------------------
 // 2. ADMIN ALERT EMAIL

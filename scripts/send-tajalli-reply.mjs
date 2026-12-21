@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent, head
   const payload = {
     sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Support", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -107,7 +107,7 @@ const htmlContent = `<!DOCTYPE html>
     <p style="margin:22px 0 6px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:12px;color:#777777;">Founder &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:11.5px;color:#999999;">Direct Support: <a href="mailto:hurkinds@gmail.com" style="color:#777777;">hurkinds@gmail.com</a> &middot; <a href="https://octopusperfume.in" style="color:#777777;">octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:11.5px;color:#999999;">Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#777777;">octopusperfume.in</a></p>
 
   </div>
 </body>
@@ -130,7 +130,7 @@ We are personally monitoring your parcel to ensure it arrives well ahead of your
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://octopusperfume.in`;
+support@octopusperfume.in | https://octopusperfume.in`;
 
 async function main() {
   console.log(`📤 Sending early-delivery reassurance email to ${customerName} (${customerEmail}) [${orderId}]...`);
@@ -138,7 +138,7 @@ async function main() {
     to: [{ email: customerEmail, name: customerName }],
     bcc: [
       { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-      { email: "hurkinds@gmail.com", name: "Octopus Desk" },
+      { email: "support@octopusperfume.in", name: "Octopus Desk" },
     ],
     subject,
     htmlContent,

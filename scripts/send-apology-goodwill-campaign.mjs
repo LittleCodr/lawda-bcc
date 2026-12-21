@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
     sender: { name: "Mayank Agrawal | Founder, Octopus Perfumes", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Founder Concierge Desk", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Founder Concierge Desk", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -57,7 +57,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
 
 const bccList = [
   { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-  { email: "hurkinds@gmail.com", name: "Octopus Desk" },
+  { email: "support@octopusperfume.in", name: "Octopus Desk" },
 ];
 
 const recipients = [
@@ -214,7 +214,7 @@ function generateCampaignHtml(name) {
         <p style="margin:0 0 4px 0;font-weight:600;color:#141210;">With deepest respect and warm regards,</p>
         <p style="margin:0;font-weight:800;font-size:15px;color:#141210;">Mayank Agrawal</p>
         <p style="margin:0;font-size:12px;color:#777777;">Founder &middot; Octopus Luxury Perfumes</p>
-        <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Executive Line: <a href="mailto:hurkinds@gmail.com" style="color:#777777;">hurkinds@gmail.com</a> &middot; New Delhi, India</p>
+        <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Executive Line: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a> &middot; New Delhi, India</p>
       </div>
 
     </div>
@@ -264,7 +264,7 @@ Explore all 17,000+ luxury fragrances at https://www.octopusperfume.in
 With deepest respect and warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-Direct Concierge: hurkinds@gmail.com
+Direct Concierge: support@octopusperfume.in
 `;
 }
 

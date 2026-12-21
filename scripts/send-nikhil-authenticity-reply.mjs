@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent, head
   const payload = {
     sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Mayank Agrawal | Octopus Perfumes", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Mayank Agrawal | Octopus Perfumes", email: "support@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -135,7 +135,7 @@ const htmlContent = `<!DOCTYPE html>
       <p style="margin:0 0 2px 0;font-weight:700;color:#141210;">Mayank Agrawal</p>
       <p style="margin:0;font-size:12.5px;color:#6E6A63;">Founder &middot; Octopus Luxury Perfumes</p>
       <p style="margin:6px 0 0 0;font-size:12px;color:#8A847A;">
-        Reply Desk: <a href="mailto:hurkinds@gmail.com" style="color:#9A7953;text-decoration:none;">hurkinds@gmail.com</a> &middot; <a href="https://octopusperfume.in" style="color:#9A7953;text-decoration:none;">octopusperfume.in</a>
+        Reply Desk: <a href="mailto:support@octopusperfume.in" style="color:#9A7953;text-decoration:none;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#9A7953;text-decoration:none;">octopusperfume.in</a>
       </p>
     </div>
 
@@ -163,7 +163,7 @@ Reply directly to this email anytime if you would like any pre-dispatch assistan
 Best regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-hurkinds@gmail.com | https://octopusperfume.in`;
+support@octopusperfume.in | https://octopusperfume.in`;
 
 async function main() {
   console.log(`📤 Sending themed authenticity reply to ${customerName} (${customerEmail})...`);
@@ -171,7 +171,7 @@ async function main() {
     to: [{ email: customerEmail, name: customerName }],
     bcc: [
       { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-      { email: "hurkinds@gmail.com", name: "Octopus Desk" },
+      { email: "support@octopusperfume.in", name: "Octopus Desk" },
     ],
     subject,
     htmlContent,

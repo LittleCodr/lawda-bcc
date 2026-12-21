@@ -28,7 +28,7 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
     sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@octopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Concierge", email: "hurkinds@gmail.com" },
+    replyTo: { name: "Octopus Perfumes Concierge", email: "hello@octopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -211,14 +211,14 @@ const emailHtml = `<!DOCTYPE html>
 
     <!-- Direct UPI QR / Assistance Option -->
     <p style="margin:20px 0 16px 0;font-size:14px;line-height:1.6;color:#3f3f3f;">
-      You can pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or NetBanking on our site. If you prefer paying directly via UPI QR code or bank transfer, just let me know by replying to this email or writing to <a href="mailto:hurkinds@gmail.com" style="color:#9A7953;font-weight:600;">hurkinds@gmail.com</a>, and I will personally generate and send you a direct payment link or QR.
+      You can pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or NetBanking on our site. If you prefer paying directly via UPI QR code or bank transfer, just let me know by replying to this email or writing to <a href="mailto:hello@octopusperfume.in" style="color:#9A7953;font-weight:600;">hello@octopusperfume.in</a>, and I will personally generate and send you a direct payment link or QR.
     </p>
 
     <p style="margin:22px 0 4px 0;font-size:14px;color:#222222;">Warm regards,</p>
     <p style="margin:0;font-weight:700;font-size:15px;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &amp; Concierge Lead · Octopus Luxury Perfumes</p>
     <p style="margin:3px 0 0 0;font-size:12px;color:#888888;">
-      Official Store: <a href="https://www.octopusperfume.in" style="color:#888888;text-decoration:underline;">octopusperfume.in</a> · Direct Concierge: <a href="mailto:hurkinds@gmail.com" style="color:#888888;">hurkinds@gmail.com</a>
+      Official Store: <a href="https://www.octopusperfume.in" style="color:#888888;text-decoration:underline;">octopusperfume.in</a> · Direct Concierge: <a href="mailto:hello@octopusperfume.in" style="color:#888888;">hello@octopusperfume.in</a>
     </p>
 
   </div>
@@ -267,12 +267,12 @@ https://www.octopusperfume.in/checkout?coupon=SECRET250
 To view the product page:
 https://www.octopusperfume.in/products/rayhaan-crimson-eau-de-parfum-for-men
 
-If you prefer paying directly via UPI QR code (Google Pay, PhonePe, Paytm), simply reply to this email or write to hurkinds@gmail.com and I will send the QR over immediately.
+If you prefer paying directly via UPI QR code (Google Pay, PhonePe, Paytm), simply reply to this email or write to hello@octopusperfume.in and I will send the QR over immediately.
 
 Warm regards,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-Direct Concierge: hurkinds@gmail.com | octopusperfume.in`;
+Direct Concierge: hello@octopusperfume.in | octopusperfume.in`;
 
 async function main() {
   // CRITICAL REQUIREMENT: ONLY send to littlecodr@gmail.com for review!

@@ -120,38 +120,41 @@ export async function downloadOrderInvoicePDF(order: InvoiceOrderInput): Promise
 
   // Obsidian Header Band
   doc.setFillColor(20, 18, 16);
-  doc.rect(0, 0, pageWidth, 42, "F");
+  doc.rect(0, 0, pageWidth, 46, "F");
 
   // Champagne Bronze Accent Line
   doc.setFillColor(154, 121, 83);
-  doc.rect(0, 42, pageWidth, 1.4, "F");
+  doc.rect(0, 46, pageWidth, 1.4, "F");
 
   doc.setTextColor(255, 255, 255);
   doc.setFont("times", "bold");
   doc.setFontSize(22);
-  doc.text("OCTOPUS PERFUMES", margin, 20);
+  doc.text("OCTOPUS PERFUMES", margin, 19);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(212, 175, 122);
-  doc.text("AUTHENTIC DESIGNER & NICHE FRAGRANCE HOUSE  |  INDIA", margin, 27);
+  doc.text("AUTHENTIC DESIGNER & NICHE FRAGRANCE HOUSE  |  INDIA", margin, 26);
   doc.setTextColor(190, 185, 178);
-  doc.text("octopusperfume.in   |   Support: support@octopusperfume.in", margin, 33);
+  doc.text("octopusperfume.in   |   Support: support@octopusperfume.in", margin, 32);
+  doc.setFontSize(8);
+  doc.setTextColor(212, 175, 122);
+  doc.text("CIN: U47722HR2025PTC133011   |   GSTIN: 06AAECO7617A1ZR", margin, 39);
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
   doc.setTextColor(255, 255, 255);
-  doc.text("TAX INVOICE", pageWidth - margin, 20, { align: "right" });
+  doc.text("TAX INVOICE", pageWidth - margin, 19, { align: "right" });
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(212, 175, 122);
-  doc.text(`Order #${orderId}`, pageWidth - margin, 27, { align: "right" });
+  doc.text(`Order #${orderId}`, pageWidth - margin, 26, { align: "right" });
   doc.setTextColor(190, 185, 178);
-  doc.text(`Issued: ${dateLabel}`, pageWidth - margin, 33, { align: "right" });
+  doc.text(`Issued: ${dateLabel}`, pageWidth - margin, 32, { align: "right" });
 
   // Customer & Payment Summary Cards
-  const cardTop = 52;
+  const cardTop = 54;
   const cardWidth = (pageWidth - margin * 2 - 8) / 2;
 
   doc.setFillColor(247, 246, 243);
@@ -325,9 +328,15 @@ export async function downloadOrderInvoicePDF(order: InvoiceOrderInput): Promise
   doc.setFontSize(7.5);
   doc.setTextColor(119, 119, 119);
   doc.text(
+    "CIN: U47722HR2025PTC133011   |   GSTIN: 06AAECO7617A1ZR",
+    pageWidth / 2,
+    footerY + 12,
+    { align: "center" }
+  );
+  doc.text(
     "Computer-generated invoice. For order inquiries or customer assistance, contact support@octopusperfume.in",
     pageWidth / 2,
-    footerY + 13,
+    footerY + 17,
     { align: "center" }
   );
 

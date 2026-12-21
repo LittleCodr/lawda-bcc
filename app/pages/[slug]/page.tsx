@@ -160,7 +160,11 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           <h2>Business &amp; Registered Office Details</h2>
           <div className="bg-[#f7f7f7] p-6 rounded-[14px] border border-[#ebebeb] my-6">
             <p className="font-bold text-stone-900 mb-2">Octopus Perfumes / Octopus Everlasting Gifts</p>
-            <p className="mb-0 text-sm">Shri Shanta Sharnam<br />Tonk, Rajasthan, 304022<br />India</p>
+            <p className="mb-2 text-sm">Shri Shanta Sharnam<br />Tonk, Rajasthan, 304022<br />India</p>
+            <p className="mb-0 text-sm text-stone-700 font-mono">
+              <strong>CIN:</strong> U47722HR2025PTC133011<br />
+              <strong>GSTIN:</strong> 06AAECO7617A1ZR
+            </p>
           </div>
           <p>For general concierge or verification questions, email us at <a href="mailto:hello@octopusperfume.in" className="font-semibold text-[#9A7953] underline">hello@octopusperfume.in</a> (or <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] underline">support@octopusperfume.in</a> for existing orders).</p>
         </>

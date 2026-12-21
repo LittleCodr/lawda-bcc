@@ -168,12 +168,148 @@ export function pickValidEmail(...candidates: Array<unknown>): string {
   return "";
 }
 
-function escapeHtml(str: string): string {
-  return str
+export function escapeHtml(str: string): string {
+  return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export interface BulkOrderConfirmationPayload {
+  quoteId: string;
+  name: string;
+  email: string;
+  phone: string;
+  company?: string;
+  gstin?: string;
+  purpose: string;
+  quantityTier: string;
+  exactQuantity: number;
+  budgetPerUnit: string;
+  bottleFormat: string;
+  preferredBrands: string;
+  deliveryDate?: string;
+  cityStatePincode: string;
+  multiAddressDispatch?: boolean;
+  giftCustomization?: string;
+  unlockedPerks: string;
+}
+
+export async function dispatchBulkOrderConfirmation(
+  env: Env,
+  data: BulkOrderConfirmationPayload
+): Promise<{ sent: boolean; reason?: string; messageId?: string }> {
+  if (!env.BREVO_API_KEY) return { sent: false, reason: "missing_brevo_key" };
+  if (!data.email || !data.email.includes("@")) return { sent: false, reason: "invalid_email" };
+
+  const safeName = escapeHtml(data.name || "Valued Partner");
+  const safeQuoteId = escapeHtml(data.quoteId);
+  const rows: Array<[string, string]> = [
+    ["Quote Reference", `#${data.quoteId}`],
+    ["Contact Name", data.name],
+    ["Phone / WhatsApp", data.phone],
+    ...(data.company ? [["Company / Event", data.company] as [string, string]] : []),
+    ...(data.gstin ? [["GSTIN (B2B Invoice)", data.gstin] as [string, string]] : []),
+    ["Order Purpose", data.purpose],
+    ["Quantity Requested", `${data.exactQuantity} units (${data.quantityTier})`],
+    ["Format", data.bottleFormat],
+    ["Budget Range", data.budgetPerUnit],
+    ["Preferred Perfumes / Brands", data.preferredBrands],
+    ["Delivery Location", data.cityStatePincode],
+    ...(data.deliveryDate ? [["Target Delivery Date", data.deliveryDate] as [string, string]] : []),
+    ["Multi-Address Dispatch", data.multiAddressDispatch ? "Yes - Split Delivery Requested" : "Single Destination"],
+    ...(data.giftCustomization ? [["Packaging / Notes", data.giftCustomization] as [string, string]] : []),
+  ];
+
+  const rowsHtml = rows
+    .map(
+      ([label, val]) =>
+        `<tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #E8E6E1;color:#6E6A63;width:38%;vertical-align:top;font-size:13px;">${escapeHtml(label)}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #E8E6E1;color:#141210;font-weight:600;vertical-align:top;font-size:13px;">${escapeHtml(val)}</td>
+        </tr>`
+    )
+    .join("");
+
+  const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
+<body style="margin:0;padding:24px 14px;background-color:#FAF9F6;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#242424;line-height:1.6;">
+  <div style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border:1px solid #E8E6E1;border-radius:10px;overflow:hidden;">
+    <div style="background-color:#141210;padding:24px 28px;border-bottom:3px solid #9A7953;">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#D4AF7A;font-weight:700;">OCTOPUS PERFUMES - BULK &amp; CORPORATE DESK</div>
+      <h1 style="margin:8px 0 0;font-family:Georgia,serif;font-size:22px;font-weight:600;color:#FFFFFF;">Bulk Order Inquiry Received</h1>
+      <div style="margin-top:4px;font-size:12.5px;color:#C8C2B8;">Reference ID: <strong style="color:#FFFFFF;">#${safeQuoteId}</strong></div>
+    </div>
+    <div style="padding:26px 28px;">
+      <p style="margin:0 0 14px;font-size:14.5px;">Dear ${safeName},</p>
+      <p style="margin:0 0 16px;font-size:14px;color:#4A4742;">
+        Thank you for submitting your bulk fragrance requirement with Octopus Perfumes. Our dedicated wholesale and corporate gifting desk has logged your inquiry and is preparing a custom tiered quote along with maximum volume discounts and complimentary freebies.
+      </p>
+      <div style="background:#FAF7F0;border:1px solid #E5D3B3;border-left:3px solid #9A7953;border-radius:6px;padding:12px 16px;margin-bottom:18px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9A7953;margin-bottom:4px;">Unlocked Tier Benefits</div>
+        <div style="font-size:13.5px;font-weight:600;color:#141210;">${escapeHtml(data.unlockedPerks)}</div>
+      </div>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border-top:1px solid #E8E6E1;margin-bottom:20px;">
+        ${rowsHtml}
+      </table>
+      <p style="margin:0 0 16px;font-size:13.5px;color:#4A4742;">
+        Need to share a specific SKU list, logo artwork, or multiple delivery addresses? Reply directly to this email or write anytime to our dedicated Bulk Orders Desk at <a href="mailto:bulkorders@octopusperfume.in" style="color:#9A7953;font-weight:700;">bulkorders@octopusperfume.in</a>.
+      </p>
+      <div style="border-top:1px solid #E8E6E1;padding-top:14px;font-size:12.5px;color:#6E6A63;">
+        Warm regards,<br/>
+        <strong style="color:#141210;">Mayank Agrawal | Wholesale &amp; Corporate Concierge</strong><br/>
+        Direct Bulk Desk: <a href="mailto:bulkorders@octopusperfume.in" style="color:#9A7953;text-decoration:none;">bulkorders@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in/bulk-orders" style="color:#9A7953;text-decoration:none;">octopusperfume.in/bulk-orders</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const textLines = [
+    `OCTOPUS PERFUMES - BULK ORDER CONFIRMATION`,
+    `Quote Reference: #${data.quoteId}`,
+    ``,
+    `Dear ${data.name},`,
+    `Thank you for submitting your bulk fragrance requirement. Our wholesale & gifting desk is preparing your custom quote with volume discounts and freebies.`,
+    ``,
+    `Unlocked Tier Benefits: ${data.unlockedPerks}`,
+    ``,
+    ...rows.map(([l, v]) => `- ${l}: ${v}`),
+    ``,
+    `To share an SKU spreadsheet, custom sleeve details, or multi-address sheet, reply directly or email bulkorders@octopusperfume.in.`,
+    ``,
+    `Warm regards,`,
+    `Octopus Perfumes Bulk & Corporate Desk`,
+    `bulkorders@octopusperfume.in | https://octopusperfume.in/bulk-orders`,
+  ];
+
+  try {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": env.BREVO_API_KEY,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: "Octopus Perfumes Bulk Desk", email: "orders@octopusperfume.in" },
+        replyTo: { name: "Octopus Perfumes Bulk Desk", email: "bulkorders@octopusperfume.in" },
+        to: [{ email: data.email, name: data.name }],
+        bcc: [{ email: "littlecodr@gmail.com", name: "Octopus Bulk Desk" }],
+        subject: `Bulk Order Inquiry Received (#${data.quoteId}) - Octopus Perfumes`,
+        htmlContent,
+        textContent: textLines.join("\n"),
+      }),
+    });
+    const resJson = (await res.json().catch(() => ({}))) as { messageId?: string };
+    if (!res.ok) return { sent: false, reason: `brevo_status_${res.status}` };
+    return { sent: true, messageId: resJson.messageId };
+  } catch {
+    return { sent: false, reason: "brevo_fetch_error" };
+  }
 }
 
 interface OrderEmailItem {

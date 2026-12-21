@@ -52,6 +52,8 @@ const FOOTER_COLUMNS = [
   {
     heading: "Client Care",
     links: [
+      { label: "Bulk & Corporate Orders (Up to 35% OFF)", href: "/bulk-orders" },
+      { label: "Bulk Desk (bulkorders@octopusperfume.in)", href: "mailto:bulkorders@octopusperfume.in" },
       { label: "Contact & Support", href: "/pages/contact" },
       { label: "Support (support@octopusperfume.in)", href: "mailto:support@octopusperfume.in" },
       { label: "Concierge (hello@octopusperfume.in)", href: "mailto:hello@octopusperfume.in" },
@@ -174,7 +176,39 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="mt-12 pt-6 border-t border-[#35312D] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#96928B]">
+          {/* Dedicated Bottom-Most Bulk Order & Corporate Gifting Promotion Banner */}
+          <div className="mt-10 rounded-[14px] border border-[#3B342C] bg-gradient-to-r from-[#27221D] via-[#221E1A] to-[#29231C] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF7A]">
+                <Gift size={13} /> Corporate Gifting, Wedding Favors &amp; Wholesale Desk
+              </div>
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-white">
+                Ordering 10+ Bottles? Unlock Up to 35% OFF + Free Bonus Bottles &amp; Testers
+              </h3>
+              <p className="text-xs sm:text-sm text-[#C8C2B8] leading-relaxed">
+                Get massive tiered wholesale discounts, complimentary extra fragrance bottles, custom gift cards, multi-address pan-India dispatch &amp; B2B GST tax invoices. Dedicated Bulk Email:{" "}
+                <a href="mailto:bulkorders@octopusperfume.in" className="font-semibold text-[#D4AF7A] underline hover:text-white">
+                  bulkorders@octopusperfume.in
+                </a>
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/bulk-orders"
+                className="inline-flex items-center justify-center rounded-lg bg-[#9A7953] hover:bg-[#B08D63] text-white text-xs font-bold uppercase tracking-[0.14em] px-6 py-3.5 transition-colors shadow-sm"
+              >
+                Get Bulk Quote &amp; Deals &rarr;
+              </Link>
+              <a
+                href="mailto:bulkorders@octopusperfume.in"
+                className="inline-flex items-center justify-center rounded-lg border border-[#4A4137] hover:border-[#D4AF7A] text-[#E8E6E1] hover:text-white text-xs font-semibold px-4 py-3.5 transition-colors"
+              >
+                Email Bulk Desk
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-[#35312D] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#96928B]">
             <p>© 2026 Octopus Perfumes India. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-4">
               <span>Support: <a href="mailto:support@octopusperfume.in" className="text-[#D4AF7A] hover:underline font-medium">support@octopusperfume.in</a></span>

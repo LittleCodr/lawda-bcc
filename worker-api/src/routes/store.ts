@@ -1,6 +1,7 @@
 import type { Env } from "../types";
 import { computeOrderTracking, fsGetDoc, fsRunQuery, fsSetMerge } from "../firestore";
 import {
+  dispatchBulkOrderConfirmation,
   formatISTDate,
   jsonResponse,
   parseRequestDevice,
@@ -429,5 +430,155 @@ export async function handleOneSignalWelcome(req: Request, env: Env): Promise<Re
     return jsonResponse({ success: true, data });
   } catch {
     return jsonResponse({ error: "Failed to send notification" }, 500);
+  }
+}
+
+function getBulkTierPerks(exactQty: number): string {
+  if (exactQty >= 100) {
+    return "Up to 35% Wholesale Discount + Dedicated Account Manager + Complimentary Tester Sample Box + Bonus Freebie Bottles + Split Multi-Pin Dispatch + ITC GST Invoice";
+  }
+  if (exactQty >= 25) {
+    return "20% - 28% Bulk Discount + Free Gift Wrapping/Cards + 2 Bonus Fragrance Miniatures per 25 bottles + Free 7ML Paradox Tester per bottle + GST Invoice";
+  }
+  return "12% - 18% Bulk Discount + 1 Free 7ML Paradox Tester per bottle + Priority Express Shipping + GST Invoice";
+}
+
+export async function handleBulkOrder(req: Request, env: Env): Promise<Response> {
+  try {
+    const body = (await req.json()) as Record<string, unknown>;
+    const name = cleanText(body.name, 120);
+    const email = cleanText(body.email, 180).toLowerCase();
+    const phone = cleanText(body.phone, 30);
+    const company = cleanText(body.company, 160);
+    const gstin = cleanText(body.gstin, 30).toUpperCase();
+    const purpose = cleanText(body.purpose, 120) || "Corporate Gifting & Employee Rewards";
+    const quantityTier = cleanText(body.quantityTier, 60) || "10 - 24 Bottles";
+    const exactQuantity = Math.max(10, Math.min(50000, Math.round(Number(body.exactQuantity) || 10)));
+    const budgetPerUnit = cleanText(body.budgetPerUnit, 80) || "₹1,500 - ₹3,000 / bottle";
+    const bottleFormat = cleanText(body.bottleFormat, 80) || "Full 50ml - 100ml Retail Boxes";
+    const preferredBrands = cleanText(body.preferredBrands, 600);
+    const deliveryDate = cleanText(body.deliveryDate, 60);
+    const cityStatePincode = cleanText(body.cityStatePincode, 180);
+    const multiAddressDispatch = Boolean(body.multiAddressDispatch);
+    const giftCustomization = cleanText(body.giftCustomization, 2000);
+
+    if (!name || name.length < 2) {
+      return jsonResponse({ error: "Please enter your full name." }, 400);
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return jsonResponse({ error: "Please enter a valid email address." }, 400);
+    }
+    if (!phone || phone.replace(/\D/g, "").length < 8) {
+      return jsonResponse({ error: "Please enter a valid phone / WhatsApp number." }, 400);
+    }
+    if (!preferredBrands || preferredBrands.length < 3) {
+      return jsonResponse({ error: "Please tell us which brands, perfumes, or scent profiles you want." }, 400);
+    }
+    if (!cityStatePincode || cityStatePincode.length < 3) {
+      return jsonResponse({ error: "Please enter delivery city, state, and pincode." }, 400);
+    }
+
+    const now = new Date();
+    const randomSuffix = crypto.randomUUID().slice(0, 4).toUpperCase();
+    const quoteId = `BLK-${now.getTime().toString().slice(-6)}-${randomSuffix}`;
+    const istTimestamp = formatISTDate(now);
+    const unlockedPerks = getBulkTierPerks(exactQuantity);
+
+    const record = {
+      quoteId,
+      name,
+      email,
+      phone,
+      company: company || null,
+      gstin: gstin || null,
+      purpose,
+      quantityTier,
+      exactQuantity,
+      budgetPerUnit,
+      bottleFormat,
+      preferredBrands,
+      deliveryDate: deliveryDate || null,
+      cityStatePincode,
+      multiAddressDispatch,
+      giftCustomization: giftCustomization || null,
+      unlockedPerks,
+      status: "new_bulk_lead",
+      source: "website_bulk_order_form",
+      createdAt: now.toISOString(),
+      createdAtIST: istTimestamp,
+    };
+
+    let firestoreSaved = false;
+    try {
+      await fsSetMerge(`bulk_orders/${quoteId}`, record);
+      firestoreSaved = true;
+    } catch (fsErr) {
+      console.error("Bulk order Firestore write error:", fsErr);
+    }
+
+    const emailResult = await dispatchBulkOrderConfirmation(env, {
+      quoteId,
+      name,
+      email,
+      phone,
+      company,
+      gstin,
+      purpose,
+      quantityTier,
+      exactQuantity,
+      budgetPerUnit,
+      bottleFormat,
+      preferredBrands,
+      deliveryDate,
+      cityStatePincode,
+      multiAddressDispatch,
+      giftCustomization,
+      unlockedPerks,
+    });
+
+    const telegramLines = [
+      "📦 *NEW BULK / WHOLESALE ORDER INQUIRY*",
+      "",
+      `*Quote ID:* ${escapeMarkdown(quoteId)}`,
+      `*Name:* ${escapeMarkdown(name)}`,
+      `*Email:* ${escapeMarkdown(email)}`,
+      `*Phone / WhatsApp:* ${escapeMarkdown(phone)}`,
+      company ? `*Company / Event:* ${escapeMarkdown(company)}` : null,
+      gstin ? `*GSTIN:* ${escapeMarkdown(gstin)}` : null,
+      `*Purpose:* ${escapeMarkdown(purpose)}`,
+      `*Quantity:* ${exactQuantity} units (${escapeMarkdown(quantityTier)})`,
+      `*Format:* ${escapeMarkdown(bottleFormat)}`,
+      `*Budget:* ${escapeMarkdown(budgetPerUnit)}`,
+      `*Brands / Perfumes:* ${escapeMarkdown(preferredBrands)}`,
+      `*Location:* ${escapeMarkdown(cityStatePincode)}`,
+      deliveryDate ? `*Target Date:* ${escapeMarkdown(deliveryDate)}` : null,
+      `*Multi-Address Dispatch:* ${multiAddressDispatch ? "Yes" : "No"}`,
+      giftCustomization ? `*Packaging / Freebies Notes:* ${escapeMarkdown(giftCustomization)}` : null,
+      "",
+      `*Unlocked Perks:* ${escapeMarkdown(unlockedPerks)}`,
+      `*Time (IST):* ${escapeMarkdown(istTimestamp)}`,
+      `*Firestore:* ${firestoreSaved ? "Saved" : "Failed"} | *Brevo Mail:* ${emailResult.sent ? "Sent" : emailResult.reason || "Failed"}`,
+    ]
+      .filter((line): line is string => line !== null)
+      .join("\n");
+
+    const telegramSent = await sendTelegramMessage(env, telegramLines);
+
+    return jsonResponse({
+      ok: true,
+      success: true,
+      quoteId,
+      unlockedPerks,
+      bulkEmail: "bulkorders@octopusperfume.in",
+      firestoreSaved,
+      telegramSent,
+      confirmationEmailSent: emailResult.sent,
+    });
+  } catch (err) {
+    console.error("Bulk order error:", err);
+    return jsonResponse(
+      { error: "Unable to process your bulk quote request right now. Please email bulkorders@octopusperfume.in." },
+      500
+    );
   }
 }

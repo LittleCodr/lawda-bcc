@@ -118,6 +118,7 @@ KEY COLLECTIONS & SPECIAL PAGES:
 - Middle Eastern Perfumes: /collections/middle-eastern-perfumes | Designer: /collections/designer-perfumes | Niche: /collections/niche-perfumes
 - Rasasi Hawas Series Discovery Set (5x5ml EDP): /rasasi-hawas-discovery-set
 - French Avenue Eau De Brun (Rs. 3,900): /french-avenue-eau-de-brun
+- Bulk Orders, Corporate Gifting & Wholesale (10+ bottles, up to 35% OFF + bonus bottles & GST invoice): /bulk-orders | Email: bulkorders@octopusperfume.in
 - Octopus Perfume Signature 50ML EDP Collection (/harsh-beniwal/octopus/perfumes — sold exclusively on the official brand store https://buyoctopus.com, NOT checked out internally on octopusperfume.in):
 ${FLAGSHIP_SUMMARY}
 

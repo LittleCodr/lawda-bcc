@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/rasasi-hawas-discovery-set", priority: 0.95, changeFrequency: "daily" },
     { path: "/french-avenue-eau-de-brun", priority: 0.95, changeFrequency: "daily" },
     { path: "/octopus-perfume-coupon-code", priority: 0.95, changeFrequency: "daily" },
+    { path: "/bulk-orders", priority: 0.9, changeFrequency: "weekly" },
     { path: "/brands", priority: 0.9, changeFrequency: "daily" },
     { path: "/journal", priority: 0.85, changeFrequency: "weekly" },
     { path: "/diwali-gifts", priority: 0.75, changeFrequency: "weekly" },

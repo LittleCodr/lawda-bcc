@@ -12,6 +12,7 @@ import {
   handleRazorpayWebhook,
 } from "./routes/razorpay";
 import {
+  handleBulkOrder,
   handleCartEvent,
   handleContact,
   handleNewsletter,
@@ -67,6 +68,9 @@ export default {
     }
     if (path === "/api/contact" && req.method === "POST") {
       return handleContact(req, env);
+    }
+    if (path === "/api/bulk-order" && req.method === "POST") {
+      return handleBulkOrder(req, env);
     }
     if (path === "/api/newsletter" && req.method === "POST") {
       return handleNewsletter(req, env);

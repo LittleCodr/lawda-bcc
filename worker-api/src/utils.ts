@@ -287,7 +287,7 @@ export async function dispatchVerifiedOrderConfirmation(
               orderId
             )}" style="color:#b48a1e;">octopusperfume.in/track</a>.
           </p>
-          <p style="font-size:12px;color:#78716c;font-family:Arial,sans-serif;margin:0;">Need assistance? Reply to this email or write to <a href="mailto:hurkinds@gmail.com" style="color:#b48a1e;">hurkinds@gmail.com</a>.</p>
+          <p style="font-size:12px;color:#78716c;font-family:Arial,sans-serif;margin:0;">Need assistance? Reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#b48a1e;">support@octopusperfume.in</a>.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -304,11 +304,11 @@ export async function dispatchVerifiedOrderConfirmation(
       },
       body: JSON.stringify({
         sender: { name: "Octopus Perfumes", email: "orders@octopusperfume.in" },
-        replyTo: { name: "Octopus Perfumes Support", email: "hurkinds@gmail.com" },
+        replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
         to: [{ email: resolvedEmail, name: resolvedName }],
         subject: `Order Confirmed #${orderId} - Octopus Perfumes`,
         htmlContent,
-        textContent: `Dear ${resolvedName}, thank you for your Octopus Perfumes order #${orderId} (Rs. ${numericPaid}). Track your shipment at https://octopusperfume.in/track?orderId=${orderId}. Support: hurkinds@gmail.com`,
+        textContent: `Dear ${resolvedName}, thank you for your Octopus Perfumes order #${orderId} (Rs. ${numericPaid}). Track your shipment at https://octopusperfume.in/track?orderId=${orderId}. Support: support@octopusperfume.in`,
       }),
     });
 

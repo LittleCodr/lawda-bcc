@@ -1178,8 +1178,8 @@ export default function CheckoutPage() {
               <div className="mt-6 pt-4 border-t border-[#E8E6E1] text-center">
                 <p className="text-[11.5px] text-[#777777]">
                   Need order assistance? Support:{" "}
-                  <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] hover:underline">
-                    hurkinds@gmail.com
+                  <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">
+                    support@octopusperfume.in
                   </a>
                 </p>
               </div>
@@ -1291,8 +1291,8 @@ export default function CheckoutPage() {
               </button>
               <p className="text-center text-[10.5px] text-[#777777]">
                 Concierge Support:{" "}
-                <a href="mailto:hurkinds@gmail.com" className="text-[#9A7953] font-semibold hover:underline">
-                  hurkinds@gmail.com
+                <a href="mailto:support@octopusperfume.in" className="text-[#9A7953] font-semibold hover:underline">
+                  support@octopusperfume.in
                 </a>
               </p>
             </div>

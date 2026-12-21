@@ -129,7 +129,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error:
-            "We could not record your inquiry right now. Please email us directly at hurkinds@gmail.com.",
+            "We could not record your inquiry right now. Please email us directly at hello@octopusperfume.in.",
         },
         { status: 500 }
       );

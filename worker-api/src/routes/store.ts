@@ -154,7 +154,7 @@ export async function handleTrack(req: Request, env: Env): Promise<Response> {
     return jsonResponse(
       {
         success: false,
-        error: `No shipment found for reference "${rawQuery}". Please verify your Order ID (e.g. ORD-1793902511615) or contact our concierge desk at hurkinds@gmail.com.`,
+        error: `No shipment found for reference "${rawQuery}". Please verify your Order ID (e.g. ORD-1793902511615) or contact our concierge desk at support@octopusperfume.in.`,
       },
       404
     );
@@ -284,7 +284,7 @@ export async function handleContact(req: Request, env: Env): Promise<Response> {
     });
   } catch {
     return jsonResponse(
-      { error: "Unable to process your inquiry right now. Please email hurkinds@gmail.com." },
+      { error: "Unable to process your inquiry right now. Please email hello@octopusperfume.in." },
       500
     );
   }

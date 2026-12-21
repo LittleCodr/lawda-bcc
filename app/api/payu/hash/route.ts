@@ -43,9 +43,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing required parameters: txnid or amount" }, { status: 400 });
     }
 
-    const isAdmin =
-      email.toLowerCase().trim() === "littlecodr@gmail.com" ||
-      email.toLowerCase().trim() === "hurkinds@gmail.com";
+    const isAdmin = [
+      "littlecodr@gmail.com",
+      "hello@octopusperfume.in",
+      "support@octopusperfume.in",
+    ].includes(email.toLowerCase().trim());
     const numAmount = isAdmin ? 1.00 : Number(rawAmount);
     const amountStr = !isNaN(numAmount) ? numAmount.toFixed(2) : String(rawAmount);
 

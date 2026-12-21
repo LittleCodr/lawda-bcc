@@ -799,8 +799,8 @@ function SuccessContent() {
               <p className="text-xs text-[#777777] mb-2 leading-relaxed">
                 Our concierge team is at your service for any shipping, batch, or delivery inquiries.
               </p>
-              <a href="mailto:hurkinds@gmail.com" className="text-xs font-bold text-[#9A7953] hover:underline">
-                hurkinds@gmail.com
+              <a href="mailto:support@octopusperfume.in" className="text-xs font-bold text-[#9A7953] hover:underline">
+                support@octopusperfume.in
               </a>
             </div>
           </aside>

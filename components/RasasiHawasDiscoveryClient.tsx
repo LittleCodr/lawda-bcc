@@ -1390,10 +1390,10 @@ export default function RasasiHawasDiscoveryClient({
               <p>
                 Need batch support or assistance? Contact Octopus Perfumes Support at{" "}
                 <a
-                  href="mailto:hurkinds@gmail.com"
+                  href="mailto:support@octopusperfume.in"
                   className="text-[#93C5FD] underline underline-offset-4"
                 >
-                  hurkinds@gmail.com
+                  support@octopusperfume.in
                 </a>
                 .
               </p>

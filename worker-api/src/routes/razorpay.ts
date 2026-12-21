@@ -184,9 +184,11 @@ export async function handleRazorpayCreateOrder(req: Request, env: Env): Promise
       return jsonResponse({ error: "Invalid order amount" }, 400);
     }
 
-    const isAdmin =
-      email.toLowerCase() === "littlecodr@gmail.com" ||
-      email.toLowerCase() === "hurkinds@gmail.com";
+    const isAdmin = [
+      "littlecodr@gmail.com",
+      "hello@octopusperfume.in",
+      "support@octopusperfume.in",
+    ].includes(email.toLowerCase());
     const payableInr = isAdmin ? 1 : rawAmount;
     const amountPaise = Math.max(100, Math.round(payableInr * 100));
 

@@ -122,7 +122,7 @@ export async function GET(req: Request) {
     return NextResponse.json(
       {
         success: false,
-        error: `No shipment found for reference "${rawQuery}". Please verify your Order ID (e.g. ORD-1793902511615) or contact our concierge desk at hurkinds@gmail.com.`,
+        error: `No shipment found for reference "${rawQuery}". Please verify your Order ID (e.g. ORD-1793902511615) or contact our concierge desk at support@octopusperfume.in.`,
       },
       { status: 404 }
     );

@@ -50,9 +50,11 @@ export async function handlePayuHash(req: Request, env: Request extends never ? 
       return jsonResponse({ error: "Missing required parameters: txnid or amount" }, 400);
     }
 
-    const isAdmin =
-      email.toLowerCase() === "littlecodr@gmail.com" ||
-      email.toLowerCase() === "hurkinds@gmail.com";
+    const isAdmin = [
+      "littlecodr@gmail.com",
+      "hello@octopusperfume.in",
+      "support@octopusperfume.in",
+    ].includes(email.toLowerCase());
     const numAmount = isAdmin ? 1.0 : Number(rawAmount);
     const amountStr = !isNaN(numAmount) ? numAmount.toFixed(2) : String(rawAmount);
 

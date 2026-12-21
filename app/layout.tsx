@@ -207,7 +207,7 @@ export default function RootLayout({
                     },
                     "contactPoint": {
                       "@type": "ContactPoint",
-                      "email": "hurkinds@gmail.com",
+                      "email": "hello@octopusperfume.in",
                       "contactType": "customer service",
                       "url": "https://octopusperfume.in/pages/contact",
                       "areaServed": "IN",

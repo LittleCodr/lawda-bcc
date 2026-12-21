@@ -20,7 +20,7 @@ function ProxyForm() {
   const udf1 = searchParams.get('udf1') || 'namonarayanaghee';
 
   // Admin ₹1.00 bypass
-  const isAdmin = ["littlecodr@gmail.com", "hurkinds@gmail.com"].includes(email.toLowerCase());
+  const isAdmin = ["littlecodr@gmail.com", "hello@octopusperfume.in", "support@octopusperfume.in"].includes(email.toLowerCase());
   const effectiveAmount = isAdmin ? "1.00" : (rawAmount || "1.00");
 
   useEffect(() => {

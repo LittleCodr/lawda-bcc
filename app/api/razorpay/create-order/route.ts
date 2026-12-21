@@ -35,9 +35,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid order amount" }, { status: 400 });
     }
 
-    const isAdmin =
-      email.toLowerCase() === "littlecodr@gmail.com" ||
-      email.toLowerCase() === "hurkinds@gmail.com";
+    const isAdmin = [
+      "littlecodr@gmail.com",
+      "hello@octopusperfume.in",
+      "support@octopusperfume.in",
+    ].includes(email.toLowerCase());
     const payableInr = isAdmin ? 1 : rawAmount;
     const amountPaise = Math.max(100, Math.round(payableInr * 100));
 

@@ -41,7 +41,7 @@ const QUICK_PROMPTS = [
 
 function renderFormattedText(text: string) {
   const tokenRegex =
-    /(\[[^\]]+\]\((?:https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/[a-zA-Z0-9\-._/?#=&%]*)\)|`\/[a-zA-Z0-9\-._/?#=&%]+`|hurkinds@gmail\.com|https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:products?|brands|collections|pages|track|journal|cart|checkout|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
+    /(\[[^\]]+\]\((?:https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/[a-zA-Z0-9\-._/?#=&%]*)\)|`\/[a-zA-Z0-9\-._/?#=&%]+`|(?:support|hello)@octopusperfume\.in|https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:products?|brands|collections|pages|track|journal|cart|checkout|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
 
   const lines = text.split("\n");
 
@@ -84,11 +84,11 @@ function renderFormattedText(text: string) {
             );
           }
 
-          if (part === "hurkinds@gmail.com") {
+          if (part === "support@octopusperfume.in" || part === "hello@octopusperfume.in") {
             return (
               <a
                 key={idx}
-                href="mailto:hurkinds@gmail.com"
+                href={`mailto:${part}`}
                 className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
               >
                 {part}
@@ -513,7 +513,7 @@ export default function LiveChatWidget() {
             role: "assistant",
             content:
               data?.error ||
-              "I'm sorry, I couldn't connect right now. Please reach our concierge desk via /pages/contact or hurkinds@gmail.com.",
+              "I'm sorry, I couldn't connect right now. Please reach our concierge desk via /pages/contact or support@octopusperfume.in.",
           },
         ]);
         return;
@@ -539,7 +539,7 @@ export default function LiveChatWidget() {
           id: `a-net-${Date.now()}`,
           role: "assistant",
           content:
-            "It looks like there was a quick connection hiccup. Could you try sending that again, or email us at hurkinds@gmail.com?",
+            "It looks like there was a quick connection hiccup. Could you try sending that again, or email us at support@octopusperfume.in?",
         },
       ]);
     } finally {

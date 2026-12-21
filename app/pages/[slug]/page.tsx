@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     contact: {
       title: "Contact Octopus Perfumes Support | India Fragrance Concierge",
       description:
-        "Reach Octopus Perfumes India customer care at hurkinds@gmail.com for order tracking, batch verification, prepaid delivery questions, and return requests.",
+        "Reach Octopus Perfumes India customer care at support@octopusperfume.in or hello@octopusperfume.in for order tracking, batch verification, prepaid delivery questions, and return requests.",
     },
     "shipping-policy": {
       title: "Shipping & Sourcing Policy (Up to 90 Days for Sourced Imports) | Octopus Perfumes",
@@ -162,7 +162,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             <p className="font-bold text-stone-900 mb-2">Octopus Perfumes / Octopus Everlasting Gifts</p>
             <p className="mb-0 text-sm">Shri Shanta Sharnam<br />Tonk, Rajasthan, 304022<br />India</p>
           </div>
-          <p>For order assistance or verification questions, email our concierge desk at <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.</p>
+          <p>For general concierge or verification questions, email us at <a href="mailto:hello@octopusperfume.in" className="font-semibold text-[#9A7953] underline">hello@octopusperfume.in</a> (or <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] underline">support@octopusperfume.in</a> for existing orders).</p>
         </>
       );
       break;
@@ -186,7 +186,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             <div>
               <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">3</span> Strictly No Refunds or Returns (Exchange Only for Damaged / Faulty Products)</h2>
               <p>All completed sales on <strong>octopusperfume.in</strong> are final. <strong>Monetary refunds and general/change-of-mind returns are strictly NOT applicable on our website.</strong> Once ordered, products are non-refundable.</p>
-              <p>We provide <strong>exchange/replacement only for products that arrive physically damaged in transit or proven factory-faulty upon unboxing</strong>, provided a continuous unedited unboxing video is emailed to <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a> within 7 calendar days of delivery.</p>
+              <p>We provide <strong>exchange/replacement only for products that arrive physically damaged in transit or proven factory-faulty upon unboxing</strong>, provided a continuous unedited unboxing video is emailed to <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] underline">support@octopusperfume.in</a> within 7 calendar days of delivery.</p>
             </div>
 
             <div>
@@ -207,7 +207,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
             
             <div>
               <h2 className="flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#9A7953] text-white text-sm font-bold">7</span> Customer Support &amp; Dispute Jurisdiction</h2>
-              <p>All orders and disputes are governed by the laws of India with jurisdiction in Rajasthan, India. For any order clarification, damaged-item exchange documentation, or support, contact <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.</p>
+              <p>All orders and disputes are governed by the laws of India with jurisdiction in Rajasthan, India. For any order clarification, damaged-item exchange documentation, or support, contact <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] underline">support@octopusperfume.in</a>.</p>
             </div>
           </div>
         </>
@@ -269,7 +269,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           <h2>7. How to Request a Damaged / Faulty Exchange</h2>
           <div className="bg-stone-50 p-6 rounded-xl border border-stone-200 mt-6">
             <p className="text-sm text-stone-700 mb-0">
-              Email <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a> within 7 days of delivery with your Order ID (<code>ORD-...</code>), clear photos of the damage, and the continuous unboxing video link or attachment.
+              Email <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] underline">support@octopusperfume.in</a> within 7 days of delivery with your Order ID (<code>ORD-...</code>), clear photos of the damage, and the continuous unboxing video link or attachment.
             </p>
           </div>
         </>
@@ -341,7 +341,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           <h2>2. How to Request a Cancellation</h2>
           <p>
             To request a cancellation within the permitted 2-hour window, you must immediately contact our emergency support team at{" "}
-            <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>{" "}
+            <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] underline">support@octopusperfume.in</a>{" "}
             or reply directly to your order confirmation email with the subject line <strong>&ldquo;URGENT CANCELLATION: Order #YourOrderID&rdquo;</strong>.
           </p>
         </>
@@ -373,7 +373,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
           <h2>5. Privacy Support & Grievance Redressal</h2>
           <p>
             If you have questions, concerns, or requests regarding this Privacy Policy or your personal information, please reach out directly to our dedicated support team at{" "}
-            <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] underline">hurkinds@gmail.com</a>.
+            <a href="mailto:hello@octopusperfume.in" className="font-semibold text-[#9A7953] underline">hello@octopusperfume.in</a>.
           </p>
         </>
       );
@@ -390,7 +390,8 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
               <Mail className="text-[#9A7953] mb-4" size={32} />
               <h3 className="font-sans font-bold text-xl text-[#222222] mt-0 mb-2">Email Support</h3>
               <p className="text-sm text-[#6a6a6a] mb-4">For sourcing status checks, damaged/faulty product exchange claims (with unboxing video), and corporate gifting inquiries, email us at:</p>
-              <a href="mailto:hurkinds@gmail.com" className="font-semibold text-[#9A7953] text-lg hover:underline">hurkinds@gmail.com</a>
+              <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] text-lg hover:underline">support@octopusperfume.in</a>
+              <p className="text-xs text-[#6a6a6a] mt-2 mb-0">General &amp; Brand Inquiries: <a href="mailto:hello@octopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">hello@octopusperfume.in</a></p>
               <p className="text-xs text-[#929292] mt-4 mb-0">We aim to reply promptly within 24 hours.</p>
             </div>
             
@@ -461,8 +462,11 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
               
               <div className="mt-8 pt-6 border-t border-[#ebebeb]">
                 <p className="text-xs text-[#6a6a6a] font-normal leading-relaxed mb-2">Need help? Our support team is available to assist you with any questions.</p>
-                <a href="mailto:hurkinds@gmail.com" className="text-xs font-semibold text-[#9A7953] block mb-3 hover:underline">
-                  hurkinds@gmail.com
+                <a href="mailto:support@octopusperfume.in" className="text-xs font-semibold text-[#9A7953] block mb-1 hover:underline">
+                  support@octopusperfume.in
+                </a>
+                <a href="mailto:hello@octopusperfume.in" className="text-xs font-medium text-[#6a6a6a] block mb-3 hover:underline">
+                  hello@octopusperfume.in
                 </a>
                 <Link href="/pages/contact" className="text-xs font-semibold text-[#242424] flex items-center gap-1 hover:gap-2 transition-all">
                   Contact Support <ChevronRight size={14} />

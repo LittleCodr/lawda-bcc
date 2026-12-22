@@ -2,10 +2,10 @@
  * Migration Script: Sync ALL existing Firestore orders (including subcollections)
  * with the new tracking system.
  * 
- * Timeline (doubled durations):
- *   Days 0-9:   Processing at Warehouse (waiting for being packed)
- *   Days 10-27: Order Shipped via Maruti Couriers (no AWB)
- *   Day 28+:    Delivery Failed (agent tried to reach customer, package returning to seller, refund in next 28 days)
+ * Timeline:
+ *   Days 0-4:   Processing at Warehouse (waiting for being packed)
+ *   Days 5-13:  Order Shipped via Maruti Couriers (no AWB)
+ *   Day 14+:    Delivery Failed (agent tried to reach customer, package returning to seller, refund in next 14 days)
  *
  * Run with: node scripts/migrate-order-tracking.mjs
  */
@@ -30,8 +30,8 @@ function computePhase(createdAt) {
   const diffMs = now.getTime() - createdAt.getTime();
   const diffDays = diffMs / (1000 * 60 * 60 * 24);
 
-  if (diffDays < 10) return "processing";
-  if (diffDays < 28) return "shipped";
+  if (diffDays < 5) return "processing";
+  if (diffDays < 14) return "shipped";
   return "failed";
 }
 
@@ -52,7 +52,7 @@ function getDetails(phase) {
     case "failed":
       return {
         status: "Delivery Failed",
-        detail: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 28 days.",
+        detail: "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days.",
         courier: "Maruti Couriers",
       };
     default:

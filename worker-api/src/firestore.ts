@@ -206,8 +206,8 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
   const currentDate = now || new Date();
   const diffDays = (currentDate.getTime() - createdAt.getTime()) / (1000 * 60 * 60 * 24);
 
-  if (diffDays < 10) {
-    const eddDate = new Date(createdAt.getTime() + 26 * 86400000);
+  if (diffDays < 5) {
+    const eddDate = new Date(createdAt.getTime() + 13 * 86400000);
     return {
       status: "Processing at Warehouse",
       statusDetail: "Order processing at warehouse, waiting for being packed.",
@@ -221,8 +221,8 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
     };
   }
 
-  if (diffDays < 28) {
-    const eddDate = new Date(createdAt.getTime() + 26 * 86400000);
+  if (diffDays < 14) {
+    const eddDate = new Date(createdAt.getTime() + 13 * 86400000);
     return {
       status: "Order Shipped",
       statusDetail: "Order shipped via Maruti Couriers.",
@@ -236,17 +236,17 @@ export function computeOrderTracking(createdAt: Date, now?: Date): TrackingResul
     };
   }
 
-  const refundByDate = new Date(currentDate.getTime() + 28 * 86400000);
+  const refundByDate = new Date(currentDate.getTime() + 14 * 86400000);
   return {
     status: "Delivery Failed",
     statusDetail:
-      "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 28 days.",
+      "Delivery agent tried to reach customer but customer was unable, package returning to seller, refund will be initiated in next 14 days.",
     stepIndex: 3,
     phase: "failed",
     courier: "Maruti Couriers",
     awb: "",
     edd: "—",
     trackingUrl: undefined,
-    refundNote: `Refund will be initiated within next 28 days (by ${refundByDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}). Amount will be credited to original payment source.`,
+    refundNote: `Refund will be initiated within next 14 days (by ${refundByDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}). Amount will be credited to original payment source.`,
   };
 }

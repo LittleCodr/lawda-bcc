@@ -80,6 +80,25 @@ async function migrate() {
     const orderId = orderDoc.id || data.orderId;
 
     try {
+      const hasPaymentProof = Boolean(
+        data.paidAt ||
+          data.payuId ||
+          data.payuTxnId ||
+          data.mihpayid ||
+          data.bankRefNum ||
+          data.razorpayPaymentId ||
+          data.paymentMode ||
+          data.confirmationEmailSent ||
+          data.shiprocketOrderId
+      );
+      if (
+        data.status === "pending_payment" ||
+        (typeof data.amountPaid === "number" && data.amountPaid <= 0 && !hasPaymentProof)
+      ) {
+        skipped++;
+        continue;
+      }
+
       const createdAt = data.createdAt?.toDate
         ? data.createdAt.toDate()
         : new Date(data.createdAt || Date.now());

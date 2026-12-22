@@ -93,10 +93,15 @@ export async function handleTrack(req: Request, env: Env): Promise<Response> {
       );
       const tracking = computeOrderTracking(createdDateObj);
 
+      const isUnpaidPending =
+        String(data.status || "").toLowerCase() === "pending_payment" ||
+        (data.amountPaid !== undefined && Number(data.amountPaid) <= 0 && !data.paidAt && !data.payuId && !data.mihpayid && !data.razorpayPaymentId);
+
       if (
-        data.trackingPhase !== tracking.phase ||
-        data.trackingStatus !== tracking.status ||
-        data.trackingDetail !== tracking.statusDetail
+        !isUnpaidPending &&
+        (data.trackingPhase !== tracking.phase ||
+          data.trackingStatus !== tracking.status ||
+          data.trackingDetail !== tracking.statusDetail)
       ) {
         await fsSetMerge(orderPath, {
           status: tracking.status,

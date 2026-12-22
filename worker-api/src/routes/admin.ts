@@ -112,6 +112,20 @@ function getISTDayKey(isoOrMs: string | number): string {
 function isOrderPaid(data: Record<string, unknown>): boolean {
   const status = String(data.status || "").toLowerCase();
   const payStatus = String(data.paymentStatus || "").toLowerCase();
+  const hasAmountPaidField = data.amountPaid !== undefined && data.amountPaid !== null;
+  const amountPaidNum = hasAmountPaidField ? Number(data.amountPaid) : null;
+  const hasPaymentProof = Boolean(
+    data.paidAt ||
+      data.payuId ||
+      data.payuTxnId ||
+      data.mihpayid ||
+      data.bankRefNum ||
+      data.razorpayPaymentId ||
+      data.paymentMode ||
+      data.confirmationEmailSent ||
+      data.shiprocketOrderId
+  );
+
   if (
     status === "pending_payment" ||
     status === "abandoned" ||
@@ -121,23 +135,26 @@ function isOrderPaid(data: Record<string, unknown>): boolean {
   ) {
     return false;
   }
+
+  if (amountPaidNum !== null && amountPaidNum <= 0 && !hasPaymentProof) {
+    return false;
+  }
+
   if (
+    hasPaymentProof ||
     status === "paid" ||
-    status.includes("processing") ||
-    status.includes("shipped") ||
-    status.includes("delivered") ||
     status.includes("completed") ||
     status.includes("confirmed") ||
     payStatus === "paid" ||
     payStatus === "captured" ||
     payStatus === "success" ||
-    Boolean(data.paidAt) ||
-    Boolean(data.mihpayid) ||
-    Boolean(data.razorpayPaymentId)
+    (amountPaidNum !== null && amountPaidNum > 0)
   ) {
     return true;
   }
-  return false;
+
+  // Legacy Shiprocket-era orders have neither `amountPaid` nor PayU/Razorpay fields
+  return !hasAmountPaidField && (status.includes("processing") || status.includes("shipped") || status.includes("delivery failed"));
 }
 
 export async function handleAdminOverview(req: Request): Promise<Response> {

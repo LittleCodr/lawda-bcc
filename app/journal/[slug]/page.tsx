@@ -22,12 +22,12 @@ export async function generateMetadata({
   return {
     title: `${article.title} | Octopus Fragrance Journal`,
     description: article.excerpt,
-    alternates: { canonical: `https://octopusperfume.in/journal/${article.slug}` },
+    alternates: { canonical: `https://buyoctopusperfume.in/journal/${article.slug}` },
     openGraph: {
       title: article.title,
       description: article.excerpt,
       type: "article",
-      url: `https://octopusperfume.in/journal/${article.slug}`,
+      url: `https://buyoctopusperfume.in/journal/${article.slug}`,
     },
   };
 }
@@ -47,7 +47,7 @@ export default async function JournalArticlePage({
     .map((p) => toGridSummary(toProductSummary(p)));
 
   const relatedArticles = EDITORIAL_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
-  const baseUrl = "https://octopusperfume.in";
+  const baseUrl = "https://buyoctopusperfume.in";
 
   const articleSchema = {
     "@context": "https://schema.org",

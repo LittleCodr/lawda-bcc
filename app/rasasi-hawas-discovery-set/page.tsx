@@ -218,7 +218,7 @@ const DISCOVERY_FAQS: DiscoveryFaqItem[] = [
   },
   {
     q: "Where can I buy the Rasasi Hawas Discovery Set in India?",
-    a: "You can order directly on https://octopusperfume.in/rasasi-hawas-discovery-set with Razorpay UPI/card checkout and free pan-India express shipping (1–2 business days handling plus 2–5 business days transit).",
+    a: "You can order directly on https://buyoctopusperfume.in/rasasi-hawas-discovery-set with Razorpay UPI/card checkout and free pan-India express shipping (1–2 business days handling plus 2–5 business days transit).",
   },
   {
     q: "Are the fragrances Eau de Parfum?",

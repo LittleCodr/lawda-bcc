@@ -1315,7 +1315,7 @@ export default function FrenchAvenueEauDeBrunClient({
           <div className="flex items-center gap-2 text-xs text-[#6E675C]">
             <Compass size={15} className="text-[#9A6E34]" />
             <span>
-              Manufacturer: <strong className="text-[#1D1B18]">French Avenue (Fragrance World)</strong> · Authorized Retailer Support: support@octopusperfume.in
+              Manufacturer: <strong className="text-[#1D1B18]">French Avenue (Fragrance World)</strong> · Authorized Retailer Support: support@buyoctopusperfume.in
             </span>
           </div>
           <div className="flex flex-wrap gap-2 text-xs">

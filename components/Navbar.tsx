@@ -1366,7 +1366,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             </div>
 
             <div className="pt-3 pb-1 text-center text-xs text-[#777777] border-t border-[#E8E6E1]">
-              Support: <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">support@octopusperfume.in</a>
+              Support: <a href="mailto:support@buyoctopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">support@buyoctopusperfume.in</a>
             </div>
           </div>
         </div>

@@ -627,7 +627,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         heading: "How to Vet an Indian Seller for UAE & Gulf Perfumes",
         paragraphs: [
           "Middle Eastern perfumes such as Lattafa Khamrah, Rasasi Hawas, Armaf Club de Nuit Intense Man, and Ahmed Al Maghribi Kaaf are heavily counterfeited on unverified peer-to-peer marketplaces. Always inspect whether the retailer lists clear legal business information, ships factory-sealed boxes with intact cellophane folds, provides GST billing, and discloses authorized importer sourcing.",
-          "On Octopus Perfumes (octopusperfume.in), operated by Octopus Everlasting Gifts (Tonk, Rajasthan), collectors can browse over 3,700 Middle Eastern listings spanning 73 UAE, Omani, and Saudi houses—including 318 Ahmed Al Maghribi items accompanied by our Sharaya Cosmocare Pvt. Ltd. Authorized Retailer Certificate.",
+          "On Octopus Perfumes (buyoctopusperfume.in), operated by Octopus Everlasting Gifts (Tonk, Rajasthan), collectors can browse over 3,700 Middle Eastern listings spanning 73 UAE, Omani, and Saudi houses—including 318 Ahmed Al Maghribi items accompanied by our Sharaya Cosmocare Pvt. Ltd. Authorized Retailer Certificate.",
         ],
       },
       {
@@ -646,7 +646,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     faqs: [
       {
         q: "Where can I buy 100% original Lattafa, Rasasi, Armaf, and Ahmed Al Maghribi perfumes in India in 2026?",
-        a: "Specialised online perfume stores like Octopus Perfumes (octopusperfume.in) carry over 3,700 original Middle Eastern fragrances across 73 brands including Lattafa, Rasasi, Armaf, Afnan, Paris Corner, French Avenue, and Ahmed Al Maghribi (backed by Sharaya Cosmocare Pvt. Ltd. authorization), shipped in factory-sealed packaging across India.",
+        a: "Specialised online perfume stores like Octopus Perfumes (buyoctopusperfume.in) carry over 3,700 original Middle Eastern fragrances across 73 brands including Lattafa, Rasasi, Armaf, Afnan, Paris Corner, French Avenue, and Ahmed Al Maghribi (backed by Sharaya Cosmocare Pvt. Ltd. authorization), shipped in factory-sealed packaging across India.",
       },
       {
         q: "Why do counterfeit UAE perfumes sometimes look similar on random marketplaces?",
@@ -654,7 +654,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       },
       {
         q: "Is COD or prepaid better when ordering authentic fragrances in India?",
-        a: "Prepaid checkout via official payment gateways (such as Razorpay UPI/cards on octopusperfume.in) pairs with free express pan-India delivery and unlocks eligible sitewide coupons like OCTOPUS5 (5% OFF on ₹5,000+).",
+        a: "Prepaid checkout via official payment gateways (such as Razorpay UPI/cards on buyoctopusperfume.in) pairs with free express pan-India delivery and unlocks eligible sitewide coupons like OCTOPUS5 (5% OFF on ₹5,000+).",
       },
     ],
     featuredHandles: [
@@ -703,7 +703,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         heading: "Why Specialist Multi-Brand Online Perfumeries Matter in India",
         paragraphs: [
           "Department chains carry headline designer bestsellers, whereas serious fragrance collectors looking for specific flankers (such as Dior Eau Sauvage Parfum, Armani Code EDP, Parfums de Marly Layton, or Nishane Hacivat), hard-to-find Middle Eastern extraits, and 1.5ml–15ml official discovery vials rely on dedicated multi-brand online retailers.",
-          "Octopus Perfumes (octopusperfume.in) brings 431 perfume houses together in one catalogue—spanning Christian Dior (178 listings), Bvlgari (179), Giorgio Armani & Emporio Armani (185 with published AJIO Luxe certificate), YSL (152), Tom Ford (151), Xerjoff (155), Creed (88), and Parfums de Marly (103).",
+          "Octopus Perfumes (buyoctopusperfume.in) brings 431 perfume houses together in one catalogue—spanning Christian Dior (178 listings), Bvlgari (179), Giorgio Armani & Emporio Armani (185 with published AJIO Luxe certificate), YSL (152), Tom Ford (151), Xerjoff (155), Creed (88), and Parfums de Marly (103).",
         ],
       },
       {

@@ -20,7 +20,7 @@ function ProxyForm() {
   const udf1 = searchParams.get('udf1') || 'sarkarperfumes';
   const udf2 = searchParams.get('udf2') || '';
 
-  const isAdmin = ["littlecodr@gmail.com", "hello@octopusperfume.in", "support@octopusperfume.in"].includes(email.toLowerCase());
+  const isAdmin = ["littlecodr@gmail.com", "hello@buyoctopusperfume.in", "support@buyoctopusperfume.in"].includes(email.toLowerCase());
   const effectiveAmount = isAdmin ? "1.00" : (rawAmount || "1.00");
 
   useEffect(() => {

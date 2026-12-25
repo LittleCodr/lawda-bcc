@@ -1350,7 +1350,7 @@ export default function RasasiHawasDiscoveryClient({
               <div>
                 <dt className="text-[#9CA3AF]">Discovery Set Curator &amp; Seller</dt>
                 <dd className="text-white font-semibold mt-0.5">
-                  Octopus Perfumes (octopusperfume.in)
+                  Octopus Perfumes (buyoctopusperfume.in)
                 </dd>
               </div>
               <div>
@@ -1390,10 +1390,10 @@ export default function RasasiHawasDiscoveryClient({
               <p>
                 Need batch support or assistance? Contact Octopus Perfumes Support at{" "}
                 <a
-                  href="mailto:support@octopusperfume.in"
+                  href="mailto:support@buyoctopusperfume.in"
                   className="text-[#93C5FD] underline underline-offset-4"
                 >
-                  support@octopusperfume.in
+                  support@buyoctopusperfume.in
                 </a>
                 .
               </p>

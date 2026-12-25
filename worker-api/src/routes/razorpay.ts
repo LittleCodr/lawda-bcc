@@ -186,8 +186,8 @@ export async function handleRazorpayCreateOrder(req: Request, env: Env): Promise
 
     const isAdmin = [
       "littlecodr@gmail.com",
-      "hello@octopusperfume.in",
-      "support@octopusperfume.in",
+      "hello@buyoctopusperfume.in",
+      "support@buyoctopusperfume.in",
     ].includes(email.toLowerCase());
     const payableInr = isAdmin ? 1 : rawAmount;
     const amountPaise = Math.max(100, Math.round(payableInr * 100));

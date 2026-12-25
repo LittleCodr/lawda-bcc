@@ -53,10 +53,10 @@ const FOOTER_COLUMNS = [
     heading: "Client Care",
     links: [
       { label: "Bulk & Corporate Orders (Up to 35% OFF)", href: "/bulk-orders" },
-      { label: "Bulk Desk (bulkorders@octopusperfume.in)", href: "mailto:bulkorders@octopusperfume.in" },
+      { label: "Bulk Desk (bulkorders@buyoctopusperfume.in)", href: "mailto:bulkorders@buyoctopusperfume.in" },
       { label: "Contact & Support", href: "/pages/contact" },
-      { label: "Support (support@octopusperfume.in)", href: "mailto:support@octopusperfume.in" },
-      { label: "Concierge (hello@octopusperfume.in)", href: "mailto:hello@octopusperfume.in" },
+      { label: "Support (support@buyoctopusperfume.in)", href: "mailto:support@buyoctopusperfume.in" },
+      { label: "Concierge (hello@buyoctopusperfume.in)", href: "mailto:hello@buyoctopusperfume.in" },
       { label: "Fragrance Journal", href: "/journal" },
       { label: "Middle Eastern Guide (2026)", href: "/journal/where-to-buy-original-middle-eastern-perfumes-india-2026" },
       { label: "Men's Under ₹2K/₹5K Guide", href: "/journal/best-long-lasting-perfumes-for-men-india-under-2000-5000-2026" },
@@ -146,11 +146,11 @@ export default function Footer() {
               </div>
               <div className="pt-2 flex flex-col gap-1 text-xs text-[#B5B0A8]">
                 <span className="text-[10px] uppercase tracking-[0.18em] text-[#9A7953] font-semibold">Concierge &amp; Support Desk</span>
-                <a href="mailto:support@octopusperfume.in" className="text-white hover:text-[#D4AF7A] font-medium transition-colors">
-                  support@octopusperfume.in
+                <a href="mailto:support@buyoctopusperfume.in" className="text-white hover:text-[#D4AF7A] font-medium transition-colors">
+                  support@buyoctopusperfume.in
                 </a>
-                <a href="mailto:hello@octopusperfume.in" className="text-[#D4CFC7] hover:text-[#D4AF7A] transition-colors">
-                  hello@octopusperfume.in
+                <a href="mailto:hello@buyoctopusperfume.in" className="text-[#D4CFC7] hover:text-[#D4AF7A] transition-colors">
+                  hello@buyoctopusperfume.in
                 </a>
               </div>
             </div>
@@ -187,8 +187,8 @@ export default function Footer() {
               </h3>
               <p className="text-xs sm:text-sm text-[#C8C2B8] leading-relaxed">
                 Get massive tiered wholesale discounts, complimentary extra fragrance bottles, custom gift cards, multi-address pan-India dispatch &amp; B2B GST tax invoices. Dedicated Bulk Email:{" "}
-                <a href="mailto:bulkorders@octopusperfume.in" className="font-semibold text-[#D4AF7A] underline hover:text-white">
-                  bulkorders@octopusperfume.in
+                <a href="mailto:bulkorders@buyoctopusperfume.in" className="font-semibold text-[#D4AF7A] underline hover:text-white">
+                  bulkorders@buyoctopusperfume.in
                 </a>
               </p>
             </div>
@@ -200,7 +200,7 @@ export default function Footer() {
                 Get Bulk Quote &amp; Deals &rarr;
               </Link>
               <a
-                href="mailto:bulkorders@octopusperfume.in"
+                href="mailto:bulkorders@buyoctopusperfume.in"
                 className="inline-flex items-center justify-center rounded-lg border border-[#4A4137] hover:border-[#D4AF7A] text-[#E8E6E1] hover:text-white text-xs font-semibold px-4 py-3.5 transition-colors"
               >
                 Email Bulk Desk
@@ -211,7 +211,7 @@ export default function Footer() {
           <div className="mt-8 pt-6 border-t border-[#35312D] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#96928B]">
             <p>© 2026 Octopus Perfumes India. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-4">
-              <span>Support: <a href="mailto:support@octopusperfume.in" className="text-[#D4AF7A] hover:underline font-medium">support@octopusperfume.in</a></span>
+              <span>Support: <a href="mailto:support@buyoctopusperfume.in" className="text-[#D4AF7A] hover:underline font-medium">support@buyoctopusperfume.in</a></span>
               <Link href="/sitemap.xml" className="hover:text-white transition-colors">
                 Sitemap
               </Link>

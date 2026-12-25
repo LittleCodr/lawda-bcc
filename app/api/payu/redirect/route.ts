@@ -7,7 +7,7 @@ export async function POST(req: Request) {
     const status = formData.get("status")?.toString() || "";
 
     // Derive base URL
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "octopusperfume.in";
+    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "buyoctopusperfume.in";
     const cleanHost = host.replace(/^www\./, "");
     const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
     const origin = `${protocol}://${cleanHost}`;
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
     return NextResponse.redirect(url, 302);
   } catch (error) {
     console.error("Error in PayU redirect:", error);
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "octopusperfume.in";
+    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "buyoctopusperfume.in";
     const cleanHost = host.replace(/^www\./, "");
     const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
     return NextResponse.redirect(new URL("/checkout", `${protocol}://${cleanHost}`), 302);

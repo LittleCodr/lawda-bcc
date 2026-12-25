@@ -19,7 +19,7 @@ export async function POST(req: Request) {
         include_subscription_ids: [subscriptionId],
         headings: { en: "Unlock 5% OFF on ₹5,000+ Orders" },
         contents: { en: "Use code OCTOPUS5 at checkout on minimum orders of ₹5,000 + free 7ML Paradox tester!" },
-        url: "https://www.octopusperfume.in"
+        url: "https://buyoctopusperfume.in"
       })
     });
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ChevronDown, BookOpen } from "lucide-react";
 import {
+  formatPriceINR,
   getAllCollectionSlugs,
   getAllPerfumeSummaries,
   getAllProducts,
@@ -19,6 +20,7 @@ import {
   CANONICAL_ORIGIN,
   COLLECTION_CONSOLIDATION_REDIRECTS,
   getCanonicalBrandPath,
+  getCanonicalProductPath,
   getCanonicalProductUrl,
   isLegacyNonIndexableCollection,
 } from "@/lib/seo";
@@ -420,6 +422,66 @@ export default async function CollectionPage({
             serverFacets={serverFacets}
             serverCollectionSlug={useServerPagination ? slug : undefined}
           />
+
+          {/* Server-Rendered Top Comparison Table (AEO / GEO + Immediate Crawlable Product Links) */}
+          {scoped.length > 0 && (
+            <section className="mt-12 border border-[#E8E6E1] rounded-[12px] overflow-hidden bg-white">
+              <div className="bg-[#FAF9F6] px-5 py-4 border-b border-[#E8E6E1] flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A7953]">
+                    Quick Comparison · {def.title}
+                  </p>
+                  <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#242424]">
+                    Top Featured Fragrances in {def.title}
+                  </h2>
+                </div>
+                <span className="text-xs text-[#6E6A63]">
+                  All India Taxes Included · Free Express Shipping
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse min-w-[640px]">
+                  <thead className="bg-[#F7F6F3] text-[#5C5954] uppercase tracking-wider border-b border-[#E8E6E1]">
+                    <tr>
+                      <th className="px-4 py-3">Fragrance</th>
+                      <th className="px-4 py-3">House</th>
+                      <th className="px-4 py-3">Strength &amp; Size</th>
+                      <th className="px-4 py-3">Profile / Family</th>
+                      <th className="px-4 py-3 text-right">Price (INR)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8E6E1]">
+                    {scoped.slice(0, 8).map((item) => (
+                      <tr key={item.id} className="hover:bg-[#FAF9F6]">
+                        <td className="px-4 py-3 font-semibold text-[#242424]">
+                          <Link
+                            href={getCanonicalProductPath(item.handle)}
+                            className="hover:text-[#9A7953] underline decoration-[#E0DCD5] underline-offset-2"
+                          >
+                            {item.title}
+                          </Link>
+                        </td>
+                        <td className="px-4 py-3 text-[#5C5954]">
+                          <Link href={getCanonicalBrandPath(item.brandSlug)} className="hover:text-[#242424]">
+                            {item.brand}
+                          </Link>
+                        </td>
+                        <td className="px-4 py-3 text-[#5C5954]">
+                          {item.concentrationShort || item.concentration} · {item.primarySize}
+                        </td>
+                        <td className="px-4 py-3 text-[#5C5954]">
+                          {item.families.slice(0, 2).join(", ")} ({item.gender})
+                        </td>
+                        <td className="px-4 py-3 text-right font-bold text-[#242424] tabular-nums whitespace-nowrap">
+                          {formatPriceINR(item.price)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           {/* Editorial SEO & Collection FAQs */}
           <section className="mt-14 pt-10 border-t border-[#E8E6E1] grid grid-cols-1 lg:grid-cols-12 gap-8">

@@ -139,7 +139,7 @@ export async function POST(req: Request) {
     }
 
     // In PayU callback, redirect to origin checkout success page with verified parameters
-    const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'www.octopusperfume.in';
+    const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'buyoctopusperfume.in';
     const proto = req.headers.get('x-forwarded-proto') || 'https';
     const origin = `${proto}://${host}`;
 

@@ -256,12 +256,12 @@ export async function dispatchBulkOrderConfirmation(
         ${rowsHtml}
       </table>
       <p style="margin:0 0 16px;font-size:13.5px;color:#4A4742;">
-        Need to share a specific SKU list, logo artwork, or multiple delivery addresses? Reply directly to this email or write anytime to our dedicated Bulk Orders Desk at <a href="mailto:bulkorders@octopusperfume.in" style="color:#9A7953;font-weight:700;">bulkorders@octopusperfume.in</a>.
+        Need to share a specific SKU list, logo artwork, or multiple delivery addresses? Reply directly to this email or write anytime to our dedicated Bulk Orders Desk at <a href="mailto:bulkorders@buyoctopusperfume.in" style="color:#9A7953;font-weight:700;">bulkorders@buyoctopusperfume.in</a>.
       </p>
       <div style="border-top:1px solid #E8E6E1;padding-top:14px;font-size:12.5px;color:#6E6A63;">
         Warm regards,<br/>
         <strong style="color:#141210;">Mayank Agrawal | Wholesale &amp; Corporate Concierge</strong><br/>
-        Direct Bulk Desk: <a href="mailto:bulkorders@octopusperfume.in" style="color:#9A7953;text-decoration:none;">bulkorders@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in/bulk-orders" style="color:#9A7953;text-decoration:none;">octopusperfume.in/bulk-orders</a>
+        Direct Bulk Desk: <a href="mailto:bulkorders@buyoctopusperfume.in" style="color:#9A7953;text-decoration:none;">bulkorders@buyoctopusperfume.in</a> &middot; <a href="https://buyoctopusperfume.in/bulk-orders" style="color:#9A7953;text-decoration:none;">buyoctopusperfume.in/bulk-orders</a>
       </div>
     </div>
   </div>
@@ -279,11 +279,11 @@ export async function dispatchBulkOrderConfirmation(
     ``,
     ...rows.map(([l, v]) => `- ${l}: ${v}`),
     ``,
-    `To share an SKU spreadsheet, custom sleeve details, or multi-address sheet, reply directly or email bulkorders@octopusperfume.in.`,
+    `To share an SKU spreadsheet, custom sleeve details, or multi-address sheet, reply directly or email bulkorders@buyoctopusperfume.in.`,
     ``,
     `Warm regards,`,
     `Octopus Perfumes Bulk & Corporate Desk`,
-    `bulkorders@octopusperfume.in | https://octopusperfume.in/bulk-orders`,
+    `bulkorders@buyoctopusperfume.in | https://buyoctopusperfume.in/bulk-orders`,
   ];
 
   try {
@@ -296,7 +296,7 @@ export async function dispatchBulkOrderConfirmation(
       },
       body: JSON.stringify({
         sender: { name: "Octopus Perfumes Bulk Desk", email: "orders@octopusperfume.in" },
-        replyTo: { name: "Octopus Perfumes Bulk Desk", email: "bulkorders@octopusperfume.in" },
+        replyTo: { name: "Octopus Perfumes Bulk Desk", email: "bulkorders@buyoctopusperfume.in" },
         to: [{ email: data.email, name: data.name }],
         bcc: [{ email: "littlecodr@gmail.com", name: "Octopus Bulk Desk" }],
         subject: `Bulk Order Inquiry Received (#${data.quoteId}) - Octopus Perfumes`,
@@ -419,11 +419,11 @@ export async function dispatchVerifiedOrderConfirmation(
             <tr><td style="padding:14px 0 0;font-weight:bold;font-size:15px;">Total Paid</td><td style="padding:14px 0 0;font-weight:bold;font-size:15px;text-align:right;">Rs. ${numericPaid.toLocaleString("en-IN")}</td></tr>
           </table>
           <p style="font-size:13px;line-height:1.6;color:#57534e;font-family:Arial,sans-serif;margin:0 0 20px;">
-            Estimated delivery is typically 4 to 7 business days across India. Track anytime at <a href="https://octopusperfume.in/track?orderId=${encodeURIComponent(
+            Estimated delivery is typically 4 to 7 business days across India. Track anytime at <a href="https://buyoctopusperfume.in/track?orderId=${encodeURIComponent(
               orderId
-            )}" style="color:#b48a1e;">octopusperfume.in/track</a>.
+            )}" style="color:#b48a1e;">buyoctopusperfume.in/track</a>.
           </p>
-          <p style="font-size:12px;color:#78716c;font-family:Arial,sans-serif;margin:0;">Need assistance? Reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#b48a1e;">support@octopusperfume.in</a>.</p>
+          <p style="font-size:12px;color:#78716c;font-family:Arial,sans-serif;margin:0;">Need assistance? Reply to this email or write to <a href="mailto:support@buyoctopusperfume.in" style="color:#b48a1e;">support@buyoctopusperfume.in</a>.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -440,11 +440,11 @@ export async function dispatchVerifiedOrderConfirmation(
       },
       body: JSON.stringify({
         sender: { name: "Octopus Perfumes", email: "orders@octopusperfume.in" },
-        replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
+        replyTo: { name: "Octopus Perfumes Support", email: "support@buyoctopusperfume.in" },
         to: [{ email: resolvedEmail, name: resolvedName }],
         subject: `Order Confirmed #${orderId} - Octopus Perfumes`,
         htmlContent,
-        textContent: `Dear ${resolvedName}, thank you for your Octopus Perfumes order #${orderId} (Rs. ${numericPaid}). Track your shipment at https://octopusperfume.in/track?orderId=${orderId}. Support: support@octopusperfume.in`,
+        textContent: `Dear ${resolvedName}, thank you for your Octopus Perfumes order #${orderId} (Rs. ${numericPaid}). Track your shipment at https://buyoctopusperfume.in/track?orderId=${orderId}. Support: support@buyoctopusperfume.in`,
       }),
     });
 

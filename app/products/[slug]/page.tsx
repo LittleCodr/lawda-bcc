@@ -11,35 +11,30 @@ import {
 import {
   HARSH_BENIWAL_HANDLES,
   buildProductBreadcrumbJsonLd,
+  buildProductFaqItems,
   buildProductFaqJsonLd,
   buildProductJsonLd,
   buildProductSeoMeta,
   getCanonicalProductPath,
   getCanonicalProductUrl,
   isIndexableProduct,
+  selectStaticBuiltProducts,
   toAbsoluteAssetUrl,
 } from "@/lib/seo";
 import ProductUI from "@/app/products/[slug]/ProductUI";
 
-// Pure Static Site Generation (SSG) - Serves 100% from Vercel Global Edge CDN with zero ISR cost
+// Pure Static Site Generation (SSG) - Serves 100% from Static Edge CDN
 export const dynamicParams = false;
 export const revalidate = false;
 
 export async function generateStaticParams() {
-  return getAllProducts(false)
-    .filter(
-      (p) =>
-        !HARSH_BENIWAL_HANDLES.has(p.handle) &&
-        p.handle !== "rasasi-hawas-discovery-set" &&
-        p.handle !== "french-avenue-eau-de-brun"
-    )
-    .sort((a, b) => {
-      if (a.available !== b.available) return a.available ? -1 : 1;
-      if (a.isBestseller !== b.isBestseller) return a.isBestseller ? -1 : 1;
-      return b.discountPct - a.discountPct;
-    })
-    .slice(0, 3000)
-    .map((p) => ({ slug: p.handle }));
+  const candidates = getAllProducts(false).filter(
+    (p) =>
+      !HARSH_BENIWAL_HANDLES.has(p.handle) &&
+      p.handle !== "rasasi-hawas-discovery-set" &&
+      p.handle !== "french-avenue-eau-de-brun"
+  );
+  return selectStaticBuiltProducts(candidates).map((p) => ({ slug: p.handle }));
 }
 
 export async function generateMetadata({
@@ -128,6 +123,7 @@ export default async function ProductPage({
 
   const productSchema = buildProductJsonLd(product);
   const breadcrumbSchema = buildProductBreadcrumbJsonLd(product);
+  const faqItems = buildProductFaqItems(product);
   const faqSchema = buildProductFaqJsonLd(product);
 
   return (
@@ -152,6 +148,7 @@ export default async function ProductPage({
         summary={summary}
         similarProducts={similarProducts}
         sameBrandProducts={sameBrandProducts}
+        faqItems={faqItems}
       />
     </>
   );

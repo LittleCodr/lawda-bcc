@@ -6,13 +6,7 @@ import {
   getAllProducts,
   type EnrichedProduct,
 } from "@/lib/catalog";
-import {
-  CANONICAL_ORIGIN,
-  COLLECTION_CONSOLIDATION_REDIRECTS,
-  isIndexableBrand,
-  isIndexableProduct,
-  isLegacyNonIndexableCollection,
-} from "@/lib/seo";
+import { CANONICAL_ORIGIN, isIndexableBrand, isIndexableProduct, selectStaticBuiltProducts } from "@/lib/seo";
 
 export const SITE_URL = CANONICAL_ORIGIN;
 
@@ -82,7 +76,7 @@ export function getVerifiedCatalogProducts(includeNonPerfumes = false): Enriched
     unique.push(product);
   }
 
-  return unique;
+  return selectStaticBuiltProducts(unique);
 }
 
 export function getHarshBeniwalPerfumeHandles(): string[] {

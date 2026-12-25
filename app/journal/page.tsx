@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Fragrance Journal & Buying Guides India | Octopus Perfumes",
   description:
     "Read guides on perfume concentration (EDP vs EDT vs Extrait), Middle Eastern fragrance performance, Indian summer scents, oud & amber notes, and batch verification.",
-  alternates: { canonical: "https://octopusperfume.in/journal" },
+  alternates: { canonical: "https://buyoctopusperfume.in/journal" },
 };
 
 export default function JournalPage() {

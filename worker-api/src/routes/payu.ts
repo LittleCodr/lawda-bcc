@@ -19,7 +19,7 @@ export async function handlePayuHash(req: Request, env: Request extends never ? 
       String(body.firstname || body.name || "Customer")
         .replace(/[^a-zA-Z ]/g, "")
         .trim() || "Customer";
-    const email = String(body.email || "customer@octopusperfume.in").trim();
+    const email = String(body.email || "customer@buyoctopusperfume.in").trim();
     const phone = String(body.phone || "").replace(/\D/g, "").slice(-10) || "9999999999";
     const productinfo =
       String(body.productinfo || body.cartSummary || "Order Payment")
@@ -52,8 +52,8 @@ export async function handlePayuHash(req: Request, env: Request extends never ? 
 
     const isAdmin = [
       "littlecodr@gmail.com",
-      "hello@octopusperfume.in",
-      "support@octopusperfume.in",
+      "hello@buyoctopusperfume.in",
+      "support@buyoctopusperfume.in",
     ].includes(email.toLowerCase());
     const numAmount = isAdmin ? 1.0 : Number(rawAmount);
     const amountStr = !isNaN(numAmount) ? numAmount.toFixed(2) : String(rawAmount);
@@ -314,7 +314,7 @@ export async function handlePayuCallback(req: Request, env: Env): Promise<Respon
       }
     }
 
-    const frontendOrigin = env.FRONTEND_ORIGIN || "https://octopusperfume.in";
+    const frontendOrigin = env.FRONTEND_ORIGIN || "https://buyoctopusperfume.in";
     let redirectUrlStr = `${frontendOrigin}/checkout/success`;
 
     if (udf1 === "namonarayanaghee") {
@@ -580,7 +580,7 @@ export async function handlePayuRedirect(req: Request, env: Env): Promise<Respon
     const formData = await req.formData();
     const txnid = String(formData.get("txnid") || "");
     const status = String(formData.get("status") || "");
-    const frontendOrigin = env.FRONTEND_ORIGIN || "https://octopusperfume.in";
+    const frontendOrigin = env.FRONTEND_ORIGIN || "https://buyoctopusperfume.in";
     const url = new URL(`${frontendOrigin}/checkout/success`);
     url.searchParams.set("order_id", txnid);
     url.searchParams.set("status", status);

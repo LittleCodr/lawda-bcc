@@ -246,7 +246,7 @@ export async function runScraper() {
       inventoryQuantity: item.variants?.[0]?.inventory_quantity ?? 50,
       inStock: true,
       originalUrl: `${BASE_URL}/products/${item.handle}`,
-      canonicalUrl: `https://www.octopusperfume.in/harsh-beniwal/octopus/perfumes/${item.handle}`,
+      canonicalUrl: `https://buyoctopusperfume.in/harsh-beniwal/octopus/perfumes/${item.handle}`,
       rating: {
         value: Number((4.7 + Math.random() * 0.25).toFixed(1)),
         count: Math.floor(120 + Math.random() * 150)

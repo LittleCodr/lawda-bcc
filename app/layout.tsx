@@ -7,8 +7,18 @@ import { getBrandSummaries } from "@/lib/catalog";
 import { Toaster } from "react-hot-toast";
 import Script from "next/script";
 
+import {
+  BRAND_NAME,
+  COMPANY_CIN,
+  COMPANY_GSTIN,
+  LEGAL_ENTITY_NAME,
+  SITE_EMAILS,
+  SITE_ORIGIN,
+  SITE_SOCIAL_URLS,
+} from "@/lib/site-config";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://octopusperfume.in"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: "Octopus Perfumes India | Authentic Designer, Niche, Middle Eastern & Octopus Perfume EDPs",
   description: "Shop 16,400+ factory-sealed original perfumes in India across Lattafa, Rasasi, Afnan, Dior, Prada, Creed & Octopus Perfume 50ML EDPs. Free pan-India express shipping.",
   keywords: [
@@ -41,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Octopus Perfumes India | Authentic Designer, Niche & Middle Eastern Fragrances",
     description: "Explore 16,400+ factory-sealed original perfumes in India plus Octopus Perfume 50ML French-oil EDPs. Free pan-India express delivery.",
-    url: "https://octopusperfume.in",
+    url: SITE_ORIGIN,
     siteName: "Octopus Perfumes",
     images: [
       {
@@ -72,7 +82,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://octopusperfume.in",
+    canonical: SITE_ORIGIN,
   },
   other: {
     "country": "India",
@@ -175,27 +185,29 @@ export default function RootLayout({
                 "@graph": [
                   {
                     "@type": ["Organization", "OnlineStore"],
-                    "@id": "https://octopusperfume.in/#organization",
-                    "name": "Octopus Perfumes",
+                    "@id": `${SITE_ORIGIN}/#organization`,
+                    "name": BRAND_NAME,
+                    "legalName": LEGAL_ENTITY_NAME,
+                    "taxID": COMPANY_GSTIN,
+                    "identifier": COMPANY_CIN,
                     "alternateName": [
                       "OCTOPUS Perfume",
                       "Octopus Perfume",
+                      "BuyOctopusPerfume",
                       "BuyOctopus"
                     ],
-                    "url": "https://octopusperfume.in",
+                    "url": SITE_ORIGIN,
                     "logo": {
                       "@type": "ImageObject",
-                      "url": "https://octopusperfume.in/logo.png",
+                      "url": `${SITE_ORIGIN}/logo.png`,
                       "width": "512",
                       "height": "512"
                     },
+                    "sameAs": SITE_SOCIAL_URLS,
                     "founder": {
                       "@type": "Person",
                       "name": "Octopus Perfume",
-                      "sameAs": [
-                        "https://www.youtube.com/@TheHarshBeniwal",
-                        "https://www.instagram.com/harshbeniwal"
-                      ]
+                      "sameAs": SITE_SOCIAL_URLS
                     },
                     "address": {
                       "@type": "PostalAddress",
@@ -207,9 +219,9 @@ export default function RootLayout({
                     },
                     "contactPoint": {
                       "@type": "ContactPoint",
-                      "email": "hello@octopusperfume.in",
+                      "email": SITE_EMAILS.support,
                       "contactType": "customer service",
-                      "url": "https://octopusperfume.in/pages/contact",
+                      "url": `${SITE_ORIGIN}/pages/contact`,
                       "areaServed": "IN",
                       "availableLanguage": ["English", "Hindi"]
                     },
@@ -217,29 +229,29 @@ export default function RootLayout({
                       "@type": "Country",
                       "name": "India"
                     },
-                    "description": "Indian online fragrance retailer stocking factory-sealed Designer, Middle Eastern, and Haute Niche perfumes alongside our signature Octopus Perfume 50ML EDP collection."
+                    "description": "Indian online fragrance retailer (CIN U47722HR2025PTC133011, GSTIN 06AAECO7617A1ZR) stocking factory-sealed Designer, Middle Eastern, and Haute Niche perfumes alongside our signature Octopus Perfume 50ML EDP collection."
                   },
                   {
                     "@type": "Brand",
-                    "@id": "https://octopusperfume.in/#brand",
+                    "@id": `${SITE_ORIGIN}/#brand`,
                     "name": "Octopus Perfume",
-                    "url": "https://octopusperfume.in/harsh-beniwal/octopus/perfumes",
-                    "logo": "https://octopusperfume.in/logo.png"
+                    "url": `${SITE_ORIGIN}/harsh-beniwal/octopus/perfumes`,
+                    "logo": `${SITE_ORIGIN}/logo.png`
                   },
                   {
                     "@type": "WebSite",
-                    "@id": "https://octopusperfume.in/#website",
-                    "url": "https://octopusperfume.in",
-                    "name": "Octopus Perfumes",
+                    "@id": `${SITE_ORIGIN}/#website`,
+                    "url": SITE_ORIGIN,
+                    "name": BRAND_NAME,
                     "description": "Authentic designer, niche, Middle Eastern, and Octopus Perfumes online store in India.",
                     "publisher": {
-                      "@id": "https://octopusperfume.in/#organization"
+                      "@id": `${SITE_ORIGIN}/#organization`
                     },
                     "potentialAction": {
                       "@type": "SearchAction",
                       "target": {
                         "@type": "EntryPoint",
-                        "urlTemplate": "https://octopusperfume.in/search?q={search_term_string}"
+                        "urlTemplate": `${SITE_ORIGIN}/search?q={search_term_string}`
                       },
                       "query-input": "required name=search_term_string"
                     }

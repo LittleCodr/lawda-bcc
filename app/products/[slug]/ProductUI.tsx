@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
 import {
   getSeededRecentPurchaseCount,
-  getRandomRecentPurchaseCount,
 } from "@/lib/recent-purchases";
 import CouponTicketCard from "@/components/CouponTicketCard";
 import {
@@ -48,7 +47,8 @@ import {
   type EnrichedProduct,
   type ProductSummary,
 } from "@/lib/catalog-types";
-import { getCanonicalBrandPath, getCanonicalProductPath } from "@/lib/seo";
+import { buildProductFaqItems, getCanonicalBrandPath, getCanonicalProductPath, type ProductFaqItem } from "@/lib/seo";
+import { COMPANY_CIN, COMPANY_GSTIN, LEGAL_ENTITY_NAME } from "@/lib/site-config";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import WishlistButton from "@/components/WishlistButton";
 import ProductCarousel from "@/components/ProductCarousel";
@@ -69,6 +69,7 @@ interface ProductUIProps {
   summary: ProductSummary;
   similarProducts: ProductSummary[];
   sameBrandProducts: ProductSummary[];
+  faqItems?: ProductFaqItem[];
 }
 
 export default function ProductUI({
@@ -76,6 +77,7 @@ export default function ProductUI({
   summary,
   similarProducts,
   sameBrandProducts,
+  faqItems,
 }: ProductUIProps) {
   const router = useRouter();
   const topLoader = useTopLoader();
@@ -91,16 +93,8 @@ export default function ProductUI({
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [buyingNow, setBuyingNow] = useState(false);
-  const [recentPurchaseCount, setRecentPurchaseCount] = useState<number>(() =>
-    getSeededRecentPurchaseCount(product.handle)
-  );
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      setRecentPurchaseCount(getRandomRecentPurchaseCount());
-    });
-    return () => cancelAnimationFrame(id);
-  }, [product.handle]);
+  const recentPurchaseCount = getSeededRecentPurchaseCount(product.handle);
+  const resolvedFaqs = faqItems ?? buildProductFaqItems(product);
 
   // Delivery Pincode Estimator state
   const [pincode, setPincode] = useState("");
@@ -739,6 +733,40 @@ export default function ProductUI({
               )}
             </div>
 
+            {/* AEO / GEO Direct-Answer Summary & Verified Product Facts */}
+            <div className="p-4 rounded-[8px] border border-[#E8E6E1] bg-[#FAF9F6] space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7953]">
+                Quick Facts &amp; Authenticity Overview
+              </p>
+              <p className="text-xs text-[#3E3C38] leading-relaxed">
+                <strong>{product.title}</strong> by <strong>{product.brand}</strong> is a{" "}
+                <strong>{product.concentration}</strong> ({activeVariant?.title || product.primarySize}) for{" "}
+                <strong>{product.gender}</strong> featuring a{" "}
+                <strong>{product.families.slice(0, 2).join(" & ")}</strong> profile
+                {product.notes?.top?.length ? ` led by ${product.notes.top.slice(0, 3).join(", ")}` : ""}. Priced at{" "}
+                <strong>{formatPriceINR(unitPrice)}</strong> at Octopus Perfumes India (billed by{" "}
+                {LEGAL_ENTITY_NAME}, GSTIN {COMPANY_GSTIN}), shipping factory cellophane sealed with a free 7ML Paradox tester.
+              </p>
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-2 border-t border-[#E8E6E1] text-[11px]">
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[#777777]">Brand</dt>
+                  <dd className="font-semibold text-[#242424] truncate">{product.brand}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[#777777]">Strength</dt>
+                  <dd className="font-semibold text-[#242424] truncate">{product.concentrationShort || product.concentration}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[#777777]">Volume</dt>
+                  <dd className="font-semibold text-[#242424] truncate">{activeVariant?.title || product.primarySize}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[#777777]">Seller CIN</dt>
+                  <dd className="font-mono text-[#242424] truncate">{COMPANY_CIN}</dd>
+                </div>
+              </dl>
+            </div>
+
             {/* Concise Trust & Return Accordions */}
             <div className="fc-accordion border-t border-[#E8E6E1]">
               <details className="py-3">
@@ -1052,6 +1080,33 @@ export default function ProductUI({
                   </tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Visible FAQ Section Matching FAQPage JSON-LD (AEO / GEO Parity) */}
+      {resolvedFaqs.length > 0 && (
+        <section className="py-12 border-b border-[#E8E6E1] bg-[#FAF9F6]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
+              Buyer Answers &amp; Specifications
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424] mb-6">
+              Frequently Asked Questions About {product.title}
+            </h2>
+            <div className="fc-accordion bg-white border border-[#E8E6E1] rounded-[12px] px-5 sm:px-6 divide-y divide-[#E8E6E1]">
+              {resolvedFaqs.map((faq, idx) => (
+                <details key={idx} open={idx < 2} className="py-4">
+                  <summary className="flex items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-[#242424] cursor-pointer">
+                    <span>{faq.q}</span>
+                    <ChevronDown size={15} className="text-[#777777] shrink-0" />
+                  </summary>
+                  <p className="pt-2.5 text-xs sm:text-sm text-[#5C5954] leading-relaxed">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

@@ -331,7 +331,7 @@ export default function ContactFormClient() {
           <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#e5dfd4]">
             <p className="text-sm text-[#4a4a4a] leading-relaxed mt-3 mb-5">
               Most questions are resolved instantly once you review how our catalogue is sourced and protected. By placing any order on{" "}
-              <strong className="text-[#222222]">octopusperfume.in</strong>, every customer agrees to these binding terms:
+              <strong className="text-[#222222]">buyoctopusperfume.in</strong>, every customer agrees to these binding terms:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

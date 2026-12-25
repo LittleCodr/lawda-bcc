@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     const txnid = (body.txnid || body.orderId || `ORD-${Date.now()}`).toString().trim();
     const rawAmount = body.amount;
     const firstname = (body.firstname || body.name || "Customer").toString().replace(/[^a-zA-Z ]/g, "").trim() || "Customer";
-    const email = (body.email || "customer@octopusperfume.in").toString().trim();
+    const email = (body.email || "customer@buyoctopusperfume.in").toString().trim();
     const phone = (body.phone || "").toString().replace(/\D/g, "").slice(-10) || "9999999999";
     const rawProductInfo = (body.productinfo || body.cartSummary || "Order Payment").toString();
     const productinfo = rawProductInfo.replace(/[^a-zA-Z0-9 ]/g, "").trim() || "Order Payment";
@@ -45,8 +45,8 @@ export async function POST(req: Request) {
 
     const isAdmin = [
       "littlecodr@gmail.com",
-      "hello@octopusperfume.in",
-      "support@octopusperfume.in",
+      "hello@buyoctopusperfume.in",
+      "support@buyoctopusperfume.in",
     ].includes(email.toLowerCase().trim());
     const numAmount = isAdmin ? 1.00 : Number(rawAmount);
     const amountStr = !isNaN(numAmount) ? numAmount.toFixed(2) : String(rawAmount);
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
     const hash = crypto.createHash("sha512").update(hashString).digest("hex");
 
     // Dynamically resolve caller origin for surl/furl
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "octopusperfume.in";
+    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "buyoctopusperfume.in";
     const proto = req.headers.get("x-forwarded-proto") || "https";
     const origin = `${proto}://${host}`;
 

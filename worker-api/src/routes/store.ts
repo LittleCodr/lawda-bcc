@@ -160,7 +160,7 @@ export async function handleTrack(req: Request, env: Env): Promise<Response> {
     return jsonResponse(
       {
         success: false,
-        error: `No shipment found for reference "${rawQuery}". Please verify your Order ID (e.g. ORD-1793902511615) or contact our concierge desk at support@octopusperfume.in.`,
+        error: `No shipment found for reference "${rawQuery}". Please verify your Order ID (e.g. ORD-1793902511615) or contact our concierge desk at support@buyoctopusperfume.in.`,
       },
       404
     );
@@ -290,7 +290,7 @@ export async function handleContact(req: Request, env: Env): Promise<Response> {
     });
   } catch {
     return jsonResponse(
-      { error: "Unable to process your inquiry right now. Please email hello@octopusperfume.in." },
+      { error: "Unable to process your inquiry right now. Please email hello@buyoctopusperfume.in." },
       500
     );
   }
@@ -428,7 +428,7 @@ export async function handleOneSignalWelcome(req: Request, env: Env): Promise<Re
         contents: {
           en: "Use code OCTOPUS5 at checkout on minimum orders of ₹5,000 + free 7ML Paradox tester!",
         },
-        url: "https://www.octopusperfume.in",
+        url: "https://buyoctopusperfume.in",
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -574,7 +574,7 @@ export async function handleBulkOrder(req: Request, env: Env): Promise<Response>
       success: true,
       quoteId,
       unlockedPerks,
-      bulkEmail: "bulkorders@octopusperfume.in",
+      bulkEmail: "bulkorders@buyoctopusperfume.in",
       firestoreSaved,
       telegramSent,
       confirmationEmailSent: emailResult.sent,
@@ -582,7 +582,7 @@ export async function handleBulkOrder(req: Request, env: Env): Promise<Response>
   } catch (err) {
     console.error("Bulk order error:", err);
     return jsonResponse(
-      { error: "Unable to process your bulk quote request right now. Please email bulkorders@octopusperfume.in." },
+      { error: "Unable to process your bulk quote request right now. Please email bulkorders@buyoctopusperfume.in." },
       500
     );
   }

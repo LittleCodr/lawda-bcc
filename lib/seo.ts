@@ -1,8 +1,18 @@
 import type { BrandInfo } from "./brands";
 import type { EnrichedProduct, ProductSummary } from "./catalog-types";
 import { formatPriceINR } from "./catalog-types";
+import {
+  BRAND_NAME,
+  COMPANY_CIN,
+  COMPANY_GSTIN,
+  LEGAL_ENTITY_NAME,
+  SITE_EMAILS,
+  SITE_ORIGIN,
+  STATIC_PRODUCT_BUILD_LIMIT,
+} from "./site-config";
 
-export const CANONICAL_ORIGIN = "https://octopusperfume.in";
+export const CANONICAL_ORIGIN = SITE_ORIGIN;
+export { STATIC_PRODUCT_BUILD_LIMIT };
 
 export const HARSH_BENIWAL_HANDLES = new Set([
   "overlord",
@@ -118,6 +128,35 @@ export function isIndexableProduct(p: Pick<EnrichedProduct, "isPerfume" | "price
   return Boolean(p.isPerfume && p.price > 0 && p.title?.trim() && p.handle?.trim());
 }
 
+/**
+ * Deterministic SEO priority rank used identically by generateStaticParams(),
+ * sitemaps, and Merchant Center feed so 100% of indexed & Shopping URLs return HTTP 200.
+ */
+export function getProductStaticPriorityScore(
+  p: Pick<EnrichedProduct, "available" | "isBestseller" | "isFlagship" | "discountPct" | "brandTier" | "notes" | "images">
+): number {
+  let score = 0;
+  if (p.available) score += 100000;
+  if (p.isFlagship) score += 50000;
+  if (p.isBestseller) score += 20000;
+  if (p.notes && (p.notes.top?.length || p.notes.heart?.length || p.notes.base?.length)) score += 5000;
+  if (p.brandTier === "middle-eastern" || p.brandTier === "designer" || p.brandTier === "niche") score += 2000;
+  if (p.images && p.images.length > 0 && !String(p.images[0]?.src || "").includes("placeholder")) score += 500;
+  score += Math.min(80, Math.max(0, Math.round(p.discountPct || 0)));
+  return score;
+}
+
+export function selectStaticBuiltProducts<
+  T extends Pick<
+    EnrichedProduct,
+    "handle" | "available" | "isBestseller" | "isFlagship" | "discountPct" | "brandTier" | "notes" | "images"
+  >,
+>(products: T[], limit = STATIC_PRODUCT_BUILD_LIMIT): T[] {
+  return [...products]
+    .sort((a, b) => getProductStaticPriorityScore(b) - getProductStaticPriorityScore(a))
+    .slice(0, limit);
+}
+
 export function isIndexableBrand(brand: { slug: string; count: number }): boolean {
   const norm = normalizeBrandSlug(brand.slug);
   if (
@@ -159,7 +198,7 @@ export const STANDARD_SHIPPING_DETAILS = {
     transitTime: {
       "@type": "QuantitativeValue",
       minValue: 2,
-      maxValue: 90,
+      maxValue: 5,
       unitCode: "DAY",
     },
   },
@@ -286,9 +325,15 @@ export function buildProductSeoMeta(product: EnrichedProduct): {
 
   const nameWithBrand = brandPrefixNeeded ? `${brandClean} ${cleanRawTitle}` : cleanRawTitle;
 
+  const hasConcentrationSynonym =
+    (product.concentrationShort === "EDP" && /\beau\s*de\s*parfum\b|\bedp\b/i.test(titleLower)) ||
+    (product.concentrationShort === "EDT" && /\beau\s*de\s*toilette\b|\bedt\b/i.test(titleLower)) ||
+    (product.concentrationShort === "Extrait" && /\bextrait\b/i.test(titleLower));
+
   const shortConc =
     product.concentrationShort &&
     product.concentrationShort !== "Perfume" &&
+    !hasConcentrationSynonym &&
     !titleLower.includes(product.concentration.toLowerCase()) &&
     !new RegExp(`\\b${product.concentrationShort.toLowerCase()}\\b`).test(titleLower)
       ? product.concentrationShort
@@ -454,49 +499,85 @@ export function buildProductJsonLd(product: EnrichedProduct, overrideCanonicalUr
   return node;
 }
 
-export function buildProductFaqJsonLd(product: EnrichedProduct): Record<string, unknown> | null {
-  if (!product.isPerfume) return null;
+export interface ProductFaqItem {
+  q: string;
+  a: string;
+}
+
+export function buildProductFaqItems(product: EnrichedProduct): ProductFaqItem[] {
+  if (!product.isPerfume) return [];
   const top = product.notes?.top?.slice(0, 6).join(", ");
   const heart = product.notes?.heart?.slice(0, 6).join(", ");
   const base = product.notes?.base?.slice(0, 6).join(", ");
   const sizeLabel =
     product.primarySize && product.primarySize !== "Standard" ? product.primarySize : "standard retail";
 
-  const entities = [
+  const concentrationGuide =
+    product.concentration === "Extrait de Parfum"
+      ? `${product.title} is crafted in Extrait de Parfum concentration (highest aromatic oil density), designed for sustained projection on pulse points and fabric in warm Indian climates.`
+      : product.concentration === "Eau de Parfum"
+        ? `${product.title} is formulated as an Eau de Parfum (higher aromatic oil concentration than EDT), offering balanced sillage and endurance for daily wear and evenings.`
+        : product.concentration === "Eau de Toilette"
+          ? `${product.title} is an Eau de Toilette formulated for an airy, brisk opening ideal for daytime office wear and humid weather.`
+          : `${product.title} is a genuine ${product.concentration} creation by ${product.brand}; spray onto moisturized pulse points for optimal projection.`;
+
+  const authCertificateNote =
+    product.brandSlug === "giorgio-armani" || product.brandSlug === "emporio-armani"
+      ? ` Sourced with AJIO Luxe (Reliance Retail Limited) Authorization ID AJRX-2128-LCIO908ZK.`
+      : product.brandSlug === "ahmed-al-maghribi"
+        ? ` Backed by our Sharaya Cosmocare Pvt. Ltd. (New Delhi) Authorized Retailer Certificate.`
+        : "";
+
+  const items: ProductFaqItem[] = [
     {
-      "@type": "Question",
-      name: `What is the price of ${product.title} in India?`,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `${product.title} (${sizeLabel} ${product.concentration}) is listed at ${formatPriceINR(product.price)} on Octopus Perfumes in India with free pan-India express shipping.`,
-      },
+      q: `What is the price of ${product.title} in India?`,
+      a: `${product.title} (${sizeLabel} ${product.concentration}) is priced at ${formatPriceINR(product.price)} on ${BRAND_NAME} (${CANONICAL_ORIGIN}) inclusive of all taxes, free pan-India shipping, and a complimentary 7ML Paradox tester. Orders ₹5,000+ also qualify for 5% OFF with prepaid code OCTOPUS5.`,
     },
     ...(top || heart || base
       ? [
           {
-            "@type": "Question",
-            name: `What are the fragrance notes of ${product.title}?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `${top ? `Top Notes: ${top}. ` : ""}${heart ? `Heart Notes: ${heart}. ` : ""}${base ? `Base Notes: ${base}.` : ""}`.trim(),
-            },
+            q: `What are the fragrance notes of ${product.title}?`,
+            a: `${top ? `Top Notes: ${top}. ` : ""}${heart ? `Heart Notes: ${heart}. ` : ""}${base ? `Base Notes: ${base}.` : ""}`.trim(),
           },
         ]
-      : []),
+      : [
+          {
+            q: `What scent family does ${product.title} belong to?`,
+            a: `${product.title} by ${product.brand} belongs to the ${product.families.join(", ")} family in ${product.concentration} concentration, suited for ${product.occasions.join(", ").toLowerCase()} across ${product.seasons.join(", ").toLowerCase()}.`,
+          },
+        ]),
     {
-      "@type": "Question",
-      name: `Is ${product.title} at Octopus Perfumes 100% original and factory sealed?`,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `Yes. ${product.title} by ${product.brand} ships in factory-sealed original packaging with matching batch codes. Refunds and general returns are not applicable; verified transit-damaged or faulty items qualify for exchange within 7 days.`,
-      },
+      q: `How does ${product.title} perform in Indian weather?`,
+      a: concentrationGuide,
+    },
+    {
+      q: `Is ${product.title} at ${BRAND_NAME} 100% original and factory sealed?`,
+      a: `Yes. Sold and invoiced by ${LEGAL_ENTITY_NAME} (CIN: ${COMPANY_CIN}, GSTIN: ${COMPANY_GSTIN}), ${product.title} ships in original factory-cellophane-sealed packaging with verifiable batch codes on both carton and bottle.${authCertificateNote}`,
+    },
+    {
+      q: `How fast is delivery and what is the exchange policy?`,
+      a: `Ready-stock orders dispatch within 1–2 business days with complimentary pan-India delivery in 2–5 business days (sourced imported or rare Middle Eastern allocations may take up to 90 days). Refunds and change-of-mind returns do not apply; damaged or factory-faulty receipts qualify for free exchange within 7 days via ${SITE_EMAILS.support}.`,
     },
   ];
+
+  return items;
+}
+
+export function buildProductFaqJsonLd(product: EnrichedProduct): Record<string, unknown> | null {
+  const faqItems = buildProductFaqItems(product);
+  if (faqItems.length === 0) return null;
 
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: entities,
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
   };
 }
 
@@ -715,6 +796,72 @@ const CURATED_BRAND_PROFILES: Record<string, CuratedHouseNote> = {
     specialty: "18th-century royal equestrian inspiration — Layton, Delina, Althaïr & Haltane",
     story:
       "Parfums de Marly creates opulent, signature niche EDPs bridging crisp apple-cardamom vanilla (Layton) and Turkish damask rose-lychee (Delina).",
+  },
+  "ahmed-al-maghribi": {
+    origin: "Dubai, UAE",
+    specialty: "High-oil extraits including Kaaf, Bin Shaikh, Marj, Blu Oud & D'or the Oud",
+    story:
+      "Ahmed Al Maghribi crafts dense UAE Eau de Parfums and Extraits celebrated across India for effortless all-day endurance—backed on our storefront with our Sharaya Cosmocare Pvt. Ltd. Authorized Retailer Certificate.",
+  },
+  "fragrance-world": {
+    origin: "Dubai, UAE",
+    specialty: "Accessible Middle Eastern EDPs across Oud Wonder, Barakkat, After Effect & Fierte",
+    story:
+      "Fragrance World operates out of Dubai crafting crisp citrus, spiced leather, and oud creations tailored for gifting and daily layering in warm climates.",
+  },
+  khadlaj: {
+    origin: "Dubai, UAE",
+    specialty: "Shiyaaka Silver & Red, Hareem Al Sultan, Epoque Artistique & Island EDPs",
+    story:
+      "Khadlaj Perfumes combines sculptural flacon design with enduring Middle Eastern musks, clean neroli aromatics, and spiced coconut woods.",
+  },
+  "arabiyat-prestige": {
+    origin: "Dubai, UAE",
+    specialty: "My Perfumes Prestige collection — Ramad Oriental, Nayel Queen & Marwa",
+    story:
+      "Arabiyat Prestige blends fine Arabic saffron, suede leather, and amber resins for collectors seeking high-projection evening releases.",
+  },
+  "yves-saint-laurent": {
+    origin: "Paris, France",
+    specialty: "Y EDP aromatic sage-apple, Libre lavender-orange blossom & La Nuit de L'Homme",
+    story:
+      "Yves Saint Laurent Beauté anchors modern Indian designer wardrobes with effortless office versatility in Y EDP and floral-vanilla duality in Libre.",
+  },
+  "paco-rabanne": {
+    origin: "Paris, France",
+    specialty: "1 Million spiced leather, Invictus marine laurels, Phantom & Olympéa",
+    story:
+      "Rabanne fragrances command instant recognition through golden honey-cinnamon projection in 1 Million Royal/Elixir and refreshing marine woods in Invictus.",
+  },
+  mancera: {
+    origin: "Paris, France",
+    specialty: "Cedrat Boise citrus-leather, Instant Crush saffron-amber & Red Tobacco",
+    story:
+      "Founded by Pierre Montale, Mancera delivers ultra-high concentration French niche sprays engineered for relentless 10+ hour wear in humid weather.",
+  },
+  montale: {
+    origin: "Paris, France",
+    specialty: "Aluminum-protected oud-rose classics — Intense Cafe, Arabians Tonka & Black Aoud",
+    story:
+      "Montale bottles French-Arabic fusions inside signature light-shielding aluminum flacons to preserve saffron, Madagascar vanilla, and rich Cambodi oud.",
+  },
+  nishane: {
+    origin: "Istanbul, Turkey",
+    specialty: "Extrait-only Extrait de Parfum icons — Hacivat, Ani & Wulong Cha",
+    story:
+      "Istanbul's premier niche house composes exclusively in Extrait de Parfum strength, led by Hacivat's oakmoss-pineapple mastery and Ani's spiced ginger-vanilla.",
+  },
+  initio: {
+    origin: "Paris, France",
+    specialty: "Hedonist & Carnal Blends — Side Effect, Oud for Greatness & Rehab",
+    story:
+      "Initio Parfums Privés focuses on high-impact amber, boozy rum-tobacco, and musk molecules engineered to linger cleanly from dusk through morning.",
+  },
+  "maison-francis-kurkdjian": {
+    origin: "Paris, France",
+    specialty: "Baccarat Rouge 540, Grand Soir, Gentle Fluidity Silver & Oud Satin Mood",
+    story:
+      "Composed by master perfumer Francis Kurkdjian, the Parisian maison sets global benchmarks in spun-sugar saffron ambergris and crystalline musks.",
   },
 };
 

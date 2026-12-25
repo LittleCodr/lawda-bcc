@@ -537,7 +537,7 @@ export default function CheckoutPage() {
           currency: String(rzpData.currency || "INR"),
           name: "Octopus Perfumes",
           description: (cartSummary || "Luxury Fragrance Order").slice(0, 250),
-          image: "https://www.octopusperfume.in/logo.png",
+          image: "https://buyoctopusperfume.in/logo.png",
           order_id: String(rzpData.razorpayOrderId),
           prefill: {
             name: formData.name.trim(),
@@ -708,7 +708,7 @@ export default function CheckoutPage() {
           src="https://jssdk.payu.in/bolt/bolt.min.js"
           strategy="afterInteractive"
           bolt-color="#141210"
-          bolt-logo="https://www.octopusperfume.in/logo.png"
+          bolt-logo="https://buyoctopusperfume.in/logo.png"
           onError={() => {
             boltFailedRef.current = true;
           }}
@@ -1015,7 +1015,7 @@ export default function CheckoutPage() {
                 </button>
 
                 <p className="text-[11px] leading-relaxed text-[#5C5954] bg-[#FAF9F6] border border-[#E8E6E1] rounded-[8px] px-3.5 py-2.5 mt-3">
-                  By making a purchase on <strong className="text-[#242424]">octopusperfume.in</strong>, you agree to our{" "}
+                  By making a purchase on <strong className="text-[#242424]">buyoctopusperfume.in</strong>, you agree to our{" "}
                   <Link href="/pages/terms-conditions" className="underline text-[#9A7953] font-semibold">Terms &amp; Conditions</Link>,{" "}
                   <Link href="/pages/shipping-policy" className="underline text-[#9A7953] font-semibold">Shipping Policy</Link> (some sourced/imported items may take up to 90 days), and{" "}
                   <Link href="/pages/returns-refund-policy" className="underline text-[#9A7953] font-semibold">Refund &amp; Exchange Policy</Link> (no refunds or general returns; exchanges apply only to damaged or faulty items, and no payment gateway or bank disputes are acceptable unless a faulty product is received).
@@ -1178,8 +1178,8 @@ export default function CheckoutPage() {
               <div className="mt-6 pt-4 border-t border-[#E8E6E1] text-center">
                 <p className="text-[11.5px] text-[#777777]">
                   Need order assistance? Support:{" "}
-                  <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">
-                    support@octopusperfume.in
+                  <a href="mailto:support@buyoctopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">
+                    support@buyoctopusperfume.in
                   </a>
                 </p>
               </div>
@@ -1291,8 +1291,8 @@ export default function CheckoutPage() {
               </button>
               <p className="text-center text-[10.5px] text-[#777777]">
                 Concierge Support:{" "}
-                <a href="mailto:support@octopusperfume.in" className="text-[#9A7953] font-semibold hover:underline">
-                  support@octopusperfume.in
+                <a href="mailto:support@buyoctopusperfume.in" className="text-[#9A7953] font-semibold hover:underline">
+                  support@buyoctopusperfume.in
                 </a>
               </p>
             </div>

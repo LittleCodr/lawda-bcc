@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
-const LIVE_HOST = "octopusperfume.in";
+const LIVE_HOST = "buyoctopusperfume.in";
 const LIVE_BASE = `https://${LIVE_HOST}`;
 const INDEXNOW_KEY = "1429157ab1748d9881d1cf65c013c380";
 const KEY_LOCATION = `${LIVE_BASE}/${INDEXNOW_KEY}.txt`;
@@ -46,7 +46,7 @@ async function fetchLiveSitemapUrls() {
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
     m[1]
       .trim()
-      .replace(/^https?:\/\/www\.octopusperfume\.in/i, LIVE_BASE)
+      .replace(/^https?:\/\/www\.buyoctopusperfume\.in/i, LIVE_BASE)
   );
   return Array.from(new Set(locs));
 }

@@ -66,7 +66,7 @@ export async function sendBrevoEmail(
       to: [{ email: toEmail, name: toName || "Valued Customer" }],
       replyTo: {
         name: options?.replyToName || "Octopus Perfumes Concierge",
-        email: options?.replyToEmail || "support@octopusperfume.in",
+        email: options?.replyToEmail || "support@buyoctopusperfume.in",
       },
       subject,
       htmlContent,
@@ -242,20 +242,20 @@ export async function sendOrderConfirmation(
               }
 
               <div style="margin-top:26px;text-align:center;">
-                <a href="https://www.octopusperfume.in/account?tab=orders" style="display:inline-block;background-color:#141210;color:#FFFFFF;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:13px 26px;border-radius:6px;">
+                <a href="https://buyoctopusperfume.in/account?tab=orders" style="display:inline-block;background-color:#141210;color:#FFFFFF;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:13px 26px;border-radius:6px;">
                   View Order &amp; Download Invoice
                 </a>
               </div>
 
               <p style="margin:24px 0 0 0;font-size:13px;line-height:1.6;color:#5C5954;">
-                You will receive your AWB tracking update shortly after dispatch. For any assistance, write to support at <strong>support@octopusperfume.in</strong> or reply directly to this email.
+                You will receive your AWB tracking update shortly after dispatch. For any assistance, write to support at <strong>support@buyoctopusperfume.in</strong> or reply directly to this email.
               </p>
             </td>
           </tr>
           <tr>
             <td style="background-color:#F7F6F3;padding:18px 32px;border-top:1px solid #E8E6E1;text-align:center;font-size:12px;color:#777777;">
               <div>100% Genuine Sealed Fragrances · Batch-Verified Dispatch</div>
-              <div style="margin-top:4px;">© ${new Date().getFullYear()} Octopus Perfumes · Support: support@octopusperfume.in</div>
+              <div style="margin-top:4px;">© ${new Date().getFullYear()} Octopus Perfumes · Support: support@buyoctopusperfume.in</div>
             </td>
           </tr>
         </table>
@@ -289,8 +289,8 @@ export async function sendOrderConfirmation(
     `Total Paid: ₹${Math.round(Number(totalAmount || 0)).toLocaleString("en-IN")}`,
     details?.shippingAddress ? `Shipping To: ${details.shippingAddress}` : "",
     ``,
-    `View your order & download your invoice at: https://www.octopusperfume.in/account?tab=orders`,
-    `Need help? Contact concierge support at support@octopusperfume.in or reply directly to this email`,
+    `View your order & download your invoice at: https://buyoctopusperfume.in/account?tab=orders`,
+    `Need help? Contact concierge support at support@buyoctopusperfume.in or reply directly to this email`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -331,7 +331,7 @@ export async function sendAbandonedCartReminder(order: {
           Shopping ₹5,000 or more? Apply code <strong style="color:#242424;">OCTOPUS5</strong> at checkout for 5% OFF.
         </p>
         <div style="text-align:center;margin:28px 0;">
-          <a href="https://www.octopusperfume.in/checkout" style="background-color:#141210;color:#FFFFFF;padding:14px 28px;text-decoration:none;border-radius:6px;font-weight:700;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;display:inline-block;">
+          <a href="https://buyoctopusperfume.in/checkout" style="background-color:#141210;color:#FFFFFF;padding:14px 28px;text-decoration:none;border-radius:6px;font-weight:700;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;display:inline-block;">
             Resume Checkout
           </a>
         </div>
@@ -347,7 +347,7 @@ export async function sendAbandonedCartReminder(order: {
     customerName,
     "Your reserved fragrances await — Octopus Perfumes",
     htmlContent,
-    `Hey ${customerName}, your fragrance selection is still reserved at https://www.octopusperfume.in/checkout . Orders of ₹5,000+ can apply OCTOPUS5 for 5% OFF.`
+    `Hey ${customerName}, your fragrance selection is still reserved at https://buyoctopusperfume.in/checkout . Orders of ₹5,000+ can apply OCTOPUS5 for 5% OFF.`
   );
 }
 
@@ -423,12 +423,12 @@ export async function sendBulkOrderConfirmation(data: BulkOrderEmailInput) {
         ${rowsHtml}
       </table>
       <p style="margin:0 0 16px;font-size:13.5px;color:#4A4742;">
-        Need to share a specific SKU list, logo artwork, or multiple delivery addresses? Reply directly to this email or write anytime to our dedicated Bulk Orders Desk at <a href="mailto:bulkorders@octopusperfume.in" style="color:#9A7953;font-weight:700;">bulkorders@octopusperfume.in</a>.
+        Need to share a specific SKU list, logo artwork, or multiple delivery addresses? Reply directly to this email or write anytime to our dedicated Bulk Orders Desk at <a href="mailto:bulkorders@buyoctopusperfume.in" style="color:#9A7953;font-weight:700;">bulkorders@buyoctopusperfume.in</a>.
       </p>
       <div style="border-top:1px solid #E8E6E1;padding-top:14px;font-size:12.5px;color:#6E6A63;">
         Warm regards,<br/>
         <strong style="color:#141210;">Mayank Agrawal | Wholesale &amp; Corporate Concierge</strong><br/>
-        Direct Bulk Desk: <a href="mailto:bulkorders@octopusperfume.in" style="color:#9A7953;text-decoration:none;">bulkorders@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in/bulk-orders" style="color:#9A7953;text-decoration:none;">octopusperfume.in/bulk-orders</a>
+        Direct Bulk Desk: <a href="mailto:bulkorders@buyoctopusperfume.in" style="color:#9A7953;text-decoration:none;">bulkorders@buyoctopusperfume.in</a> &middot; <a href="https://buyoctopusperfume.in/bulk-orders" style="color:#9A7953;text-decoration:none;">buyoctopusperfume.in/bulk-orders</a>
       </div>
     </div>
   </div>
@@ -446,11 +446,11 @@ export async function sendBulkOrderConfirmation(data: BulkOrderEmailInput) {
     ``,
     ...rows.map(([l, v]) => `- ${l}: ${v}`),
     ``,
-    `To share an SKU spreadsheet, custom sleeve details, or multi-address sheet, reply directly or email bulkorders@octopusperfume.in.`,
+    `To share an SKU spreadsheet, custom sleeve details, or multi-address sheet, reply directly or email bulkorders@buyoctopusperfume.in.`,
     ``,
     `Warm regards,`,
     `Octopus Perfumes Bulk & Corporate Desk`,
-    `bulkorders@octopusperfume.in | https://octopusperfume.in/bulk-orders`,
+    `bulkorders@buyoctopusperfume.in | https://buyoctopusperfume.in/bulk-orders`,
   ];
 
   return sendBrevoEmail(
@@ -461,7 +461,7 @@ export async function sendBulkOrderConfirmation(data: BulkOrderEmailInput) {
     textLines.join("\n"),
     {
       senderName: "Octopus Perfumes Bulk Desk",
-      replyToEmail: "bulkorders@octopusperfume.in",
+      replyToEmail: "bulkorders@buyoctopusperfume.in",
       replyToName: "Octopus Perfumes Bulk Desk",
       bcc: [{ email: "littlecodr@gmail.com", name: "Octopus Bulk Desk" }],
     }

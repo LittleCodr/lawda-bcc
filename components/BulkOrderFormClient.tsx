@@ -141,7 +141,7 @@ export default function BulkOrderFormClient() {
       if (!res.ok || !data?.ok) {
         setErrorMsg(
           data?.error ||
-            "Could not submit your bulk request right now. Please email bulkorders@octopusperfume.in."
+            "Could not submit your bulk request right now. Please email bulkorders@buyoctopusperfume.in."
         );
         return;
       }
@@ -152,12 +152,12 @@ export default function BulkOrderFormClient() {
         email: email.trim(),
         exactQuantity,
         unlockedPerks: data.unlockedPerks || livePerks.discount,
-        bulkEmail: data.bulkEmail || "bulkorders@octopusperfume.in",
+        bulkEmail: data.bulkEmail || "bulkorders@buyoctopusperfume.in",
         confirmationEmailSent: Boolean(data.confirmationEmailSent),
       });
     } catch {
       setErrorMsg(
-        "Network error while sending your bulk request. Please try again or email bulkorders@octopusperfume.in."
+        "Network error while sending your bulk request. Please try again or email bulkorders@buyoctopusperfume.in."
       );
     } finally {
       setSubmitting(false);
@@ -232,10 +232,10 @@ export default function BulkOrderFormClient() {
         <div className="text-xs text-[#5C5954]">
           Direct Bulk Desk:{" "}
           <a
-            href="mailto:bulkorders@octopusperfume.in"
+            href="mailto:bulkorders@buyoctopusperfume.in"
             className="font-bold text-[#9A7953] underline hover:text-[#141210]"
           >
-            bulkorders@octopusperfume.in
+            bulkorders@buyoctopusperfume.in
           </a>
         </div>
       </div>
@@ -511,7 +511,7 @@ export default function BulkOrderFormClient() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
           <div className="flex items-center gap-2 text-xs text-[#6E6A63]">
             <Building2 size={15} className="text-[#9A7953] shrink-0" />
-            <span>Custom tiered quote + freebie breakdown emailed within 4 - 12 hours via <strong>bulkorders@octopusperfume.in</strong>.</span>
+            <span>Custom tiered quote + freebie breakdown emailed within 4 - 12 hours via <strong>bulkorders@buyoctopusperfume.in</strong>.</span>
           </div>
 
           <button

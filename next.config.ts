@@ -103,16 +103,27 @@ const nextConfig: NextConfig = {
     ? {
         async redirects() {
     return [
-      // Redirect old domain → new primary domain
+      // Redirect legacy / www domains → primary domain buyoctopusperfume.in
       {
         source: '/:path*',
         has: [
           {
             type: 'host',
-            value: 'buyoctopusperfume.in',
+            value: 'octopusperfume.in',
           },
         ],
-        destination: 'https://octopusperfume.in/:path*',
+        destination: 'https://buyoctopusperfume.in/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.octopusperfume.in',
+          },
+        ],
+        destination: 'https://buyoctopusperfume.in/:path*',
         permanent: true,
       },
       {
@@ -123,7 +134,7 @@ const nextConfig: NextConfig = {
             value: 'www.buyoctopusperfume.in',
           },
         ],
-        destination: 'https://octopusperfume.in/:path*',
+        destination: 'https://buyoctopusperfume.in/:path*',
         permanent: true,
       },
       {
@@ -134,7 +145,7 @@ const nextConfig: NextConfig = {
             value: 'octopusperfumes.in',
           },
         ],
-        destination: 'https://octopusperfume.in/:path*',
+        destination: 'https://buyoctopusperfume.in/:path*',
         permanent: true,
       },
       {
@@ -145,7 +156,7 @@ const nextConfig: NextConfig = {
             value: 'www.octopusperfumes.in',
           },
         ],
-        destination: 'https://octopusperfume.in/:path*',
+        destination: 'https://buyoctopusperfume.in/:path*',
         permanent: true,
       },
       // Coupon redirects for SEO & UX

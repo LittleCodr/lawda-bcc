@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description:
     "Shop 16,000+ original sealed perfumes in India: Rasasi, Lattafa, Dior, Tom Ford, Creed, Afnan, French Avenue & Octopus Perfume 25% French oil EDPs. Free pan-India express shipping.",
   alternates: {
-    canonical: "https://octopusperfume.in",
+    canonical: "https://buyoctopusperfume.in",
   },
 };
 

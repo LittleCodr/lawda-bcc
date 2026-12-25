@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Sparkles, Tag, ShieldCheck, HelpCircle } from "lucide-react";
 import CouponCodeClient from "@/components/CouponCodeClient";
 
-const PAGE_URL = "https://octopusperfume.in/octopus-perfume-coupon-code";
+const PAGE_URL = "https://buyoctopusperfume.in/octopus-perfume-coupon-code";
 
 // Pure Static Site Generation (SSG)
 export const revalidate = false;
@@ -67,7 +67,7 @@ export default function OctopusPerfumeCouponCodePage() {
     "publisher": {
       "@type": "Organization",
       "name": "Octopus Perfume",
-      "url": "https://octopusperfume.in"
+      "url": "https://buyoctopusperfume.in"
     }
   };
 
@@ -79,13 +79,13 @@ export default function OctopusPerfumeCouponCodePage() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://octopusperfume.in"
+        "item": "https://buyoctopusperfume.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Octopus Perfume",
-        "item": "https://octopusperfume.in/harsh-beniwal/octopus/perfumes"
+        "item": "https://buyoctopusperfume.in/harsh-beniwal/octopus/perfumes"
       },
       {
         "@type": "ListItem",

@@ -5,7 +5,13 @@ export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   // Keep /search, /track, /account, /auth crawlable so search engines can process their noindex directives
-  const disallow = ["/api/", "/checkout/", "/payu-proxy/"];
+  const disallow = [
+    "/api/",
+    "/checkout/",
+    "/payu-proxy/",
+    "/razorpay-proxy/",
+    "/asdbasioudhasuiasdhasuadh3923y29yr389yhsiuahf97832yr93-asdbvu32rguifbeiubf2738tg7g7ags79ag783ty978y9y78tg82387fg3278",
+  ];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },
@@ -20,9 +26,6 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: [
       `${CANONICAL_ORIGIN}/sitemap.xml`,
       `${CANONICAL_ORIGIN}/sitemap_perfumes.xml`,
-      `${CANONICAL_ORIGIN}/sitemap_brands.xml`,
-      `${CANONICAL_ORIGIN}/sitemap_collections.xml`,
-      `${CANONICAL_ORIGIN}/sitemap_editorial.xml`,
     ],
     host: CANONICAL_ORIGIN,
   };

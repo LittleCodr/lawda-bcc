@@ -19,15 +19,15 @@ export const metadata: Metadata = {
   title:
     "Bulk Perfume Orders, Corporate Gifting & Wholesale India (Up to 35% OFF) | Octopus Perfumes",
   description:
-    "Order authentic sealed Designer, Middle Eastern & Niche perfumes in bulk across India. Unlock up to 35% wholesale discount, complimentary bonus bottles, free 7ML Paradox testers, custom gift packaging, and ITC-eligible GST invoices. Email bulkorders@octopusperfume.in.",
+    "Order authentic sealed Designer, Middle Eastern & Niche perfumes in bulk across India. Unlock up to 35% wholesale discount, complimentary bonus bottles, free 7ML Paradox testers, custom gift packaging, and ITC-eligible GST invoices. Email bulkorders@buyoctopusperfume.in.",
   alternates: {
-    canonical: "https://octopusperfume.in/bulk-orders",
+    canonical: "https://buyoctopusperfume.in/bulk-orders",
   },
   openGraph: {
     title: "Bulk Perfume Orders & Corporate Gifting India | Octopus Perfumes",
     description:
       "Volume discounts up to 35% OFF, complimentary testers & bonus bottles, B2B GST tax invoices, and multi-pincode pan-India delivery.",
-    url: "https://octopusperfume.in/bulk-orders",
+    url: "https://buyoctopusperfume.in/bulk-orders",
     type: "website",
   },
 };
@@ -66,7 +66,7 @@ const BULK_TIERS = [
     perks: [
       "Maximum wholesale slab pricing (up to 35% OFF MRP across houses)",
       "Complimentary Fragrance Discovery Box + multiple full-size freebie bottles",
-      "Dedicated Wholesale Concierge Manager (bulkorders@octopusperfume.in)",
+      "Dedicated Wholesale Concierge Manager (bulkorders@buyoctopusperfume.in)",
       "Priority warehouse allocation + full GST Input Tax Credit invoice",
     ],
   },
@@ -77,14 +77,14 @@ export default function BulkOrdersPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Bulk Perfume Orders, Corporate Gifting & Wholesale | Octopus Perfumes",
-    url: "https://octopusperfume.in/bulk-orders",
+    url: "https://buyoctopusperfume.in/bulk-orders",
     description:
       "Bulk perfume ordering, corporate gifting, wedding favors, and B2B wholesale supply across India with tiered discounts, free bonus bottles/testers, and GST invoicing.",
     publisher: {
       "@type": "Organization",
       name: "Octopus Perfumes",
-      email: "bulkorders@octopusperfume.in",
-      url: "https://octopusperfume.in",
+      email: "bulkorders@buyoctopusperfume.in",
+      url: "https://buyoctopusperfume.in",
     },
   };
 
@@ -128,10 +128,10 @@ export default function BulkOrdersPage() {
                   Request Custom Bulk Quote
                 </a>
                 <a
-                  href="mailto:bulkorders@octopusperfume.in"
+                  href="mailto:bulkorders@buyoctopusperfume.in"
                   className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-xs font-semibold text-white hover:border-[#D4AF7A] hover:text-[#D4AF7A] transition-colors"
                 >
-                  <Mail size={14} /> bulkorders@octopusperfume.in
+                  <Mail size={14} /> bulkorders@buyoctopusperfume.in
                 </a>
               </div>
             </div>
@@ -269,8 +269,8 @@ export default function BulkOrdersPage() {
               </p>
               <p className="text-xs text-[#5C5954] mt-0.5">
                 Every bottle ships factory sealed with batch-matched boxes and GST invoice. Questions or custom spreadsheets? Write directly to{" "}
-                <a href="mailto:bulkorders@octopusperfume.in" className="font-semibold text-[#9A7953] underline">
-                  bulkorders@octopusperfume.in
+                <a href="mailto:bulkorders@buyoctopusperfume.in" className="font-semibold text-[#9A7953] underline">
+                  bulkorders@buyoctopusperfume.in
                 </a>
                 .
               </p>

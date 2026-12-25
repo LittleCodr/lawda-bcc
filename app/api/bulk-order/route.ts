@@ -153,7 +153,7 @@ export async function POST(req: Request) {
       success: true,
       quoteId,
       unlockedPerks,
-      bulkEmail: "bulkorders@octopusperfume.in",
+      bulkEmail: "bulkorders@buyoctopusperfume.in",
       firestoreSaved,
       telegramSent,
       confirmationEmailSent: Boolean(emailRes.success),
@@ -161,7 +161,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("[Bulk Order API] Unexpected error:", err);
     return NextResponse.json(
-      { error: "Unable to process your bulk quote request right now. Please email bulkorders@octopusperfume.in." },
+      { error: "Unable to process your bulk quote request right now. Please email bulkorders@buyoctopusperfume.in." },
       { status: 500 }
     );
   }

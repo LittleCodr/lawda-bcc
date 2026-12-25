@@ -41,7 +41,7 @@ const QUICK_PROMPTS = [
 
 function renderFormattedText(text: string) {
   const tokenRegex =
-    /(\[[^\]]+\]\((?:https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/[a-zA-Z0-9\-._/?#=&%]*)\)|`\/[a-zA-Z0-9\-._/?#=&%]+`|(?:support|hello|bulkorders)@octopusperfume\.in|https:\/\/octopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:products?|brands|collections|pages|track|journal|cart|checkout|bulk-orders|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
+    /(\[[^\]]+\]\((?:https:\/\/buyoctopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/[a-zA-Z0-9\-._/?#=&%]*)\)|`\/[a-zA-Z0-9\-._/?#=&%]+`|(?:support|hello|bulkorders)@buyoctopusperfume\.in|https:\/\/buyoctopusperfume\.in(?:\/[a-zA-Z0-9\-._/?#=&%]*)?|\/(?:products?|brands|collections|pages|track|journal|cart|checkout|bulk-orders|rasasi-hawas-discovery-set|french-avenue-eau-de-brun|harsh-beniwal)(?:\/[a-zA-Z0-9\-._/?#=&%]*)?)/g;
 
   const lines = text.split("\n");
 
@@ -57,8 +57,8 @@ function renderFormattedText(text: string) {
           if (mdMatch) {
             const label = mdMatch[1];
             const hrefRaw = mdMatch[2];
-            const rel = hrefRaw.startsWith("https://octopusperfume.in")
-              ? hrefRaw.replace("https://octopusperfume.in", "") || "/"
+            const rel = hrefRaw.startsWith("https://buyoctopusperfume.in")
+              ? hrefRaw.replace("https://buyoctopusperfume.in", "") || "/"
               : hrefRaw;
             return (
               <Link
@@ -85,9 +85,9 @@ function renderFormattedText(text: string) {
           }
 
           if (
-            part === "support@octopusperfume.in" ||
-            part === "hello@octopusperfume.in" ||
-            part === "bulkorders@octopusperfume.in"
+            part === "support@buyoctopusperfume.in" ||
+            part === "hello@buyoctopusperfume.in" ||
+            part === "bulkorders@buyoctopusperfume.in"
           ) {
             return (
               <a
@@ -100,8 +100,8 @@ function renderFormattedText(text: string) {
             );
           }
 
-          if (part.startsWith("https://octopusperfume.in")) {
-            const rel = part.replace("https://octopusperfume.in", "") || "/";
+          if (part.startsWith("https://buyoctopusperfume.in")) {
+            const rel = part.replace("https://buyoctopusperfume.in", "") || "/";
             return (
               <Link
                 key={idx}
@@ -174,7 +174,7 @@ export default function LiveChatWidget() {
   const getChatAnalyticsContext = () => {
     const fromPath = pathname || "/";
     const origin =
-      typeof window !== "undefined" ? window.location.origin : "https://octopusperfume.in";
+      typeof window !== "undefined" ? window.location.origin : "https://buyoctopusperfume.in";
     return {
       page_title: AYESHA_CHAT_PAGE_TITLE,
       screen_name: AYESHA_CHAT_PAGE_TITLE,
@@ -517,7 +517,7 @@ export default function LiveChatWidget() {
             role: "assistant",
             content:
               data?.error ||
-              "I'm sorry, I couldn't connect right now. Please reach our concierge desk via /pages/contact or support@octopusperfume.in.",
+              "I'm sorry, I couldn't connect right now. Please reach our concierge desk via /pages/contact or support@buyoctopusperfume.in.",
           },
         ]);
         return;
@@ -543,7 +543,7 @@ export default function LiveChatWidget() {
           id: `a-net-${Date.now()}`,
           role: "assistant",
           content:
-            "It looks like there was a quick connection hiccup. Could you try sending that again, or email us at support@octopusperfume.in?",
+            "It looks like there was a quick connection hiccup. Could you try sending that again, or email us at support@buyoctopusperfume.in?",
         },
       ]);
     } finally {

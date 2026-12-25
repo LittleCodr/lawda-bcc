@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Explore 430+ original fragrance houses: Lattafa, Rasasi, Afnan, Christian Dior, Hermès, Tom Ford, Creed, Xerjoff, Parfums de Marly & Octopus Perfume.",
   alternates: {
-    canonical: "https://octopusperfume.in/brands",
+    canonical: "https://buyoctopusperfume.in/brands",
   },
 };
 

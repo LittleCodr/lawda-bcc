@@ -40,12 +40,12 @@ export const metadata: Metadata = {
     "octopus perfumes diwali sale"
   ],
   alternates: {
-    canonical: "https://octopusperfume.in/diwali-gifts",
+    canonical: "https://buyoctopusperfume.in/diwali-gifts",
   },
   openGraph: {
     title: "Diwali Perfume Gifts 2026 | Luxury Festive Fragrance Hampers",
     description: "Shop authentic 50ML EDP Diwali perfume gift sets by Octopus Perfume. Free 7ML Paradox tester + 5% OFF on ₹5,000+ with code OCTOPUS5.",
-    url: "https://octopusperfume.in/diwali-gifts",
+    url: "https://buyoctopusperfume.in/diwali-gifts",
     siteName: "Octopus Perfume",
     images: [
       {
@@ -153,13 +153,13 @@ export default function DiwaliGiftsPage() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://octopusperfume.in"
+        "item": "https://buyoctopusperfume.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Diwali Gifts 2026",
-        "item": "https://octopusperfume.in/diwali-gifts"
+        "item": "https://buyoctopusperfume.in/diwali-gifts"
       }
     ]
   };

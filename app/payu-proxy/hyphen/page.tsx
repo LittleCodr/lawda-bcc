@@ -27,7 +27,7 @@ function HyphenPayUProxyForm() {
   const udf3 = searchParams.get("udf3") || "";
   const udf4 = searchParams.get("udf4") || "shophyphen";
 
-  const isAdmin = ["littlecodr@gmail.com", "hello@octopusperfume.in", "support@octopusperfume.in"].includes(
+  const isAdmin = ["littlecodr@gmail.com", "hello@buyoctopusperfume.in", "support@buyoctopusperfume.in"].includes(
     email.toLowerCase()
   );
   const effectiveAmount = isAdmin ? "1.00" : rawAmount || "1.00";

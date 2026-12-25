@@ -3,7 +3,7 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-04-01",
   "vars": {
-    "FRONTEND_ORIGIN": "https://octopusperfume.in",
+    "FRONTEND_ORIGIN": "https://buyoctopusperfume.in",
     "PAYU_URL": "https://secure.payu.in/_payment",
     "TELEGRAM_CHAT_ID": "5804733110"
   },

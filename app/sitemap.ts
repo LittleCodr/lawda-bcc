@@ -116,23 +116,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // 6. Editorial guides
+  // 6. Editorial guides (product sitemaps are served in sharded /sitemap_perfumes.xml)
   for (const article of EDITORIAL_ARTICLES) {
     upsert({
       url: `${SITE_URL}/journal/${article.slug}`,
       lastModified: toSafeDate(article.publishedAt),
       changeFrequency: "monthly",
       priority: 0.75,
-    });
-  }
-
-  // 7. Deduplicated canonical eligible perfume pages (excludes non-perfumes and maps HB products to canonical URL)
-  for (const product of getVerifiedCatalogProducts(false)) {
-    upsert({
-      url: `${SITE_URL}${getCanonicalProductPath(product.handle)}`,
-      lastModified: toSafeDate(product.createdAt),
-      changeFrequency: product.isFlagship ? "daily" : "weekly",
-      priority: product.isFlagship ? 0.95 : 0.85,
     });
   }
 

@@ -136,7 +136,7 @@ export async function downloadOrderInvoicePDF(order: InvoiceOrderInput): Promise
   doc.setTextColor(212, 175, 122);
   doc.text("AUTHENTIC DESIGNER & NICHE FRAGRANCE HOUSE  |  INDIA", margin, 26);
   doc.setTextColor(190, 185, 178);
-  doc.text("octopusperfume.in   |   Support: support@octopusperfume.in", margin, 32);
+  doc.text("buyoctopusperfume.in   |   Support: support@buyoctopusperfume.in", margin, 32);
   doc.setFontSize(8);
   doc.setTextColor(212, 175, 122);
   doc.text("CIN: U47722HR2025PTC133011   |   GSTIN: 06AAECO7617A1ZR", margin, 39);
@@ -334,7 +334,7 @@ export async function downloadOrderInvoicePDF(order: InvoiceOrderInput): Promise
     { align: "center" }
   );
   doc.text(
-    "Computer-generated invoice. For order inquiries or customer assistance, contact support@octopusperfume.in",
+    "Computer-generated invoice. For order inquiries or customer assistance, contact support@buyoctopusperfume.in",
     pageWidth / 2,
     footerY + 17,
     { align: "center" }

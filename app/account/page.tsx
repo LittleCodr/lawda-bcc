@@ -339,7 +339,7 @@ function AccountContent() {
             </h1>
             <p className="text-sm text-[#C8C2B8] mt-1">{user.email}</p>
             <p className="text-xs text-[#D4AF7A] mt-1">
-              Support Desk: <a href="mailto:support@octopusperfume.in" className="underline hover:text-white">support@octopusperfume.in</a>
+              Support Desk: <a href="mailto:support@buyoctopusperfume.in" className="underline hover:text-white">support@buyoctopusperfume.in</a>
             </p>
           </div>
           <button
@@ -855,8 +855,8 @@ function AccountContent() {
             <div className="pt-6 text-center">
               <p className="text-xs text-[#777777]">
                 Need help or tracking assistance with any order? Email concierge support at{" "}
-                <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">
-                  support@octopusperfume.in
+                <a href="mailto:support@buyoctopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">
+                  support@buyoctopusperfume.in
                 </a>
               </p>
             </div>

@@ -5,7 +5,7 @@ export const metadata = {
   title: "Luxury Diwali & Festive Fragrance Gift Guide (2026) | Octopus Perfumes",
   description: "Discover why 50ML Eau De Parfums by Octopus Perfume are 2026's top Diwali luxury gifts. Formulated with 25%+ French fragrance oils with a free 7ML Paradox tester pack.",
   alternates: {
-    canonical: "https://octopusperfume.in/rakhi-gift-ideas",
+    canonical: "https://buyoctopusperfume.in/rakhi-gift-ideas",
   },
 };
 

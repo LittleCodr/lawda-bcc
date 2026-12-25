@@ -78,7 +78,7 @@ function TrackOrderContent() {
         setError(null);
       }
     } catch {
-      setError("Unable to connect to courier gateway. Please try again or email support@octopusperfume.in.");
+      setError("Unable to connect to courier gateway. Please try again or email support@buyoctopusperfume.in.");
       setOrder(null);
     } finally {
       setLoading(false);
@@ -214,8 +214,8 @@ function TrackOrderContent() {
               <p className="text-xs text-[#802020] leading-relaxed">{error}</p>
               <p className="text-xs text-[#802020] mt-2">
                 Need help locating your parcel? Write to our concierge desk at{" "}
-                <a href="mailto:support@octopusperfume.in" className="font-semibold underline">
-                  support@octopusperfume.in
+                <a href="mailto:support@buyoctopusperfume.in" className="font-semibold underline">
+                  support@buyoctopusperfume.in
                 </a>{" "}
                 and we will verify within minutes.
               </p>
@@ -451,8 +451,8 @@ function TrackOrderContent() {
                   </p>
                   <p className="text-xs text-[#5C5954] mt-0.5">
                     Our direct concierge desk is on standby:{" "}
-                    <a href="mailto:support@octopusperfume.in" className="font-semibold text-[#9A7953] underline">
-                      support@octopusperfume.in
+                    <a href="mailto:support@buyoctopusperfume.in" className="font-semibold text-[#9A7953] underline">
+                      support@buyoctopusperfume.in
                     </a>
                   </p>
                 </div>

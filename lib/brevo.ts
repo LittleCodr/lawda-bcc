@@ -62,7 +62,7 @@ export async function sendBrevoEmail(
       htmlContent: string;
       textContent?: string;
     } = {
-      sender: { name: options?.senderName || "Octopus Perfumes", email: "orders@octopusperfume.in" },
+      sender: { name: options?.senderName || "Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
       to: [{ email: toEmail, name: toName || "Valued Customer" }],
       replyTo: {
         name: options?.replyToName || "Octopus Perfumes Concierge",

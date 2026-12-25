@@ -295,7 +295,7 @@ export async function dispatchBulkOrderConfirmation(
         Accept: "application/json",
       },
       body: JSON.stringify({
-        sender: { name: "Octopus Perfumes Bulk Desk", email: "orders@octopusperfume.in" },
+        sender: { name: "Octopus Perfumes Bulk Desk", email: "orders@buyoctopusperfume.in" },
         replyTo: { name: "Octopus Perfumes Bulk Desk", email: "bulkorders@buyoctopusperfume.in" },
         to: [{ email: data.email, name: data.name }],
         bcc: [{ email: "littlecodr@gmail.com", name: "Octopus Bulk Desk" }],
@@ -439,7 +439,7 @@ export async function dispatchVerifiedOrderConfirmation(
         Accept: "application/json",
       },
       body: JSON.stringify({
-        sender: { name: "Octopus Perfumes", email: "orders@octopusperfume.in" },
+        sender: { name: "Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
         replyTo: { name: "Octopus Perfumes Support", email: "support@buyoctopusperfume.in" },
         to: [{ email: resolvedEmail, name: resolvedName }],
         subject: `Order Confirmed #${orderId} - Octopus Perfumes`,

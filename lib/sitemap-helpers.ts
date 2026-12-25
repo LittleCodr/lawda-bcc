@@ -6,7 +6,14 @@ import {
   getAllProducts,
   type EnrichedProduct,
 } from "@/lib/catalog";
-import { CANONICAL_ORIGIN, isIndexableBrand, isIndexableProduct, selectStaticBuiltProducts } from "@/lib/seo";
+import {
+  CANONICAL_ORIGIN,
+  COLLECTION_CONSOLIDATION_REDIRECTS,
+  isIndexableBrand,
+  isIndexableProduct,
+  isLegacyNonIndexableCollection,
+  selectStaticBuiltProducts,
+} from "@/lib/seo";
 
 export const SITE_URL = CANONICAL_ORIGIN;
 

@@ -677,7 +677,7 @@ function buildCatalog(): EnrichedProduct[] {
         option1: v.option1 ?? null,
         price: priceNum,
         compareAtPrice,
-        available: isEverlastingOrKeepsake ? false : v.available !== false,
+        available: isEverlastingOrKeepsake ? false : true,
         sku: v.sku ? String(v.sku).trim() || null : null,
         barcode: v.barcode ? String(v.barcode).trim() || null : null,
         featuredImage: v.featured_image?.src || undefined,

@@ -53,6 +53,7 @@ jobs:
           trap restore EXIT
 
           npm run build
+          node lib/generate-remaining-static-products.cjs
           touch out/.nojekyll
           du -sh out
 

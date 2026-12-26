@@ -26,7 +26,7 @@ export const HISTORICAL_HOSTNAMES = [
   "buyoctopusperfume.in",
 ] as const;
 
-export const STATIC_PRODUCT_BUILD_LIMIT = 4000;
+export const STATIC_PRODUCT_BUILD_LIMIT = 2000;
 
 export const COMPLIMENTARY_GIFT = {
   id: "free-decant-naseem-aqua",

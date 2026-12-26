@@ -20,7 +20,7 @@ export default function Marquee() {
             <span className="text-stone-600">•</span>
             <span className="flex items-center gap-1.5 text-stone-300">
               <Gift size={13} className="text-amber-400 shrink-0" />
-              Free 7ML Paradox EDP Tester (₹399) on All Orders
+              Free Naseem Aqua Aqua Parfum 10ml Decant (₹249) on All Orders
             </span>
             <span className="text-stone-600">•</span>
             <span className="flex items-center gap-1.5 text-stone-300">

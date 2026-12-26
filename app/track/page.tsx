@@ -417,7 +417,9 @@ function TrackOrderContent() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-[#141210] line-clamp-1">
-                        {item.title}
+                        {item.price === 0 && item.title.toLowerCase().includes("paradox")
+                          ? "FREE Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women"
+                          : item.title}
                       </p>
                       <div className="flex items-center justify-between text-xs text-[#5C5954] mt-1">
                         <span>Quantity: <strong>{item.quantity}</strong></span>
@@ -434,7 +436,7 @@ function TrackOrderContent() {
               <div className="mt-4 p-3.5 rounded-[8px] bg-[#FAF7F2] border border-[#D4AF7A]/30 flex items-center gap-3">
                 <Gift size={18} className="text-[#9A7953] shrink-0" />
                 <p className="text-xs text-[#3E3C38] leading-relaxed">
-                  <strong>Complimentary Gift Included:</strong> Every package is packed with an official 7ML Paradox EDP Pocket Tester and sealed in tamper-evident honeycomb protection.
+                  <strong>Complimentary Gift Included:</strong> Every package is packed with a Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women and sealed in tamper-evident honeycomb protection.
                 </p>
               </div>
             </div>

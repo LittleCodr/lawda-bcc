@@ -57,7 +57,7 @@ export default function MobileStickyShopBar() {
             </div>
             <span className="text-[11px] text-[#6a6a6a] truncate mt-0.5 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Free 7ML Paradox Tester Included
+              Free Naseem Aqua 10ML Decant Included
             </span>
           </div>
 

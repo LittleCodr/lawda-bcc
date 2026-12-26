@@ -115,7 +115,7 @@ export default function DiwaliPopup() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-amber-600 font-bold">✓</span>
-                <span><strong>Free 7ML Paradox Tester</strong> (worth ₹399) inside every box</span>
+                <span><strong>Free Naseem Aqua 10ML Decant</strong> (worth ₹249) inside every box</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-amber-600 font-bold">✓</span>

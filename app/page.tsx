@@ -400,7 +400,7 @@ export default function HomePage() {
                   House of Octopus Perfumes
                 </h2>
                 <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed">
-                  Crafted with IFRA-compliant aromatic compounds and imported French oils. Every online order includes a complimentary 7ML Paradox pocket spray and extra 5% OFF on ₹5,000+ orders with code{" "}
+                  Crafted with IFRA-compliant aromatic compounds and imported French oils. Every online order includes a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women and extra 5% OFF on ₹5,000+ orders with code{" "}
                   <strong className="text-[#242424]">OCTOPUS5</strong>.
                 </p>
               </div>
@@ -718,8 +718,8 @@ export default function HomePage() {
                 a: "Prepaid express delivery across India is free on every order, wrapped in protective honeycombed cushioning. International deliveries ship flat-rate for ₹1,500.",
               },
               {
-                q: "Do orders include the complimentary 7ML Paradox EDP tester?",
-                a: "Yes — every qualified order includes a complimentary 7ML Paradox Eau de Parfum pocket spray automatically.",
+                q: "Do orders include a complimentary fragrance decant?",
+                a: "Yes — every qualified order includes a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women automatically.",
               },
               {
                 q: "How do automatic multi-bottle bundle discounts and coupon codes work?",

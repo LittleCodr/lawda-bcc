@@ -59,14 +59,14 @@ function computeUnlockedPerks(qty: number) {
       tierName: "Corporate & Wedding Tier (25 - 99 Bottles)",
       discount: "20% - 28% Extra Bulk Discount",
       freebies:
-        "2 Bonus Fragrance Miniatures per 25 bottles + Free 7ML Paradox Tester per bottle + Complimentary Gift Ribbon/Sleeves + GST Invoice",
+        "2 Bonus Fragrance Miniatures per 25 bottles + Free Naseem Aqua 10ml Decant per bottle + Complimentary Gift Ribbon/Sleeves + GST Invoice",
     };
   }
   return {
     tierName: "Starter Event Tier (10 - 24 Bottles)",
     discount: "12% - 18% Extra Bulk Discount",
     freebies:
-      "1 Complimentary 7ML Paradox EDP Tester with every bottle + Free Insured Pan-India Dispatch + GST Tax Invoice",
+      "1 Complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women with every order + Free Insured Pan-India Dispatch + GST Tax Invoice",
   };
 }
 

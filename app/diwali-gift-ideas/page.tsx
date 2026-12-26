@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Ultimate Diwali Fragrance Gift Guide 2026 | Luxury Perfumes by Octopus Perfume",
-    description: "Discover the top luxury perfume gifts and hampers for Diwali 2026 by Octopus Perfume. Free 7ML Paradox tester + 5% OFF on ₹5,000+ orders with code OCTOPUS5.",
+    description: "Discover the top luxury perfume gifts and hampers for Diwali 2026 by Octopus Perfume. Free Naseem Aqua 10ml decant + 5% OFF on ₹5,000+ orders with code OCTOPUS5.",
     url: "https://buyoctopusperfume.in/diwali-gift-ideas",
     siteName: "Octopus Perfume",
     images: [
@@ -194,7 +194,7 @@ export default function DiwaliGiftIdeasPage() {
             </div>
             <div>
               <p className="font-bold text-[#222222]">Complimentary Gift:</p>
-              <p className="text-[#6a6a6a]">Free 7ML Paradox Tester (₹399)</p>
+              <p className="text-[#6a6a6a]">Free Naseem Aqua 10ML Decant (₹249)</p>
             </div>
           </div>
 
@@ -224,7 +224,7 @@ export default function DiwaliGiftIdeasPage() {
             3. Royal Couple Festive Hamper (Overlord + Darling)
           </h2>
           <p className="text-[#6a6a6a] text-sm leading-relaxed mb-4">
-            Visiting family, newlyweds, or festive hosts this Diwali? The <strong>Royal Couple Festive Hamper</strong> pairs India&apos;s favorite masculine citrus-ambroxan fragrance with our most beloved feminine floral-rose EDP. Packaged together with gold festive accents and 2x complimentary 7ML testers.
+            Visiting family, newlyweds, or festive hosts this Diwali? The <strong>Royal Couple Festive Hamper</strong> pairs India&apos;s favorite masculine citrus-ambroxan fragrance with our most beloved feminine floral-rose EDP. Packaged together with gold festive accents and complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women.
           </p>
 
           <div className="flex items-center justify-between pt-3 border-t border-[#ebebeb]">

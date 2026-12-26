@@ -22,7 +22,7 @@ import { getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
 
 export const metadata: Metadata = {
   title: "Diwali Perfume Gifts 2026 | Luxury Festive Fragrance Hampers | Octopus",
-  description: "Explore 2026's top Diwali perfume gifts and luxury fragrance hampers by Octopus Perfume. 100% original 50ML EDPs (25%+ French oils, 12H+ sillage). Use code OCTOPUS5 for 5% OFF on ₹5,000+ orders + Free 7ML Paradox tester.",
+  description: "Explore 2026's top Diwali perfume gifts and luxury fragrance hampers by Octopus Perfume. 100% original 50ML EDPs (25%+ French oils, 12H+ sillage). Use code OCTOPUS5 for 5% OFF on ₹5,000+ orders + Free Naseem Aqua 10ml decant.",
   keywords: [
     "diwali perfume gifts",
     "diwali gift hampers 2026",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Diwali Perfume Gifts 2026 | Luxury Festive Fragrance Hampers",
-    description: "Shop authentic 50ML EDP Diwali perfume gift sets by Octopus Perfume. Free 7ML Paradox tester + 5% OFF on ₹5,000+ with code OCTOPUS5.",
+    description: "Shop authentic 50ML EDP Diwali perfume gift sets by Octopus Perfume. Free Naseem Aqua 10ml decant + 5% OFF on ₹5,000+ with code OCTOPUS5.",
     url: "https://buyoctopusperfume.in/diwali-gifts",
     siteName: "Octopus Perfume",
     images: [
@@ -90,7 +90,7 @@ export default function DiwaliGiftsPage() {
       image: "/harsh-beniwal/octopus/perfumes/images/darling_box.png",
       features: [
         "2x Full 50ML EDP Bottles",
-        "2x Free 7ML Paradox Testers (₹798 Value)",
+        "Free Naseem Aqua 10ml Decant Included",
         "3% Automatic Duo Bundle Tier",
         "12+ Hours Longevity in Festive Parties"
       ]
@@ -107,7 +107,7 @@ export default function DiwaliGiftsPage() {
       features: [
         "3x Full 50ML EDP Fragrances",
         "5% Automatic Trio Bundle Tier",
-        "Free 7ML Paradox Tester Included",
+        "Free Naseem Aqua 10ml Decant Included",
         "Signature Festive Master Box"
       ]
     },
@@ -123,7 +123,7 @@ export default function DiwaliGiftsPage() {
       features: [
         "50ML High-Grade Eau De Parfum",
         "25%+ Imported French Fragrance Oils",
-        "Free 7ML Paradox Tester Pack (₹399)",
+        "Free Naseem Aqua 10ml Decant (₹249 Value)",
         "Heavy Crush-Proof Presentation Box"
       ]
     },
@@ -139,7 +139,7 @@ export default function DiwaliGiftsPage() {
       features: [
         "Sweet Saffron & Golden Amber Accord",
         "Compliment Magnet for Evening Gatherings",
-        "Free 7ML Paradox Tester Included",
+        "Free Naseem Aqua 10ml Decant Included",
         "Deluxe Festive Gold Packaging"
       ]
     }
@@ -173,7 +173,7 @@ export default function DiwaliGiftsPage() {
         "name": "What are the best Diwali perfume gifts for 2026?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The top-rated Diwali perfume gifts include the Royal Couple Festive Hamper (Overlord + Darling), the Emperor's Connoisseur Trio (Overlord + Promised + Mirage), and individual 50ML EDP bestsellers like Overlord and Promised, each packaged in deluxe gift boxes with free 7ML Paradox discovery testers."
+          "text": "The top-rated Diwali perfume gifts include the Royal Couple Festive Hamper (Overlord + Darling), the Emperor's Connoisseur Trio (Overlord + Promised + Mirage), and individual 50ML EDP bestsellers like Overlord and Promised, each packaged in deluxe gift boxes with free Naseem Aqua 10ml discovery decants."
         }
       },
       {
@@ -181,7 +181,7 @@ export default function DiwaliGiftsPage() {
         "name": "How does the OCTOPUS5 coupon code work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enter code OCTOPUS5 at checkout for an instant 5% discount on minimum orders of ₹5,000+. Multi-bottle orders also unlock 3% (2 bottles) and 5% (3+ bottles) automatically, plus a complimentary 7ML Paradox tester and free express pan-India delivery."
+          "text": "Enter code OCTOPUS5 at checkout for an instant 5% discount on minimum orders of ₹5,000+. Multi-bottle orders also unlock 3% (2 bottles) and 5% (3+ bottles) automatically, plus a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women and free express pan-India delivery."
         }
       },
       {
@@ -231,7 +231,7 @@ export default function DiwaliGiftsPage() {
             <span className="font-mono text-base font-extrabold text-[#222222] bg-amber-100 px-3 py-1 rounded-md border border-amber-300">
               OCTOPUS5
             </span>
-            <span className="text-sm font-bold text-[#9A7953]">5% OFF on Orders ₹5,000+ · Free 7ML Paradox Tester</span>
+            <span className="text-sm font-bold text-[#9A7953]">5% OFF on Orders ₹5,000+ · Free Naseem Aqua 10ML Decant</span>
           </div>
 
         </div>
@@ -316,7 +316,7 @@ export default function DiwaliGiftsPage() {
             Individual 50ML Eau De Parfums (₹1,299 Flagship Price)
           </h2>
           <p className="text-sm text-[#6a6a6a]">
-            Every single 50ML EDP bottle purchase includes a complimentary 7ML Paradox discovery tester pack (₹399 value).
+            Every single 50ML EDP bottle purchase includes a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women (₹249 value).
           </p>
         </div>
 
@@ -349,7 +349,7 @@ export default function DiwaliGiftsPage() {
                     {perfume.inspiredBy ? `Inspired by ${perfume.inspiredBy}` : "25%+ French Oils"}
                   </p>
                   <p className="text-[12px] text-amber-800 font-semibold mt-1">
-                    🎁 Free 7ML Paradox Tester + Gift Packaging
+                    🎁 Free Naseem Aqua 10ML Decant + Gift Packaging
                   </p>
                 </div>
 

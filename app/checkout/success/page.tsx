@@ -30,6 +30,7 @@ import {
   type InvoiceShippingDetails,
 } from "@/lib/invoice";
 import { formatPriceINR } from "@/lib/catalog-types";
+import { COMPLIMENTARY_GIFT } from "@/lib/site-config";
 import toast from "react-hot-toast";
 
 interface VerifiedOrderDetails {
@@ -562,7 +563,7 @@ function SuccessContent() {
                   Your fragrance order is confirmed.
                 </h1>
                 <p className="text-sm text-[#C8C2B8] mt-3 max-w-xl leading-relaxed">
-                  Our batch-verification team is preparing your sealed bottle(s) along with a complimentary 7ML Paradox discovery tester and cold-chain express packaging.
+                  Our batch-verification team is preparing your sealed bottle(s) along with a complimentary {COMPLIMENTARY_GIFT.title} and cold-chain express packaging.
                 </p>
               </div>
 
@@ -697,53 +698,65 @@ function SuccessContent() {
             </div>
 
             <div className="divide-y divide-[#E8E6E1]">
-              {orderDetails?.items && orderDetails.items.length > 0 ? (
-                orderDetails.items.map((item, idx) => {
-                  const qty = Number(item.quantity || 1);
-                  const unitPrice = Number(item.price || 0);
-                  return (
-                    <div key={`${item.id || "item"}-${idx}`} className="py-3.5 first:pt-0 flex items-start justify-between gap-4">
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#242424] leading-snug">
-                          {item.title || "Signature Eau De Parfum"}
-                        </p>
-                        {item.variantTitle && item.variantTitle !== "Default Title" && (
-                          <p className="text-xs text-[#777777] mt-0.5">{item.variantTitle}</p>
-                        )}
-                        {item.customName && (
-                          <p className="text-[11px] text-[#9A7953] mt-0.5">
-                            Engraving: {item.customName}
+              {(() => {
+                const paidItems = (orderDetails?.items || []).filter(
+                  (item) =>
+                    !(
+                      item.isGift ||
+                      Number(item.price || 0) === 0 ||
+                      (item.title || "").toLowerCase().includes("paradox") &&
+                        (item.title || "").toLowerCase().includes("tester")
+                    )
+                );
+                if (paidItems.length > 0) {
+                  return paidItems.map((item, idx) => {
+                    const qty = Number(item.quantity || 1);
+                    const unitPrice = Number(item.price || 0);
+                    return (
+                      <div key={`${item.id || "item"}-${idx}`} className="py-3.5 first:pt-0 flex items-start justify-between gap-4">
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-[#242424] leading-snug">
+                            {item.title || "Signature Eau De Parfum"}
                           </p>
-                        )}
-                        <p className="text-xs text-[#5C5954] mt-1">Qty: {qty}</p>
+                          {item.variantTitle && item.variantTitle !== "Default Title" && (
+                            <p className="text-xs text-[#777777] mt-0.5">{item.variantTitle}</p>
+                          )}
+                          {item.customName && (
+                            <p className="text-[11px] text-[#9A7953] mt-0.5">
+                              Engraving: {item.customName}
+                            </p>
+                          )}
+                          <p className="text-xs text-[#5C5954] mt-1">Qty: {qty}</p>
+                        </div>
+                        <p className="text-sm font-bold text-[#242424] tabular-nums shrink-0">
+                          {unitPrice === 0 ? "FREE" : formatPriceINR(unitPrice * qty)}
+                        </p>
                       </div>
-                      <p className="text-sm font-bold text-[#242424] tabular-nums shrink-0">
-                        {unitPrice === 0 ? "FREE" : formatPriceINR(unitPrice * qty)}
-                      </p>
+                    );
+                  });
+                }
+                return (
+                  <div className="py-3.5 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-[#242424]">Curated Fragrance Order</p>
+                      <p className="text-xs text-[#777777]">Sealed retail bottle allocation</p>
                     </div>
-                  );
-                })
-              ) : (
-                <div className="py-3.5 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-semibold text-[#242424]">Curated Fragrance Order</p>
-                    <p className="text-xs text-[#777777]">Sealed retail bottle allocation</p>
+                    <p className="text-sm font-bold text-[#242424] tabular-nums">
+                      {formatPriceINR(orderDetails?.amount || 0)}
+                    </p>
                   </div>
-                  <p className="text-sm font-bold text-[#242424] tabular-nums">
-                    {formatPriceINR(orderDetails?.amount || 0)}
-                  </p>
-                </div>
-              )}
+                );
+              })()}
 
-              {/* Complimentary 7ML Paradox Row */}
+              {/* Complimentary 10ML Decant Row */}
               <div className="pt-3.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <Gift size={16} className="text-[#9A7953] shrink-0" />
                   <div>
                     <p className="text-sm font-medium text-[#242424]">
-                      Paradox 7ML Eau de Parfum Tester
+                      {COMPLIMENTARY_GIFT.title}
                     </p>
-                    <p className="text-[11px] text-[#9A7953]">Complimentary Discovery Vial</p>
+                    <p className="text-[11px] text-[#9A7953]">Complimentary 10ML Discovery Sample</p>
                   </div>
                 </div>
                 <span className="text-xs font-bold text-[#347A54] bg-[#EDF7F1] px-2.5 py-1 rounded-[4px]">

@@ -48,7 +48,7 @@ import {
   type ProductSummary,
 } from "@/lib/catalog-types";
 import { buildProductFaqItems, getCanonicalBrandPath, getCanonicalProductPath, type ProductFaqItem } from "@/lib/seo";
-import { COMPANY_CIN, COMPANY_GSTIN, LEGAL_ENTITY_NAME } from "@/lib/site-config";
+import { COMPANY_CIN, COMPANY_GSTIN, COMPLIMENTARY_GIFT, LEGAL_ENTITY_NAME } from "@/lib/site-config";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import WishlistButton from "@/components/WishlistButton";
 import ProductCarousel from "@/components/ProductCarousel";
@@ -659,8 +659,8 @@ export default function ProductUI({
                 <div className="p-3.5 rounded-[8px] border border-[#E8E6E1] bg-white flex items-center gap-3">
                   <div className="w-11 h-11 rounded-[6px] bg-[#F7F6F3] p-1 shrink-0 flex items-center justify-center">
                     <img
-                      src="/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png"
-                      alt="Complimentary Paradox 7ML EDP"
+                      src={COMPLIMENTARY_GIFT.image}
+                      alt={`Complimentary ${COMPLIMENTARY_GIFT.title}`}
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -669,7 +669,7 @@ export default function ProductUI({
                       <Gift size={12} /> Complimentary Bonus
                     </p>
                     <p className="text-xs font-medium text-[#242424]">
-                      Free 7ML Paradox EDP pocket spray added automatically with this order.
+                      Free {COMPLIMENTARY_GIFT.title} added automatically with this order.
                     </p>
                   </div>
                 </div>
@@ -745,7 +745,7 @@ export default function ProductUI({
                 <strong>{product.families.slice(0, 2).join(" & ")}</strong> profile
                 {product.notes?.top?.length ? ` led by ${product.notes.top.slice(0, 3).join(", ")}` : ""}. Priced at{" "}
                 <strong>{formatPriceINR(unitPrice)}</strong> at Octopus Perfumes India (billed by{" "}
-                {LEGAL_ENTITY_NAME}, GSTIN {COMPANY_GSTIN}), shipping factory cellophane sealed with a free 7ML Paradox tester.
+                {LEGAL_ENTITY_NAME}, GSTIN {COMPANY_GSTIN}), shipping factory cellophane sealed with a free {COMPLIMENTARY_GIFT.title}.
               </p>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-2 border-t border-[#E8E6E1] text-[11px]">
                 <div className="flex justify-between gap-2">

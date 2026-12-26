@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/lib/store";
 import { formatPriceINR } from "@/lib/catalog-types";
+import { COMPLIMENTARY_GIFT } from "@/lib/site-config";
 import ShimmerImage from "@/components/ShimmerImage";
 import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
 
@@ -74,7 +75,7 @@ export default function CartPage() {
               Your fragrance bag is empty
             </h2>
             <p className="text-sm text-[#5C5954] max-w-md mx-auto mb-7 leading-relaxed">
-              Explore over 16,000 factory-sealed designer, niche, and Middle Eastern creations. Orders include free pan-India express shipping and a complimentary 7ML Paradox tester.
+              Explore over 16,000 factory-sealed designer, niche, and Middle Eastern creations. Orders include free pan-India express shipping and a complimentary {COMPLIMENTARY_GIFT.title}.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link href="/collections/bestsellers" className="btn-luxury-primary px-6 py-3 text-xs">
@@ -180,12 +181,12 @@ export default function CartPage() {
                 })}
               </div>
 
-              {/* Complimentary 7ML Paradox Row */}
+              {/* Complimentary 10ML Decant Row */}
               <div className="p-4 rounded-[10px] border border-[#E8E6E1] bg-[#F7F6F3] flex items-center gap-4">
                 <div className="w-14 h-14 rounded-[8px] bg-white border border-[#E8E6E1] p-1.5 shrink-0 flex items-center justify-center">
                   <img
-                    src="/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png"
-                    alt="Complimentary 7ML Paradox EDP Tester"
+                    src={COMPLIMENTARY_GIFT.image}
+                    alt={`Complimentary ${COMPLIMENTARY_GIFT.title}`}
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -194,7 +195,7 @@ export default function CartPage() {
                     <Gift size={13} /> Complimentary Bonus Added
                   </p>
                   <p className="text-sm font-semibold text-[#242424]">
-                    Paradox 7ML Eau de Parfum Pocket Tester
+                    {COMPLIMENTARY_GIFT.title}
                   </p>
                   <p className="text-xs text-[#777777]">
                     Included with your order at zero additional charge.

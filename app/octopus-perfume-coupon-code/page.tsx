@@ -11,7 +11,7 @@ export const revalidate = false;
 export const metadata: Metadata = {
   title: "Octopus Perfume Coupon Code & Discounts (2026) | Code OCTOPUS5 (5% OFF ₹5,000+)",
   description:
-    "Verified Octopus perfume coupon codes & bundle tiers. Use coupon code OCTOPUS5 for 5% OFF on minimum orders of ₹5,000+ across Octopus Perfume 50ML EDPs & 430+ luxury houses, plus Free 7ML Paradox tester & express shipping.",
+    "Verified Octopus perfume coupon codes & bundle tiers. Use coupon code OCTOPUS5 for 5% OFF on minimum orders of ₹5,000+ across Octopus Perfume 50ML EDPs & 430+ luxury houses, plus Free Naseem Aqua 10ml decant & express shipping.",
   keywords: [
     "octopus perfume coupon code",
     "octopus perfume perfume coupon code",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Octopus Perfume Coupon Code & Discounts (2026) | 5% OFF ₹5,000+ Code OCTOPUS5",
     description:
-      "Save 5% on minimum orders of ₹5,000+ with verified promo code OCTOPUS5. Includes automatic bundle savings up to 5%, free 7ML Paradox tester pack & pan-India delivery.",
+      "Save 5% on minimum orders of ₹5,000+ with verified promo code OCTOPUS5. Includes automatic bundle savings up to 5%, free Naseem Aqua 10ml decant & pan-India delivery.",
     url: PAGE_URL,
     siteName: "Octopus Perfume",
     images: [
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Octopus Perfume Coupon Code & Discounts (2026) | 5% OFF Code OCTOPUS5",
     description:
-      "Save 5% on orders of ₹5,000+ with verified promo code OCTOPUS5. Includes free 7ML Paradox tester pack & pan-India delivery.",
+      "Save 5% on orders of ₹5,000+ with verified promo code OCTOPUS5. Includes free Naseem Aqua 10ml decant & pan-India delivery.",
     images: ["/harsh-beniwal/octopus/perfumes/images/overlord_box.png"],
   },
 };
@@ -121,7 +121,7 @@ export default function OctopusPerfumeCouponCodePage() {
         "name": "How much can I save on Octopus perfume with a coupon code?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Octopus Perfume 50ML EDPs are already discounted by ₹800 below ₹2,099 MRP at ₹1,299. Adding multi-bottle tiers saves up to 5% automatically, and applying OCTOPUS5 on ₹5,000+ orders unlocks an extra 5% OFF plus a free 7ML Paradox tester."
+          "text": "Octopus Perfume 50ML EDPs are already discounted by ₹800 below ₹2,099 MRP at ₹1,299. Adding multi-bottle tiers saves up to 5% automatically, and applying OCTOPUS5 on ₹5,000+ orders unlocks an extra 5% OFF plus a free Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women."
         }
       },
       {
@@ -129,7 +129,7 @@ export default function OctopusPerfumeCouponCodePage() {
         "name": "Do Octopus perfume coupon codes expire?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Coupon code OCTOPUS5 is verified active for qualifying orders of ₹5,000+. Every prepaid order also receives complimentary pan-India air express shipping and a free 7ML Paradox EDP tester."
+          "text": "Coupon code OCTOPUS5 is verified active for qualifying orders of ₹5,000+. Every prepaid order also receives complimentary pan-India air express shipping and a free Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women."
         }
       },
       {
@@ -182,7 +182,7 @@ export default function OctopusPerfumeCouponCodePage() {
             </h1>
 
             <p className="max-w-2xl mx-auto text-sm sm:text-base text-stone-300 leading-relaxed font-normal">
-              Get verified, active discount codes for 100% original Octopus Perfume and 430+ luxury houses. Save 5% on minimum orders of ₹5,000+ with code <strong className="font-mono text-amber-300">OCTOPUS5</strong> + complimentary 7ML Paradox tester &amp; free pan-India delivery.
+              Get verified, active discount codes for 100% original Octopus Perfume and 430+ luxury houses. Save 5% on minimum orders of ₹5,000+ with code <strong className="font-mono text-amber-300">OCTOPUS5</strong> + complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women &amp; free pan-India delivery.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-amber-200/90 pt-2">
@@ -193,7 +193,7 @@ export default function OctopusPerfumeCouponCodePage() {
                 <ShieldCheck size={13} className="text-amber-400" /> 100% Verified Authentic
               </span>
               <span className="flex items-center gap-1.5">
-                <Sparkles size={13} className="text-amber-400" /> Free 7ML Tester Included
+                <Sparkles size={13} className="text-amber-400" /> Free 10ML Decant Included
               </span>
             </div>
           </div>
@@ -252,7 +252,7 @@ export default function OctopusPerfumeCouponCodePage() {
                     How much can I save on Octopus perfume with a coupon code?
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    On top of flagship markdowns and automatic bundle tiers (up to 5% OFF), code OCTOPUS5 saves an additional 5% on ₹5,000+ orders, plus every order includes a complimentary 7ML Paradox tester and free pan-India express delivery.
+                    On top of flagship markdowns and automatic bundle tiers (up to 5% OFF), code OCTOPUS5 saves an additional 5% on ₹5,000+ orders, plus every order includes a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women and free pan-India express delivery.
                   </p>
                 </div>
 

@@ -44,10 +44,10 @@ const COUPONS: Coupon[] = [
     minSpend: "All India prepaid orders"
   },
   {
-    code: "PARADOXFREE",
-    discount: "FREE TESTER PACK",
-    title: "Complimentary 7ML Paradox Tester",
-    description: "Every qualifying order automatically includes a complimentary 7ML Paradox EDP luxury pocket tester (worth ₹399).",
+    code: "FREESAMPLE10ML",
+    discount: "FREE 10ML DECANT",
+    title: "Complimentary Naseem Aqua 10ML Decant",
+    description: "Every qualifying order automatically includes a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women (worth ₹249).",
     validUntil: "Auto-included with every order",
     isPopular: false,
     minSpend: "Included automatically"
@@ -287,9 +287,9 @@ export default function CouponCodeClient() {
           <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto mb-3">
             <Gift size={22} />
           </div>
-          <h3 className="font-serif font-bold text-base text-stone-900">Free 7ML Paradox Tester</h3>
+          <h3 className="font-serif font-bold text-base text-stone-900">Free Naseem Aqua 10ML Decant</h3>
           <p className="text-xs text-stone-600">
-            Every 50ML order includes an authentic 7ML Paradox EDP luxury tester pack completely free.
+            Every order includes a Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women completely free.
           </p>
         </div>
       </section>

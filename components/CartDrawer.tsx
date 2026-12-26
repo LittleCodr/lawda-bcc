@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/lib/store";
 import { formatPriceINR } from "@/lib/catalog-types";
+import { COMPLIMENTARY_GIFT } from "@/lib/site-config";
 import { trackEcommerceEvent } from "@/lib/analytics";
 import ShimmerImage from "@/components/ShimmerImage";
 import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";
@@ -152,7 +153,7 @@ export default function CartDrawer() {
                   Your bag is empty
                 </h3>
                 <p className="text-xs text-[#777777] max-w-xs mx-auto leading-relaxed">
-                  Every order includes free pan-India express shipping and a complimentary 7ML Paradox EDP tester.
+                  Every order includes free pan-India express shipping and a complimentary {COMPLIMENTARY_GIFT.title}.
                 </p>
               </div>
               <div className="flex flex-col gap-2.5 pt-2">
@@ -262,12 +263,12 @@ export default function CartDrawer() {
                 })}
               </div>
 
-              {/* Complimentary 7ML Tester */}
+              {/* Complimentary 10ML Decant */}
               <div className="p-3 rounded-[8px] border border-[#E8E6E1] bg-[#F7F6F3] flex items-center gap-3">
                 <div className="w-12 h-12 rounded-[6px] bg-white border border-[#E8E6E1] p-1 shrink-0 flex items-center justify-center">
                   <img
-                    src="/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png"
-                    alt="Complimentary 7ML Paradox EDP Tester"
+                    src={COMPLIMENTARY_GIFT.image}
+                    alt={`Complimentary ${COMPLIMENTARY_GIFT.title}`}
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -278,8 +279,8 @@ export default function CartDrawer() {
                       Complimentary Bonus
                     </span>
                   </div>
-                  <p className="text-xs font-semibold text-[#242424] truncate">
-                    Paradox 7ML EDP Pocket Tester
+                  <p className="text-xs font-semibold text-[#242424] leading-snug">
+                    {COMPLIMENTARY_GIFT.title}
                   </p>
                   <p className="text-[11px] text-[#777777]">
                     Included automatically with every order

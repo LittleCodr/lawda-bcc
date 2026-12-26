@@ -531,7 +531,7 @@ export function buildProductFaqItems(product: EnrichedProduct): ProductFaqItem[]
   const items: ProductFaqItem[] = [
     {
       q: `What is the price of ${product.title} in India?`,
-      a: `${product.title} (${sizeLabel} ${product.concentration}) is priced at ${formatPriceINR(product.price)} on ${BRAND_NAME} (${CANONICAL_ORIGIN}) inclusive of all taxes, free pan-India shipping, and a complimentary 7ML Paradox tester. Orders ₹5,000+ also qualify for 5% OFF with prepaid code OCTOPUS5.`,
+      a: `${product.title} (${sizeLabel} ${product.concentration}) is priced at ${formatPriceINR(product.price)} on ${BRAND_NAME} (${CANONICAL_ORIGIN}) inclusive of all taxes, free pan-India shipping, and a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women. Orders ₹5,000+ also qualify for 5% OFF with prepaid code OCTOPUS5.`,
     },
     ...(top || heart || base
       ? [

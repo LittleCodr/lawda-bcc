@@ -6,11 +6,11 @@ export const rakhiConfig: Record<string, {
 }> = {
   "festive-gifts": {
     title: "Diwali & Festive Luxury Fragrance Gifts 2026",
-    description: "Celebrate Diwali with authentic 50ML EDP luxury perfumes by Octopus Perfume and complimentary 7ML Paradox tester packs in signature gift boxes with fast Pan-India delivery.",
-    copy: "Diwali is the festival of lights, gratitude, and heartfelt celebrations. This festive season, elevate your gifting beyond mundane sweets by choosing thoughtful, everlasting presents: authentic 50ML Eau De Parfum fragrances crafted by Octopus Perfume with 25%+ French perfume oils. Whether you are looking for an opulent signature scent like Overlord or a mysterious amber oud like Paradox, our collection brings memories that linger for hours. Every order is nestled in our deluxe festive presentation box with express Pan-India shipping and a free 7ML Paradox discovery tester pack.",
+    description: "Celebrate Diwali with authentic 50ML EDP luxury perfumes by Octopus Perfume and complimentary Naseem Aqua 10ml decant packs in signature gift boxes with fast Pan-India delivery.",
+    copy: "Diwali is the festival of lights, gratitude, and heartfelt celebrations. This festive season, elevate your gifting beyond mundane sweets by choosing thoughtful, everlasting presents: authentic 50ML Eau De Parfum fragrances crafted by Octopus Perfume with 25%+ French perfume oils. Whether you are looking for an opulent signature scent like Overlord or a mysterious amber oud like Paradox, our collection brings memories that linger for hours. Every order is nestled in our deluxe festive presentation box with express Pan-India shipping and a free Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women.",
     faqs: [
       { q: "What concentration are the Octopus Perfume perfumes?", a: "All Octopus Perfume fragrances are concentrated Eau De Parfum (EDP) with 25%+ imported French fragrance oils, delivering 12+ hours longevity." },
-      { q: "What is the complimentary gift with Diwali perfume orders?", a: "Every single order includes a free 7ML Paradox Eau De Parfum discovery tester pack (worth ₹399) inside the gift box." },
+      { q: "What is the complimentary gift with Diwali perfume orders?", a: "Every single order includes a free Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women (worth ₹249) inside the gift box." },
       { q: "Do you deliver in time for Diwali celebrations?", a: "Yes, we offer express delivery across India (2-4 days) to all pin codes with 100% secure online prepaid checkout." },
       { q: "Are deluxe festive gift boxes included?", a: "Yes, all our luxury EDP fragrances come packaged in heavy crush-resistant gift boxes ready for festive presentation." },
       { q: "Can I send Diwali perfume gifts directly to friends and family?", a: "Absolutely! Simply enter the recipient's shipping address at checkout, and we will deliver it beautifully wrapped directly to their doorstep." }
@@ -18,7 +18,7 @@ export const rakhiConfig: Record<string, {
   },
   "diwali-gifts": {
     title: "Diwali Festive Luxury Fragrances & Gift Boxes",
-    description: "Celebrate Diwali with premium 50ML EDP perfumes by Octopus Perfume and free 7ML Paradox tester packs. Use code OCTOPUS5 for 5% OFF on ₹5,000+ orders.",
+    description: "Celebrate Diwali with premium 50ML EDP perfumes by Octopus Perfume and free Naseem Aqua 10ml decant packs. Use code OCTOPUS5 for 5% OFF on ₹5,000+ orders.",
     copy: "Light up Diwali celebrations with meaningful luxury. From high-projection French Eau De Parfums to elegant presentation sets, Octopus curates the finest festive fragrance gifts for family, friends, and colleagues. Enjoy 5% OFF on ₹5,000+ orders with code OCTOPUS5 and express delivery to every corner of India.",
     faqs: [
       { q: "What are the best-selling Diwali perfumes this year?", a: "Our Octopus Perfume 50ML Eau De Parfums (Overlord - Dior Sauvage DNA, Paradox - LV Les Sables Roses DNA, and Promised - Baccarat Rouge DNA) are this season's top favorites." },
@@ -46,7 +46,7 @@ export const rakhiConfig: Record<string, {
   },
   "rakhi-gifts-for-sister": {
     title: "Luxury Fragrances for Her",
-    description: "Discover seductive floral and amber Eau De Parfums by Octopus Perfume for women with free 7ML Paradox tester pack.",
+    description: "Discover seductive floral and amber Eau De Parfums by Octopus Perfume for women with free Naseem Aqua 10ml decant pack.",
     copy: "Surprise the special woman in your life with fine French perfumery crafted for everyday grace. Hypoallergenic, IFRA-certified skin safe, and beautifully blended, Darling and Promised radiate elegance and charm.",
     faqs: [
       { q: "Are these fragrances safe for skin application?", a: "Yes, 100% IFRA certified and dermatologist tested, formulated with high quality French oils safe for daily skin and fabric wear." }
@@ -62,10 +62,10 @@ export const rakhiConfig: Record<string, {
   },
   "rakhi-gifts-under-499": {
     title: "Discovery Fragrance Specials",
-    description: "Affordable luxury: 7ML Paradox EDP tester packs and festive discovery specials.",
-    copy: "Meaningful fragrance gifting doesn't require a fortune. Discover luxury French perfumery starting with complimentary discovery packs and value sets.",
+    description: "Affordable luxury: Naseem Aqua 10ml decant packs and festive discovery specials.",
+    copy: "Meaningful fragrance gifting doesn't require a fortune. Discover luxury perfumery starting with complimentary discovery packs and value sets.",
     faqs: [
-      { q: "How do I get the free 7ML Paradox tester?", a: "The free 7ML tester pack is automatically added to your cart with any 50ML Eau De Parfum purchase!" }
+      { q: "How do I get the free Naseem Aqua 10ml decant?", a: "The free Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women is automatically added to your cart with any order!" }
     ]
   },
   "rakhi-name-necklaces": {

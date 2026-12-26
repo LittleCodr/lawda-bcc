@@ -375,10 +375,19 @@ export async function dispatchVerifiedOrderConfirmation(
       items.length > 0
         ? items
             .map((it) => {
-              const title = escapeHtml(String(it.title || it.name || "Signature Eau De Parfum"));
-              const variant = it.variantTitle ? ` (${escapeHtml(it.variantTitle)})` : "";
+              const rawTitle = String(it.title || it.name || "Signature Eau De Parfum");
+              const isFreeGift = Boolean(
+                it.isFree ||
+                  (rawTitle.toLowerCase().includes("paradox") &&
+                    rawTitle.toLowerCase().includes("tester"))
+              );
+              const displayTitle = isFreeGift
+                ? "Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women"
+                : rawTitle;
+              const title = escapeHtml(displayTitle);
+              const variant = !isFreeGift && it.variantTitle ? ` (${escapeHtml(it.variantTitle)})` : "";
               const qty = Number(it.quantity || 1);
-              const priceStr = it.isFree
+              const priceStr = isFreeGift
                 ? "FREE"
                 : `Rs. ${(Number(it.price || 0) * qty).toLocaleString("en-IN")}`;
               return `<tr><td style="padding:10px 0;border-bottom:1px solid #ece6da;color:#111111;font-size:14px;">${title}${variant} x ${qty}</td><td style="padding:10px 0;border-bottom:1px solid #ece6da;color:#111111;font-size:14px;text-align:right;">${priceStr}</td></tr>`;
@@ -388,7 +397,7 @@ export async function dispatchVerifiedOrderConfirmation(
             productInfo || "Octopus Perfumes Order"
           )}</td><td style="padding:10px 0;text-align:right;font-size:14px;">Rs. ${numericPaid.toLocaleString(
             "en-IN"
-          )}</td></tr>`;
+          )}</td></tr><tr><td style="padding:10px 0;border-bottom:1px solid #ece6da;color:#111111;font-size:14px;">Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women (Complimentary Bonus) x 1</td><td style="padding:10px 0;border-bottom:1px solid #ece6da;color:#111111;font-size:14px;text-align:right;">FREE</td></tr>`;
 
     const htmlContent = `
 <!DOCTYPE html>

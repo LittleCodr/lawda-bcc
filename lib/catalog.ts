@@ -1816,7 +1816,7 @@ function buildCollectionFaqs(title: string): { q: string; a: string }[] {
     },
     {
       q: `What shipping benefits apply when ordering from ${title}?`,
-      a: `Prepaid Express shipping across India is complimentary on every order, and orders include a complimentary 7ML Paradox EDP pocket spray.`,
+      a: `Prepaid Express shipping across India is complimentary on every order, and orders include a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women.`,
     },
   ];
 }

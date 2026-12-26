@@ -822,7 +822,7 @@ export default function FrenchAvenueEauDeBrunClient({
                 </div>
                 <div className="flex items-center gap-2">
                   <Award size={14} className="text-[#9A6E34] shrink-0" />
-                  <span>Complimentary 7ml Paradox Tester</span>
+                  <span>Complimentary Naseem Aqua 10ml</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Lock size={14} className="text-[#5E574C] shrink-0" />

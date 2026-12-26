@@ -212,10 +212,23 @@ export async function downloadOrderInvoicePDF(order: InvoiceOrderInput): Promise
   doc.setTextColor(92, 89, 84);
   doc.text(`Reference: ${refTxn}`, rightX + 5, cardTop + 32);
 
+  const isFreeGiftItem = (item: InvoiceOrderItem) => {
+    const t = (item.title || "").toLowerCase();
+    return Boolean(item.isGift || Number(item.price || 0) === 0 || (t.includes("paradox") && t.includes("tester")));
+  };
+
   // Itemized Product Table
   const tableRows: Array<[string, string, string, string]> = rawItems.map((item) => {
     const qty = Number(item.quantity || 1);
     const price = Number(item.price || 0);
+    if (isFreeGiftItem(item)) {
+      return [
+        "Complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women (Free Gift)",
+        String(qty),
+        "Complimentary",
+        "Rs. 0",
+      ];
+    }
     const labelParts = [item.title || "Signature Eau De Parfum"];
     if (item.variantTitle) labelParts.push(`Edition: ${item.variantTitle}`);
     if (item.customName) labelParts.push(`Personalization: ${item.customName}`);
@@ -227,12 +240,10 @@ export async function downloadOrderInvoicePDF(order: InvoiceOrderInput): Promise
     ];
   });
 
-  const hasGiftAlready = rawItems.some((item) =>
-    (item.title || "").toLowerCase().includes("paradox") || item.isGift
-  );
+  const hasGiftAlready = rawItems.some(isFreeGiftItem);
   if (!hasGiftAlready) {
     tableRows.push([
-      "Complimentary 7ML Paradox Discovery Vial (Prepaid Gift)",
+      "Complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women (Free Gift)",
       "1",
       "Complimentary",
       "Rs. 0",

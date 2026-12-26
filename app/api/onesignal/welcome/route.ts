@@ -18,7 +18,7 @@ export async function POST(req: Request) {
         app_id: "112b9c69-6c71-44be-8b41-6b47147772ae",
         include_subscription_ids: [subscriptionId],
         headings: { en: "Unlock 5% OFF on ₹5,000+ Orders" },
-        contents: { en: "Use code OCTOPUS5 at checkout on minimum orders of ₹5,000 + free 7ML Paradox tester!" },
+        contents: { en: "Use code OCTOPUS5 at checkout on minimum orders of ₹5,000 + free Naseem Aqua 10ml decant!" },
         url: "https://buyoctopusperfume.in"
       })
     });

@@ -180,7 +180,7 @@ export default function HarshBeniwalPerfumesPage() {
         name: "Where can I buy original Octopus Perfume?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Authentic factory-sealed Octopus Perfumes ship directly from ${CANONICAL_ORIGIN} with a complimentary 7ML Paradox EDP pocket spray and damaged/faulty product exchange protection (no refunds or general returns).`,
+          text: `Authentic factory-sealed Octopus Perfumes ship directly from ${CANONICAL_ORIGIN} with a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women and damaged/faulty product exchange protection (no refunds or general returns).`,
         },
       },
     ],
@@ -227,7 +227,7 @@ export default function HarshBeniwalPerfumesPage() {
                 <CheckCircle2 size={14} className="text-amber-400" /> 25%+ French Oil EDP
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-amber-400" /> Free 7ML Paradox Tester
+                <CheckCircle2 size={14} className="text-amber-400" /> Free Naseem Aqua 10ML Decant
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-amber-400" /> Free Pan-India Shipping

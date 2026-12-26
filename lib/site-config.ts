@@ -27,3 +27,13 @@ export const HISTORICAL_HOSTNAMES = [
 ] as const;
 
 export const STATIC_PRODUCT_BUILD_LIMIT = 4000;
+
+export const COMPLIMENTARY_GIFT = {
+  id: "free-decant-naseem-aqua",
+  title: "Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women",
+  shortTitle: "Naseem Aqua Aqua Parfum 10ml Decant",
+  subtitle: "Complimentary 10ML Aqua Parfum Sample (Worth ₹249)",
+  image:
+    "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/61_ed29446f-9a7d-48bc-99be-b2400b562478.png?v=1710237049",
+  valueInr: 249,
+} as const;

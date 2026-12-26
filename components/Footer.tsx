@@ -93,8 +93,8 @@ export default function Footer() {
             },
             {
               icon: Gift,
-              title: "Free 7ML Paradox Tester",
-              desc: "Complimentary French-oil pocket spray included on every order",
+              title: "Free Naseem Aqua 10ML Decant",
+              desc: "Complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women on every order",
             },
             {
               icon: Lock,

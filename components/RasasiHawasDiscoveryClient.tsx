@@ -897,7 +897,7 @@ export default function RasasiHawasDiscoveryClient({
                   </div>
                   <div className="flex items-center gap-2">
                     <Gift size={14} className="text-[#A78BFA] shrink-0" />
-                    <span>Includes 7ml Paradox EDP Gift</span>
+                    <span>Includes Naseem Aqua 10ml Gift</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Lock size={14} className="text-[#D1D5DB] shrink-0" />

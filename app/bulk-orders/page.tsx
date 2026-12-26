@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title:
     "Bulk Perfume Orders, Corporate Gifting & Wholesale India (Up to 35% OFF) | Octopus Perfumes",
   description:
-    "Order authentic sealed Designer, Middle Eastern & Niche perfumes in bulk across India. Unlock up to 35% wholesale discount, complimentary bonus bottles, free 7ML Paradox testers, custom gift packaging, and ITC-eligible GST invoices. Email bulkorders@buyoctopusperfume.in.",
+    "Order authentic sealed Designer, Middle Eastern & Niche perfumes in bulk across India. Unlock up to 35% wholesale discount, complimentary bonus bottles, free Naseem Aqua 10ml decants, custom gift packaging, and ITC-eligible GST invoices. Email bulkorders@buyoctopusperfume.in.",
   alternates: {
     canonical: "https://buyoctopusperfume.in/bulk-orders",
   },
@@ -40,7 +40,7 @@ const BULK_TIERS = [
     subtitle: "Ideal for leadership gifts, birthdays & intimate gatherings",
     perks: [
       "Extra 12%–18% volume savings below listed store prices",
-      "1 complimentary 7ML Paradox EDP tester with every bottle",
+      "1 complimentary Naseem Aqua 10ml decant included",
       "Free insured pan-India express delivery",
       "Official GST invoice with batch-verified original sealed cartons",
     ],
@@ -55,7 +55,7 @@ const BULK_TIERS = [
       "Massive 20%–28% bulk savings across Designer & Middle Eastern brands",
       "2 complimentary bonus bottles / deluxe miniatures per 25 units ordered",
       "Free custom gift sleeve ribbons & printed greeting cards",
-      "Free 7ML Paradox tester on every unit + split multi-pincode dispatch",
+      "Free Naseem Aqua 10ml decant on every unit + split multi-pincode dispatch",
     ],
   },
   {
@@ -117,7 +117,7 @@ export default function BulkOrdersPage() {
               </h1>
 
               <p className="text-sm sm:text-base text-[#C8C2B8] leading-relaxed max-w-2xl">
-                Unlock exclusive wholesale slabs, complimentary full-size bonus bottles, free 7ML French-oil testers on every unit, custom gift cards, and ITC-eligible GST billing across 16,400+ original factory-sealed fragrances from Lattafa, Rasasi, Armaf, Afnan, Ahmed Al Maghribi, Dior, Armani, and more.
+                Unlock exclusive wholesale slabs, complimentary full-size bonus bottles, free 10ML Aqua Parfum decants, custom gift cards, and ITC-eligible GST billing across 16,400+ original factory-sealed fragrances from Lattafa, Rasasi, Armaf, Afnan, Ahmed Al Maghribi, Dior, Armani, and more.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -146,7 +146,7 @@ export default function BulkOrdersPage() {
                 {
                   icon: Gift,
                   title: "Free Bonus Bottles",
-                  desc: "Complimentary miniatures, sample boxes & 7ML testers",
+                  desc: "Complimentary miniatures, sample boxes & 10ML decants",
                 },
                 {
                   icon: Building2,

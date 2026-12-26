@@ -17,6 +17,7 @@ import ShimmerImage from "@/components/ShimmerImage";
 import { evaluateCheckoutPromo } from "@/lib/coupon-offers";
 import { apiUrl } from "@/lib/api";
 import { openCashfreeModal } from "@/lib/cashfree-modal";
+import { COMPLIMENTARY_GIFT } from "@/lib/site-config";
 
 interface BoltTxnResponse {
   txnStatus?: string;
@@ -154,12 +155,12 @@ export default function CheckoutPage() {
 
   const freeTesterGift = items.length > 0 ? [
     {
-      id: "free-tester-paradox",
-      cartItemId: "free-tester-paradox",
-      title: "FREE 7ML Paradox EDP Tester Pack",
+      id: COMPLIMENTARY_GIFT.id,
+      cartItemId: COMPLIMENTARY_GIFT.id,
+      title: `FREE ${COMPLIMENTARY_GIFT.title}`,
       price: 0,
-      image: "/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png",
-      variantTitle: "Octopus Perfume 7ML Luxury Pocket Tester (Worth ₹399)",
+      image: COMPLIMENTARY_GIFT.image,
+      variantTitle: COMPLIMENTARY_GIFT.subtitle,
       isGift: false,
       isFree: true,
       quantity: 1
@@ -1235,7 +1236,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex flex-col items-center gap-1.5 text-center">
                   <Sparkles size={18} className="text-[#9A7953]" />
-                  <span className="text-[10px] uppercase tracking-wider font-semibold">7ML Bonus<br />Tester Free</span>
+                  <span className="text-[10px] uppercase tracking-wider font-semibold">10ML Bonus<br />Decant Free</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 text-center">
                   <CheckCircle2 size={18} className="text-[#242424]" />
@@ -1278,7 +1279,7 @@ export default function CheckoutPage() {
                 <div>
                   <h3 className="font-serif text-base font-semibold text-[#242424] leading-tight">Order Summary</h3>
                   <p className="text-[11px] text-[#777777]">
-                    {items.reduce((acc, i) => acc + i.quantity, 0)} {items.reduce((acc, i) => acc + i.quantity, 0) === 1 ? "bottle" : "bottles"} + 1 complimentary tester
+                    {items.reduce((acc, i) => acc + i.quantity, 0)} {items.reduce((acc, i) => acc + i.quantity, 0) === 1 ? "bottle" : "bottles"} + 1 complimentary 10ML decant
                   </p>
                 </div>
               </div>
@@ -1493,7 +1494,7 @@ export default function CheckoutPage() {
 
               <ul className="space-y-2.5 text-xs">
                 {[
-                  { id: 1, label: "Reserving bottle & complimentary 7ML Paradox tester" },
+                  { id: 1, label: `Reserving bottle & complimentary ${COMPLIMENTARY_GIFT.shortTitle}` },
                   { id: 2, label: `Creating verified ${GATEWAY_LABEL} UPI / Card session` },
                   { id: 3, label: verifyingSuccess ? "Payment confirmed — loading order summary" : `Opening ${GATEWAY_LABEL} in-page checkout` },
                 ].map((step) => {

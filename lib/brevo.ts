@@ -155,13 +155,13 @@ export async function sendOrderConfirmation(
         </tr>`;
 
   const hasGift =
-    rawItems?.some((i) => (i.title || "").toLowerCase().includes("paradox") || i.isGift) ?? false;
+    rawItems?.some((i) => i.isFree || i.isGift || (i.title || "").toLowerCase().includes("naseem aqua")) ?? false;
   const giftRowHtml = hasGift
     ? ""
     : `
       <tr>
         <td style="padding:12px 0;border-bottom:1px solid #E8E6E1;vertical-align:top;">
-          <div style="font-size:14px;font-weight:600;color:#242424;">Paradox 7ML Eau de Parfum Tester</div>
+          <div style="font-size:14px;font-weight:600;color:#242424;">Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women</div>
           <div style="font-size:12px;color:#9A7953;margin-top:2px;">Complimentary Discovery Bonus</div>
         </td>
         <td style="padding:12px 0;border-bottom:1px solid #E8E6E1;text-align:right;vertical-align:top;font-size:13px;font-weight:700;color:#347A54;">
@@ -213,7 +213,7 @@ export async function sendOrderConfirmation(
             <td style="padding:30px 32px;">
               <p style="margin:0 0 14px 0;font-size:15px;color:#242424;">Dear ${safeName},</p>
               <p style="margin:0 0 22px 0;font-size:14px;line-height:1.65;color:#5C5954;">
-                Thank you for shopping with Octopus Perfumes. Your payment has been verified and our dispatch team is preparing your sealed bottle(s) along with a complimentary 7ML Paradox EDP tester.
+                Thank you for shopping with Octopus Perfumes. Your payment has been verified and our dispatch team is preparing your sealed bottle(s) along with a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women.
               </p>
 
               <div style="font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#9A7953;margin-bottom:8px;">Order Summary</div>
@@ -281,7 +281,7 @@ export async function sendOrderConfirmation(
     `Order ID: #${orderId}`,
     ``,
     `Dear ${customerName || "Valued Patron"},`,
-    `Your payment has been verified and your order is now queued for dispatch with a complimentary 7ML Paradox EDP tester.`,
+    `Your payment has been verified and your order is now queued for dispatch with a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women.`,
     ``,
     `Items:`,
     plainItems,
@@ -325,7 +325,7 @@ export async function sendAbandonedCartReminder(order: {
       <div style="background-color:#FFFFFF;padding:32px 28px;border:1px solid #E8E6E1;border-top:0;border-radius:0 0 10px 10px;">
         <p style="font-size:16px;color:#242424;margin-top:0;">Hey ${safeName},</p>
         <p style="font-size:14px;color:#5C5954;line-height:1.65;">
-          Your fragrance selection is still reserved in your bag, including complimentary express pan-India delivery and a free 7ML Paradox EDP tester.
+          Your fragrance selection is still reserved in your bag, including complimentary express pan-India delivery and a free Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women.
         </p>
         <p style="font-size:14px;color:#5C5954;line-height:1.65;">
           Shopping ₹5,000 or more? Apply code <strong style="color:#242424;">OCTOPUS5</strong> at checkout for 5% OFF.

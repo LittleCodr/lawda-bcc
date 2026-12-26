@@ -349,7 +349,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             <p className="hidden md:flex items-center gap-2 shrink-0 text-[#D4CFC7]">
               <Sparkles size={12} className="text-[#D4AF7A]" />
               <span>
-                Complimentary 7ML Paradox EDP Tester · Code:{" "}
+                Complimentary Naseem Aqua 10ML Decant · Code:{" "}
                 <strong className="text-white font-semibold tracking-wider">OCTOPUS5</strong>
               </span>
             </p>

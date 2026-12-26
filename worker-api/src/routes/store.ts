@@ -426,7 +426,7 @@ export async function handleOneSignalWelcome(req: Request, env: Env): Promise<Re
         include_subscription_ids: [body.subscriptionId],
         headings: { en: "Unlock 5% OFF on ₹5,000+ Orders" },
         contents: {
-          en: "Use code OCTOPUS5 at checkout on minimum orders of ₹5,000 + free 7ML Paradox tester!",
+          en: "Use code OCTOPUS5 at checkout on minimum orders of ₹5,000 + free Naseem Aqua 10ml decant!",
         },
         url: "https://buyoctopusperfume.in",
       }),
@@ -443,9 +443,9 @@ function getBulkTierPerks(exactQty: number): string {
     return "Up to 35% Wholesale Discount + Dedicated Account Manager + Complimentary Tester Sample Box + Bonus Freebie Bottles + Split Multi-Pin Dispatch + ITC GST Invoice";
   }
   if (exactQty >= 25) {
-    return "20% - 28% Bulk Discount + Free Gift Wrapping/Cards + 2 Bonus Fragrance Miniatures per 25 bottles + Free 7ML Paradox Tester per bottle + GST Invoice";
+    return "20% - 28% Bulk Discount + Free Gift Wrapping/Cards + 2 Bonus Fragrance Miniatures per 25 bottles + Free Naseem Aqua 10ml Decant per bottle + GST Invoice";
   }
-  return "12% - 18% Bulk Discount + 1 Free 7ML Paradox Tester per bottle + Priority Express Shipping + GST Invoice";
+  return "12% - 18% Bulk Discount + 1 Free Naseem Aqua 10ml Decant per bottle + Priority Express Shipping + GST Invoice";
 }
 
 export async function handleBulkOrder(req: Request, env: Env): Promise<Response> {

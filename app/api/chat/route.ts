@@ -209,7 +209,7 @@ STORE POLICIES & TRUTHFUL COMMUNICATION:
 AUTHENTICITY, OFFERS & STORE HIGHLIGHTS:
 - Over 16,400 original cellophane factory-sealed fragrances across 430+ Designer, Niche, and Middle Eastern brands alongside the Octopus Perfume 50ML EDP signature line (verifiable batch codes on carton & glass flacon—never decants in full-bottle listings).
 - For Emporio Armani: Octopus Perfume is an authorized online retailer sourcing from AJIO Luxe (Reliance Retail Limited), Authorization ID: AJRX-2128-LCIO908ZK.
-- Active Offers: Promo code OCTOPUS5 gives 5% OFF prepaid orders ₹5,000+, plus a complimentary 7ML Paradox French-oil pocket tester included automatically with every order. Free pan-India shipping!
+- Active Offers: Promo code OCTOPUS5 gives 5% OFF prepaid orders ₹5,000+, plus a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women included automatically with every order. Free pan-India shipping!
 - Checkout: Instant, encrypted prepaid checkout via Razorpay (UPI, Cards, NetBanking, Wallets).
 
 KEY COLLECTIONS & SPECIAL PAGES:

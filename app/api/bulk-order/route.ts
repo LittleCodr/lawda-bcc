@@ -18,9 +18,9 @@ function getBulkTierPerks(exactQty: number): string {
     return "Up to 35% Wholesale Discount + Dedicated Account Manager + Complimentary Tester Sample Box + Bonus Freebie Bottles + Split Multi-Pin Dispatch + ITC GST Invoice";
   }
   if (exactQty >= 25) {
-    return "20% - 28% Bulk Discount + Free Gift Wrapping/Cards + 2 Bonus Fragrance Miniatures per 25 bottles + Free 7ML Paradox Tester per bottle + GST Invoice";
+    return "20% - 28% Bulk Discount + Free Gift Wrapping/Cards + 2 Bonus Fragrance Miniatures per 25 bottles + Free Naseem Aqua 10ml Decant per bottle + GST Invoice";
   }
-  return "12% - 18% Bulk Discount + 1 Free 7ML Paradox Tester per bottle + Priority Express Shipping + GST Invoice";
+  return "12% - 18% Bulk Discount + 1 Free Naseem Aqua 10ml Decant per bottle + Priority Express Shipping + GST Invoice";
 }
 
 export async function POST(req: Request) {

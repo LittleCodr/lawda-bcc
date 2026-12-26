@@ -256,7 +256,7 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
           </div>
           <div className="space-y-1">
             <div className="text-[28px] font-bold text-[#222222]">100% Free</div>
-            <div className="text-[13px] font-semibold text-[#222222]">7ML Paradox Tester</div>
+            <div className="text-[13px] font-semibold text-[#222222]">Naseem Aqua 10ML Decant</div>
             <div className="text-[12px] text-[#6a6a6a]">Included with every order</div>
           </div>
         </div>

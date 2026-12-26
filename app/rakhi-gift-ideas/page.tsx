@@ -3,7 +3,7 @@ import { ChevronRight, Gift, ArrowRight, Sparkles } from "lucide-react";
 
 export const metadata = {
   title: "Luxury Diwali & Festive Fragrance Gift Guide (2026) | Octopus Perfumes",
-  description: "Discover why 50ML Eau De Parfums by Octopus Perfume are 2026's top Diwali luxury gifts. Formulated with 25%+ French fragrance oils with a free 7ML Paradox tester pack.",
+  description: "Discover why 50ML Eau De Parfums by Octopus Perfume are 2026's top Diwali luxury gifts. Formulated with 25%+ French fragrance oils with a free Naseem Aqua 10ml decant.",
   alternates: {
     canonical: "https://buyoctopusperfume.in/rakhi-gift-ideas",
   },
@@ -54,7 +54,7 @@ export default function FestiveGiftIdeasPage() {
             The festival of lights is a time for celebration, warmth, and meaningful gifting. High-concentration Eau De Parfum fragrances crafted with imported French oils leave a memorable olfactory signature that lingers long after festivities end.
           </p>
           <p>
-            Whether you are curating gifts for family, loved ones, or colleagues, Octopus Perfumes offers deluxe festive packaging, 25%+ French oil formulations, a complimentary 7ML Paradox tester pack, and express pan-India shipping.
+            Whether you are curating gifts for family, loved ones, or colleagues, Octopus Perfumes offers deluxe festive packaging, 25%+ French oil formulations, a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women, and express pan-India shipping.
           </p>
         </div>
 
@@ -103,8 +103,8 @@ export default function FestiveGiftIdeasPage() {
             Complimentary Gift With Every Order
           </h2>
           <div className="bg-white p-6 rounded-[14px] border border-[#ebebeb] shadow-airbnb">
-            <h3 className="font-semibold text-base mb-1 text-[#222222]">3. Free 7ML Paradox EDP Tester Pack (₹399 Value)</h3>
-            <p className="text-[#6a6a6a] mb-4 text-sm leading-relaxed">Every order automatically comes with a complimentary 7ML Paradox pocket tester. Perfect for travel, touchups, and gifting.</p>
+            <h3 className="font-semibold text-base mb-1 text-[#222222]">3. Free Naseem Aqua Aqua Parfum 10ml Decant (₹249 Value)</h3>
+            <p className="text-[#6a6a6a] mb-4 text-sm leading-relaxed">Every order automatically comes with a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women. Perfect for travel, touchups, and gifting.</p>
             <Link href="/harsh-beniwal/octopus/perfumes" className="text-[#ff385c] hover:underline font-medium text-xs flex items-center gap-1.5 transition-colors">
               Claim Your Free Tester Pack <ArrowRight size={14} />
             </Link>

@@ -35,7 +35,7 @@ jobs:
         env:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_API_BASE: https://octopusperfumes-api.littlecodr.workers.dev
-          NEXT_PUBLIC_PAYMENT_GATEWAY: cashfree
+          NEXT_PUBLIC_PAYMENT_GATEWAY: payu
           NODE_OPTIONS: --max-old-space-size=6144
         run: |
           # Move server-only API routes & query-param perfume sitemaps out during static export build

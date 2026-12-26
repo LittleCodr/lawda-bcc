@@ -771,7 +771,7 @@ export default function CheckoutPage() {
             razorpayFailedRef.current = true;
           }}
         />
-      ) : (
+      ) : ACTIVE_GATEWAY === "payu" ? (
         <Script
           id="bolt"
           src="https://jssdk.payu.in/bolt/bolt.min.js"
@@ -782,7 +782,7 @@ export default function CheckoutPage() {
             boltFailedRef.current = true;
           }}
         />
-      )}
+      ) : null}
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 

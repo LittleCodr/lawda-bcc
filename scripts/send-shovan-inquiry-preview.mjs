@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Concierge", email: "hello@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Concierge", email: "hello@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -56,8 +56,8 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
 // --------------------------------------------------------------------------
 const customerName = "Shovan";
 const productTitle = "Rayhaan Crimson Eau de Parfum (100ml)";
-const productUrl = "https://www.octopusperfume.in/products/rayhaan-crimson-eau-de-parfum-for-men";
-const checkoutUrl = "https://www.octopusperfume.in/checkout?coupon=SECRET250";
+const productUrl = "https://buyoctopusperfume.in/products/rayhaan-crimson-eau-de-parfum-for-men";
+const checkoutUrl = "https://buyoctopusperfume.in/checkout?coupon=SECRET250";
 const productImg1 = "https://cdn.shopify.com/s/files/1/0069/4471/8937/files/crimson_2.jpg?v=1740394630";
 const productImg2 = "https://cdn.shopify.com/s/files/1/0268/8267/0792/files/1_79251ee8-dc34-49f0-9649-8a54bd7de7d3.png?v=1750755677";
 
@@ -211,14 +211,14 @@ const emailHtml = `<!DOCTYPE html>
 
     <!-- Direct UPI QR / Assistance Option -->
     <p style="margin:20px 0 16px 0;font-size:14px;line-height:1.6;color:#3f3f3f;">
-      You can pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or NetBanking on our site. If you prefer paying directly via UPI QR code or bank transfer, just let me know by replying to this email or writing to <a href="mailto:hello@octopusperfume.in" style="color:#9A7953;font-weight:600;">hello@octopusperfume.in</a>, and I will personally generate and send you a direct payment link or QR.
+      You can pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or NetBanking on our site. If you prefer paying directly via UPI QR code or bank transfer, just let me know by replying to this email or writing to <a href="mailto:hello@buyoctopusperfume.in" style="color:#9A7953;font-weight:600;">hello@buyoctopusperfume.in</a>, and I will personally generate and send you a direct payment link or QR.
     </p>
 
     <p style="margin:22px 0 4px 0;font-size:14px;color:#222222;">Warm regards,</p>
     <p style="margin:0;font-weight:700;font-size:15px;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &amp; Concierge Lead · Octopus Luxury Perfumes</p>
     <p style="margin:3px 0 0 0;font-size:12px;color:#888888;">
-      Official Store: <a href="https://www.octopusperfume.in" style="color:#888888;text-decoration:underline;">octopusperfume.in</a> · Direct Concierge: <a href="mailto:hello@octopusperfume.in" style="color:#888888;">hello@octopusperfume.in</a>
+      Official Store: <a href="https://buyoctopusperfume.in" style="color:#888888;text-decoration:underline;">buyoctopusperfume.in</a> · Direct Concierge: <a href="mailto:hello@buyoctopusperfume.in" style="color:#888888;">hello@buyoctopusperfume.in</a>
     </p>
 
   </div>
@@ -244,7 +244,7 @@ Yes, definitely. A 100% compliant, computer-generated GST Tax Invoice is issued 
 Yes. Our current stock of Rayhaan Crimson EDP 100ml carries the fresh production batch code:
 Batch Code: RH-CR2409 · Mfd: 09/2024 · Expiry: 08/2029 (Sharjah, UAE)
 This batch code matches between the outer box base and the bottle base. Real product reference photos can be viewed on our product page:
-https://www.octopusperfume.in/products/rayhaan-crimson-eau-de-parfum-for-men
+https://buyoctopusperfume.in/products/rayhaan-crimson-eau-de-parfum-for-men
 
 5. What is your refund or replacement policy if I receive a fake, damaged, or tampered product?
 100% Full Refund or Free Immediate Replacement Guarantee.
@@ -262,17 +262,17 @@ I have activated a private courtesy code SECRET250 that gives you a flat ₹250 
 We will also include our signature 7ML Paradox EDP Pocket Tester (Worth ₹399) free inside your package.
 
 To complete your order with the ₹250 discount pre-applied:
-https://www.octopusperfume.in/checkout?coupon=SECRET250
+https://buyoctopusperfume.in/checkout?coupon=SECRET250
 
 To view the product page:
-https://www.octopusperfume.in/products/rayhaan-crimson-eau-de-parfum-for-men
+https://buyoctopusperfume.in/products/rayhaan-crimson-eau-de-parfum-for-men
 
-If you prefer paying directly via UPI QR code (Google Pay, PhonePe, Paytm), simply reply to this email or write to hello@octopusperfume.in and I will send the QR over immediately.
+If you prefer paying directly via UPI QR code (Google Pay, PhonePe, Paytm), simply reply to this email or write to hello@buyoctopusperfume.in and I will send the QR over immediately.
 
 Warm regards,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-Direct Concierge: hello@octopusperfume.in | octopusperfume.in`;
+Direct Concierge: hello@buyoctopusperfume.in | buyoctopusperfume.in`;
 
 async function main() {
   // CRITICAL REQUIREMENT: ONLY send to littlecodr@gmail.com for review!

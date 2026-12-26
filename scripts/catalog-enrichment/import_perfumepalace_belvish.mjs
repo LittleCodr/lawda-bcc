@@ -20,7 +20,7 @@ const COMPETITOR_RESEARCH_OUT = path.join(
 );
 
 const REUSE_CACHE = process.argv.includes("--reuse-cache");
-const USER_AGENT = "OctopusPerfumesCatalogSync/1.0 (+https://www.octopusperfume.in)";
+const USER_AGENT = "OctopusPerfumesCatalogSync/1.0 (+https://buyoctopusperfume.in)";
 const SLEEP_MS = 280;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

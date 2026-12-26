@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ sender, to, bcc, replyTo, subject, htmlContent, textContent, headers }) {
   const payload = {
-    sender: sender || { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    sender: sender || { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: replyTo || { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
+    replyTo: replyTo || { name: "Octopus Perfumes Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -75,8 +75,8 @@ const courtesyCode = "VIP500";
 const discountedPrice = "₹6,598";
 const attemptedAmount = "₹6,744.00";
 const earlierAttemptAmount = "₹6,642";
-const productUrl = "https://www.octopusperfume.in/products/emporio-armani-stronger-with-you-intensely";
-const checkoutUrl = `https://www.octopusperfume.in/checkout?coupon=${courtesyCode}`;
+const productUrl = "https://buyoctopusperfume.in/products/emporio-armani-stronger-with-you-intensely";
+const checkoutUrl = `https://buyoctopusperfume.in/checkout?coupon=${courtesyCode}`;
 const productImg = "https://cdn.shopify.com/s/files/1/0572/8183/9279/files/9Untitleddesign_e4e063ee-d82a-4cf9-97d7-28584e4ba4d2.png?v=1723802585";
 
 // Transactional, personal subject line optimized for Primary Inbox placement
@@ -180,14 +180,14 @@ const customerHtml = `<!DOCTYPE html>
     </p>
 
     <p style="margin:0 0 18px 0;font-size:14px;color:#444444;">
-      If you prefer paying directly via a verified UPI QR code (merchant name: <strong>Octopus Perfumes</strong>), just reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a> and I will send it right away.
+      If you prefer paying directly via a verified UPI QR code (merchant name: <strong>Octopus Perfumes</strong>), just reply to this email or write to <a href="mailto:support@buyoctopusperfume.in" style="color:#6b4d24;font-weight:600;">support@buyoctopusperfume.in</a> and I will send it right away.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &middot; Octopus Luxury Perfumes</p>
     <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-      Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a> &middot; <a href="https://www.octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
+      Direct Support: <a href="mailto:support@buyoctopusperfume.in" style="color:#888888;">support@buyoctopusperfume.in</a> &middot; <a href="https://buyoctopusperfume.in" style="color:#888888;">buyoctopusperfume.in</a>
     </p>
 
   </div>
@@ -216,12 +216,12 @@ ${checkoutUrl}
 
 Payment tip: Debit cards sometimes block online purchases unless e-commerce limits are enabled in your banking app. For instant approval, try UPI (Google Pay, PhonePe, Paytm) or NetBanking on PayU.
 
-If you would prefer a direct UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or message support@octopusperfume.in and I will send it right away.
+If you would prefer a direct UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or message support@buyoctopusperfume.in and I will send it right away.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-support@octopusperfume.in | https://www.octopusperfume.in`;
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`;
 
 // --------------------------------------------------------------------------
 // 2. ADMIN ALERT EMAIL
@@ -342,7 +342,7 @@ async function main() {
 
   console.log(`📤 Sending admin recovery alert to ${adminEmails.map((a) => a.email).join(", ")}...`);
   const adminRes = await sendBrevoEmail({
-    sender: { name: "Octopus Concierge System", email: "orders@octopusperfume.in" },
+    sender: { name: "Octopus Concierge System", email: "orders@buyoctopusperfume.in" },
     to: adminEmails,
     subject: adminSubject,
     htmlContent: adminHtml,

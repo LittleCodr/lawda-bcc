@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent, headers }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -115,26 +115,26 @@ const campaigns = [
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
         <tr>
           <td style="width:68px;vertical-align:top;padding-right:14px;padding-bottom:14px;">
-            <a href="https://octopusperfume.in/products/mykonos-inception-extrait-de-parfum-100ml-for-man-woman" style="text-decoration:none;">
+            <a href="https://buyoctopusperfume.in/products/mykonos-inception-extrait-de-parfum-100ml-for-man-woman" style="text-decoration:none;">
               <img src="https://cdn.shopify.com/s/files/1/0268/8267/0792/files/25_26d3632b-766a-4adb-baaf-6992392b1d57.png?v=1779339356" alt="Mykonos Inception 100ml" width="68" height="68" style="border-radius:8px;border:1px solid #e0deda;object-fit:contain;display:block;" />
             </a>
           </td>
           <td style="vertical-align:top;padding-bottom:14px;">
             <div style="font-weight:700;font-size:14px;color:#141210;">
-              <a href="https://octopusperfume.in/products/mykonos-inception-extrait-de-parfum-100ml-for-man-woman" style="color:#141210;text-decoration:none;">Mykonos Inception Extrait De Parfum (100ml)</a>
+              <a href="https://buyoctopusperfume.in/products/mykonos-inception-extrait-de-parfum-100ml-for-man-woman" style="color:#141210;text-decoration:none;">Mykonos Inception Extrait De Parfum (100ml)</a>
             </div>
             <div style="font-size:12.5px;color:#555555;margin-top:2px;">₹2,999 &middot; Qty: 1</div>
           </td>
         </tr>
         <tr>
           <td style="width:68px;vertical-align:top;padding-right:14px;padding-bottom:10px;">
-            <a href="https://octopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men" style="text-decoration:none;">
+            <a href="https://buyoctopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men" style="text-decoration:none;">
               <img src="https://cdn.shopify.com/s/files/1/0572/8183/9279/files/bd127425-d412-4e51-bd94-d0c3afa9512a.jpg?v=1779636206" alt="Rayhaan Aquatica 100ml" width="68" height="68" style="border-radius:8px;border:1px solid #e0deda;object-fit:contain;display:block;" />
             </a>
           </td>
           <td style="vertical-align:top;padding-bottom:10px;">
             <div style="font-weight:700;font-size:14px;color:#141210;">
-              <a href="https://octopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men" style="color:#141210;text-decoration:none;">Rayhaan Aquatica Eau de Parfum for Men (100ml)</a>
+              <a href="https://buyoctopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men" style="color:#141210;text-decoration:none;">Rayhaan Aquatica Eau de Parfum for Men (100ml)</a>
             </div>
             <div style="font-size:12.5px;color:#555555;margin-top:2px;">₹2,350 &middot; Qty: 1</div>
           </td>
@@ -154,33 +154,33 @@ const campaigns = [
       </div>
 
       <div style="margin-bottom:10px;">
-        <a href="https://octopusperfume.in/products/mykonos-inception-extrait-de-parfum-100ml-for-man-woman" style="display:inline-block;width:90%;max-width:390px;background-color:#141210;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:13px 18px;border-radius:8px;text-align:center;">
+        <a href="https://buyoctopusperfume.in/products/mykonos-inception-extrait-de-parfum-100ml-for-man-woman" style="display:inline-block;width:90%;max-width:390px;background-color:#141210;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:13px 18px;border-radius:8px;text-align:center;">
           1. Add Mykonos Inception (100ml) &rarr;
         </a>
       </div>
 
       <div style="margin-bottom:10px;">
-        <a href="https://octopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men" style="display:inline-block;width:90%;max-width:390px;background-color:#141210;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:13px 18px;border-radius:8px;text-align:center;">
+        <a href="https://buyoctopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men" style="display:inline-block;width:90%;max-width:390px;background-color:#141210;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:13px 18px;border-radius:8px;text-align:center;">
           2. Add Rayhaan Aquatica (100ml) &rarr;
         </a>
       </div>
 
       <div>
-        <a href="https://octopusperfume.in/checkout?coupon=VIP500" style="display:inline-block;width:90%;max-width:390px;background-color:#f5efe6;color:#6b4d24;border:1px solid #d8c8b4;text-decoration:none;font-weight:700;font-size:13px;padding:12px 18px;border-radius:8px;text-align:center;">
+        <a href="https://buyoctopusperfume.in/checkout?coupon=VIP500" style="display:inline-block;width:90%;max-width:390px;background-color:#f5efe6;color:#6b4d24;border:1px solid #d8c8b4;text-decoration:none;font-weight:700;font-size:13px;padding:12px 18px;border-radius:8px;text-align:center;">
           3. Complete Checkout at ₹4,689 (VIP500 Applied) &rarr;
         </a>
       </div>
     </div>
 
     <p style="margin:0 0 16px 0;font-size:14px;color:#444444;">
-      We have also enabled instant in-page UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside our checkout page so you never have to leave the site. If you prefer a direct UPI QR code instead, just reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a>.
+      We have also enabled instant in-page UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside our checkout page so you never have to leave the site. If you prefer a direct UPI QR code instead, just reply to this email or write to <a href="mailto:support@buyoctopusperfume.in" style="color:#6b4d24;font-weight:600;">support@buyoctopusperfume.in</a>.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &middot; Octopus Luxury Perfumes</p>
     <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-      Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
+      Direct Support: <a href="mailto:support@buyoctopusperfume.in" style="color:#888888;">support@buyoctopusperfume.in</a> &middot; <a href="https://buyoctopusperfume.in" style="color:#888888;">buyoctopusperfume.in</a>
     </p>
 
   </div>
@@ -198,20 +198,20 @@ CODE: VIP500
 
 How to complete your order in 3 quick steps:
 1. Add Mykonos Inception Extrait De Parfum (100ml):
-https://octopusperfume.in/products/mykonos-inception-extrait-de-parfum-100ml-for-man-woman
+https://buyoctopusperfume.in/products/mykonos-inception-extrait-de-parfum-100ml-for-man-woman
 
 2. Add Rayhaan Aquatica Eau de Parfum for Men (100ml):
-https://octopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men
+https://buyoctopusperfume.in/products/rayhaan-aquatica-eau-de-parfum-for-men
 
 3. Open Checkout with VIP500 pre-applied (₹4,689 total):
-https://octopusperfume.in/checkout?coupon=VIP500
+https://buyoctopusperfume.in/checkout?coupon=VIP500
 
-If you prefer completing payment directly via UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or write to support@octopusperfume.in.
+If you prefer completing payment directly via UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or write to support@buyoctopusperfume.in.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-support@octopusperfume.in | https://octopusperfume.in`,
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`,
   },
 
   // --------------------------------------------------------------------------
@@ -274,13 +274,13 @@ support@octopusperfume.in | https://octopusperfume.in`,
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
         <tr>
           <td style="width:80px;vertical-align:top;padding-right:16px;">
-            <a href="https://octopusperfume.in/products/ramz-lataffa-silver" style="text-decoration:none;">
+            <a href="https://buyoctopusperfume.in/products/ramz-lataffa-silver" style="text-decoration:none;">
               <img src="https://cdn.shopify.com/s/files/1/0572/8183/9279/files/ramz_silver_2.png?v=1744706235" alt="Lattafa Ramz Silver 100ml" width="80" height="80" style="border-radius:8px;border:1px solid #e0deda;object-fit:contain;display:block;" />
             </a>
           </td>
           <td style="vertical-align:top;">
             <div style="font-weight:700;font-size:15px;color:#141210;margin-bottom:4px;">
-              <a href="https://octopusperfume.in/products/ramz-lataffa-silver" style="color:#141210;text-decoration:none;">Lattafa Ramz Silver Eau de Parfum for Men</a>
+              <a href="https://buyoctopusperfume.in/products/ramz-lataffa-silver" style="color:#141210;text-decoration:none;">Lattafa Ramz Silver Eau de Parfum for Men</a>
             </div>
             <div style="font-size:12px;color:#666666;margin-bottom:6px;">
               Size: 100ml &middot; 100% Original Sealed Bottle &middot; Qty: 1
@@ -303,27 +303,27 @@ support@octopusperfume.in | https://octopusperfume.in`,
       </div>
 
       <div style="margin-bottom:12px;">
-        <a href="https://octopusperfume.in/products/ramz-lataffa-silver" style="display:inline-block;width:88%;max-width:380px;background-color:#141210;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:14px 20px;border-radius:8px;text-align:center;">
+        <a href="https://buyoctopusperfume.in/products/ramz-lataffa-silver" style="display:inline-block;width:88%;max-width:380px;background-color:#141210;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:14px 20px;border-radius:8px;text-align:center;">
           Step 1: Add Lattafa Ramz Silver to Bag &rarr;
         </a>
       </div>
 
       <div>
-        <a href="https://octopusperfume.in/checkout?coupon=VIP250" style="display:inline-block;width:88%;max-width:380px;background-color:#f5efe6;color:#6b4d24;border:1px solid #d8c8b4;text-decoration:none;font-weight:700;font-size:13px;padding:12px 20px;border-radius:8px;text-align:center;">
+        <a href="https://buyoctopusperfume.in/checkout?coupon=VIP250" style="display:inline-block;width:88%;max-width:380px;background-color:#f5efe6;color:#6b4d24;border:1px solid #d8c8b4;text-decoration:none;font-weight:700;font-size:13px;padding:12px 20px;border-radius:8px;text-align:center;">
           Step 2: Checkout with VIP250 Pre-Applied (₹1,350) &rarr;
         </a>
       </div>
     </div>
 
     <p style="margin:0 0 16px 0;font-size:14px;color:#444444;">
-      We have also upgraded our mobile checkout to support 1-tap UPI (Google Pay, PhonePe, Paytm) right inside the page without timing out. Prefer a direct UPI QR code? Just reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a> and I will send it right away.
+      We have also upgraded our mobile checkout to support 1-tap UPI (Google Pay, PhonePe, Paytm) right inside the page without timing out. Prefer a direct UPI QR code? Just reply to this email or write to <a href="mailto:support@buyoctopusperfume.in" style="color:#6b4d24;font-weight:600;">support@buyoctopusperfume.in</a> and I will send it right away.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &middot; Octopus Luxury Perfumes</p>
     <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-      Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
+      Direct Support: <a href="mailto:support@buyoctopusperfume.in" style="color:#888888;">support@buyoctopusperfume.in</a> &middot; <a href="https://buyoctopusperfume.in" style="color:#888888;">buyoctopusperfume.in</a>
     </p>
 
   </div>
@@ -344,17 +344,17 @@ CODE: VIP250
 
 How to complete your order in 2 quick steps:
 1. Add Lattafa Ramz Silver (100ml) to your bag:
-https://octopusperfume.in/products/ramz-lataffa-silver
+https://buyoctopusperfume.in/products/ramz-lataffa-silver
 
 2. Open Checkout with VIP250 pre-applied (₹1,350):
-https://octopusperfume.in/checkout?coupon=VIP250
+https://buyoctopusperfume.in/checkout?coupon=VIP250
 
-If you prefer completing payment directly via UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or write to support@octopusperfume.in.
+If you prefer completing payment directly via UPI QR code (Merchant: Octopus Perfumes), simply reply to this email or write to support@buyoctopusperfume.in.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-support@octopusperfume.in | https://octopusperfume.in`,
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`,
   },
 ];
 

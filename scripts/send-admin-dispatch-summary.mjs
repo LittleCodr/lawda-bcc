@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Octopus Concierge System", email: "orders@octopusperfume.in" },
+    sender: { name: "Octopus Concierge System", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Desk", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Desk", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -88,7 +88,7 @@ const adminHtml = `<!DOCTYPE html>
           </ul>
         </li>
         <li><strong>Conversion Incentive:</strong> Voucher <code>VENOM250</code> (Flat ₹250 OFF &rarr; ₹3,250) + Free 7ML Paradox EDP Tester.</li>
-        <li><strong>Direct Pre-Applied Checkout:</strong> <a href="https://www.octopusperfume.in/checkout?coupon=VENOM250">https://www.octopusperfume.in/checkout?coupon=VENOM250</a></li>
+        <li><strong>Direct Pre-Applied Checkout:</strong> <a href="https://buyoctopusperfume.in/checkout?coupon=VENOM250">https://buyoctopusperfume.in/checkout?coupon=VENOM250</a></li>
         <li><strong>Brevo Message ID:</strong> <code>&lt;202611261135.45151763683@smtp-relay.mailin.fr&gt;</code></li>
       </ul>
     </div>
@@ -101,14 +101,14 @@ const adminHtml = `<!DOCTYPE html>
         <li><strong>Product:</strong> Rayhaan Lion Eau de Parfum for Men 100ml (₹2,350)</li>
         <li><strong>Doubts Cleared:</strong>
           <ul>
-            <li>Octopus Lifestyle Pvt Ltd (<code>buyoctopus.com</code>): Clarified that buyoctopus.com is an apparel/clothing brand with zero connection to perfumes. Octopus Perfumes (<code>octopusperfume.in</code>) is an independent luxury fragrance maison and authorized retailer.</li>
+            <li>Octopus Lifestyle Pvt Ltd (<code>buyoctopus.com</code>): Clarified that buyoctopus.com is an apparel/clothing brand with zero connection to perfumes. Octopus Perfumes (<code>buyoctopusperfume.in</code>) is an independent luxury fragrance maison and authorized retailer.</li>
             <li>Authenticity &amp; Sourcing: 100% legal import through authorized Indian cosmetic distribution channels with customs clearance and importer declarations.</li>
             <li>GST Invoice: Computerized invoice with HSN 33030010 + 18% GST breakdown sent via email and packed in the parcel.</li>
             <li>Payment Safety: Processed via RBI-licensed PayU / Cashfree with 256-bit bank encryption and complete buyer guarantee.</li>
           </ul>
         </li>
         <li><strong>Conversion Incentive:</strong> Voucher <code>RAYHAAN250</code> (Flat ₹250 OFF &rarr; ₹2,100) + Free 7ML Paradox EDP Tester.</li>
-        <li><strong>Direct Pre-Applied Checkout:</strong> <a href="https://www.octopusperfume.in/checkout?coupon=RAYHAAN250">https://www.octopusperfume.in/checkout?coupon=RAYHAAN250</a></li>
+        <li><strong>Direct Pre-Applied Checkout:</strong> <a href="https://buyoctopusperfume.in/checkout?coupon=RAYHAAN250">https://buyoctopusperfume.in/checkout?coupon=RAYHAAN250</a></li>
         <li><strong>Brevo Message ID:</strong> <code>&lt;202611261135.63531913750@smtp-relay.mailin.fr&gt;</code></li>
       </ul>
     </div>
@@ -131,13 +131,13 @@ Both customer inquiries have been replied to individually with custom, high-conv
 1. Ankit Singh (luk4ankit@gmail.com) - Rasasi Hawas Venom EDP:
 - Doubts cleared: 100% authentic, GST invoice provided, COD replaced with Delhi NCR 24-48h Blue Dart Express, batch code verifiable on CheckFresh.
 - Incentive: Coupon VENOM250 (Flat ₹250 OFF -> ₹3,250) + Free 7ML Paradox EDP Tester.
-- Checkout Link: https://www.octopusperfume.in/checkout?coupon=VENOM250
+- Checkout Link: https://buyoctopusperfume.in/checkout?coupon=VENOM250
 - Brevo ID: <202611261135.45151763683@smtp-relay.mailin.fr>
 
 2. Khrish Chauhan (khrishchouhan@gmail.com) - Rayhaan Lion EDP 100ml:
 - Doubts cleared: Clarified separation from buyoctopus.com (apparel brand vs our independent fragrance maison), 100% authorized distributor sourcing, GST invoice provided, RBI PayU buyer protection.
 - Incentive: Coupon RAYHAAN250 (Flat ₹250 OFF -> ₹2,100) + Free 7ML Paradox EDP Tester.
-- Checkout Link: https://www.octopusperfume.in/checkout?coupon=RAYHAAN250
+- Checkout Link: https://buyoctopusperfume.in/checkout?coupon=RAYHAAN250
 - Brevo ID: <202611261135.63531913750@smtp-relay.mailin.fr>
 
 All voucher codes are committed and live on the checkout page. Telegram alerts will notify you as soon as they initiate checkout or pay.

@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent, headers }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -97,7 +97,7 @@ const htmlContent = `<!DOCTYPE html>
       <strong style="color:#141210;display:block;margin-bottom:6px;">Priority Handling Confirmed:</strong>
       &bull; We have flagged <code>#${orderId}</code> as an <strong>Urgent Anniversary Gift</strong> with our packing and express dispatch team.<br>
       &bull; Your sealed bottle is scheduled for priority air courier dispatch to <strong>Prashanthi Nagar, Pondicherry (605009)</strong>.<br>
-      &bull; Your tracking status will update automatically as soon as the carrier hub scan is completed (<a href="https://octopusperfume.in/track?orderId=${orderId}" style="color:#9A7953;font-weight:600;">Track Order</a>).
+      &bull; Your tracking status will update automatically as soon as the carrier hub scan is completed (<a href="https://buyoctopusperfume.in/track?orderId=${orderId}" style="color:#9A7953;font-weight:600;">Track Order</a>).
     </div>
 
     <p style="margin:0 0 14px 0;">
@@ -107,7 +107,7 @@ const htmlContent = `<!DOCTYPE html>
     <p style="margin:22px 0 6px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:12px;color:#777777;">Founder &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:11.5px;color:#999999;">Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#777777;">octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:11.5px;color:#999999;">Direct Support: <a href="mailto:support@buyoctopusperfume.in" style="color:#777777;">support@buyoctopusperfume.in</a> &middot; <a href="https://buyoctopusperfume.in" style="color:#777777;">buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -123,14 +123,14 @@ The 17 December 2026 date shown on the tracking portal is only a conservative wo
 PRIORITY HANDLING CONFIRMED:
 - We have flagged #${orderId} as an Urgent Anniversary Gift with our packing and express courier dispatch team.
 - Your order is scheduled for priority dispatch to Prashanthi Nagar, Pondicherry (605009).
-- Track live status anytime: https://octopusperfume.in/track?orderId=${orderId}
+- Track live status anytime: https://buyoctopusperfume.in/track?orderId=${orderId}
 
 We are personally monitoring your parcel to ensure it arrives well ahead of your anniversary.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-support@octopusperfume.in | https://octopusperfume.in`;
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`;
 
 async function main() {
   console.log(`📤 Sending early-delivery reassurance email to ${customerName} (${customerEmail}) [${orderId}]...`);
@@ -138,7 +138,7 @@ async function main() {
     to: [{ email: customerEmail, name: customerName }],
     bcc: [
       { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-      { email: "support@octopusperfume.in", name: "Octopus Desk" },
+      { email: "support@buyoctopusperfume.in", name: "Octopus Desk" },
     ],
     subject,
     htmlContent,

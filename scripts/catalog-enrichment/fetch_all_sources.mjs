@@ -13,7 +13,7 @@ const CACHE_OUT = path.join(
   ".cache_all_3_sources.json"
 );
 
-const USER_AGENT = "OctopusPerfumesCatalogSync/2.0 (+https://www.octopusperfume.in)";
+const USER_AGENT = "OctopusPerfumesCatalogSync/2.0 (+https://buyoctopusperfume.in)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchJsonWithRetry(url, attempts = 5) {

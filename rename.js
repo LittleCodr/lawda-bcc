@@ -27,7 +27,7 @@ function processFile(filePath) {
   content = content.replace(/Octopus Perfumes/g, "Octopus Everlasting Gifts");
   content = content.replace(/Octopus Perfume/g, "Octopus Everlasting Gifts");
 
-  // Keep octopusperfume.in intact, so the lowercase ones won't be replaced if I use capital O.
+  // Keep buyoctopusperfume.in intact, so the lowercase ones won't be replaced if I use capital O.
   
   if (original !== content) {
     fs.writeFileSync(filePath, content, 'utf8');

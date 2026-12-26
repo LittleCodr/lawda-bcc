@@ -10,7 +10,7 @@ const productsPath = path.join(rootDir, "lib", "data", "products.json");
 const csvOutputPath = path.join(rootDir, "public", "feed.csv");
 const xmlOutputPath = path.join(rootDir, "public", "feed.xml");
 
-const DOMAIN = "https://octopusperfume.in";
+const DOMAIN = "https://buyoctopusperfume.in";
 
 const HB_HANDLES = new Set([
   "overlord",

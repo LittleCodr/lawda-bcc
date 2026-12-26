@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes Grievance Desk", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes Grievance Desk", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Executive Support", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Executive Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -57,7 +57,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
 
 const bccList = [
   { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-  { email: "support@octopusperfume.in", name: "Octopus Desk" },
+  { email: "support@buyoctopusperfume.in", name: "Octopus Desk" },
 ];
 
 function emailTemplate(recipientName, orderId, bodyHtml) {
@@ -97,7 +97,7 @@ function emailTemplate(recipientName, orderId, bodyHtml) {
     <p style="margin:22px 0 6px 0;">Sincerely,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:12px;color:#777;">Founder &amp; Executive Grievance Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:11px;color:#999;">Direct Concierge: <a href="mailto:support@octopusperfume.in" style="color:#777;">support@octopusperfume.in</a> &middot; Official Store: <a href="https://www.octopusperfume.in" style="color:#777;">octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:11px;color:#999;">Direct Concierge: <a href="mailto:support@buyoctopusperfume.in" style="color:#777;">support@buyoctopusperfume.in</a> &middot; Official Store: <a href="https://buyoctopusperfume.in" style="color:#777;">buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -302,13 +302,13 @@ Founder & Executive Grievance Lead · Octopus Luxury Perfumes
         <p style="margin:0 0 12px 0;font-size:13px;color:#444;line-height:1.5;">
           Get <strong>Flat ₹250 OFF</strong> on Bin Shaikh 90ml EDP + <strong>Complimentary 7ML Paradox EDP Luxury Pocket Tester (Worth ₹399)</strong> + Free Insured Air Express Delivery via Blue Dart.
         </p>
-        <a href="https://www.octopusperfume.in/checkout?coupon=BINSHAIKH250" style="display:inline-block;background-color:#141210;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;padding:10px 24px;border-radius:6px;">
+        <a href="https://buyoctopusperfume.in/checkout?coupon=BINSHAIKH250" style="display:inline-block;background-color:#141210;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;padding:10px 24px;border-radius:6px;">
           Order Bin Shaikh with ₹250 Voucher &rarr;
         </a>
       </div>
 
       <p style="margin:16px 0 0 0;font-size:13px;">
-        Direct product page: <a href="https://www.octopusperfume.in/products/ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men" style="color:#9A7953;">Ahmed Al Maghribi Bin Shaikh EDP (90ml)</a>
+        Direct product page: <a href="https://buyoctopusperfume.in/products/ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men" style="color:#9A7953;">Ahmed Al Maghribi Bin Shaikh EDP (90ml)</a>
       </p>
     `),
     text: `Hello,
@@ -322,8 +322,8 @@ Thank you for writing to us regarding Ahmed Al Maghribi Bin Shaikh Eau de Parfum
 COURTESY VOUCHER ACTIVATED:
 Use voucher: BINSHAIKH250 for Flat ₹250 OFF + Free 7ML Paradox EDP Luxury Tester + Free Insured Air Express Shipping.
 
-Direct Checkout: https://www.octopusperfume.in/checkout?coupon=BINSHAIKH250
-Product Page: https://www.octopusperfume.in/products/ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men
+Direct Checkout: https://buyoctopusperfume.in/checkout?coupon=BINSHAIKH250
+Product Page: https://buyoctopusperfume.in/products/ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men
 
 Warm regards,
 Mayank Agrawal
@@ -434,7 +434,7 @@ async function main() {
 
   console.log("\n==================================================");
   console.log(`Summary: ${successCount}/${batch2.length} emails dispatched successfully via Brevo SMTP.`);
-  console.log("All emails BCC'd to littlecodr@gmail.com and support@octopusperfume.in.");
+  console.log("All emails BCC'd to littlecodr@gmail.com and support@buyoctopusperfume.in.");
   console.log("==================================================");
 }
 

@@ -81,7 +81,7 @@ function formatImages(handle, baseId) {
       src: relPath,
       local_src: relPath,
       localPath: relPath,
-      url: `https://www.octopusperfume.in${relPath}`,
+      url: `https://buyoctopusperfume.in${relPath}`,
       type: item.type
     };
   });

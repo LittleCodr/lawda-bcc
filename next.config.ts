@@ -24,26 +24,6 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "octopusperfume.in",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "www.octopusperfume.in",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "octopusperfumes.in",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "www.octopusperfumes.in",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
         hostname: "buyoctopusperfume.in",
         pathname: "/**",
       },
@@ -103,57 +83,13 @@ const nextConfig: NextConfig = {
     ? {
         async redirects() {
     return [
-      // Redirect legacy / www domains → primary domain buyoctopusperfume.in
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'octopusperfume.in',
-          },
-        ],
-        destination: 'https://buyoctopusperfume.in/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'www.octopusperfume.in',
-          },
-        ],
-        destination: 'https://buyoctopusperfume.in/:path*',
-        permanent: true,
-      },
+      // Redirect www → apex canonical domain buyoctopusperfume.in
       {
         source: '/:path*',
         has: [
           {
             type: 'host',
             value: 'www.buyoctopusperfume.in',
-          },
-        ],
-        destination: 'https://buyoctopusperfume.in/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'octopusperfumes.in',
-          },
-        ],
-        destination: 'https://buyoctopusperfume.in/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'www.octopusperfumes.in',
           },
         ],
         destination: 'https://buyoctopusperfume.in/:path*',
@@ -173,18 +109,6 @@ const nextConfig: NextConfig = {
       {
         source: '/octopus-coupon-code',
         destination: '/octopus-perfume-coupon-code',
-        permanent: true,
-      },
-      // Redirect www → non-www (canonical)
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'www.octopusperfume.in',
-          },
-        ],
-        destination: 'https://octopusperfume.in/:path*',
         permanent: true,
       },
       // Consolidate duplicate Harsh Beniwal x Octopus product & brand routes without losing equity

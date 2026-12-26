@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Priority Support", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Priority Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -113,13 +113,13 @@ const htmlContent = `<!DOCTYPE html>
 
     <p style="margin:20px 0 6px 0;">
       You can track the updated live status on our store portal here:<br>
-      <a href="https://www.octopusperfume.in/track?orderId=${orderId}" style="color:#9A7953;font-weight:600;word-break:break-all;">https://www.octopusperfume.in/track?orderId=${orderId}</a>
+      <a href="https://buyoctopusperfume.in/track?orderId=${orderId}" style="color:#9A7953;font-weight:600;word-break:break-all;">https://buyoctopusperfume.in/track?orderId=${orderId}</a>
     </p>
 
     <p style="margin:22px 0 6px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:12px;color:#777777;">Founder &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Concierge: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a> &middot; Flagship: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Concierge: <a href="mailto:support@buyoctopusperfume.in" style="color:#777777;">support@buyoctopusperfume.in</a> &middot; Flagship: <a href="https://buyoctopusperfume.in" style="color:#777777;">buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -141,12 +141,12 @@ Current Status & Delivery Timeline:
 Your payment and shipment are fully insured. If there is any unforeseen transit delay beyond this window, our desk will immediately intervene to expedite or provide an immediate full refund.
 
 Live Tracking Link:
-https://www.octopusperfume.in/track?orderId=${orderId}
+https://buyoctopusperfume.in/track?orderId=${orderId}
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-Direct Concierge: support@octopusperfume.in · https://www.octopusperfume.in
+Direct Concierge: support@buyoctopusperfume.in · https://buyoctopusperfume.in
 `;
 
 async function main() {
@@ -156,7 +156,7 @@ async function main() {
     to: [{ email: customerEmail, name: customerName }],
     bcc: [
       { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-      { email: "support@octopusperfume.in", name: "Octopus Desk" },
+      { email: "support@buyoctopusperfume.in", name: "Octopus Desk" },
     ],
     subject,
     htmlContent,

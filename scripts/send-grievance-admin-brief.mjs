@@ -21,9 +21,9 @@ if (!apiKey && fs.existsSync(envPath)) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Octopus Concierge System", email: "orders@octopusperfume.in" },
+    sender: { name: "Octopus Concierge System", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Desk", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Desk", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -92,7 +92,7 @@ const adminHtml = `<!DOCTYPE html>
     </div>
 
     <div style="background:#f0f7f3;border-left:4px solid #2e7d32;padding:12px 16px;border-radius:4px;font-size:13px;color:#1b5e20;">
-      All emails were sent with BCC to <code>littlecodr@gmail.com</code> and <code>support@octopusperfume.in</code>.
+      All emails were sent with BCC to <code>littlecodr@gmail.com</code> and <code>support@buyoctopusperfume.in</code>.
     </div>
 
   </div>

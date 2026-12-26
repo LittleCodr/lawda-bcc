@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent, headers }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes Grievance Desk", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes Grievance Desk", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Executive Support", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Executive Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -60,7 +60,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent, head
 
 const bccList = [
   { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-  { email: "support@octopusperfume.in", name: "Octopus Desk" },
+  { email: "support@buyoctopusperfume.in", name: "Octopus Desk" },
 ];
 
 function emailTemplate(recipientName, orderId, statusBadge, bodyHtml) {
@@ -102,7 +102,7 @@ function emailTemplate(recipientName, orderId, statusBadge, bodyHtml) {
     <p style="margin:22px 0 6px 0;">Sincerely,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:12px;color:#777777;">Founder &amp; Executive Grievance Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a> &middot; Official Store: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Support: <a href="mailto:support@buyoctopusperfume.in" style="color:#777777;">support@buyoctopusperfume.in</a> &middot; Official Store: <a href="https://buyoctopusperfume.in" style="color:#777777;">buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -150,7 +150,7 @@ const customers = [
       </p>
 
       <p style="margin:16px 0 0 0;font-size:13px;">
-        Track status anytime: <a href="https://www.octopusperfume.in/track?orderId=ORD-1794749612796" style="color:#9A7953;font-weight:600;">https://www.octopusperfume.in/track?orderId=ORD-1794749612796</a>
+        Track status anytime: <a href="https://buyoctopusperfume.in/track?orderId=ORD-1794749612796" style="color:#9A7953;font-weight:600;">https://buyoctopusperfume.in/track?orderId=ORD-1794749612796</a>
       </p>
       `
     ),
@@ -175,12 +175,12 @@ PROCEEDING IMMEDIATELY — YOUR TWO OPTIONS:
 We sincerely apologize for the frustration that led to your cybercrime complaint. Once your order (or refund) is resolved to your satisfaction, we kindly appreciate you withdrawing the complaint as offered. I am personally overseeing your file until completion.
 
 Live Tracking Link:
-https://www.octopusperfume.in/track?orderId=ORD-1794749612796
+https://buyoctopusperfume.in/track?orderId=ORD-1794749612796
 
 Sincerely,
 Mayank Agrawal
 Founder & Executive Grievance Lead · Octopus Luxury Perfumes
-support@octopusperfume.in | https://www.octopusperfume.in`
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`
   },
 
   // 2. THEOPHELOUS MUDHLEYO
@@ -214,7 +214,7 @@ support@octopusperfume.in | https://www.octopusperfume.in`
 
       <p style="margin:16px 0 0 0;font-size:13px;">
         Please use your exact Order ID <strong>#ORD-1795603672989</strong> to view live tracking here:<br>
-        <a href="https://www.octopusperfume.in/track?orderId=ORD-1795603672989" style="color:#9A7953;font-weight:600;word-break:break-all;">https://www.octopusperfume.in/track?orderId=ORD-1795603672989</a>
+        <a href="https://buyoctopusperfume.in/track?orderId=ORD-1795603672989" style="color:#9A7953;font-weight:600;word-break:break-all;">https://buyoctopusperfume.in/track?orderId=ORD-1795603672989</a>
       </p>
       `
     ),
@@ -233,14 +233,14 @@ CURRENT STATUS:
 Your payment is confirmed and your parcel is in our express air dispatch pipeline for Peddapuram, Kakinada (533437). We have escalated your shipment for priority delivery within 24-48 hours (estimated 30 Nov - 1 Dec 2026).
 
 Track your order using your exact Order ID (#ORD-1795603672989):
-https://www.octopusperfume.in/track?orderId=ORD-1795603672989
+https://buyoctopusperfume.in/track?orderId=ORD-1795603672989
 
 If you need any assistance or prefer an immediate refund at any stage, reply directly to this email.
 
 Sincerely,
 Mayank Agrawal
 Founder & Executive Grievance Lead · Octopus Luxury Perfumes
-support@octopusperfume.in | https://www.octopusperfume.in`
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`
   },
 
   // 3. BASAVARAJ KOTI / RAJAT KOTI
@@ -264,7 +264,7 @@ support@octopusperfume.in | https://www.octopusperfume.in`
 
       <div style="background:#FAF9F6;border:1px solid #E8E6E1;border-radius:8px;padding:16px;margin:16px 0;font-size:13px;line-height:1.7;">
         <strong>1. Why your Account page showed "Delivered" while Tracking showed "In Transit":</strong><br>
-        In the <em>My Account &rarr; Orders</em> section of our site, an automated 4-day elapsed-timer rule automatically updated 24 Nov prepaid orders to "Delivered" on day 4 without waiting for courier Proof of Delivery (POD). By contrast, our dedicated <a href="https://www.octopusperfume.in/track?orderId=ORD-1795504070774" style="color:#9A7953;font-weight:600;">Track Parcel portal</a> reflects the actual transit state: <strong>In Transit to Regional Delivery Hub</strong>. Your Bentley Man Intense bottle has <strong>NOT</strong> been delivered to anyone else.
+        In the <em>My Account &rarr; Orders</em> section of our site, an automated 4-day elapsed-timer rule automatically updated 24 Nov prepaid orders to "Delivered" on day 4 without waiting for courier Proof of Delivery (POD). By contrast, our dedicated <a href="https://buyoctopusperfume.in/track?orderId=ORD-1795504070774" style="color:#9A7953;font-weight:600;">Track Parcel portal</a> reflects the actual transit state: <strong>In Transit to Regional Delivery Hub</strong>. Your Bentley Man Intense bottle has <strong>NOT</strong> been delivered to anyone else.
       </div>
 
       <div style="background:#FAF9F6;border:1px solid #E8E6E1;border-radius:8px;padding:16px;margin:16px 0;font-size:13px;line-height:1.7;">
@@ -302,12 +302,12 @@ Delivery Window & Guarantee:
 Expected doorstep delivery: Monday, 30 November - Tuesday, 1 December 2026. If delivery is not completed within 48 hours, reply here for an immediate 100% full refund of ₹3,640.
 
 Live Tracking Link:
-https://www.octopusperfume.in/track?orderId=ORD-1795504070774
+https://buyoctopusperfume.in/track?orderId=ORD-1795504070774
 
 Sincerely,
 Mayank Agrawal
 Founder & Executive Grievance Lead · Octopus Luxury Perfumes
-support@octopusperfume.in | https://www.octopusperfume.in`
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`
   }
 ];
 
@@ -332,7 +332,7 @@ async function main() {
     console.log(`✅ Sent! Message ID: ${res.messageId}`);
   }
 
-  console.log("\n🎉 All 3 customer replies dispatched and BCC'd to littlecodr@gmail.com & support@octopusperfume.in.");
+  console.log("\n🎉 All 3 customer replies dispatched and BCC'd to littlecodr@gmail.com & support@buyoctopusperfume.in.");
 }
 
 main().catch((err) => {

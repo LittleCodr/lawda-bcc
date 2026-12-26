@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Founder, Octopus Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Founder, Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Founder Concierge Desk", email: "support@octopusperfume.in" },
+    replyTo: { name: "Founder Concierge Desk", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -57,7 +57,7 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
 
 const bccList = [
   { email: "littlecodr@gmail.com", name: "Mayank Agrawal (Admin)" },
-  { email: "support@octopusperfume.in", name: "Octopus Desk" },
+  { email: "support@buyoctopusperfume.in", name: "Octopus Desk" },
 ];
 
 const recipients = [
@@ -154,7 +154,7 @@ function generateCampaignHtml(name) {
           ✓ <strong>Complimentary 7ML Paradox EDP Luxury Pocket Tester (Worth ₹399)</strong> added automatically<br>
           ✓ <strong>Priority VIP Dispatch:</strong> 24-hr Air Express dispatch via Blue Dart with live WhatsApp updates
         </p>
-        <a href="https://www.octopusperfume.in/checkout?coupon=APOLOGY500" style="display:inline-block;background-color:#141210;color:#D4AF7A;text-decoration:none;font-weight:700;font-size:14px;padding:12px 30px;border-radius:6px;letter-spacing:1px;box-shadow:0 3px 10px rgba(0,0,0,0.15);">
+        <a href="https://buyoctopusperfume.in/checkout?coupon=APOLOGY500" style="display:inline-block;background-color:#141210;color:#D4AF7A;text-decoration:none;font-weight:700;font-size:14px;padding:12px 30px;border-radius:6px;letter-spacing:1px;box-shadow:0 3px 10px rgba(0,0,0,0.15);">
           Claim Your ₹500 Privilege Voucher &rarr;
         </a>
       </div>
@@ -172,7 +172,7 @@ function generateCampaignHtml(name) {
               <strong style="color:#141210;font-size:14px;">Rasasi Hawas Venom Eau de Parfum (100ml)</strong><br>
               <span style="font-size:12px;color:#666;">The commanding, dark aquatic beast-mode sensation. Seductive oceanic freshness with spicy amber and plum.</span><br>
               <span style="font-size:13px;font-weight:700;color:#9A7953;">₹3,500 &rarr; Only ₹3,000 with APOLOGY500</span> &bull; 
-              <a href="https://www.octopusperfume.in/products/rasasi-hawas-venom-eau-de-parfum-for-men" style="color:#141210;font-weight:600;font-size:12px;">View &rarr;</a>
+              <a href="https://buyoctopusperfume.in/products/rasasi-hawas-venom-eau-de-parfum-for-men" style="color:#141210;font-weight:600;font-size:12px;">View &rarr;</a>
             </td>
           </tr>
           <!-- Item 2 -->
@@ -181,7 +181,7 @@ function generateCampaignHtml(name) {
               <strong style="color:#141210;font-size:14px;">Ahmed Al Maghribi Bin Shaikh EDP (90ml)</strong><br>
               <span style="font-size:12px;color:#666;">Royal Cambodian oud, French lavender, saffron, and rich dark amber. Unrivaled Arabian royalty.</span><br>
               <span style="font-size:13px;font-weight:700;color:#9A7953;">₹5,500 &rarr; Only ₹5,000 with APOLOGY500</span> &bull; 
-              <a href="https://www.octopusperfume.in/products/ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men" style="color:#141210;font-weight:600;font-size:12px;">View &rarr;</a>
+              <a href="https://buyoctopusperfume.in/products/ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men" style="color:#141210;font-weight:600;font-size:12px;">View &rarr;</a>
             </td>
           </tr>
           <!-- Item 3 -->
@@ -190,7 +190,7 @@ function generateCampaignHtml(name) {
               <strong style="color:#141210;font-size:14px;">Rayhaan Lion Eau de Parfum (100ml)</strong><br>
               <span style="font-size:12px;color:#666;">Dubai’s modern woody-aromatic masterpiece with crisp citrus, cedarwood, and magnetic sillage.</span><br>
               <span style="font-size:13px;font-weight:700;color:#9A7953;">₹2,350 &rarr; Only ₹1,850 with APOLOGY500</span> &bull; 
-              <a href="https://www.octopusperfume.in/products/rayhaan-lion-eau-de-parfum-for-men" style="color:#141210;font-weight:600;font-size:12px;">View &rarr;</a>
+              <a href="https://buyoctopusperfume.in/products/rayhaan-lion-eau-de-parfum-for-men" style="color:#141210;font-weight:600;font-size:12px;">View &rarr;</a>
             </td>
           </tr>
           <!-- Item 4 -->
@@ -199,14 +199,14 @@ function generateCampaignHtml(name) {
               <strong style="color:#141210;font-size:14px;">Lattafa Musamam Black Intense EDP (100ml)</strong><br>
               <span style="font-size:12px;color:#666;">Dark smoky leather, spices, and olibanum in an iconic metal snake-sculpted collector flacon.</span><br>
               <span style="font-size:13px;font-weight:700;color:#9A7953;">₹4,000 &rarr; Only ₹3,500 with APOLOGY500</span> &bull; 
-              <a href="https://www.octopusperfume.in/products/lattafa-musamam-black-intense-eau-de-parfum-for-men" style="color:#141210;font-weight:600;font-size:12px;">View &rarr;</a>
+              <a href="https://buyoctopusperfume.in/products/lattafa-musamam-black-intense-eau-de-parfum-for-men" style="color:#141210;font-weight:600;font-size:12px;">View &rarr;</a>
             </td>
           </tr>
         </table>
       </div>
 
       <p style="margin:20px 0 16px 0;font-size:13px;color:#555;">
-        You can also explore our full catalogue of 17,000+ authentic niche and designer fragrances at <a href="https://www.octopusperfume.in" style="color:#9A7953;font-weight:600;">octopusperfume.in</a>.
+        You can also explore our full catalogue of 17,000+ authentic niche and designer fragrances at <a href="https://buyoctopusperfume.in" style="color:#9A7953;font-weight:600;">buyoctopusperfume.in</a>.
       </p>
 
       <!-- Personal Closing -->
@@ -214,7 +214,7 @@ function generateCampaignHtml(name) {
         <p style="margin:0 0 4px 0;font-weight:600;color:#141210;">With deepest respect and warm regards,</p>
         <p style="margin:0;font-weight:800;font-size:15px;color:#141210;">Mayank Agrawal</p>
         <p style="margin:0;font-size:12px;color:#777777;">Founder &middot; Octopus Luxury Perfumes</p>
-        <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Executive Line: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a> &middot; New Delhi, India</p>
+        <p style="margin:4px 0 0 0;font-size:11px;color:#999999;">Direct Executive Line: <a href="mailto:support@buyoctopusperfume.in" style="color:#777777;">support@buyoctopusperfume.in</a> &middot; New Delhi, India</p>
       </div>
 
     </div>
@@ -244,27 +244,27 @@ Code: APOLOGY500
 - Priority VIP Express Air Dispatch via Blue Dart with dedicated tracking
 
 CLAIM YOUR VOUCHER (Pre-Applied):
-https://www.octopusperfume.in/checkout?coupon=APOLOGY500
+https://buyoctopusperfume.in/checkout?coupon=APOLOGY500
 
 CURATED FRAGRANCE HIGHLIGHTS:
 1. Rasasi Hawas Venom EDP 100ml (Dark Oceanic Beast Mode): ₹3,500 -> ₹3,000 with APOLOGY500
-https://www.octopusperfume.in/products/rasasi-hawas-venom-eau-de-parfum-for-men
+https://buyoctopusperfume.in/products/rasasi-hawas-venom-eau-de-parfum-for-men
 
 2. Ahmed Al Maghribi Bin Shaikh EDP 90ml (Royal Oud & Saffron): ₹5,500 -> ₹5,000 with APOLOGY500
-https://www.octopusperfume.in/products/ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men
+https://buyoctopusperfume.in/products/ahmed-al-maghribi-bin-shaikh-eau-de-parfum-for-men
 
 3. Rayhaan Lion EDP 100ml (Crisp Citrus & Cedar Sillage): ₹2,350 -> ₹1,850 with APOLOGY500
-https://www.octopusperfume.in/products/rayhaan-lion-eau-de-parfum-for-men
+https://buyoctopusperfume.in/products/rayhaan-lion-eau-de-parfum-for-men
 
 4. Lattafa Musamam Black Intense EDP 100ml (Smoky Leather & Snake Flacon): ₹4,000 -> ₹3,500 with APOLOGY500
-https://www.octopusperfume.in/products/lattafa-musamam-black-intense-eau-de-parfum-for-men
+https://buyoctopusperfume.in/products/lattafa-musamam-black-intense-eau-de-parfum-for-men
 
-Explore all 17,000+ luxury fragrances at https://www.octopusperfume.in
+Explore all 17,000+ luxury fragrances at https://buyoctopusperfume.in
 
 With deepest respect and warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-Direct Concierge: support@octopusperfume.in
+Direct Concierge: support@buyoctopusperfume.in
 `;
 }
 

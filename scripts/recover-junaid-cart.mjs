@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent, replyTo }) {
   const payload = {
-    sender: { name: "Octopus Luxury Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Octopus Luxury Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: replyTo || { name: "Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    replyTo: replyTo || { name: "Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -59,7 +59,7 @@ const customerName = "Junaid Khan";
 const orderId = "ORD-1794618311844";
 const productTitle = "Rasasi Hawas Black Eau de Parfum for Men";
 const productPrice = "₹3,000.00";
-const productUrl = "https://www.octopusperfume.in/products/rasasi-hawas-black-eau-de-parfum-for-men";
+const productUrl = "https://buyoctopusperfume.in/products/rasasi-hawas-black-eau-de-parfum-for-men";
 
 const customerSubject = "Junaid, your Rasasi Hawas Black bottle is reserved (Session update & complimentary gift)";
 
@@ -173,7 +173,7 @@ const customerHtml = `<!DOCTYPE html>
               <!-- Personal Support -->
               <p style="margin:24px 0 0 0;font-size:13.5px;line-height:1.6;color:#5C5954;border-top:1px solid #E8E6E1;padding-top:20px;">
                 <strong>Need help or prefer paying via direct UPI QR?</strong><br>
-                Simply reply directly to this email or reach out to our concierge desk at <strong>orders@octopusperfume.in</strong> or phone <strong>+91 7020512937</strong>. We are here to assist you immediately.
+                Simply reply directly to this email or reach out to our concierge desk at <strong>orders@buyoctopusperfume.in</strong> or phone <strong>+91 7020512937</strong>. We are here to assist you immediately.
               </p>
 
               <div style="margin-top:24px;font-size:14px;color:#242424;">
@@ -218,7 +218,7 @@ EXCLUSIVE VIP COURTESY:
 Complete your order here:
 ${productUrl}
 
-Need personal assistance or a direct UPI QR link? Reply directly to this email at orders@octopusperfume.in.
+Need personal assistance or a direct UPI QR link? Reply directly to this email at orders@buyoctopusperfume.in.
 
 Warm regards,
 Octopus Perfumes Concierge Team`;

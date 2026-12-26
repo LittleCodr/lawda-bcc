@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Concierge", email: "hello@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Concierge", email: "hello@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -56,9 +56,9 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
 }
 
 const customerName = "Vishwajeet";
-const fullBottleUrl = "https://www.octopusperfume.in/products/tom-ford-oud-wood-eau-de-perfume";
-const fullBottleCheckoutUrl = "https://www.octopusperfume.in/checkout?coupon=TF1000";
-const decantVialUrl = "https://www.octopusperfume.in/products/tom-ford-oud-wood-eau-de-parfum-for-unisex-vials-2ml";
+const fullBottleUrl = "https://buyoctopusperfume.in/products/tom-ford-oud-wood-eau-de-perfume";
+const fullBottleCheckoutUrl = "https://buyoctopusperfume.in/checkout?coupon=TF1000";
+const decantVialUrl = "https://buyoctopusperfume.in/products/tom-ford-oud-wood-eau-de-parfum-for-unisex-vials-2ml";
 const couponCode = "TF1000";
 
 const emailSubject = "Re: Order request for Tom Ford Oud Wood EDP 2 mL - ₹750";
@@ -175,7 +175,7 @@ const emailHtml = `<!DOCTYPE html>
 
     <!-- Direct UPI Payment Option -->
     <p style="font-size:13.5px;color:#444444;line-height:1.6;margin:24px 0 16px 0;background-color:#f9f9f9;padding:14px 18px;border-radius:8px;border-left:3px solid #9A7953;">
-      <strong>Prefer direct UPI payment?</strong> If you want to pay directly via Google Pay, PhonePe, or Paytm UPI QR code, simply reply to this email or write to <a href="mailto:hello@octopusperfume.in" style="color:#9A7953;font-weight:600;">hello@octopusperfume.in</a>, and I will personally generate and send you the direct payment QR code immediately.
+      <strong>Prefer direct UPI payment?</strong> If you want to pay directly via Google Pay, PhonePe, or Paytm UPI QR code, simply reply to this email or write to <a href="mailto:hello@buyoctopusperfume.in" style="color:#9A7953;font-weight:600;">hello@buyoctopusperfume.in</a>, and I will personally generate and send you the direct payment QR code immediately.
     </p>
 
     <!-- Sign-off -->
@@ -184,7 +184,7 @@ const emailHtml = `<!DOCTYPE html>
       <p style="margin:0;font-weight:700;font-size:15px;color:#141210;">Mayank Agrawal</p>
       <p style="margin:0;font-size:13px;color:#666666;">Founder &amp; Concierge Lead · Octopus Luxury Perfumes</p>
       <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-        Official Flagship: <a href="https://www.octopusperfume.in" style="color:#888888;text-decoration:underline;">octopusperfume.in</a> · Direct Concierge: <a href="mailto:hello@octopusperfume.in" style="color:#888888;">hello@octopusperfume.in</a>
+        Official Flagship: <a href="https://buyoctopusperfume.in" style="color:#888888;text-decoration:underline;">buyoctopusperfume.in</a> · Direct Concierge: <a href="mailto:hello@buyoctopusperfume.in" style="color:#888888;">hello@buyoctopusperfume.in</a>
       </p>
     </div>
 
@@ -233,13 +233,13 @@ Direct checkout link: ${fullBottleCheckoutUrl}
 2. Option 2 (2 mL Sample Vial if you still prefer starting small):
 ${decantVialUrl}
 
-If you would rather pay directly via UPI (Google Pay, PhonePe, Paytm), simply reply to this email or write to hello@octopusperfume.in and I will personally send you the direct payment QR code immediately.
+If you would rather pay directly via UPI (Google Pay, PhonePe, Paytm), simply reply to this email or write to hello@buyoctopusperfume.in and I will personally send you the direct payment QR code immediately.
 
 Warm regards,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-Official Store: https://www.octopusperfume.in
-Direct Concierge: hello@octopusperfume.in`;
+Official Store: https://buyoctopusperfume.in
+Direct Concierge: hello@buyoctopusperfume.in`;
 
 async function main() {
   const customerEmail = "wishvajeet9@gmail.com";
@@ -250,7 +250,7 @@ async function main() {
       to: [{ email: customerEmail, name: "Vishwajeet Verma" }],
       bcc: [
         { email: "littlecodr@gmail.com", name: "Mayank (Review Copy)" },
-        { email: "hello@octopusperfume.in", name: "Concierge Archive" },
+        { email: "hello@buyoctopusperfume.in", name: "Concierge Archive" },
       ],
       subject: emailSubject,
       htmlContent: emailHtml,

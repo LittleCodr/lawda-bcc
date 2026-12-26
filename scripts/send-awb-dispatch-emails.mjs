@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Octopus Luxury Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Octopus Luxury Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Concierge", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Concierge", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -286,7 +286,7 @@ function buildEmailHtml(shipment) {
               </div>
 
               <p style="margin:20px 0 0 0;font-size:13px;line-height:1.6;color:#5C5954;">
-                Need any help with your delivery or have a question? Contact concierge support at <strong>support@octopusperfume.in</strong> or simply reply directly to this email.
+                Need any help with your delivery or have a question? Contact concierge support at <strong>support@buyoctopusperfume.in</strong> or simply reply directly to this email.
               </p>
 
               <div style="margin-top:20px;font-size:13.5px;color:#242424;">
@@ -334,7 +334,7 @@ Total Paid: ${shipment.totalPaid}
 DELIVERY DESTINATION:
 ${shipment.destination}
 
-Need assistance? Contact support at support@octopusperfume.in or reply directly to this email.
+Need assistance? Contact support at support@buyoctopusperfume.in or reply directly to this email.
 
 Warm regards,
 Octopus Perfumes Concierge Team`;

@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Concierge", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Concierge", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -59,8 +59,8 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
 // 1. ANKIT SINGH (Rasasi Hawas Venom EDP)
 // -------------------------------------------------------------
 const ankitEmail = "luk4ankit@gmail.com";
-const ankitProductUrl = "https://www.octopusperfume.in/products/rasasi-hawas-venom-eau-de-parfum-for-men";
-const ankitCheckoutUrl = "https://www.octopusperfume.in/checkout?coupon=VENOM250";
+const ankitProductUrl = "https://buyoctopusperfume.in/products/rasasi-hawas-venom-eau-de-parfum-for-men";
+const ankitCheckoutUrl = "https://buyoctopusperfume.in/checkout?coupon=VENOM250";
 const ankitSubject = "Re: Authenticity & COD Confirmation - Rasasi Hawas Venom";
 
 const ankitHtml = `<!DOCTYPE html>
@@ -135,7 +135,7 @@ const ankitHtml = `<!DOCTYPE html>
     <p style="margin:24px 0 6px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#777777;">Founder &amp; Concierge Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:12px;color:#999999;">Official Flagship: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a> &middot; Direct Concierge: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:12px;color:#999999;">Official Flagship: <a href="https://buyoctopusperfume.in" style="color:#777777;">buyoctopusperfume.in</a> &middot; Direct Concierge: <a href="mailto:support@buyoctopusperfume.in" style="color:#777777;">support@buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -173,16 +173,16 @@ ${ankitProductUrl}
 Warm regards,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-Official Store: https://www.octopusperfume.in · Direct Concierge: support@octopusperfume.in
+Official Store: https://buyoctopusperfume.in · Direct Concierge: support@buyoctopusperfume.in
 `;
 
 // -------------------------------------------------------------
 // 2. KHRISH CHAUHAN (Rayhaan Lion 100ml & Legitimacy Clarification)
 // -------------------------------------------------------------
 const khrishEmail = "khrishchouhan@gmail.com";
-const khrishProductUrl = "https://www.octopusperfume.in/products/rayhaan-lion-eau-de-parfum-for-men";
-const khrishCheckoutUrl = "https://www.octopusperfume.in/checkout?coupon=RAYHAAN250";
-const khrishSubject = "Re: Verification - Authenticity and Legitimacy of octopusperfume.in";
+const khrishProductUrl = "https://buyoctopusperfume.in/products/rayhaan-lion-eau-de-parfum-for-men";
+const khrishCheckoutUrl = "https://buyoctopusperfume.in/checkout?coupon=RAYHAAN250";
+const khrishSubject = "Re: Verification - Authenticity and Legitimacy of buyoctopusperfume.in";
 
 const khrishHtml = `<!DOCTYPE html>
 <html>
@@ -213,7 +213,7 @@ const khrishHtml = `<!DOCTYPE html>
           <strong>Relationship with Octopus Lifestyle Private Limited (<code>buyoctopus.com</code>):</strong><br>
           We are <strong>completely separate and independent businesses</strong>.<br>
           The company you contacted—<strong>Octopus Lifestyle Private Limited (<code>buyoctopus.com</code>)</strong>—is an apparel, clothing, and fashion lifestyle brand. They do not manufacture, sell, or retail luxury fragrances.<br>
-          <strong>Octopus Perfumes (<code>octopusperfume.in</code>)</strong> is an independent Indian luxury fragrance maison and specialized perfumery retailer. We operate exclusively in fine perfumery, attars, and luxury Middle Eastern &amp; French fragrances—including our own flagship brand (<em>Octopus Perfumes by Harsh Beniwal</em>) alongside an authorized retail catalog of global houses such as Rayhaan, Rasasi, Lattafa, Afnan, and Tom Ford.<br>
+          <strong>Octopus Perfumes (<code>buyoctopusperfume.in</code>)</strong> is an independent Indian luxury fragrance maison and specialized perfumery retailer. We operate exclusively in fine perfumery, attars, and luxury Middle Eastern &amp; French fragrances—including our own flagship brand (<em>Octopus Perfumes by Harsh Beniwal</em>) alongside an authorized retail catalog of global houses such as Rayhaan, Rasasi, Lattafa, Afnan, and Tom Ford.<br>
           Their support team at <code>buyoctopus.com</code> correctly stated they do not run our website, simply because they are a clothing brand and have no connection to our perfumery business.
         </li>
 
@@ -229,7 +229,7 @@ const khrishHtml = `<!DOCTYPE html>
 
         <li>
           <strong>Legitimate Business &amp; Safe Online Payment:</strong><br>
-          All online transactions on <code>octopusperfume.in</code> are processed through India's premier RBI-authorized payment gateways (<strong>PayU</strong> and <strong>Cashfree</strong>) featuring 256-bit bank-grade encryption (PCI-DSS Level 1 compliant) supporting UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking with complete buyer protection.<br>
+          All online transactions on <code>buyoctopusperfume.in</code> are processed through India's premier RBI-authorized payment gateways (<strong>PayU</strong> and <strong>Cashfree</strong>) featuring 256-bit bank-grade encryption (PCI-DSS Level 1 compliant) supporting UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking with complete buyer protection.<br>
           Every shipment is dispatched with live AWB tracking via <strong>Blue Dart Express Air</strong> and backed by our <strong>100% Zero-Risk Authenticity &amp; Transit Guarantee</strong>: If a product arrives unsealed, damaged, or not as described, you receive an immediate replacement or full refund.
         </li>
 
@@ -258,7 +258,7 @@ const khrishHtml = `<!DOCTYPE html>
     <p style="margin:24px 0 6px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#777777;">Founder &amp; Concierge Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:12px;color:#999999;">Official Store: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a> &middot; Direct Concierge: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:12px;color:#999999;">Official Store: <a href="https://buyoctopusperfume.in" style="color:#777777;">buyoctopusperfume.in</a> &middot; Direct Concierge: <a href="mailto:support@buyoctopusperfume.in" style="color:#777777;">support@buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -271,7 +271,7 @@ Thank you for writing directly to us. We genuinely appreciate and welcome custom
 1. Relationship with Octopus Lifestyle Private Limited (buyoctopus.com):
 We are completely separate and independent businesses.
 The company you contacted—Octopus Lifestyle Private Limited (buyoctopus.com)—is an apparel, clothing, and fashion lifestyle brand. They do not manufacture, sell, or retail luxury fragrances.
-Octopus Perfumes (octopusperfume.in) is an independent Indian luxury fragrance maison and specialized perfumery retailer. We operate exclusively in fine perfumery, attars, and luxury Middle Eastern & French fragrances—including our own flagship brand (Octopus Perfumes by Harsh Beniwal) alongside an authorized retail catalog of global houses such as Rayhaan, Rasasi, Lattafa, Afnan, and Tom Ford.
+Octopus Perfumes (buyoctopusperfume.in) is an independent Indian luxury fragrance maison and specialized perfumery retailer. We operate exclusively in fine perfumery, attars, and luxury Middle Eastern & French fragrances—including our own flagship brand (Octopus Perfumes by Harsh Beniwal) alongside an authorized retail catalog of global houses such as Rayhaan, Rasasi, Lattafa, Afnan, and Tom Ford.
 Their support team at buyoctopus.com correctly stated they do not run our website, simply because they are a clothing brand and have no connection to our perfumery business.
 
 2. Are Rayhaan Lion perfumes 100% genuine and sourced from authorised distributors?
@@ -281,7 +281,7 @@ YES, 100%. All Rayhaan perfumes (crafted in Dubai, UAE) sold on our platform are
 YES, 100%. Every purchase generates an official computerized GST Tax Invoice specifying registered business details, buyer information, HSN Code 33030010 (Perfumes and Toilet Waters), and itemized 18% GST (CGST/SGST/IGST). A digital invoice PDF is emailed to you upon dispatch, and a printed physical copy is placed inside the shipping parcel.
 
 4. Legitimate Business & Safe Online Payment:
-All online transactions on octopusperfume.in are processed through India's premier RBI-authorized payment gateways (PayU and Cashfree) featuring 256-bit bank-grade encryption (PCI-DSS Level 1 compliant) supporting UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking with complete buyer protection.
+All online transactions on buyoctopusperfume.in are processed through India's premier RBI-authorized payment gateways (PayU and Cashfree) featuring 256-bit bank-grade encryption (PCI-DSS Level 1 compliant) supporting UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking with complete buyer protection.
 Every shipment is dispatched with live AWB tracking via Blue Dart Express Air and backed by our 100% Zero-Risk Authenticity & Transit Guarantee: If a product arrives unsealed, damaged, or not as described, you receive an immediate replacement or full refund.
 
 SPECIAL COURTESY VOUCHER:
@@ -297,7 +297,7 @@ ${khrishProductUrl}
 Warm regards,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-Official Store: https://www.octopusperfume.in · Direct Concierge: support@octopusperfume.in
+Official Store: https://buyoctopusperfume.in · Direct Concierge: support@buyoctopusperfume.in
 `;
 
 async function main() {
@@ -307,7 +307,7 @@ async function main() {
     to: [{ email: ankitEmail, name: "Ankit Singh" }],
     bcc: [
       { email: "littlecodr@gmail.com", name: "Mayank Agrawal" },
-      { email: "support@octopusperfume.in", name: "Octopus Desk" },
+      { email: "support@buyoctopusperfume.in", name: "Octopus Desk" },
     ],
     subject: ankitSubject,
     htmlContent: ankitHtml,
@@ -321,7 +321,7 @@ async function main() {
     to: [{ email: khrishEmail, name: "Khrish Chauhan" }],
     bcc: [
       { email: "littlecodr@gmail.com", name: "Mayank Agrawal" },
-      { email: "support@octopusperfume.in", name: "Octopus Desk" },
+      { email: "support@buyoctopusperfume.in", name: "Octopus Desk" },
     ],
     subject: khrishSubject,
     htmlContent: khrishHtml,

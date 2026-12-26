@@ -22,10 +22,6 @@ export const SITE_SOCIAL_URLS = [
 ] as const;
 
 export const HISTORICAL_HOSTNAMES = [
-  "octopusperfume.in",
-  "www.octopusperfume.in",
-  "octopusperfumes.in",
-  "www.octopusperfumes.in",
   "www.buyoctopusperfume.in",
   "buyoctopusperfume.in",
 ] as const;

@@ -120,7 +120,7 @@ async function generatePDF(orders) {
   doc.setTextColor(212, 175, 122);
   doc.text("SHIPPING & DISPATCH MANIFEST — LAST 15 DAYS", margin, 23);
   doc.setTextColor(190, 185, 178);
-  doc.text("octopusperfume.in  |  orders@octopusperfume.in  |  Batch-Verified Fragrances", margin, 29);
+  doc.text("buyoctopusperfume.in  |  orders@buyoctopusperfume.in  |  Batch-Verified Fragrances", margin, 29);
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);

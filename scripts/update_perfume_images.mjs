@@ -91,7 +91,7 @@ function buildImagesList(handle, title, id = 1000) {
       src: meta.bottle,
       local_src: meta.bottle,
       localPath: meta.bottle,
-      url: `https://www.octopusperfume.in${meta.bottle}`,
+      url: `https://buyoctopusperfume.in${meta.bottle}`,
       type: "bottle"
     });
   }
@@ -107,7 +107,7 @@ function buildImagesList(handle, title, id = 1000) {
       src: meta.hero,
       local_src: meta.hero,
       localPath: meta.hero,
-      url: `https://www.octopusperfume.in${meta.hero}`,
+      url: `https://buyoctopusperfume.in${meta.hero}`,
       type: "hero"
     });
   }
@@ -123,7 +123,7 @@ function buildImagesList(handle, title, id = 1000) {
       src: meta.lifestyle,
       local_src: meta.lifestyle,
       localPath: meta.lifestyle,
-      url: `https://www.octopusperfume.in${meta.lifestyle}`,
+      url: `https://buyoctopusperfume.in${meta.lifestyle}`,
       type: "lifestyle"
     });
   }
@@ -139,7 +139,7 @@ function buildImagesList(handle, title, id = 1000) {
       src: meta.mood,
       local_src: meta.mood,
       localPath: meta.mood,
-      url: `https://www.octopusperfume.in${meta.mood}`,
+      url: `https://buyoctopusperfume.in${meta.mood}`,
       type: "mood"
     });
   }
@@ -155,7 +155,7 @@ function buildImagesList(handle, title, id = 1000) {
       src: meta.box,
       local_src: meta.box,
       localPath: meta.box,
-      url: `https://www.octopusperfume.in${meta.box}`,
+      url: `https://buyoctopusperfume.in${meta.box}`,
       type: "box"
     });
   }
@@ -171,7 +171,7 @@ function buildImagesList(handle, title, id = 1000) {
       src: meta.grid,
       local_src: meta.grid,
       localPath: meta.grid,
-      url: `https://www.octopusperfume.in${meta.grid}`,
+      url: `https://buyoctopusperfume.in${meta.grid}`,
       type: "grid"
     });
   }

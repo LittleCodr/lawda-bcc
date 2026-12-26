@@ -67,8 +67,8 @@ Implemented inside `app/products/[slug]/page.tsx`:
 ## 6. Google Merchant Center RSS 2.0 XML Feeds
 
 Available at:
-- `https://www.octopusperfume.in/feed.xml`
-- `https://www.octopusperfume.in/api/feeds/google-shopping.xml`
+- `https://buyoctopusperfume.in/feed.xml`
+- `https://buyoctopusperfume.in/api/feeds/google-shopping.xml`
 
 **Specifications Adhered To**:
 - Clean `g:id` (with variant disambiguation `id_variantId`).

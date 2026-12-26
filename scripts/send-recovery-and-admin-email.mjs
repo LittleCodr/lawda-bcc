@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent, replyTo }) {
   const payload = {
-    sender: { name: "Octopus Luxury Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Octopus Luxury Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: replyTo || { name: "Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    replyTo: replyTo || { name: "Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -59,7 +59,7 @@ const customerName = "Sangeetha TJ";
 const orderId = "ORD-1794501706977";
 const productTitle = "Lattafa Asad Elixir Eau de Parfum for Men";
 const productPrice = "₹2,750.00";
-const productUrl = "https://www.octopusperfume.in/products/lattafa-asad-elixir-eau-de-parfum-for-men";
+const productUrl = "https://buyoctopusperfume.in/products/lattafa-asad-elixir-eau-de-parfum-for-men";
 
 const customerSubject = "Sangeetha, we held your Lattafa Asad Elixir bottle (Quick payment update & complimentary gift inside)";
 
@@ -178,7 +178,7 @@ const customerHtml = `<!DOCTYPE html>
               <!-- Assistance Note -->
               <p style="margin:24px 0 0 0;font-size:13.5px;line-height:1.6;color:#5C5954;border-top:1px solid #E8E6E1;padding-top:20px;">
                 <strong>Prefer personal concierge assistance?</strong><br>
-                If you would like us to send a direct UPI QR code or verify your order manually, simply reply directly to this email or contact us at <strong>orders@octopusperfume.in</strong> or phone <strong>+91 9884840560</strong>. Our team is standing by to assist you immediately.
+                If you would like us to send a direct UPI QR code or verify your order manually, simply reply directly to this email or contact us at <strong>orders@buyoctopusperfume.in</strong> or phone <strong>+91 9884840560</strong>. Our team is standing by to assist you immediately.
               </p>
 
               <div style="margin-top:24px;font-size:14px;color:#242424;">
@@ -226,7 +226,7 @@ EXCLUSIVE VIP COURTESY:
 Complete your order here:
 ${productUrl}
 
-Need personal assistance or direct payment help? Reply directly to this email at orders@octopusperfume.in.
+Need personal assistance or direct payment help? Reply directly to this email at orders@buyoctopusperfume.in.
 
 Warm regards,
 Octopus Perfumes Concierge Team`;

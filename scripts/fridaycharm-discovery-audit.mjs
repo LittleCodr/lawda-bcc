@@ -15,7 +15,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchJson(url) {
   const res = await fetch(url, {
-    headers: { "User-Agent": "OctopusCatalogResearchBot/1.0 (+https://www.octopusperfume.in)" },
+    headers: { "User-Agent": "OctopusCatalogResearchBot/1.0 (+https://buyoctopusperfume.in)" },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} on ${url}`);
   return res.json();
@@ -23,7 +23,7 @@ async function fetchJson(url) {
 
 async function fetchText(url) {
   const res = await fetch(url, {
-    headers: { "User-Agent": "OctopusCatalogResearchBot/1.0 (+https://www.octopusperfume.in)" },
+    headers: { "User-Agent": "OctopusCatalogResearchBot/1.0 (+https://buyoctopusperfume.in)" },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} on ${url}`);
   return res.text();

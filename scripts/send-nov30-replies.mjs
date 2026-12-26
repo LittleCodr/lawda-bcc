@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ senderName, to, subject, htmlContent, textContent, headers }) {
   const payload = {
-    sender: { name: senderName || "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    sender: { name: senderName || "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Executive Support", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Executive Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -95,7 +95,7 @@ function buildWrapper(recipientName, orderRef, badgeText, bodyHtml, showGuarante
     <p style="margin:22px 0 6px 0;">Sincerely,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:12px;color:#777777;">Founder &amp; Executive Grievance Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:11.5px;color:#999999;">Direct Desk: <a href="mailto:support@octopusperfume.in" style="color:#777777;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#777777;">octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:11.5px;color:#999999;">Direct Desk: <a href="mailto:support@buyoctopusperfume.in" style="color:#777777;">support@buyoctopusperfume.in</a> &middot; <a href="https://buyoctopusperfume.in" style="color:#777777;">buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -165,7 +165,7 @@ We remain fully cooperative with your bank and authorities so your ₹599 is set
 Sincerely,
 Mayank Agrawal
 Founder & Executive Grievance Lead · Octopus Luxury Perfumes
-support@octopusperfume.in | https://octopusperfume.in`,
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`,
   },
 
   // --------------------------------------------------------------------------
@@ -227,7 +227,7 @@ If you prefer not to wait, or if active courier delivery is not confirmed within
 Sincerely,
 Mayank Agrawal
 Founder & Executive Grievance Lead · Octopus Luxury Perfumes
-support@octopusperfume.in | https://octopusperfume.in`,
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`,
   },
 
   // --------------------------------------------------------------------------
@@ -291,7 +291,7 @@ Looking forward to speaking with you shortly!
 Sincerely,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-support@octopusperfume.in | https://octopusperfume.in`,
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`,
   },
 ];
 

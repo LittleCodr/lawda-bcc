@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    sender: { name: "Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -63,9 +63,9 @@ const productTitle = "Mykonos Inception Extrait De Parfum (50ml)";
 const secretCode = "SECRET250";
 const originalPrice = "₹2,150";
 const discountedPrice = "₹1,900";
-const checkoutUrl = `https://www.octopusperfume.in/checkout?coupon=${secretCode}`;
-const productUrl = "https://www.octopusperfume.in/products/mykonos-inception-extrait-de-parfum";
-const cartUrl = "https://www.octopusperfume.in/cart";
+const checkoutUrl = `https://buyoctopusperfume.in/checkout?coupon=${secretCode}`;
+const productUrl = "https://buyoctopusperfume.in/products/mykonos-inception-extrait-de-parfum";
+const cartUrl = "https://buyoctopusperfume.in/cart";
 const productImg = "https://cdn.shopify.com/s/files/1/0772/1448/2736/files/inception_50ml_sku_1.webp?v=1781614748";
 
 // Transactional, human subject line to hit Primary Inbox
@@ -161,18 +161,18 @@ const emailHtml = `<!DOCTYPE html>
       </div>
 
       <div style="font-size:12px;color:#777777;margin-top:10px;">
-        Or review your bag at <a href="${cartUrl}" style="color:#6b4d24;text-decoration:underline;">octopusperfume.in/cart</a>
+        Or review your bag at <a href="${cartUrl}" style="color:#6b4d24;text-decoration:underline;">buyoctopusperfume.in/cart</a>
       </div>
     </div>
 
     <p style="margin:0 0 16px 0;">
-      Your bottle remains safely on reserve in our Jaipur packing room. If you prefer to complete payment directly via UPI QR code (Google Pay, PhonePe, or Paytm), simply reply to this email or message support at <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a> and I'll send the QR right away.
+      Your bottle remains safely on reserve in our Jaipur packing room. If you prefer to complete payment directly via UPI QR code (Google Pay, PhonePe, or Paytm), simply reply to this email or message support at <a href="mailto:support@buyoctopusperfume.in" style="color:#6b4d24;font-weight:600;">support@buyoctopusperfume.in</a> and I'll send the QR right away.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Concierge Team · Octopus Luxury Perfumes</p>
-    <p style="margin:2px 0 0 0;font-size:12px;color:#888888;">Direct Support: support@octopusperfume.in · <a href="https://www.octopusperfume.in" style="color:#888888;">octopusperfume.in</a></p>
+    <p style="margin:2px 0 0 0;font-size:12px;color:#888888;">Direct Support: support@buyoctopusperfume.in · <a href="https://buyoctopusperfume.in" style="color:#888888;">buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -202,12 +202,12 @@ ${cartUrl}
 
 Your bottle of Mykonos Inception remains reserved in our Jaipur dispatch queue with your complimentary 7ML Paradox tester.
 
-If you prefer completing payment directly via UPI QR code (Google Pay, PhonePe, or Paytm), simply reply to this email or reach us at support@octopusperfume.in.
+If you prefer completing payment directly via UPI QR code (Google Pay, PhonePe, or Paytm), simply reply to this email or reach us at support@buyoctopusperfume.in.
 
 Warm regards,
 Mayank Agrawal
 Concierge Team · Octopus Luxury Perfumes
-Direct Support: support@octopusperfume.in | octopusperfume.in`;
+Direct Support: support@buyoctopusperfume.in | buyoctopusperfume.in`;
 
 async function main() {
   const recipients = [

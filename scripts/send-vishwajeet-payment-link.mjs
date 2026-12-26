@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Concierge", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Concierge", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -56,9 +56,9 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
 }
 
 const customerName = "Vishwajeet";
-const productUrl = "https://www.octopusperfume.in/products/tom-ford-oud-wood-eau-de-parfum-for-unisex-vials-2ml";
-const instantPayuUrl = "https://www.octopusperfume.in/payu-proxy?txnid=ORD-TF750-VISHWAJEET&amount=750&productinfo=Tom+Ford+Oud+Wood+2ml+Decant&firstname=Vishwajeet&email=wishvajeet9@gmail.com";
-const fullBottleUrl = "https://www.octopusperfume.in/products/tom-ford-oud-wood-eau-de-perfume";
+const productUrl = "https://buyoctopusperfume.in/products/tom-ford-oud-wood-eau-de-parfum-for-unisex-vials-2ml";
+const instantPayuUrl = "https://buyoctopusperfume.in/payu-proxy?txnid=ORD-TF750-VISHWAJEET&amount=750&productinfo=Tom+Ford+Oud+Wood+2ml+Decant&firstname=Vishwajeet&email=wishvajeet9@gmail.com";
+const fullBottleUrl = "https://buyoctopusperfume.in/products/tom-ford-oud-wood-eau-de-perfume";
 
 const emailSubject = "Re: Order request for Tom Ford Oud Wood EDP 2 mL - ₹750";
 
@@ -163,7 +163,7 @@ const emailHtml = `<!DOCTYPE html>
       <p style="margin:0;font-weight:700;font-size:15px;color:#141210;">Mayank Agrawal</p>
       <p style="margin:0;font-size:13px;color:#666666;">Founder &amp; Concierge Lead · Octopus Luxury Perfumes</p>
       <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-        Official Flagship: <a href="https://www.octopusperfume.in" style="color:#888888;text-decoration:underline;">octopusperfume.in</a> · Direct Concierge: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a>
+        Official Flagship: <a href="https://buyoctopusperfume.in" style="color:#888888;text-decoration:underline;">buyoctopusperfume.in</a> · Direct Concierge: <a href="mailto:support@buyoctopusperfume.in" style="color:#888888;">support@buyoctopusperfume.in</a>
       </p>
     </div>
 
@@ -203,8 +203,8 @@ As soon as your payment of ₹750 is completed, our fulfillment desk will pack y
 Warm regards,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-Official Store: https://www.octopusperfume.in
-Direct Concierge: support@octopusperfume.in`;
+Official Store: https://buyoctopusperfume.in
+Direct Concierge: support@buyoctopusperfume.in`;
 
 async function main() {
   const customerEmail = "wishvajeet9@gmail.com";
@@ -215,7 +215,7 @@ async function main() {
       to: [{ email: customerEmail, name: "Vishwajeet Verma" }],
       bcc: [
         { email: "littlecodr@gmail.com", name: "Mayank (Review Copy)" },
-        { email: "support@octopusperfume.in", name: "Concierge Archive" },
+        { email: "support@buyoctopusperfume.in", name: "Concierge Archive" },
       ],
       subject: emailSubject,
       htmlContent: emailHtml,

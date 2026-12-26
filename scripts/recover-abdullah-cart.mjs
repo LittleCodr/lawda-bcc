@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent, headers }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes Concierge", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Support", email: "support@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Support", email: "support@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -64,8 +64,8 @@ const productSize = "100ml";
 const basePrice = "₹4,000";
 const courtesyCode = "VIP500";
 const discountedPrice = "₹3,500";
-const productUrl = "https://octopusperfume.in/products/lattafa-musamam-black-intense-eau-de-parfum-for-men";
-const checkoutUrl = `https://octopusperfume.in/checkout?coupon=${courtesyCode}`;
+const productUrl = "https://buyoctopusperfume.in/products/lattafa-musamam-black-intense-eau-de-parfum-for-men";
+const checkoutUrl = `https://buyoctopusperfume.in/checkout?coupon=${courtesyCode}`;
 const productImg = "https://cdn.shopify.com/s/files/1/0572/8183/9279/files/httpsafnan.comcdnshopfiles9PM_ELIXIR-1.pngv_1753259405_width_2000-63.png?v=1767812937";
 
 const subject = `Regarding your order #${orderId} - Lattafa Musamam Black Intense`;
@@ -164,14 +164,14 @@ const htmlContent = `<!DOCTYPE html>
     </div>
 
     <p style="margin:0 0 16px 0;font-size:14px;color:#444444;">
-      Our mobile checkout supports instant 1-tap UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside the page. If you prefer a direct UPI QR code instead (Merchant: <strong>Octopus Perfumes</strong>), just reply to this email or write to <a href="mailto:support@octopusperfume.in" style="color:#6b4d24;font-weight:600;">support@octopusperfume.in</a>.
+      Our mobile checkout supports instant 1-tap UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside the page. If you prefer a direct UPI QR code instead (Merchant: <strong>Octopus Perfumes</strong>), just reply to this email or write to <a href="mailto:support@buyoctopusperfume.in" style="color:#6b4d24;font-weight:600;">support@buyoctopusperfume.in</a>.
     </p>
 
     <p style="margin:20px 0 4px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#666666;">Founder &middot; Octopus Luxury Perfumes</p>
     <p style="margin:4px 0 0 0;font-size:12px;color:#888888;">
-      Direct Support: <a href="mailto:support@octopusperfume.in" style="color:#888888;">support@octopusperfume.in</a> &middot; <a href="https://octopusperfume.in" style="color:#888888;">octopusperfume.in</a>
+      Direct Support: <a href="mailto:support@buyoctopusperfume.in" style="color:#888888;">support@buyoctopusperfume.in</a> &middot; <a href="https://buyoctopusperfume.in" style="color:#888888;">buyoctopusperfume.in</a>
     </p>
 
   </div>
@@ -198,12 +198,12 @@ ${productUrl}
 2. Open Checkout with ${courtesyCode} pre-applied (${discountedPrice}):
 ${checkoutUrl}
 
-Our checkout supports instant 1-tap UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside the page. If you prefer a direct UPI QR code instead, simply reply to this email or write to support@octopusperfume.in.
+Our checkout supports instant 1-tap UPI (Google Pay, PhonePe, Paytm), Cards, and NetBanking directly inside the page. If you prefer a direct UPI QR code instead, simply reply to this email or write to support@buyoctopusperfume.in.
 
 Warm regards,
 Mayank Agrawal
 Founder · Octopus Luxury Perfumes
-support@octopusperfume.in | https://octopusperfume.in`;
+support@buyoctopusperfume.in | https://buyoctopusperfume.in`;
 
 async function main() {
   const adminMirrorEmail = "littlecodr@gmail.com";

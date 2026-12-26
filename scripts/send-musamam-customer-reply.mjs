@@ -26,9 +26,9 @@ if (!apiKey) {
 
 async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
   const payload = {
-    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@octopusperfume.in" },
+    sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
     to,
-    replyTo: { name: "Octopus Perfumes Concierge", email: "hello@octopusperfume.in" },
+    replyTo: { name: "Octopus Perfumes Concierge", email: "hello@buyoctopusperfume.in" },
     subject,
     htmlContent,
     textContent,
@@ -57,8 +57,8 @@ async function sendBrevoEmail({ to, bcc, subject, htmlContent, textContent }) {
 
 const customerEmail = "ym2571939@gmail.com";
 const customerName = "Yaseen";
-const productUrl = "https://www.octopusperfume.in/products/lattafa-musamam-black-intense-eau-de-parfum-for-men";
-const checkoutUrl = "https://www.octopusperfume.in/checkout?coupon=MUSAMAM250";
+const productUrl = "https://buyoctopusperfume.in/products/lattafa-musamam-black-intense-eau-de-parfum-for-men";
+const checkoutUrl = "https://buyoctopusperfume.in/checkout?coupon=MUSAMAM250";
 const subject = "Re: Order inquiry - Lattafa Musamam Black Intense EDP 100ml";
 
 const htmlContent = `<!DOCTYPE html>
@@ -140,7 +140,7 @@ const htmlContent = `<!DOCTYPE html>
     <p style="margin:24px 0 6px 0;">Warm regards,</p>
     <p style="margin:0;font-weight:700;color:#141210;">Mayank Agrawal</p>
     <p style="margin:0;font-size:13px;color:#777777;">Founder &amp; Concierge Lead &middot; Octopus Luxury Perfumes</p>
-    <p style="margin:4px 0 0 0;font-size:12px;color:#999999;">Official Flagship: <a href="https://www.octopusperfume.in" style="color:#777777;">octopusperfume.in</a> &middot; Direct Concierge: <a href="mailto:hello@octopusperfume.in" style="color:#777777;">hello@octopusperfume.in</a></p>
+    <p style="margin:4px 0 0 0;font-size:12px;color:#999999;">Official Flagship: <a href="https://buyoctopusperfume.in" style="color:#777777;">buyoctopusperfume.in</a> &middot; Direct Concierge: <a href="mailto:hello@buyoctopusperfume.in" style="color:#777777;">hello@buyoctopusperfume.in</a></p>
 
   </div>
 </body>
@@ -179,7 +179,7 @@ ${productUrl}
 Warm regards,
 Mayank Agrawal
 Founder & Concierge Lead · Octopus Luxury Perfumes
-Official Store: https://www.octopusperfume.in · Direct Concierge: hello@octopusperfume.in
+Official Store: https://buyoctopusperfume.in · Direct Concierge: hello@buyoctopusperfume.in
 `;
 
 async function main() {
@@ -189,7 +189,7 @@ async function main() {
     to: [{ email: customerEmail, name: customerName }],
     bcc: [
       { email: "littlecodr@gmail.com", name: "Mayank Agrawal" },
-      { email: "hello@octopusperfume.in", name: "Octopus Desk" },
+      { email: "hello@buyoctopusperfume.in", name: "Octopus Desk" },
     ],
     subject,
     htmlContent,

@@ -318,7 +318,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
   };
 
   const triggerClass = (isActive: boolean) =>
-    `inline-flex items-center gap-1 py-2 text-[12px] xl:text-[13px] whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+    `inline-flex items-center gap-1 py-2 text-[11.5px] xl:text-[12.5px] 2xl:text-[13px] whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
       isActive
         ? "border-[#1F1D1B] text-[#1F1D1B] font-semibold"
         : "border-transparent font-medium text-[#3E3C38] hover:text-[#1F1D1B]"
@@ -334,7 +334,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             : "bg-[#141210] border-b border-[#2C2722]"
         } text-[#F7F4EE] text-[11px] sm:text-xs`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3 sm:gap-4">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3 sm:gap-4">
           <p className="truncate font-medium tracking-[0.04em] flex items-center gap-2">
             {isBlackFriday && (
               <span className="bf-badge-glow inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#1F1B16] border text-[10px] font-bold uppercase tracking-[0.12em] text-[#D4AF7A] shrink-0">
@@ -367,7 +367,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
 
       {/* Main Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E8E6E1]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[66px] sm:h-[72px] flex items-center justify-between gap-3">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-[66px] sm:h-[72px] flex items-center justify-between gap-2 xl:gap-3">
           {/* Left: Mobile Menu Trigger + Wordmark */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
@@ -396,7 +396,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           {/* Center: Rich Desktop Mega Menu Triggers & Prominent Flagships */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center justify-center gap-3.5 xl:gap-5"
+            className="hidden lg:flex items-center justify-center gap-2 xl:gap-3.5 2xl:gap-4 min-w-0"
           >
             <div onMouseEnter={() => openMegaHover("shop")}>
               <button
@@ -496,12 +496,12 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             </div>
 
             {/* Dedicated Highlight Items for Core Business Identity */}
-            <div onMouseEnter={() => openMegaHover("highlights")} className="flex items-center gap-1.5 pl-1">
+            <div onMouseEnter={() => openMegaHover("highlights")} className="flex items-center gap-1.5 pl-0.5 shrink-0">
               <Link
                 href="/harsh-beniwal/octopus/perfumes"
                 onClick={closeAllDesktop}
                 aria-current={isRouteActive("/harsh-beniwal/octopus/perfumes") ? "page" : undefined}
-                className={`px-2.5 py-1 rounded-full text-[11px] xl:text-xs font-semibold border transition-colors whitespace-nowrap ${
+                className={`hidden 2xl:inline-flex px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors whitespace-nowrap ${
                   isRouteActive("/harsh-beniwal/octopus/perfumes")
                     ? "bg-[#9A7953] text-white border-[#9A7953]"
                     : "bg-[#F5EFE6] text-[#242424] border-[#D4CFC7] hover:border-[#9A7953]"
@@ -515,7 +515,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 aria-current={
                   isRouteActive("/harsh-beniwal/octopus/perfumes") ? "page" : undefined
                 }
-                className={`px-2.5 py-1 rounded-full text-[11px] xl:text-xs font-semibold border transition-colors whitespace-nowrap ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors whitespace-nowrap ${
                   isRouteActive("/harsh-beniwal/octopus/perfumes")
                     ? "bg-[#1F1D1B] text-[#D4AF7A] border-[#1F1D1B]"
                     : "bg-[#1F1D1B] text-white border-[#1F1D1B] hover:bg-[#35312D]"
@@ -549,16 +549,16 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           </nav>
 
           {/* Right Utility Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Open product search"
-              className="inline-flex items-center gap-2 px-2.5 py-2 rounded-[6px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#D4CFC7] text-[#3E3C38] hover:text-[#242424] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-[6px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#D4CFC7] text-[#3E3C38] hover:text-[#242424] transition-colors cursor-pointer"
             >
               <Search size={16} />
-              <span className="hidden 2xl:inline text-xs text-[#777777] pr-2">
-                Search scents...
+              <span className="hidden 2xl:inline text-xs text-[#777777] pr-0.5">
+                Search...
               </span>
             </button>
 
@@ -566,10 +566,10 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               href="/track"
               onClick={closeAllDesktop}
               aria-label="Track Order"
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-[6px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#9A7953] text-[#3E3C38] hover:text-[#1F1D1B] text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-[6px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#9A7953] text-[#3E3C38] hover:text-[#1F1D1B] text-xs font-semibold transition-colors cursor-pointer"
             >
               <Truck size={15} className="text-[#9A7953]" />
-              <span className="hidden xl:inline">Track</span>
+              <span className="hidden 2xl:inline">Track</span>
             </Link>
 
             <Link
@@ -588,7 +588,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             <Link
               href="/account"
               aria-label={user ? "My account" : "Sign in"}
-              className="inline-flex items-center gap-1 p-2 rounded-[6px] text-[#3E3C38] hover:bg-[#F7F6F3] hover:text-[#242424] transition-colors"
+              className="inline-flex items-center gap-1 p-2 rounded-[6px] text-[#3E3C38] hover:bg-[#F7F6F3] hover:text-[#242424] transition-colors whitespace-nowrap"
             >
               <User size={18} />
               <span className="hidden xl:inline text-xs font-medium">
@@ -600,7 +600,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               type="button"
               onClick={() => setIsOpen(true)}
               aria-label="Open shopping cart"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-[6px] bg-[#1F1D1B] hover:bg-[#35312D] text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-[6px] bg-[#1F1D1B] hover:bg-[#35312D] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
             >
               <ShoppingBag size={15} />
               <span className="tabular-nums">{mounted ? totalItems() : 0}</span>

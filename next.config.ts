@@ -242,7 +242,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'self' * https://*.namonarayanaghee.store https://namonarayanaghee.store https://www.namonarayanaghee.store https://*.underneatbykusha.in https://underneatbykusha.in https://www.underneatbykusha.in https://*.myinternships.online https://myinternships.online https://www.myinternships.online https://*.internshipshub.in https://internshipshub.in https://www.internshipshub.in https://*.shophyphen.in https://shophyphen.in https://www.shophyphen.in http://localhost:*",
+            value: "frame-ancestors 'self' * https://*.namonarayanaghee.com https://namonarayanaghee.com https://www.namonarayanaghee.com https://*.namonarayanaghee.store https://namonarayanaghee.store https://www.namonarayanaghee.store https://*.underneatbykusha.in https://underneatbykusha.in https://www.underneatbykusha.in https://*.myinternships.online https://myinternships.online https://www.myinternships.online https://*.internshipshub.in https://internshipshub.in https://www.internshipshub.in https://*.shophyphen.in https://shophyphen.in https://www.shophyphen.in http://localhost:*",
           },
           {
             key: "Access-Control-Allow-Origin",
@@ -255,7 +255,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'self' * https://*.namonarayanaghee.store https://namonarayanaghee.store https://www.namonarayanaghee.store https://*.underneatbykusha.in https://underneatbykusha.in https://www.underneatbykusha.in https://*.myinternships.online https://myinternships.online https://www.myinternships.online https://*.internshipshub.in https://internshipshub.in https://www.internshipshub.in https://*.shophyphen.in https://shophyphen.in https://www.shophyphen.in http://localhost:*",
+            value: "frame-ancestors 'self' * https://*.namonarayanaghee.com https://namonarayanaghee.com https://www.namonarayanaghee.com https://*.namonarayanaghee.store https://namonarayanaghee.store https://www.namonarayanaghee.store https://*.underneatbykusha.in https://underneatbykusha.in https://www.underneatbykusha.in https://*.myinternships.online https://myinternships.online https://www.myinternships.online https://*.internshipshub.in https://internshipshub.in https://www.internshipshub.in https://*.shophyphen.in https://shophyphen.in https://www.shophyphen.in http://localhost:*",
           },
           {
             key: "Access-Control-Allow-Origin",

@@ -15,7 +15,7 @@ function ProxyForm() {
   const rawAmount = searchParams.get('amount');
   const productinfo = searchParams.get('productinfo') || 'Pure A2 Gir Cow Ghee';
   const firstname = searchParams.get('firstname') || searchParams.get('name') || 'Customer';
-  const email = (searchParams.get('email') || 'customer@namonarayanaghee.store').trim();
+  const email = (searchParams.get('email') || 'customer@namonarayanaghee.com').trim();
   const phone = searchParams.get('phone') || '';
   const udf1 = searchParams.get('udf1') || 'namonarayanaghee';
 
@@ -78,7 +78,7 @@ function ProxyForm() {
           <button
             onClick={() => {
               if (typeof window !== 'undefined') {
-                window.top ? (window.top.location.href = 'https://www.namonarayanaghee.store/checkout') : (window.location.href = 'https://www.namonarayanaghee.store/checkout');
+                window.top ? (window.top.location.href = 'https://www.namonarayanaghee.com/checkout') : (window.location.href = 'https://www.namonarayanaghee.com/checkout');
               }
             }}
             className="w-full py-3 px-4 bg-[#1E3A24] text-white rounded-xl font-bold shadow-lg hover:bg-[#152919] transition"

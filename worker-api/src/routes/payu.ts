@@ -319,8 +319,8 @@ export async function handlePayuCallback(req: Request, env: Env): Promise<Respon
 
     if (udf1 === "namonarayanaghee") {
       redirectUrlStr = txnid.toLowerCase().includes("prepay")
-        ? "https://www.namonarayanaghee.store/track-order"
-        : "https://www.namonarayanaghee.store/checkout/success";
+        ? "https://www.namonarayanaghee.com/track-order"
+        : "https://www.namonarayanaghee.com/checkout/success";
     } else if (udf1 === "underneat" || udf1 === "underneatbykusha") {
       redirectUrlStr = "https://underneatbykusha.in/order-success";
     } else if (udf1 === "internshipshub" || udf1 === "internships-hub") {

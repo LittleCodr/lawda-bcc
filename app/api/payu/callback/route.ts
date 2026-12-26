@@ -147,9 +147,9 @@ export async function POST(req: Request) {
     if (udf1 === 'namonarayanaghee') {
       const isPrepay = txnid.toLowerCase().includes('prepay');
       if (isPrepay) {
-        redirectUrlStr = 'https://www.namonarayanaghee.store/track-order';
+        redirectUrlStr = 'https://www.namonarayanaghee.com/track-order';
       } else {
-        redirectUrlStr = 'https://www.namonarayanaghee.store/checkout/success';
+        redirectUrlStr = 'https://www.namonarayanaghee.com/checkout/success';
       }
     } else if (udf1 === 'underneat' || udf1 === 'underneatbykusha') {
       redirectUrlStr = 'https://underneatbykusha.in/order-success';

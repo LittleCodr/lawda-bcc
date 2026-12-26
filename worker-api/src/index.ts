@@ -11,6 +11,7 @@ import {
   handleRazorpayVerify,
   handleRazorpayWebhook,
 } from "./routes/razorpay";
+import { handleCashfreeInit, handleCashfreeVerify } from "./routes/cashfree";
 import {
   handleBulkOrder,
   handleCartEvent,
@@ -62,6 +63,13 @@ export default {
     }
     if (path === "/api/razorpay/webhook" && req.method === "POST") {
       return handleRazorpayWebhook(req, env);
+    }
+
+    if (path === "/api/cashfree/init" && req.method === "POST") {
+      return handleCashfreeInit(req, env);
+    }
+    if (path === "/api/cashfree/verify" && req.method === "POST") {
+      return handleCashfreeVerify(req, env);
     }
 
     if (path === "/api/track" && req.method === "GET") {

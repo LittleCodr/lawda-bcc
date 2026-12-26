@@ -16,6 +16,7 @@ import { CheckoutSkeleton } from "@/components/Skeleton";
 import ShimmerImage from "@/components/ShimmerImage";
 import { evaluateCheckoutPromo } from "@/lib/coupon-offers";
 import { apiUrl } from "@/lib/api";
+import { openCashfreeModal } from "@/lib/cashfree-modal";
 
 interface BoltTxnResponse {
   txnStatus?: string;
@@ -47,8 +48,19 @@ interface BoltPayload {
   mode?: string;
 }
 
-const ACTIVE_GATEWAY: "razorpay" | "payu" =
-  process.env.NEXT_PUBLIC_PAYMENT_GATEWAY === "razorpay" ? "razorpay" : "payu";
+const ACTIVE_GATEWAY: "cashfree" | "razorpay" | "payu" =
+  process.env.NEXT_PUBLIC_PAYMENT_GATEWAY === "razorpay"
+    ? "razorpay"
+    : process.env.NEXT_PUBLIC_PAYMENT_GATEWAY === "payu"
+    ? "payu"
+    : "cashfree";
+
+const GATEWAY_LABEL =
+  ACTIVE_GATEWAY === "cashfree"
+    ? "Cashfree"
+    : ACTIVE_GATEWAY === "razorpay"
+    ? "Razorpay"
+    : "PayU";
 
 interface BoltSDK {
   launch: (
@@ -508,6 +520,63 @@ export default function CheckoutPage() {
         })),
       };
 
+      if (ACTIVE_GATEWAY === "cashfree") {
+        // Record checkout initiation (Telegram + cart_sessions) without blocking modal open
+        fetch(apiUrl("/api/cashfree/init"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(gatewayPayload),
+        }).catch(() => {});
+
+        setCheckoutStage(3);
+        setLoading(false);
+        setPaymentModalOpen(true);
+
+        openCashfreeModal({
+          orderId,
+          amountInr: payUAmount,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          uid: activeUserId,
+          productinfo: cartSummary || `Octopus Perfumes Order ${orderId}`,
+          redirectUrl: `${window.location.origin}/checkout/success?gateway=cashfree&order_id=${encodeURIComponent(orderId)}`,
+          onOpen: () => {
+            setPaymentModalOpen(true);
+          },
+          onSuccess: (payload) => {
+            setLoading(false);
+            setPaymentModalOpen(false);
+            setVerifyingSuccess(true);
+            clearCart();
+            const resolvedCfOrderId = payload.orderId || orderId;
+            const resolvedPaymentId = payload.cf_payment_id || payload.paymentId || "";
+            router.push(
+              `/checkout/success?order_id=${encodeURIComponent(resolvedCfOrderId)}&gateway=cashfree${resolvedPaymentId ? `&cf_payment_id=${encodeURIComponent(resolvedPaymentId)}` : ""}`
+            );
+          },
+          onDismiss: () => {
+            setLoading(false);
+            setPaymentModalOpen(false);
+            const msg =
+              "Payment window closed. Your bag and shipping details are saved — click Pay whenever you're ready.";
+            setPaymentNotice(msg);
+            toast("Payment cancelled. Your bag is still saved.");
+          },
+          onError: (err) => {
+            setLoading(false);
+            setPaymentModalOpen(false);
+            const failMsg =
+              err?.message ||
+              "Your bank declined the transaction. Please retry with UPI (GPay, PhonePe, Paytm) or another card.";
+            setPaymentNotice(failMsg);
+            toast.error(failMsg);
+            logAppEvent("payment_error", { reason: failMsg, gateway: "cashfree" });
+          },
+        });
+        return;
+      }
+
       if (ACTIVE_GATEWAY === "razorpay") {
         const rzpRes = await fetch(apiUrl("/api/razorpay/create-order"), {
           method: "POST",
@@ -960,7 +1029,7 @@ export default function CheckoutPage() {
                     <div className="flex flex-col">
                       <span className="font-semibold text-sm text-[#242424]">100% Secure In-Page Payment (Prepaid)</span>
                       <span className="text-xs text-[#5C5954]">
-                        Pay right here without leaving Octopus Perfumes — UPI (GPay, PhonePe, Paytm), Cards, Wallets &amp; NetBanking via {ACTIVE_GATEWAY === "razorpay" ? "Razorpay" : "PayU"}.
+                        Pay right here without leaving Octopus Perfumes — UPI (GPay, PhonePe, Paytm), Cards, Wallets &amp; NetBanking via {GATEWAY_LABEL}.
                       </span>
                     </div>
                   </div>
@@ -1170,7 +1239,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex flex-col items-center gap-1.5 text-center">
                   <CheckCircle2 size={18} className="text-[#242424]" />
-                  <span className="text-[10px] uppercase tracking-wider font-semibold">Encrypted<br />{ACTIVE_GATEWAY === "razorpay" ? "Razorpay Gateway" : "PayU Gateway"}</span>
+                  <span className="text-[10px] uppercase tracking-wider font-semibold">Encrypted<br />{GATEWAY_LABEL} Gateway</span>
                 </div>
               </div>
 
@@ -1393,7 +1462,7 @@ export default function CheckoutPage() {
                       : checkoutStage === 1
                       ? "Securing your order..."
                       : checkoutStage === 2
-                      ? `Generating encrypted ${ACTIVE_GATEWAY === "razorpay" ? "Razorpay" : "PayU"} session...`
+                      ? `Generating encrypted ${GATEWAY_LABEL} session...`
                       : "Opening in-page payment window..."}
                   </span>
                   <span className="text-[#9A7953] tabular-nums">
@@ -1425,8 +1494,8 @@ export default function CheckoutPage() {
               <ul className="space-y-2.5 text-xs">
                 {[
                   { id: 1, label: "Reserving bottle & complimentary 7ML Paradox tester" },
-                  { id: 2, label: `Creating verified ${ACTIVE_GATEWAY === "razorpay" ? "Razorpay" : "PayU"} UPI / Card session` },
-                  { id: 3, label: verifyingSuccess ? "Payment confirmed — loading order summary" : `Opening ${ACTIVE_GATEWAY === "razorpay" ? "Razorpay" : "PayU"} in-page checkout` },
+                  { id: 2, label: `Creating verified ${GATEWAY_LABEL} UPI / Card session` },
+                  { id: 3, label: verifyingSuccess ? "Payment confirmed — loading order summary" : `Opening ${GATEWAY_LABEL} in-page checkout` },
                 ].map((step) => {
                   const done = verifyingSuccess || checkoutStage > step.id;
                   const active = !verifyingSuccess && checkoutStage === step.id;

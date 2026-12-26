@@ -68,14 +68,20 @@ function SuccessContent() {
   const statusParam = searchParams.get("status")?.toLowerCase() || "";
   const payuidParam = searchParams.get("payuid") || searchParams.get("mihpayid") || "";
   const gatewayParam = searchParams.get("gateway")?.toLowerCase() || "";
+  const cfPaymentIdParam = searchParams.get("cf_payment_id") || searchParams.get("payment_id") || "";
   const rzpOrderIdParam = searchParams.get("rzp_order_id") || searchParams.get("razorpay_order_id") || "";
   const rzpPaymentIdParam = searchParams.get("rzp_payment_id") || searchParams.get("razorpay_payment_id") || "";
   const rzpSignatureParam = searchParams.get("rzp_signature") || searchParams.get("razorpay_signature") || "";
   const errorParam = searchParams.get("error") || "";
 
+  const isCashfree =
+    gatewayParam === "cashfree" ||
+    Boolean(cfPaymentIdParam) ||
+    rawOrderId.startsWith("OCP-");
+
   const isRazorpay =
-    gatewayParam === "razorpay" ||
-    Boolean(rzpPaymentIdParam || rzpOrderIdParam);
+    !isCashfree &&
+    (gatewayParam === "razorpay" || Boolean(rzpPaymentIdParam || rzpOrderIdParam));
 
   const baseOrderIdMatch = rawOrderId.match(/(ORD-\d{13})/);
   const orderId = baseOrderIdMatch ? baseOrderIdMatch[1] : rawOrderId;
@@ -291,13 +297,55 @@ function SuccessContent() {
         return true;
       };
 
+      const verifyWithCashfree = async () => {
+        const res = await fetch(apiUrl("/api/cashfree/verify"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orderId: effectiveOrderId || rawOrderId,
+            cashfreeOrderId: rawOrderId || effectiveOrderId,
+            paymentId: cfPaymentIdParam || undefined,
+          }),
+        });
+        const data = await res.json();
+        if (!data.success) return false;
+
+        const order = (data.order || {}) as {
+          total?: number;
+          amountPaid?: number;
+          subtotal?: number;
+          discountAmount?: number;
+          shippingFee?: number;
+          promoCode?: string | null;
+          deliveryMethod?: string;
+          bankRefNum?: string;
+          confirmationEmailSent?: boolean;
+          shippingDetails?: InvoiceShippingDetails;
+          items?: InvoiceOrderItem[];
+        };
+
+        applyVerifiedOrder({
+          gatewayTxnId: String(data.paymentId || cfPaymentIdParam || effectiveOrderId),
+          fallbackAmount: Number(data.amount || order.amountPaid || order.total || 0),
+          paymentMode: String(data.paymentMethod || "UPI / Prepaid (Cashfree)"),
+          order: {
+            ...order,
+            bankRefNum: order.bankRefNum || String(data.paymentId || cfPaymentIdParam || ""),
+          },
+        });
+        return true;
+      };
+
       try {
         if (effectiveOrderId) {
-          if (isRazorpay) {
+          if (isCashfree) {
+            if (await verifyWithCashfree()) return;
+          } else if (isRazorpay) {
             if (await verifyWithRazorpay()) return;
           } else {
             if (await verifyWithPayU()) return;
-            // Fallback for page reloads without gateway query param on Razorpay orders
+            // Fallback for page reloads without gateway query param
+            if (await verifyWithCashfree()) return;
             if (await verifyWithRazorpay()) return;
           }
         }

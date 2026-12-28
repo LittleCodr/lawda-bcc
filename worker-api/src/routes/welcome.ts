@@ -154,83 +154,100 @@ async function sendWelcomeOfferEmail(
   if (!env.BREVO_API_KEY) return { sent: false, reason: "missing_brevo_key" };
 
   const shopPath = params.bestFit.href;
-  const shopUrl = `https://buyoctopusperfume.in${shopPath}?utm_source=welcome_email&utm_medium=email&utm_campaign=welcome10`;
-  const prefNote =
+  const shopUrl = `https://buyoctopusperfume.in${shopPath}`;
+  const prefSentence =
     params.bestFit.id !== "bestsellers"
-      ? `Curated for your taste: <strong>${escapeHtml(params.bestFit.label)}</strong>.`
-      : `Explore 16,400+ authentic Designer, Niche &amp; Middle Eastern fragrances.`;
+      ? `Since you picked <strong>${escapeHtml(params.bestFit.label)}</strong>, we have pulled together the collection most likely to suit your taste.`
+      : `You can browse our full collection of Designer, Niche, and Middle Eastern fragrances below.`;
 
   const htmlContent = `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
-<body style="margin:0;padding:24px 14px;background-color:#FAF9F6;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#242424;line-height:1.6;">
-  <div style="max-width:580px;margin:0 auto;background-color:#FFFFFF;border:1px solid #E8E6E1;border-radius:10px;overflow:hidden;">
-    <div style="background-color:#1F1D1B;padding:26px 28px;border-bottom:3px solid #9A7953;text-align:center;">
-      <div style="font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:#D4AF7A;font-weight:700;">OCTOPUS PERFUMES INDIA</div>
-      <h1 style="margin:10px 0 0;font-family:Georgia,serif;font-size:24px;font-weight:600;color:#FFFFFF;">Welcome to Your Private Invitation</h1>
-      <div style="margin-top:6px;font-size:13px;color:#C8C2B8;">10% Off Your First Order + Free Shipping (No Minimum)</div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+</head>
+<body style="margin:0;padding:24px 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#242424;background-color:#FAF9F6;line-height:1.68;font-size:14.5px;">
+  <div style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border:1px solid #E8E6E1;border-radius:10px;padding:28px 26px;">
+
+    <div style="border-bottom:2px solid #141210;padding-bottom:14px;margin-bottom:20px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="font-weight:700;font-size:14px;letter-spacing:1.4px;color:#141210;text-transform:uppercase;">
+            OCTOPUS PERFUMES
+          </td>
+          <td align="right" style="font-size:11px;font-weight:600;color:#9A7953;text-transform:uppercase;letter-spacing:1px;">
+            Concierge Note
+          </td>
+        </tr>
+      </table>
     </div>
 
-    <div style="padding:28px;">
-      <p style="margin:0 0 14px;font-size:14.5px;color:#242424;">
-        Thank you for joining <strong>Octopus Perfumes</strong>. Your exclusive welcome privilege is ready for checkout.
+    <p style="margin:0 0 14px 0;">Hello,</p>
+
+    <p style="margin:0 0 14px 0;color:#3E3C38;">
+      Thank you for reaching out on Octopus Perfumes. As requested, here is your first-order code saved against your session so it fills in automatically when you check out.
+    </p>
+
+    <div style="background:#FAF9F6;border:1px solid #E8E6E1;border-left:3px solid #9A7953;border-radius:6px;padding:16px 18px;margin:18px 0;">
+      <p style="margin:0 0 8px 0;font-size:13px;font-weight:700;color:#141210;">
+        Code: <span style="font-family:monospace;letter-spacing:1px;">${WELCOME_OFFER_CODE}</span>
       </p>
-
-      <div style="background-color:#F7F6F3;border:1px dashed #9A7953;border-radius:8px;padding:18px 16px;text-align:center;margin:18px 0;">
-        <div style="font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#7F6240;font-weight:700;">Your First-Order Code</div>
-        <div style="margin-top:6px;font-family:monospace,Georgia,serif;font-size:26px;font-weight:700;letter-spacing:3px;color:#1F1D1B;">${WELCOME_OFFER_CODE}</div>
-        <div style="margin-top:8px;font-size:13px;color:#3E3C38;font-weight:600;">
-          10% OFF First Order &middot; Free Pan-India Shipping (No Minimum Cart Value)
-        </div>
-      </div>
-
-      <p style="margin:0 0 18px;font-size:13.5px;color:#4A4742;text-align:center;">
-        ${prefNote} We have also pre-saved <strong>${WELCOME_OFFER_CODE}</strong> in your browser session for effortless checkout.
+      <p style="margin:0 0 6px 0;font-size:13.5px;color:#3E3C38;">
+        - Applies a 10 percent reduction on your first order with zero minimum cart value.
       </p>
-
-      <div style="text-align:center;margin:22px 0;">
-        <a href="${escapeHtml(shopUrl)}" style="display:inline-block;background-color:#1F1D1B;color:#FFFFFF;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;padding:14px 28px;border-radius:6px;">
-          ${escapeHtml(params.bestFit.ctaLabel)} &rarr;
-        </a>
-      </div>
-
-      <div style="background:#FAF9F6;border:1px solid #E8E6E1;border-radius:6px;padding:12px 14px;font-size:12px;color:#5C5954;">
-        <strong style="color:#242424;">Offer Terms:</strong>
-        <ul style="margin:6px 0 0;padding-left:18px;">
-          <li>Valid for <strong>10% off</strong> your first prepaid order with no minimum cart value.</li>
-          <li>Includes <strong>free shipping with no minimum</strong> cart value.</li>
-          <li>Limit of <strong>one promo code per order</strong> (cannot be combined with other promo codes).</li>
-          <li>Plus a complimentary 10ml Naseem Aqua Aqua Parfum decant included in every bag.</li>
-        </ul>
-      </div>
-
-      <div style="border-top:1px solid #E8E6E1;margin-top:22px;padding-top:14px;font-size:12px;color:#6E6A63;text-align:center;">
-        Questions? Email <a href="mailto:support@buyoctopusperfume.in" style="color:#9A7953;text-decoration:none;font-weight:600;">support@buyoctopusperfume.in</a><br />
-        Octopus Perfumes &middot; Shri Shanta Sharnam, Tonk, Rajasthan 304022<br />
-        <a href="https://buyoctopusperfume.in/pages/privacy-policy" style="color:#777777;text-decoration:underline;">Privacy Policy</a>
-      </div>
+      <p style="margin:0 0 6px 0;font-size:13.5px;color:#3E3C38;">
+        - Includes complimentary pan-India dispatch with no minimum cart value.
+      </p>
+      <p style="margin:0;font-size:13.5px;color:#3E3C38;">
+        - Valid for first-time customers, limited to one code per order.
+      </p>
     </div>
+
+    <p style="margin:0 0 14px 0;color:#3E3C38;">
+      ${prefSentence} You can view it directly here:
+      <a href="${escapeHtml(shopUrl)}" style="color:#9A7953;font-weight:600;text-decoration:underline;">${escapeHtml(params.bestFit.ctaLabel)}</a>
+    </p>
+
+    <p style="margin:0 0 18px 0;color:#3E3C38;">
+      If you would like help picking between two fragrances or checking batch details before ordering, simply reply to this email and our desk will assist you.
+    </p>
+
+    <div style="border-top:1px solid #E8E6E1;padding-top:16px;margin-top:20px;">
+      <p style="margin:0 0 2px 0;font-weight:700;color:#141210;">Mayank Agrawal</p>
+      <p style="margin:0;font-size:12.5px;color:#6E6A63;">Founder - Octopus Perfumes</p>
+      <p style="margin:6px 0 0 0;font-size:12px;color:#8A847A;">
+        Support: <a href="mailto:support@buyoctopusperfume.in" style="color:#9A7953;text-decoration:none;">support@buyoctopusperfume.in</a> -
+        <a href="https://buyoctopusperfume.in" style="color:#9A7953;text-decoration:none;">buyoctopusperfume.in</a> -
+        <a href="https://buyoctopusperfume.in/pages/privacy-policy" style="color:#8A847A;text-decoration:underline;">Privacy Policy</a>
+      </p>
+    </div>
+
   </div>
 </body>
 </html>`;
 
   const textContent = [
-    `OCTOPUS PERFUMES INDIA - YOUR WELCOME OFFER`,
+    `Hello,`,
     ``,
-    `Welcome! Enjoy 10% OFF your first order plus Free Shipping (no minimum cart value).`,
+    `Thank you for reaching out on Octopus Perfumes. Here is your first-order code, which is also saved for checkout.`,
     ``,
-    `Use code at checkout: ${WELCOME_OFFER_CODE}`,
+    `Code: ${WELCOME_OFFER_CODE}`,
+    `- 10 percent reduction on your first order with no minimum cart requirement`,
+    `- Complimentary pan-India delivery with no minimum cart value`,
+    `- Valid on first-time orders only, one code per order`,
     ``,
-    `${params.bestFit.ctaLabel}: https://buyoctopusperfume.in${shopPath}`,
+    `${params.bestFit.ctaLabel}: ${shopUrl}`,
     ``,
-    `Terms:`,
-    `- 10% off first order only`,
-    `- Free shipping with no minimum cart value`,
-    `- One promo code per order`,
+    `If you would like help choosing a fragrance or checking batch details before ordering, reply to this email anytime.`,
     ``,
-    `Support: support@buyoctopusperfume.in`,
+    `Best regards,`,
+    `Mayank Agrawal`,
+    `Founder - Octopus Perfumes`,
+    `support@buyoctopusperfume.in | https://buyoctopusperfume.in`,
     `Privacy Policy: https://buyoctopusperfume.in/pages/privacy-policy`,
   ].join("\n");
+
+  const refId = `WELCOME-${WELCOME_OFFER_CODE}-${await sha256HexPrefix(params.email, 12)}-${Date.now()}`;
 
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -241,12 +258,15 @@ async function sendWelcomeOfferEmail(
         Accept: "application/json",
       },
       body: JSON.stringify({
-        sender: { name: "Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
-        replyTo: { name: "Octopus Perfumes Concierge", email: "support@buyoctopusperfume.in" },
+        sender: { name: "Mayank Agrawal | Octopus Perfumes", email: "orders@buyoctopusperfume.in" },
+        replyTo: { name: "Mayank Agrawal | Octopus Perfumes", email: "support@buyoctopusperfume.in" },
         to: [{ email: params.email }],
-        subject: `Your 10% First-Order Code (${WELCOME_OFFER_CODE}) + Free Shipping — Octopus Perfumes`,
+        subject: `Your Octopus Perfumes welcome note (${WELCOME_OFFER_CODE})`,
         htmlContent,
         textContent,
+        headers: {
+          "X-Entity-Ref-ID": refId,
+        },
       }),
     });
 

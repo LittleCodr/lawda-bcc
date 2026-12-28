@@ -101,6 +101,7 @@ export const metadata: Metadata = {
 
 import CartDrawer from "@/components/CartDrawer";
 import LiveChatWidget from "@/components/LiveChatWidget";
+import WelcomeOfferPopup from "@/components/WelcomeOfferPopup";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import MetaPixel from "@/components/MetaPixel";
 import TopProgressBar from "@/components/TopProgressBar";
@@ -277,6 +278,7 @@ export default function RootLayout({
           <Footer />
           <CartDrawer />
           <LiveChatWidget />
+          <WelcomeOfferPopup />
           <Toaster
             position="top-center"
             toastOptions={{

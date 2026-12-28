@@ -14,7 +14,7 @@ import { getCartSessionId } from "@/lib/cart-tracker";
 import { doc, setDoc } from "firebase/firestore";
 import { CheckoutSkeleton } from "@/components/Skeleton";
 import ShimmerImage from "@/components/ShimmerImage";
-import { evaluateCheckoutPromo } from "@/lib/coupon-offers";
+import { computeOrderPricing, evaluateCheckoutPromo, WELCOME_OFFER_CODE } from "@/lib/coupon-offers";
 import { apiUrl } from "@/lib/api";
 import { openCashfreeModal } from "@/lib/cashfree-modal";
 import { COMPLIMENTARY_GIFT } from "@/lib/site-config";
@@ -148,7 +148,7 @@ interface DisplayCheckoutItem {
 }
 
 export default function CheckoutPage() {
-  const { items, totalPrice, clearCart, autoDiscountAmount: getAutoDiscountAmount, autoDiscountPercentage: getAutoDiscountPercentage } = useCartStore();
+  const { items, totalPrice, clearCart, autoDiscountPercentage: getAutoDiscountPercentage } = useCartStore();
   const { user, loading: authLoading, loginAnonymously } = useAuth();
   const router = useRouter();
   const mounted = useSyncExternalStore(emptySub, () => true, () => false);
@@ -193,42 +193,131 @@ export default function CheckoutPage() {
   const [promoCode, setPromoCode] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoError, setPromoError] = useState("");
+  const [promoValidating, setPromoValidating] = useState(false);
   const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
 
   const baseTotal = totalPrice();
-  const cartAutoDiscount = getAutoDiscountAmount ? getAutoDiscountAmount() : 0;
+  const paidItemCount = items.reduce((acc, item) => acc + Math.max(0, Math.floor(item.quantity || 0)), 0);
   const cartDiscountPercent = getAutoDiscountPercentage ? getAutoDiscountPercentage() : 0;
-  const deliveryFee = deliveryMethod === "international" ? 1500 : 0;
+  const pricingSummary = computeOrderPricing({
+    subtotal: baseTotal,
+    paidItemCount,
+    promoCode: promoApplied ? promoCode : "",
+    deliveryMethod,
+  });
+  const cartAutoDiscount = pricingSummary.autoDiscountAmount;
+  const deliveryFee = pricingSummary.shippingFee;
   const evaluatedPromo = promoApplied ? evaluateCheckoutPromo(promoCode, baseTotal) : null;
-  const promoDiscountAmount = evaluatedPromo?.valid ? evaluatedPromo.discountAmount : 0;
-  const totalDiscount = cartAutoDiscount + promoDiscountAmount;
+  const promoDiscountAmount = pricingSummary.promoDiscountAmount;
+  const totalDiscount = pricingSummary.totalDiscount;
   const isAdmin = user?.email && ["littlecodr@gmail.com", "srijanrai966@gmail.com", "coderdracwound@gmail.com"].includes(user.email.toLowerCase());
-  const finalTotal = isAdmin ? 1 : Math.max(0, baseTotal - totalDiscount + deliveryFee);
+  const finalTotal = isAdmin ? 1 : pricingSummary.finalTotal;
   const loggedBeginCheckout = useRef(false);
+
+  const validatePromoOnServer = async (
+    candidateCode: string,
+    opts?: { silentFail?: boolean }
+  ): Promise<boolean> => {
+    const localEval = evaluateCheckoutPromo(candidateCode, baseTotal);
+    if (!localEval.valid) {
+      if (!opts?.silentFail) setPromoError(localEval.error);
+      return false;
+    }
+
+    if (localEval.code !== WELCOME_OFFER_CODE) {
+      setPromoCode(localEval.code);
+      setPromoApplied(true);
+      setPromoError("");
+      return true;
+    }
+
+    setPromoValidating(true);
+    try {
+      const res = await fetch(apiUrl("/api/promo/validate"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code: localEval.code,
+          items: items.map((i) => ({
+            id: i.id,
+            variantId: i.variantId,
+            quantity: i.quantity,
+            isFree: false,
+          })),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          userId: user?.uid || "",
+          deliveryMethod,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        valid?: boolean;
+        code?: string;
+        error?: string;
+      } | null;
+
+      if (data && data.valid === false) {
+        setPromoApplied(false);
+        setPromoError(data.error || "WELCOME10 is only valid on your first order.");
+        try {
+          window.localStorage.removeItem("octopus_pending_coupon");
+        } catch {
+          // ignore
+        }
+        return false;
+      }
+
+      setPromoCode(localEval.code);
+      setPromoApplied(true);
+      setPromoError("");
+      return true;
+    } catch {
+      // Fallback gracefully on transient network issue while final check remains enforced server-side on payment
+      setPromoCode(localEval.code);
+      setPromoApplied(true);
+      setPromoError("");
+      return true;
+    } finally {
+      setPromoValidating(false);
+    }
+  };
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const urlCode = (params.get("coupon") || params.get("code") || "").trim().toUpperCase();
-    let pendingCode = "";
-    try {
-      pendingCode = (window.localStorage.getItem("octopus_pending_coupon") || "").trim().toUpperCase();
-    } catch {
-      pendingCode = "";
-    }
-    const candidateCode = urlCode || pendingCode;
-    if (!candidateCode) return;
+    const applyPending = () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlCode = (params.get("coupon") || params.get("code") || "").trim().toUpperCase();
+      let pendingCode = "";
+      try {
+        pendingCode = (window.localStorage.getItem("octopus_pending_coupon") || "").trim().toUpperCase();
+      } catch {
+        pendingCode = "";
+      }
+      const candidateCode = urlCode || pendingCode;
+      if (!candidateCode || baseTotal <= 0) return;
 
-    const result = evaluateCheckoutPromo(candidateCode, baseTotal);
-    if (!result.valid) return;
+      void validatePromoOnServer(candidateCode, { silentFail: true });
+    };
 
-    const raf = requestAnimationFrame(() => {
-      setPromoCode(result.code);
-      setPromoApplied(true);
-      setPromoError("");
-    });
-    return () => cancelAnimationFrame(raf);
+    const raf = requestAnimationFrame(applyPending);
+    window.addEventListener("octopus-coupon-updated", applyPending);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("octopus-coupon-updated", applyPending);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [baseTotal]);
+
+  useEffect(() => {
+    if (!promoApplied || promoCode !== WELCOME_OFFER_CODE) return;
+    const cleanEmail = formData.email.trim();
+    if (!cleanEmail.includes("@")) return;
+    const timer = window.setTimeout(() => {
+      void validatePromoOnServer(WELCOME_OFFER_CODE);
+    }, 500);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formData.email, formData.phone, promoApplied, promoCode]);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -506,6 +595,8 @@ export default function CheckoutPage() {
         userId: activeUserId,
         sessionId: currentSessionId,
         clientInfo,
+        promoCode: promoApplied ? promoCode : "",
+        deliveryMethod,
         shipping: {
           address: formData.address,
           city: formData.city,
@@ -514,6 +605,7 @@ export default function CheckoutPage() {
         },
         items: items.map(i => ({
           id: i.id,
+          variantId: i.variantId,
           title: i.title,
           price: i.price,
           quantity: i.quantity,
@@ -1154,19 +1246,13 @@ export default function CheckoutPage() {
                   {!promoApplied ? (
                     <button
                       type="button"
+                      disabled={promoValidating}
                       onClick={() => {
-                        const result = evaluateCheckoutPromo(promoCode, baseTotal);
-                        if (!result.valid) {
-                          setPromoError(result.error);
-                          return;
-                        }
-                        setPromoCode(result.code);
-                        setPromoApplied(true);
-                        setPromoError("");
+                        void validatePromoOnServer(promoCode);
                       }}
-                      className="bg-[#222222] hover:bg-black text-white rounded-lg px-6 text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer"
+                      className="bg-[#222222] hover:bg-black text-white rounded-lg px-6 text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer disabled:opacity-60"
                     >
-                      Apply
+                      {promoValidating ? "Checking..." : "Apply"}
                     </button>
                   ) : (
                     <button
@@ -1220,7 +1306,13 @@ export default function CheckoutPage() {
                 )}
                 <div className="flex justify-between text-sm text-[#5C5954]">
                   <span>Shipping</span>
-                  <span className="font-medium text-[#242424]">{deliveryMethod === "international" ? "₹1,500" : "Free Express"}</span>
+                  <span className="font-medium text-[#242424]">
+                    {deliveryFee > 0
+                      ? `₹${deliveryFee.toLocaleString("en-IN")}`
+                      : pricingSummary.promoFreeShipping
+                      ? "Free Express (WELCOME10)"
+                      : "Free Express"}
+                  </span>
                 </div>
                 <div className="flex justify-between items-end pt-4 mt-2 border-t border-[#E8E6E1]">
                   <span className="font-serif text-2xl text-[#242424]">Total</span>
@@ -1339,7 +1431,11 @@ export default function CheckoutPage() {
               <div className="flex justify-between text-[#5C5954]">
                 <span>Shipping</span>
                 <span className="font-semibold text-emerald-700">
-                  {deliveryMethod === "international" ? "₹1,500" : "FREE Express Pan-India"}
+                  {deliveryFee > 0
+                    ? `₹${deliveryFee.toLocaleString("en-IN")}`
+                    : pricingSummary.promoFreeShipping
+                    ? "FREE (WELCOME10 Perk)"
+                    : "FREE Express Pan-India"}
                 </span>
               </div>
               <div className="flex justify-between items-baseline pt-2 border-t border-[#E8E6E1] text-sm">

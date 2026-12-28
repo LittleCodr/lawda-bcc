@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Mail, CheckCircle2, ArrowRight } from "lucide-react";
 import { apiUrl } from "@/lib/api";
+import { WELCOME_STORAGE_KEYS } from "@/lib/welcome-offer";
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -36,6 +37,11 @@ export default function NewsletterForm() {
       }
       setStatus("done");
       setFeedback(data.message || "Subscribed to Octopus Perfumes dispatches.");
+      try {
+        window.localStorage.setItem(WELCOME_STORAGE_KEYS.subscribed, "1");
+      } catch {
+        // ignore storage errors
+      }
       setEmail("");
       setTouched(false);
     } catch {

@@ -15,6 +15,43 @@ export interface StoreCouponRule {
   label: string;
 }
 
+export interface PricingLineItem {
+  id: string;
+  variantId?: string;
+  quantity: number;
+  price?: number;
+  isFree?: boolean;
+}
+
+export interface PromoEvaluationResult {
+  valid: boolean;
+  code: string;
+  discountAmount: number;
+  freeShipping: boolean;
+  firstOrderOnly: boolean;
+  label: string;
+  error: string;
+}
+
+export interface OrderPricingSummary {
+  subtotal: number;
+  totalItems: number;
+  autoDiscountPercent: number;
+  autoDiscountAmount: number;
+  promoCode: string;
+  promoDiscountAmount: number;
+  promoLabel: string;
+  promoFreeShipping: boolean;
+  totalDiscount: number;
+  shippingFee: number;
+  finalTotal: number;
+}
+
+export const WELCOME_OFFER_CODE = "WELCOME10";
+export const WELCOME_DISCOUNT_RATE = 0.1;
+export const INTERNATIONAL_SHIPPING_FEE = 1500;
+export const COMPLIMENTARY_GIFT_ID = "naseem-aqua-10ml-decant";
+
 export const STORE_COUPON_RULES: Record<string, StoreCouponRule> = {
   // Legacy ₹1,000 vouchers (₹10,000+)
   TF1000: { code: "TF1000", discountAmount: 1000, minSubtotal: 10000, label: "₹1,000 Luxury Bottle Discount Applied!" },
@@ -44,6 +81,19 @@ export const STORE_COUPON_RULES: Record<string, StoreCouponRule> = {
   AHMED250: { code: "AHMED250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
 };
 
+export function normalizePromoCodeInput(rawCode: string): {
+  code: string;
+  hasMultipleCodes: boolean;
+} {
+  const trimmed = String(rawCode || "").trim().toUpperCase();
+  if (!trimmed) return { code: "", hasMultipleCodes: false };
+  const parts = trimmed.split(/[\s,;+|]+/).filter(Boolean);
+  if (parts.length > 1) {
+    return { code: parts[0], hasMultipleCodes: true };
+  }
+  return { code: parts[0] || trimmed, hasMultipleCodes: false };
+}
+
 export function getBestProductCoupon(unitPrice: number): CouponTierOffer | null {
   if (!Number.isFinite(unitPrice) || unitPrice <= 0) return null;
 
@@ -65,16 +115,54 @@ export function getBestProductCoupon(unitPrice: number): CouponTierOffer | null 
 
 export function evaluateCheckoutPromo(
   rawCode: string,
-  subtotal: number
-): { valid: boolean; code: string; discountAmount: number; label: string; error: string } {
-  const code = rawCode.trim().toUpperCase();
+  subtotal: number,
+  options?: { isFirstOrderEligible?: boolean }
+): PromoEvaluationResult {
+  const { code, hasMultipleCodes } = normalizePromoCodeInput(rawCode);
   if (!code) {
     return {
       valid: false,
       code: "",
       discountAmount: 0,
+      freeShipping: false,
+      firstOrderOnly: false,
       label: "",
       error: "Please enter a promo code.",
+    };
+  }
+
+  if (hasMultipleCodes) {
+    return {
+      valid: false,
+      code,
+      discountAmount: 0,
+      freeShipping: false,
+      firstOrderOnly: false,
+      label: "",
+      error: "Only one promo code can be applied per order.",
+    };
+  }
+
+  if (code === WELCOME_OFFER_CODE) {
+    if (options?.isFirstOrderEligible === false) {
+      return {
+        valid: false,
+        code,
+        discountAmount: 0,
+        freeShipping: false,
+        firstOrderOnly: true,
+        label: "",
+        error: "WELCOME10 is reserved exclusively for first-time orders.",
+      };
+    }
+    return {
+      valid: true,
+      code,
+      discountAmount: Math.floor(Math.max(0, subtotal) * WELCOME_DISCOUNT_RATE),
+      freeShipping: true,
+      firstOrderOnly: true,
+      label: "10% OFF First Order + Free Shipping Applied!",
+      error: "",
     };
   }
 
@@ -86,6 +174,8 @@ export function evaluateCheckoutPromo(
         valid: false,
         code,
         discountAmount: 0,
+        freeShipping: false,
+        firstOrderOnly: false,
         label: "",
         error: `Minimum order of ₹${rule.minSubtotal.toLocaleString("en-IN")} required for ${code}. Add ₹${shortfall} more to unlock ₹${rule.discountAmount.toLocaleString("en-IN")} OFF.`,
       };
@@ -93,7 +183,9 @@ export function evaluateCheckoutPromo(
     return {
       valid: true,
       code,
-      discountAmount: Math.min(rule.discountAmount, subtotal),
+      discountAmount: Math.min(rule.discountAmount, Math.max(0, subtotal)),
+      freeShipping: false,
+      firstOrderOnly: false,
       label: rule.label,
       error: "",
     };
@@ -106,6 +198,8 @@ export function evaluateCheckoutPromo(
         valid: false,
         code,
         discountAmount: 0,
+        freeShipping: false,
+        firstOrderOnly: false,
         label: "",
         error: `Minimum order of ₹5,000 required for ${code}. Add ₹${shortfall} more to unlock 5% OFF.`,
       };
@@ -113,7 +207,9 @@ export function evaluateCheckoutPromo(
     return {
       valid: true,
       code,
-      discountAmount: Math.floor(subtotal * 0.05),
+      discountAmount: Math.floor(Math.max(0, subtotal) * 0.05),
+      freeShipping: false,
+      firstOrderOnly: false,
       label: "5% OFF Promo Applied!",
       error: "",
     };
@@ -123,7 +219,51 @@ export function evaluateCheckoutPromo(
     valid: false,
     code,
     discountAmount: 0,
+    freeShipping: false,
+    firstOrderOnly: false,
     label: "",
     error: "Invalid or expired coupon. Please check the code and try again.",
+  };
+}
+
+export function computeOrderPricing(params: {
+  subtotal: number;
+  paidItemCount: number;
+  promoCode?: string | null;
+  deliveryMethod?: string | null;
+  isFirstOrderEligible?: boolean;
+}): OrderPricingSummary {
+  const subtotal = Math.max(0, Math.round(params.subtotal || 0));
+  const totalItems = Math.max(0, Math.floor(params.paidItemCount || 0));
+  const autoDiscountPercent = totalItems >= 3 ? 5 : totalItems === 2 ? 3 : 0;
+  const autoDiscountAmount = Math.floor(subtotal * (autoDiscountPercent / 100));
+
+  const trimmedCode = String(params.promoCode || "").trim();
+  const promoEval = trimmedCode
+    ? evaluateCheckoutPromo(trimmedCode, subtotal, {
+        isFirstOrderEligible: params.isFirstOrderEligible,
+      })
+    : null;
+
+  const promoDiscountAmount = promoEval?.valid ? promoEval.discountAmount : 0;
+  const promoFreeShipping = Boolean(promoEval?.valid && promoEval.freeShipping);
+  const totalDiscount = Math.min(subtotal, autoDiscountAmount + promoDiscountAmount);
+
+  const isInternational = params.deliveryMethod === "international";
+  const shippingFee = isInternational && !promoFreeShipping ? INTERNATIONAL_SHIPPING_FEE : 0;
+  const finalTotal = Math.max(0, subtotal - totalDiscount + shippingFee);
+
+  return {
+    subtotal,
+    totalItems,
+    autoDiscountPercent,
+    autoDiscountAmount,
+    promoCode: promoEval?.valid ? promoEval.code : "",
+    promoDiscountAmount,
+    promoLabel: promoEval?.valid ? promoEval.label : "",
+    promoFreeShipping,
+    totalDiscount,
+    shippingFee,
+    finalTotal,
   };
 }

@@ -22,6 +22,11 @@ import {
 } from "./routes/store";
 import { handleChatGet, handleChatPost } from "./routes/chat";
 import { handleAdminOverview, handleAdminUserDetail } from "./routes/admin";
+import {
+  handlePromoValidate,
+  handleWelcomeEligibilityGet,
+  handleWelcomeOfferPost,
+} from "./routes/welcome";
 
 export default {
   async fetch(
@@ -83,6 +88,13 @@ export default {
     }
     if (path === "/api/newsletter" && req.method === "POST") {
       return handleNewsletter(req, env);
+    }
+    if (path === "/api/welcome-offer") {
+      if (req.method === "GET") return handleWelcomeEligibilityGet(req);
+      if (req.method === "POST") return handleWelcomeOfferPost(req, env);
+    }
+    if (path === "/api/promo/validate" && req.method === "POST") {
+      return handlePromoValidate(req);
     }
     if (path === "/api/cart/event" && req.method === "POST") {
       return handleCartEvent(req, env);

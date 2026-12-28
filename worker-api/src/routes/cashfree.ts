@@ -1,6 +1,11 @@
 import type { Env } from "../types";
 import { fsGetDoc, fsSetMerge } from "../firestore";
 import {
+  computeVerifiedServerPricing,
+  markWelcomeCodeRedeemed,
+  type RawCartItemInput,
+} from "../pricing";
+import {
   dispatchVerifiedOrderConfirmation,
   formatISTDate,
   jsonResponse,
@@ -26,7 +31,10 @@ export async function handleCashfreeInit(req: Request, env: Env): Promise<Respon
       sessionId?: string;
       clientInfo?: Record<string, unknown>;
       shipping?: Record<string, string | undefined>;
-      items?: Array<{ title?: string; variantTitle?: string; quantity?: number; price?: number }>;
+      promoCode?: string;
+      promoCodes?: unknown;
+      deliveryMethod?: string;
+      items?: Array<{ id?: string; variantId?: string; isFree?: boolean; title?: string; variantTitle?: string; quantity?: number; price?: number }>;
     };
 
     const orderId = String(body.orderId || body.txnid || `ORD-${Date.now()}`).trim();
@@ -38,15 +46,31 @@ export async function handleCashfreeInit(req: Request, env: Env): Promise<Respon
     const items = Array.isArray(body.items) ? body.items : [];
     const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
 
-    const rawAmount = Number(body.amount || 0);
     const isAdminTest = [
       "littlecodr@gmail.com",
       "hello@buyoctopusperfume.in",
       "support@buyoctopusperfume.in",
     ].includes(email);
-    const payableInr = isAdminTest ? 1 : Number.isFinite(rawAmount) && rawAmount > 0 ? Number(rawAmount.toFixed(2)) : 0;
 
-    if (!payableInr) {
+    const verifiedPricing = await computeVerifiedServerPricing({
+      items: items as RawCartItemInput[],
+      promoCode: body.promoCode,
+      promoCodes: body.promoCodes,
+      deliveryMethod: body.deliveryMethod,
+      email,
+      phone,
+      userId: body.userId,
+    });
+    if (!verifiedPricing.ok) {
+      return jsonResponse(
+        { error: verifiedPricing.promoError || verifiedPricing.error || "Invalid order amount" },
+        400
+      );
+    }
+
+    const payableInr = isAdminTest ? 1 : verifiedPricing.finalTotal;
+
+    if (!payableInr || payableInr <= 0) {
       return jsonResponse({ error: "Invalid order amount" }, 400);
     }
 
@@ -232,6 +256,13 @@ export async function handleCashfreeVerify(req: Request, env: Env): Promise<Resp
       const userId = typeof existingOrder.userId === "string" ? existingOrder.userId : "";
       if (userId) {
         await fsSetMerge(`users/${userId}/orders/${orderId}`, paymentUpdate);
+      }
+      if (typeof existingOrder.promoCode === "string") {
+        await markWelcomeCodeRedeemed({
+          email: customerEmail,
+          promoCode: existingOrder.promoCode,
+          orderId,
+        });
       }
     } catch (dbWriteErr) {
       console.error("Firestore write failed during Cashfree verify:", dbWriteErr);

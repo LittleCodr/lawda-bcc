@@ -1,6 +1,11 @@
 import type { Env } from "../types";
 import { fsGetDoc, fsSetMerge } from "../firestore";
 import {
+  computeVerifiedServerPricing,
+  markWelcomeCodeRedeemed,
+  type RawCartItemInput,
+} from "../pricing";
+import {
   dispatchVerifiedOrderConfirmation,
   formatISTDate,
   hmacSha256Hex,
@@ -100,6 +105,18 @@ async function finalizeVerifiedRazorpayOrder(
     if (userId) {
       await fsSetMerge(`users/${userId}/orders/${orderId}`, paymentUpdate);
     }
+    if (typeof existingOrder.promoCode === "string") {
+      const shipEmail =
+        ((existingOrder.shippingDetails as Record<string, unknown> | undefined)?.email as string) ||
+        payment.email ||
+        payment.notes?.customerEmail ||
+        "";
+      await markWelcomeCodeRedeemed({
+        email: shipEmail,
+        promoCode: existingOrder.promoCode,
+        orderId,
+      });
+    }
   } catch (dbErr) {
     console.error("Firestore update error during Razorpay verify:", dbErr);
   }
@@ -177,19 +194,44 @@ export async function handleRazorpayCreateOrder(req: Request, env: Env): Promise
     const userId = String(body.userId || "").trim();
     const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
     const shipping = (body.shipping || {}) as Record<string, string | undefined>;
-    const items = Array.isArray(body.items) ? body.items : [];
-
-    const rawAmount = Number(body.amount);
-    if (!Number.isFinite(rawAmount) || rawAmount <= 0) {
-      return jsonResponse({ error: "Invalid order amount" }, 400);
-    }
+    const items = Array.isArray(body.items) ? (body.items as RawCartItemInput[]) : [];
+    const promoCode = typeof body.promoCode === "string" ? body.promoCode : "";
+    const deliveryMethod = typeof body.deliveryMethod === "string" ? body.deliveryMethod : "india";
 
     const isAdmin = [
       "littlecodr@gmail.com",
       "hello@buyoctopusperfume.in",
       "support@buyoctopusperfume.in",
     ].includes(email.toLowerCase());
-    const payableInr = isAdmin ? 1 : rawAmount;
+
+    let verifiedPricing: Awaited<ReturnType<typeof computeVerifiedServerPricing>> | null = null;
+    if (storefront === "octopusperfumes") {
+      verifiedPricing = await computeVerifiedServerPricing({
+        items,
+        promoCode,
+        promoCodes: body.promoCodes,
+        deliveryMethod,
+        email,
+        phone,
+        userId,
+      });
+      if (!verifiedPricing.ok) {
+        return jsonResponse(
+          { error: verifiedPricing.promoError || verifiedPricing.error || "Invalid order calculation" },
+          400
+        );
+      }
+    }
+
+    const rawAmount = Number(body.amount);
+    const payableInr = isAdmin
+      ? 1
+      : verifiedPricing
+      ? verifiedPricing.finalTotal
+      : rawAmount;
+    if (!Number.isFinite(payableInr) || payableInr <= 0) {
+      return jsonResponse({ error: "Invalid order amount" }, 400);
+    }
     const amountPaise = Math.max(100, Math.round(payableInr * 100));
 
     const rzpOrder = await razorpayRequest<RazorpayOrderEntity>(env, "/orders", {

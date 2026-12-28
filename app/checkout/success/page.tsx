@@ -31,6 +31,7 @@ import {
 } from "@/lib/invoice";
 import { formatPriceINR } from "@/lib/catalog-types";
 import { COMPLIMENTARY_GIFT } from "@/lib/site-config";
+import { WELCOME_STORAGE_KEYS } from "@/lib/welcome-offer";
 import toast from "react-hot-toast";
 
 interface VerifiedOrderDetails {
@@ -186,6 +187,12 @@ function SuccessContent() {
         setStatus("success");
 
         if (typeof window !== "undefined") {
+          try {
+            window.localStorage.setItem(WELCOME_STORAGE_KEYS.hasOrdered, "1");
+            window.localStorage.removeItem(WELCOME_STORAGE_KEYS.pendingCoupon);
+          } catch {
+            // ignore storage errors
+          }
           const trackKey = `purchase_tracked_${effectiveOrderId}`;
           if (!sessionStorage.getItem(trackKey)) {
             sessionStorage.setItem(trackKey, "true");

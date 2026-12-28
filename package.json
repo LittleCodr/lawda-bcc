@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "generate:feed": "node lib/generate-feeds.cjs",
-    "prebuild": "node lib/generate-feeds.cjs",
+    "generate:price-index": "node scripts/generate-price-index.cjs",
+    "prebuild": "node lib/generate-feeds.cjs && node scripts/generate-price-index.cjs",
+    "test": "node --import ./tests/register.mjs --test tests/*.test.mjs",
     "build": "next build --webpack",
     "dev": "next dev",
     "start": "next start",

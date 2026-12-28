@@ -350,6 +350,9 @@ export default function LiveChatWidget() {
   }, [isOpen]);
 
   useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.body.dataset.ayeshaOpen = isOpen ? "1" : "0";
+    }
     const wasOpen = prevIsOpenRef.current;
     prevIsOpenRef.current = isOpen;
 

@@ -1,6 +1,11 @@
 import type { Env } from "../types";
 import { fsGetDoc, fsSetMerge } from "../firestore";
 import {
+  computeVerifiedServerPricing,
+  markWelcomeCodeRedeemed,
+  type RawCartItemInput,
+} from "../pricing";
+import {
   CORS_HEADERS,
   dispatchVerifiedOrderConfirmation,
   formatISTDate,
@@ -46,17 +51,50 @@ export async function handlePayuHash(req: Request, env: Request extends never ? 
       return jsonResponse({ error: "PayU gateway not configured" }, 500);
     }
 
-    if (!txnid || rawAmount === undefined || rawAmount === null || rawAmount === "") {
+    if (!txnid || (!Array.isArray(body.items) && (rawAmount === undefined || rawAmount === null || rawAmount === ""))) {
       return jsonResponse({ error: "Missing required parameters: txnid or amount" }, 400);
     }
+
+    const items = Array.isArray(body.items) ? (body.items as RawCartItemInput[]) : [];
+    const promoCode = typeof body.promoCode === "string" ? body.promoCode : "";
+    const deliveryMethod = typeof body.deliveryMethod === "string" ? body.deliveryMethod : "india";
 
     const isAdmin = [
       "littlecodr@gmail.com",
       "hello@buyoctopusperfume.in",
       "support@buyoctopusperfume.in",
     ].includes(email.toLowerCase());
-    const numAmount = isAdmin ? 1.0 : Number(rawAmount);
-    const amountStr = !isNaN(numAmount) ? numAmount.toFixed(2) : String(rawAmount);
+
+    let verifiedPricing: Awaited<ReturnType<typeof computeVerifiedServerPricing>> | null = null;
+    if (udf1 === "octopusperfumes") {
+      verifiedPricing = await computeVerifiedServerPricing({
+        items,
+        promoCode,
+        promoCodes: body.promoCodes,
+        deliveryMethod,
+        email,
+        phone,
+        userId: udf2,
+      });
+      if (!verifiedPricing.ok) {
+        return jsonResponse(
+          { error: verifiedPricing.promoError || verifiedPricing.error || "Invalid order calculation" },
+          400
+        );
+      }
+    }
+
+    const numAmount = isAdmin
+      ? 1.0
+      : verifiedPricing
+      ? verifiedPricing.finalTotal
+      : Number(rawAmount);
+
+    if (!Number.isFinite(numAmount) || numAmount <= 0) {
+      return jsonResponse({ error: "Invalid payable order amount" }, 400);
+    }
+
+    const amountStr = numAmount.toFixed(2);
 
     const hashString = `${key}|${txnid}|${amountStr}|${productinfo}|${firstname}|${email}|${udf1}|${udf2}|${udf3}|${udf4}|${udf5}||||||${salt}`;
     const hash = await sha512Hex(hashString);
@@ -72,8 +110,25 @@ export async function handlePayuHash(req: Request, env: Request extends never ? 
       typeof body.clientInfo === "object" && body.clientInfo ? (body.clientInfo as Record<string, unknown>) : undefined
     );
     const shipping = (body.shipping || {}) as Record<string, string | undefined>;
-    const items = Array.isArray(body.items) ? body.items : [];
     const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
+
+    if (udf1 === "octopusperfumes" && verifiedPricing) {
+      const cleanOrderId = txnid.replace(/_PREPAY_\d+$/, "");
+      const serverOrderPricing = {
+        subtotal: verifiedPricing.subtotal,
+        autoDiscount: verifiedPricing.autoDiscountAmount,
+        promoDiscount: verifiedPricing.promoDiscountAmount,
+        discountAmount: verifiedPricing.totalDiscount,
+        promoCode: verifiedPricing.promoCode || null,
+        shippingFee: verifiedPricing.shippingFee,
+        total: isAdmin ? 1 : verifiedPricing.finalTotal,
+        updatedAt: new Date(),
+      };
+      await fsSetMerge(`orders/${cleanOrderId}`, serverOrderPricing).catch(() => {});
+      if (udf2 && !udf2.startsWith("guest_")) {
+        await fsSetMerge(`users/${udf2}/orders/${cleanOrderId}`, serverOrderPricing).catch(() => {});
+      }
+    }
 
     const timeIST = formatISTDate();
     const addressLine = [
@@ -241,16 +296,27 @@ export async function handlePayuCallback(req: Request, env: Env): Promise<Respon
       };
 
       try {
+        const existingSnap = await fsGetDoc(`orders/${orderId}`).catch(() => ({
+          exists: false,
+          data: {} as Record<string, unknown>,
+        }));
         await fsSetMerge(`orders/${orderId}`, paymentUpdate);
         let targetUserId = udf2;
-        if (!targetUserId) {
-          const rootSnap = await fsGetDoc(`orders/${orderId}`);
-          if (rootSnap.exists && typeof rootSnap.data.userId === "string") {
-            targetUserId = rootSnap.data.userId;
-          }
+        if (!targetUserId && existingSnap.exists && typeof existingSnap.data.userId === "string") {
+          targetUserId = existingSnap.data.userId;
         }
         if (targetUserId) {
           await fsSetMerge(`users/${targetUserId}/orders/${orderId}`, paymentUpdate);
+        }
+        if (existingSnap.exists && typeof existingSnap.data.promoCode === "string") {
+          await markWelcomeCodeRedeemed({
+            email:
+              email ||
+              ((existingSnap.data.shippingDetails as Record<string, unknown> | undefined)?.email as string) ||
+              "",
+            promoCode: existingSnap.data.promoCode,
+            orderId,
+          });
         }
       } catch (dbErr) {
         console.error("PayU callback Firestore write error:", dbErr);
@@ -505,6 +571,13 @@ export async function handlePayuVerify(req: Request, env: Env): Promise<Response
         await fsSetMerge(`users/${existingData.userId}/orders/${cleanOrderId}`, paymentUpdate).catch(
           () => {}
         );
+      }
+      if (typeof existingData.promoCode === "string") {
+        await markWelcomeCodeRedeemed({
+          email: customerEmail,
+          promoCode: existingData.promoCode,
+          orderId: cleanOrderId,
+        });
       }
 
       if (!wasAlreadyPaid) {

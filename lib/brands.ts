@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { normalizeVendorName, slugifyBrandName } from "./catalog-types";
 
 export interface BrandInfo {
   name: string;
@@ -10,27 +11,8 @@ export interface BrandInfo {
   maxPrice: number;
 }
 
-const BRAND_ALIASES: Record<string, string> = {
-  Bvlagri: "Bvlgari",
-  Eze: "Eze Perfume",
-  "EZE Perfume": "Eze Perfume",
-  "IncredibleIndriya Beauty Essentials PVT LTD.": "Eze Perfume",
-};
-
-function normalizeName(vendor?: string | null): string {
-  const clean = (vendor || "").trim();
-  if (!clean) return "Octopus Perfumes";
-  return BRAND_ALIASES[clean] || clean;
-}
-
-export function slugifyBrand(name: string): string {
-  return normalizeName(name)
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+// One normaliser for pages and sitemaps: two copies had drifted apart and listed a 404 brand URL
+export const slugifyBrand = slugifyBrandName;
 
 let cachedBrands: BrandInfo[] | null = null;
 
@@ -53,7 +35,7 @@ export function getAllBrands(): BrandInfo[] {
     if (!/^(Perfume|Perfume & Cologne|perf)$/i.test(pType)) continue;
     if (/\bgift card\b|\bblotter\b|\bstrips\b/i.test(p.title || "")) continue;
 
-    const brand = normalizeName(p.vendor);
+    const brand = normalizeVendorName(p.vendor);
     if (brand === "Perfume Network India" || brand === "Buy 1 Get 1 Free") continue;
 
     const slug = slugifyBrand(brand);

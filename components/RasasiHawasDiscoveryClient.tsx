@@ -4,10 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
-import {
-  getSeededRecentPurchaseCount,
-  getRandomRecentPurchaseCount,
-} from "@/lib/recent-purchases";
 import CouponTicketCard from "@/components/CouponTicketCard";
 import {
   ShoppingBag,
@@ -207,10 +203,6 @@ export default function RasasiHawasDiscoveryClient({
     message: string;
   } | null>(null);
 
-  const [recentPurchaseCount, setRecentPurchaseCount] = useState<number>(() =>
-    getSeededRecentPurchaseCount(product.handle)
-  );
-
   // Live Firestore reviews (never seeded with fake data)
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
@@ -235,13 +227,6 @@ export default function RasasiHawasDiscoveryClient({
       ? Math.round(((compareAt - unitPrice) / compareAt) * 100)
       : product.discountPct;
   const inStock = activeVariant ? activeVariant.available : product.available;
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      setRecentPurchaseCount(getRandomRecentPurchaseCount());
-    });
-    return () => cancelAnimationFrame(id);
-  }, []);
 
   useEffect(() => {
     trackEcommerceEvent("view_item", {
@@ -647,21 +632,6 @@ export default function RasasiHawasDiscoveryClient({
                 <h1 className="font-serif text-[30px] sm:text-[40px] font-semibold text-white leading-[1.12] tracking-tight">
                   Rasasi Hawas Series Discovery Set
                 </h1>
-
-                {/* Recent 30-day Purchases Counter (hydrated safely) */}
-                <p className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#D1D5DB]">
-                  <span
-                    className="h-2 w-2 rounded-full bg-emerald-400 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    This item was purchased by{" "}
-                    <strong className="font-semibold text-white tabular-nums">
-                      {recentPurchaseCount}
-                    </strong>{" "}
-                    customers in the last 30 days
-                  </span>
-                </p>
 
                 {/* AEO Direct-Answer Concise Introduction (First 120 words) */}
                 <p className="text-sm text-[#C7C9D1] mt-3 leading-relaxed">

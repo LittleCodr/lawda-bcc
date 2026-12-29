@@ -7,12 +7,10 @@ export const revalidate = false;
 
 export async function GET() {
   const DOMAIN = CANONICAL_ORIGIN;
-  const now = "2026-12-01";
 
   const urls = [
     `  <url>
     <loc>${DOMAIN}/journal</loc>
-    <lastmod>${now}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`,

@@ -4,13 +4,11 @@ export const dynamic = "force-static";
 export const revalidate = false;
 
 export async function GET() {
-  const now = new Date().toISOString().split("T")[0];
   const allHandles = getValidCollectionSlugs();
 
   const xmlUrls = allHandles.map(
     (handle) => `  <url>
     <loc>${SITE_URL}/collections/${escapeXml(handle)}</loc>
-    <lastmod>${now}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`

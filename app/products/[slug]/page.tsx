@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import {
-  getAllPerfumeSummaries,
   getAllProducts,
   getProductByHandle,
   getSimilarProducts,
   toGridSummary,
   toProductSummary,
 } from "@/lib/catalog";
+import { getBrandNeighbours } from "@/lib/related-products";
 import {
   HARSH_BENIWAL_HANDLES,
   buildProductBreadcrumbJsonLd,
@@ -111,15 +111,9 @@ export default async function ProductPage({
 
   const summary = toGridSummary(toProductSummary(product));
   const similarProducts = getSimilarProducts(product, 10).map(toGridSummary);
-  const sameBrandProducts = getAllPerfumeSummaries()
-    .filter(
-      (p) =>
-        p.brandSlug === product.brandSlug &&
-        p.handle !== product.handle &&
-        p.available
-    )
-    .slice(0, 10)
-    .map(toGridSummary);
+  const sameBrandProducts = getBrandNeighbours(getAllProducts(false), product, 10).map((p) =>
+    toGridSummary(toProductSummary(p))
+  );
 
   const productSchema = buildProductJsonLd(product);
   const breadcrumbSchema = buildProductBreadcrumbJsonLd(product);

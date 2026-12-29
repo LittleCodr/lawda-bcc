@@ -204,12 +204,7 @@ export default function RootLayout({
                       "width": "512",
                       "height": "512"
                     },
-                    "sameAs": SITE_SOCIAL_URLS,
-                    "founder": {
-                      "@type": "Person",
-                      "name": "Octopus Perfume",
-                      "sameAs": SITE_SOCIAL_URLS
-                    },
+                    ...(SITE_SOCIAL_URLS.length > 0 ? { "sameAs": SITE_SOCIAL_URLS } : {}),
                     "address": {
                       "@type": "PostalAddress",
                       "streetAddress": "Shri Shanta Sharnam",

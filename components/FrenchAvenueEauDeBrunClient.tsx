@@ -4,10 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
-import {
-  getSeededRecentPurchaseCount,
-  getRandomRecentPurchaseCount,
-} from "@/lib/recent-purchases";
 import CouponTicketCard from "@/components/CouponTicketCard";
 import {
   ShoppingBag,
@@ -243,10 +239,6 @@ export default function FrenchAvenueEauDeBrunClient({
     message: string;
   } | null>(null);
 
-  const [recentPurchaseCount, setRecentPurchaseCount] = useState<number>(() =>
-    getSeededRecentPurchaseCount(product.handle)
-  );
-
   // Live Firestore reviews strictly for Eau De Brun
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
@@ -259,13 +251,6 @@ export default function FrenchAvenueEauDeBrunClient({
 
   const primaryActionRef = useRef<HTMLDivElement>(null);
   const [showStickyMobile, setShowStickyMobile] = useState(false);
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      setRecentPurchaseCount(getRandomRecentPurchaseCount());
-    });
-    return () => cancelAnimationFrame(id);
-  }, []);
 
   useEffect(() => {
     trackEcommerceEvent("view_item", {
@@ -629,21 +614,6 @@ export default function FrenchAvenueEauDeBrunClient({
               </h1>
               <p className="text-sm text-[#6E675C] mt-1 font-medium">
                 100ml Eau de Parfum · Unisex · Oriental Citrus
-              </p>
-
-              {/* Dynamic Recent Purchases Line */}
-              <p className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#242424]">
-                <span
-                  className="h-2 w-2 rounded-full bg-[#347A54] shrink-0"
-                  aria-hidden="true"
-                />
-                <span>
-                  This item was purchased by{" "}
-                  <strong className="font-semibold tabular-nums">
-                    {recentPurchaseCount}
-                  </strong>{" "}
-                  customers in the last 30 days
-                </span>
               </p>
 
               {/* AEO / GEO Direct-Answer Intro */}

@@ -492,7 +492,7 @@ async function main() {
   const pdfBuffer = Buffer.from(doc.output("arraybuffer"));
 
   // 1. Save in public directory of the app
-  const publicPdfPath = path.join(rootDir, "public", "Octopus_Perfumes_Shipping_Manifest_Last_15_Days.pdf");
+  const publicPdfPath = path.join(rootDir, "private-exports", "Octopus_Perfumes_Shipping_Manifest_Last_15_Days.pdf");
   fs.writeFileSync(publicPdfPath, pdfBuffer);
   console.log(`💾 Saved public PDF: ${publicPdfPath} (${(pdfBuffer.length / 1024).toFixed(1)} KB)`);
 
@@ -505,7 +505,7 @@ async function main() {
   }
 
   // 3. Save a JSON report alongside for programmatic access
-  const jsonPath = path.join(rootDir, "public", "paid_orders_last_15_days.json");
+  const jsonPath = path.join(rootDir, "private-exports", "paid_orders_last_15_days.json");
   fs.writeFileSync(jsonPath, JSON.stringify(orders, null, 2));
   console.log(`💾 Saved JSON summary: ${jsonPath}`);
 

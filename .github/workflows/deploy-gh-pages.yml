@@ -53,7 +53,8 @@ jobs:
           trap restore EXIT
 
           npm run build
-          node lib/generate-remaining-static-products.cjs
+          node --import ./scripts/lib/register-app-ts.mjs scripts/generate-product-pages.mjs
+          node scripts/verify-static-seo.mjs
           touch out/.nojekyll
           du -sh out
 

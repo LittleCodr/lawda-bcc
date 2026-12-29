@@ -5,19 +5,16 @@ export const revalidate = false;
 
 export async function GET() {
   const brands = getVerifiedBrandEntries();
-  const now = new Date().toISOString().split("T")[0];
 
   const brandUrls = [
     `  <url>
     <loc>${SITE_URL}/brands</loc>
-    <lastmod>${now}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>`,
     ...brands.map(
       (b) => `  <url>
     <loc>${SITE_URL}/brands/${escapeXml(b.slug)}</loc>
-    <lastmod>${now}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>`

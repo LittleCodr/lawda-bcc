@@ -16,10 +16,9 @@ export const SITE_EMAILS = {
   orders: "orders@buyoctopusperfume.in",
 } as const;
 
-export const SITE_SOCIAL_URLS = [
-  "https://www.youtube.com/@TheHarshBeniwal",
-  "https://www.instagram.com/harshbeniwal",
-] as const;
+// Only profiles the store itself controls belong here: they are published as the
+// Organization's sameAs, which search and AI engines use to resolve who the store is.
+export const SITE_SOCIAL_URLS: readonly string[] = [];
 
 export const HISTORICAL_HOSTNAMES = [
   "www.buyoctopusperfume.in",

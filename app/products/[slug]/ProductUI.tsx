@@ -4,9 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
-import {
-  getSeededRecentPurchaseCount,
-} from "@/lib/recent-purchases";
 import CouponTicketCard from "@/components/CouponTicketCard";
 import {
   ShoppingBag,
@@ -93,7 +90,6 @@ export default function ProductUI({
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [buyingNow, setBuyingNow] = useState(false);
-  const recentPurchaseCount = getSeededRecentPurchaseCount(product.handle);
   const resolvedFaqs = faqItems ?? buildProductFaqItems(product);
 
   // Delivery Pincode Estimator state
@@ -133,6 +129,14 @@ export default function ProductUI({
   const inStock = activeVariant ? activeVariant.available : product.available;
   const primaryImage =
     activeVariant?.featuredImage || product.image || "/placeholder.svg";
+
+  // Honour ?variant= so Shopping/schema variant links open on the price they advertise
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("variant");
+    if (!requested || !product.variants.some((v) => v.id === requested)) return;
+    const id = requestAnimationFrame(() => setSelectedVariantId(requested));
+    return () => cancelAnimationFrame(id);
+  }, [product.variants]);
 
   useEffect(() => {
     const el = primaryActionRef.current;
@@ -440,22 +444,6 @@ export default function ProductUI({
               {product.tagline && (
                 <p className="text-sm text-[#5C5954] mt-2 leading-relaxed">
                   {product.tagline}
-                </p>
-              )}
-
-              {product.isPerfume && (
-                <p className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#242424]">
-                  <span
-                    className="h-2 w-2 rounded-full bg-[#347A54] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    This item was purchased by{" "}
-                    <strong className="font-semibold tabular-nums">
-                      {recentPurchaseCount}
-                    </strong>{" "}
-                    customers in the last 30 days
-                  </span>
                 </p>
               )}
 

@@ -62,3 +62,8 @@ worker-api/worker-configuration.d.ts
 
 
 
+
+# customer data exports: never commit, never place in public/
+private-exports/
+public/*orders*.json
+public/Shiprocket*.csv

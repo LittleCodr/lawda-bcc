@@ -322,7 +322,7 @@ export function sanitizeProductHtml(html?: string | null): string {
       "<span>$1</span>"
     )
     // Remove generic Shopify SEO anchor noise to external sites
-    .replace(/Perfume Network\s*India|Perfume\s*Palace|Friday\s*Charm|Belvish/gi, "Octopus Perfumes");
+    .replace(/Perfume\s*Network(?:\s*India)?|Perfume\s*Palace|Friday\s*Charm|Belvish/gi, "Octopus Perfumes");
 
   // Drop "Please Note:" promo footer lines referencing external offers
   out = out.replace(/<p[^>]*>\s*<strong>Please Note:<\/strong>[\s\S]*?<\/p>/gi, "");
@@ -418,13 +418,17 @@ function classifyBrandTier(vendor: string, isPerfume: boolean): BrandTier {
   return "designer";
 }
 
+const BOTH_GENDERS =
+  /\b(?:men|man|him|homme)\b\s*(?:&|and|,|\/|\+)\s*(?:for\s+)?\b(?:women|woman|her|femme)\b|\b(?:women|woman|her|femme)\b\s*(?:&|and|,|\/|\+)\s*(?:for\s+)?\b(?:men|man|him|homme)\b/;
+
 function detectGender(title: string, tags: string[], plainText: string): FragranceGender {
   const t = `${title} ${tags.join(" ")}`.toLowerCase();
-  if (/\bunisex\b|\bfor women and men\b|\bfor men and women\b/.test(t)) return "Unisex";
-  if (/\bfor women\b|\bwomen\b|\bfemme\b|\bpour femme\b|\bmiss\b|\bgood girl\b|\bher\b/.test(t)) {
+  // Title first: tags on unisex products often carry both men and women collections
+  if (BOTH_GENDERS.test(title.toLowerCase()) || /\bunisex\b/.test(t)) return "Unisex";
+  if (/\bfor women\b|\bwomen\b|\bwoman\b|\bfemme\b|\bpour femme\b|\bmiss\b|\bgood girl\b|\bher\b/.test(t)) {
     return "Women";
   }
-  if (/\bfor men\b|\bmen\b|\bhomme\b|\bpour homme\b|\badonis\b|\bhim\b/.test(t)) {
+  if (/\bfor men\b|\bmen\b|\bman\b|\bhomme\b|\bpour homme\b|\badonis\b|\bhim\b/.test(t)) {
     return "Men";
   }
   if (/\bunisex\b/i.test(plainText)) return "Unisex";

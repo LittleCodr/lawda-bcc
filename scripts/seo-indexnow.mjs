@@ -36,19 +36,23 @@ async function waitForKeyVerification(maxAttempts = 40) {
   return false;
 }
 
-async function fetchLiveSitemapUrls() {
-  const res = await fetch(`${LIVE_BASE}/sitemap.xml`, {
+async function fetchSitemapLocs(url) {
+  const res = await fetch(url, {
     headers: { "User-Agent": "OctopusIndexNowBot/1.0" },
     signal: AbortSignal.timeout(30000),
   });
-  if (!res.ok) throw new Error(`Failed to fetch sitemap.xml: HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
   const xml = await res.text();
-  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
-    m[1]
-      .trim()
-      .replace(/^https?:\/\/www\.buyoctopusperfume\.in/i, LIVE_BASE)
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  if (!xml.includes("<sitemapindex")) return locs;
+  return (await Promise.all(locs.map(fetchSitemapLocs))).flat();
+}
+
+async function fetchLiveSitemapUrls() {
+  const lists = await Promise.all(
+    [`${LIVE_BASE}/sitemap.xml`, `${LIVE_BASE}/sitemap_perfumes.xml`].map(fetchSitemapLocs)
   );
-  return Array.from(new Set(locs));
+  return Array.from(new Set(lists.flat()));
 }
 
 async function submitIndexNowBatch(endpoint, urls, batchIdx, totalBatches) {

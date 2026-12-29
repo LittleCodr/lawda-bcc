@@ -298,6 +298,11 @@ const HARSH_BENIWAL_PRODUCT_COPY: Record<
   },
 };
 
+/** Decants/samples are repackaged from a full bottle, so they must never be described as factory sealed. */
+export function isDecantProduct(title: string): boolean {
+  return /\bdecant\b|\bsample\b/i.test(title || "");
+}
+
 export function buildProductSeoMeta(product: EnrichedProduct): {
   title: string;
   description: string;
@@ -367,17 +372,28 @@ export function buildProductSeoMeta(product: EnrichedProduct): {
         ? `${product.families.slice(0, 2).join(" & ")} profile.`
         : "";
 
-  const priceText = product.price > 0 ? `Available at ${formatPriceINR(product.price)}. ` : "";
+  const priceText = product.price > 0 ? `${formatPriceINR(product.price)}. ` : "";
   const stockText = product.available ? "In stock" : "Currently out of stock";
   const volumeLabel = product.primarySize && product.primarySize !== "Standard" ? ` (${product.primarySize})` : "";
 
+  const isDecant = isDecantProduct(product.title);
+  const packText = isDecant ? "hand-decanted sample" : "sealed batch-coded bottle";
+  const lead = hasConcentrationSynonym || titleLower.includes(product.concentration.toLowerCase())
+    ? nameWithBrand
+    : `${nameWithBrand} ${product.concentration}`;
+  const audience = /\b(?:unisex|men|man|women|woman|homme|femme)\b/i.test(cleanRawTitle)
+    ? ""
+    : product.gender === "Unisex"
+      ? " for men and women"
+      : ` for ${product.gender.toLowerCase()}`;
+  // Price and stock come before notes so truncation never cuts them
   let seoDescription =
-    `Buy authentic ${nameWithBrand} ${product.concentration}${volumeLabel} for ${product.gender} in India. ${scentSummary} ${priceText}${stockText} — sealed batch-coded bottle with free pan-India express delivery.`
+    `Buy ${lead}${volumeMissing ? volumeLabel : ""}${audience} online in India. ${priceText}${stockText}, ${packText}, free delivery. ${scentSummary}`
       .replace(/\s+/g, " ")
       .trim();
 
-  if (seoDescription.length > 165) {
-    seoDescription = seoDescription.slice(0, 162).replace(/[,\s;]+$/, "") + "...";
+  if (seoDescription.length > 160) {
+    seoDescription = seoDescription.slice(0, 157).replace(/[,\s;]+\S*$/, "") + "...";
   }
 
   return {
@@ -413,11 +429,10 @@ export function buildProductJsonLd(product: EnrichedProduct, overrideCanonicalUr
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
-      seller: {
-        "@type": "Organization",
-        name: "Octopus Perfumes",
-        url: CANONICAL_ORIGIN,
-      },
+      // In-house Octopus EDPs are checked out on buyoctopus.com, not on this site
+      seller: product.isFlagship
+        ? { "@type": "Organization", name: "BuyOctopus", url: "https://buyoctopus.com" }
+        : { "@type": "Organization", name: BRAND_NAME, url: CANONICAL_ORIGIN },
       shippingDetails: STANDARD_SHIPPING_DETAILS,
       hasMerchantReturnPolicy: STANDARD_RETURN_POLICY,
     };
@@ -550,7 +565,12 @@ export function buildProductFaqItems(product: EnrichedProduct): ProductFaqItem[]
       q: `How does ${product.title} perform in Indian weather?`,
       a: concentrationGuide,
     },
-    {
+    isDecantProduct(product.title)
+      ? {
+          q: `Is ${product.title} a factory-sealed bottle?`,
+          a: `No. This is a decant/sample: a small quantity transferred from a full bottle into a travel atomiser, so you can try the scent before buying a full-size bottle. It is sold and invoiced by ${LEGAL_ENTITY_NAME} (GSTIN: ${COMPANY_GSTIN}).`,
+        }
+      : {
       q: `Is ${product.title} at ${BRAND_NAME} 100% original and factory sealed?`,
       a: `Yes. Sold and invoiced by ${LEGAL_ENTITY_NAME} (CIN: ${COMPANY_CIN}, GSTIN: ${COMPANY_GSTIN}), ${product.title} ships in original factory-cellophane-sealed packaging with verifiable batch codes on both carton and bottle.${authCertificateNote}`,
     },

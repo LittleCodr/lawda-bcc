@@ -355,7 +355,7 @@ def write_csv(filepath):
     print(f"Successfully generated Shiprocket CSV at: {filepath} with {len(rows)-2} order item rows.")
 
 if __name__ == "__main__":
-    public_path = "/Users/mayank/Developer/lawda-bcc/public/Shiprocket_Bulk_Order_Import.csv"
+    public_path = "/Users/mayank/Developer/lawda-bcc/private-exports/Shiprocket_Bulk_Order_Import.csv"
     brain_path = "/Users/mayank/.gemini/antigravity/brain/1a445ec3-73ea-4ad0-a66b-6273694fbc37/Shiprocket_Bulk_Order_Import.csv"
     
     write_csv(public_path)

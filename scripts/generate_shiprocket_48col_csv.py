@@ -277,7 +277,7 @@ def write_files():
     
     destinations = [
         os.path.expanduser("~/Downloads/Shiprocket_Bulk_Order_Import.csv"),
-        "/Users/mayank/Developer/lawda-bcc/public/Shiprocket_Bulk_Order_Import.csv",
+        "/Users/mayank/Developer/lawda-bcc/private-exports/Shiprocket_Bulk_Order_Import.csv",
         "/Users/mayank/.gemini/antigravity/brain/1a445ec3-73ea-4ad0-a66b-6273694fbc37/Shiprocket_Bulk_Order_Import.csv"
     ]
     

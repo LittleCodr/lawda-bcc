@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 export const revalidate = false;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // No lastModified on these entries: stamping build time on every URL makes Google ignore the field
   const entryMap = new Map<string, MetadataRoute.Sitemap[number]>();
 
   const upsert = (entry: MetadataRoute.Sitemap[number]) => {
@@ -26,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Homepage (high priority + new architectural hero visuals)
   upsert({
     url: SITE_URL,
-    lastModified: now,
     changeFrequency: "daily",
     priority: 1.0,
     images: [
@@ -62,7 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const page of corePages) {
     upsert({
       url: `${SITE_URL}${page.path}`,
-      lastModified: now,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
     });
@@ -72,7 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const handle of getHarshBeniwalPerfumeHandles()) {
     upsert({
       url: `${SITE_URL}/harsh-beniwal/octopus/perfumes/${handle}`,
-      lastModified: now,
       changeFrequency: "daily",
       priority: 0.95,
     });
@@ -100,7 +97,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of getValidCollectionSlugs()) {
     upsert({
       url: `${SITE_URL}/collections/${slug}`,
-      lastModified: now,
       changeFrequency: highPriorityCollections.has(slug) ? "daily" : "weekly",
       priority: highPriorityCollections.has(slug) ? 0.9 : 0.8,
     });
@@ -110,7 +106,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const brand of getVerifiedBrandEntries()) {
     upsert({
       url: `${SITE_URL}/brands/${brand.slug}`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.85,
     });

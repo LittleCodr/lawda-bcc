@@ -6,11 +6,11 @@
  * ✅ Order Paid & Verified (Prepaid / PayU / Cashfree)
  */
 
-export const TELEGRAM_BOT_TOKEN =
-  process.env.TELEGRAM_BOT_TOKEN || "8878473167:AAH0MBRxFDUc7qbged9fMlypBapGu4QBovk";
+export const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
 export const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || "5804733110";
 
 export async function sendTelegramMessage(text: string): Promise<boolean> {
+  if (!TELEGRAM_BOT_TOKEN) return false;
   try {
     const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: "POST",

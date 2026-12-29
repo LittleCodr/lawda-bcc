@@ -111,8 +111,9 @@ export async function POST(req: Request) {
 
         // Send Telegram Notification (keeps existing format exactly as requested)
         try {
-          const botToken = process.env.TELEGRAM_BOT_TOKEN || "8878473167:AAH0MBRxFDUc7qbged9fMlypBapGu4QBovk";
+          const botToken = process.env.TELEGRAM_BOT_TOKEN || "";
           const chatId = process.env.TELEGRAM_CHAT_ID || "5804733110";
+          if (!botToken) throw new Error("Missing TELEGRAM_BOT_TOKEN");
           const message = `✅ *New Order Paid & Verified!*\n\n` +
             `*Order ID:* \`${orderId}\`\n` +
             `*Amount:* ₹${amount}\n` +

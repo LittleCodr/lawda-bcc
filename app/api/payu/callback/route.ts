@@ -75,10 +75,10 @@ export async function POST(req: Request) {
         const isInternshipsHub = udf1 === "internshipshub" || udf1 === "internships-hub";
         const isMyInternships = udf1 === "myinternships" || udf1 === "myinternships.online" || udf1.startsWith("myinternship");
         const botToken = isUnderneat
-          ? "9151093535:AAGH4WqU_QHGgLaKUvnn_-hFGG81dsQclAI"
+          ? process.env.UNDERNEAT_TG_BOT_TOKEN || ""
           : isNamoNarayana
-          ? "8816035157:AAHzskP8Jpbtxx0HrVYt-pYc6eviVyt54qs"
-          : process.env.TELEGRAM_BOT_TOKEN || "8878473167:AAH0MBRxFDUc7qbged9fMlypBapGu4QBovk";
+          ? process.env.NAMONARAYANA_TG_BOT_TOKEN || ""
+          : process.env.TELEGRAM_BOT_TOKEN || "";
         const chatId = process.env.TELEGRAM_CHAT_ID || "5804733110";
         const brandTitle = isMyInternships
           ? "myinternships.online (PayU)"

@@ -27,10 +27,10 @@ export async function POST(req: Request) {
       const orderId = payload.data?.order?.order_id;
       const amount = payload.data?.payment?.payment_amount || "Unknown";
 
-      if (orderId) {
+      if (orderId && process.env.TELEGRAM_BOT_TOKEN) {
         const message = `✅ *New Order Paid! (Webhook)*\n\n*Order ID:* \`${orderId}\`\n*Amount:* ₹${amount}`;
         
-        await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN || "8878473167:AAH0MBRxFDUc7qbged9fMlypBapGu4QBovk"}/sendMessage`, {
+        await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

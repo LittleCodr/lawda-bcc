@@ -111,53 +111,61 @@ export async function POST(req: Request) {
     if (isSarkarPerfumes || isTheSouledStore || isShophyphen || isWlues) {
       // Handled directly by external storefront (sarkarperfumes.shop / thesouledstore.online / shophyphen.in / wlues.shop)
     } else if (isUnderneat) {
-      const underneatBot = "9151093535:AAGH4WqU_QHGgLaKUvnn_-hFGG81dsQclAI";
-      const chatId = "5804733110";
-      fetch(`https://api.telegram.org/bot${underneatBot}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: `🟠 *Payment Initiated on Underneat (PayU Gateway)*\n\n🆔 *Order ID:* \`${txnid}\`\n💵 *Amount:* ₹${numAmount}\n👤 *Customer:* ${firstname} (${phone})\n📧 *Email:* ${email}\n🛍 *Items:* ${productinfo}`,
-          parse_mode: "Markdown",
-        }),
-      }).catch((e) => console.error("Underneat TG alert error:", e));
+      const underneatBot = process.env.UNDERNEAT_TG_BOT_TOKEN || "";
+      const chatId = process.env.TELEGRAM_CHAT_ID || "5804733110";
+      if (underneatBot) {
+        fetch(`https://api.telegram.org/bot${underneatBot}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: `🟠 *Payment Initiated on Underneat (PayU Gateway)*\n\n🆔 *Order ID:* \`${txnid}\`\n💵 *Amount:* ₹${numAmount}\n👤 *Customer:* ${firstname} (${phone})\n📧 *Email:* ${email}\n🛍 *Items:* ${productinfo}`,
+            parse_mode: "Markdown",
+          }),
+        }).catch((e) => console.error("Underneat TG alert error:", e));
+      }
     } else if (isNamoNarayana) {
-      const namoBot = "8816035157:AAHzskP8Jpbtxx0HrVYt-pYc6eviVyt54qs";
-      const chatId = "5804733110";
-      fetch(`https://api.telegram.org/bot${namoBot}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: `🟠 *Payment Initiated on Namo Narayana (PayU Gateway)*\n\n🆔 *Order ID:* \`${txnid}\`\n💵 *Amount:* ₹${numAmount}\n👤 *Customer:* ${firstname} (${phone})\n📧 *Email:* ${email}\n🛍 *Items:* ${productinfo}`,
-          parse_mode: "Markdown",
-        }),
-      }).catch((e) => console.error("Namo Narayana TG alert error:", e));
+      const namoBot = process.env.NAMONARAYANA_TG_BOT_TOKEN || "";
+      const chatId = process.env.TELEGRAM_CHAT_ID || "5804733110";
+      if (namoBot) {
+        fetch(`https://api.telegram.org/bot${namoBot}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: `🟠 *Payment Initiated on Namo Narayana (PayU Gateway)*\n\n🆔 *Order ID:* \`${txnid}\`\n💵 *Amount:* ₹${numAmount}\n👤 *Customer:* ${firstname} (${phone})\n📧 *Email:* ${email}\n🛍 *Items:* ${productinfo}`,
+            parse_mode: "Markdown",
+          }),
+        }).catch((e) => console.error("Namo Narayana TG alert error:", e));
+      }
     } else if (isInternshipsHub) {
-      const internBot = process.env.TELEGRAM_BOT_TOKEN || "8878473167:AAH0MBRxFDUc7qbged9fMlypBapGu4QBovk";
+      const internBot = process.env.TELEGRAM_BOT_TOKEN || "";
       const chatId = process.env.TELEGRAM_CHAT_ID || "5804733110";
-      fetch(`https://api.telegram.org/bot${internBot}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: `🎓 *Payment Initiated on InternshipsHub (PayU Gateway)*\n\n🆔 *Order ID:* \`${txnid}\`\n💵 *Payable Amount:* ₹${numAmount}\n🏷️ *Plan:* ${productinfo}\n👤 *Candidate:* ${firstname} (${phone})\n📧 *Email:* ${email}\n⏱ *Time:* ${timeIST}`,
-          parse_mode: "Markdown",
-        }),
-      }).catch((e) => console.error("InternshipsHub TG alert error:", e));
+      if (internBot) {
+        fetch(`https://api.telegram.org/bot${internBot}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: `🎓 *Payment Initiated on InternshipsHub (PayU Gateway)*\n\n🆔 *Order ID:* \`${txnid}\`\n💵 *Payable Amount:* ₹${numAmount}\n🏷️ *Plan:* ${productinfo}\n👤 *Candidate:* ${firstname} (${phone})\n📧 *Email:* ${email}\n⏱ *Time:* ${timeIST}`,
+            parse_mode: "Markdown",
+          }),
+        }).catch((e) => console.error("InternshipsHub TG alert error:", e));
+      }
     } else if (isMyInternships) {
-      const internBot = process.env.TELEGRAM_BOT_TOKEN || "8878473167:AAH0MBRxFDUc7qbged9fMlypBapGu4QBovk";
+      const internBot = process.env.TELEGRAM_BOT_TOKEN || "";
       const chatId = process.env.TELEGRAM_CHAT_ID || "5804733110";
-      fetch(`https://api.telegram.org/bot${internBot}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: `🎓 *Payment Initiated on myinternships.online (PayU Gateway)*\n\n🆔 *Order ID:* \`${txnid}\`\n💵 *Payable Amount:* ₹${numAmount}\n🏷️ *Plan:* ${udf3 || "Lifetime Pass"}\n👤 *Candidate:* ${firstname} (${phone})\n📧 *Email:* ${email}\n💼 *Slug:* ${udf4 || "Direct"}\n⏱ *Time:* ${timeIST}`,
-          parse_mode: "Markdown",
-        }),
-      }).catch((e) => console.error("MyInternships TG alert error:", e));
+      if (internBot) {
+        fetch(`https://api.telegram.org/bot${internBot}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: `🎓 *Payment Initiated on myinternships.online (PayU Gateway)*\n\n🆔 *Order ID:* \`${txnid}\`\n💵 *Payable Amount:* ₹${numAmount}\n🏷️ *Plan:* ${udf3 || "Lifetime Pass"}\n👤 *Candidate:* ${firstname} (${phone})\n📧 *Email:* ${email}\n💼 *Slug:* ${udf4 || "Direct"}\n⏱ *Time:* ${timeIST}`,
+            parse_mode: "Markdown",
+          }),
+        }).catch((e) => console.error("MyInternships TG alert error:", e));
+      }
     } else {
       // Fire Telegram message asynchronously for default store
       sendTelegramMessage(tgMessage).catch((err) =>

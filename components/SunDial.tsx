@@ -38,7 +38,7 @@ function stopForNow(last: number) {
 
 /**
  * Nine bottles standing in the sand under one sun. Drag it across the day and every shadow swings round,
- * coloured by the glass it fell through; the bottle under the light is the one described below.
+ * made from the bottle's own photo as if the light fell through it; the bottle under the light is the one described below.
  */
 export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
   const last = bottles.length - 1;
@@ -56,6 +56,7 @@ export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
     const [track, hint] = root.querySelectorAll<SVGPathElement>("[data-arc] path");
     const range = root.querySelector<HTMLInputElement>("input")!;
     const stands = [...root.querySelectorAll<HTMLElement>("[data-stand]")];
+    const shadows = [...root.querySelectorAll<HTMLElement>(".dial-shadow")];
     const still = prefersReducedMotion();
     let [W, H, margin, slot, horizon, high] = [0, 0, 0, 0, 0, 0];
     let at = 0;
@@ -97,12 +98,13 @@ export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
         const near = Math.exp(-d * d * 1.8);
         const left = X + (slot ? d * slot : x(n) - X) + d * Math.exp(0.5 - d * d) * (slot ? 14 : 34);
         const size = 0.84 + near * 0.38;
-        const [shadow, bottle] = stand.children as unknown as HTMLElement[];
-        stand.style.transform = `translate3d(${left}px, ${near * 10}px, 0)`;
+        const shadow = shadows[n];
+        const place = `translate3d(${left}px, ${near * 10}px, 0)`;
+        stand.style.transform = place;
         stand.style.zIndex = String(Math.round(near * 10));
-        bottle.style.transform = `scale(${size})`;
+        (stand.firstElementChild as HTMLElement).style.transform = `scale(${size})`;
         const lean = clamp((left - X) / (W * 0.34 + 120), -2.2, 2.2);
-        shadow.style.transform = `matrix(${size}, 0, ${-lean * long * size}, ${-long * size}, 0, 0)`;
+        shadow.style.transform = `${place} matrix(${size}, 0, ${-lean * long * size}, ${-long * size}, 0, 0)`;
         shadow.style.opacity = String(strength);
       });
 
@@ -251,11 +253,12 @@ export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
         <div data-glow aria-hidden="true" className="absolute top-0 left-0 w-[70vw] h-full -ml-[35vw] bg-[radial-gradient(50%_60%_at_50%_0%,rgb(255_226_170/0.34),transparent)]" />
       </div>
 
+      {/* All shadows lie under all bottles, straight on the sand, so they can darken it */}
+      {bottles.map((b) => (
+        <img key={b.handle} src={b.image} alt="" loading="lazy" className="dial-shadow" />
+      ))}
       {bottles.map((b, i) => (
         <div key={b.handle} data-stand data-on={i === on || undefined} className="dial-bottle">
-          <div aria-hidden="true" className="dial-shadow" style={{ "--shape": `url("${b.image}")`, "--tone": b.tone } as CSSProperties}>
-            <img src={b.image} alt="" loading="lazy" />
-          </div>
           <Link
             href={getCanonicalProductPath(b.handle)}
             draggable={false}

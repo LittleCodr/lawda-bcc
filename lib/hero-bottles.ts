@@ -35,8 +35,6 @@ export interface DialBottle {
   price: number;
   notes: { top: string[]; heart: string[]; base: string[] } | null;
   image: string;
-  /** Colour of the light that falls through the glass */
-  tone: string;
   shelf: string;
   href: string;
 }
@@ -61,16 +59,16 @@ const SHELVES = {
   niche: { shelf: "Niche", href: "/collections/niche-perfumes" },
   middleEastern: { shelf: "Middle Eastern", href: "/collections/middle-eastern-perfumes" },
 };
-const DIAL: Pick<DialBottle, "handle" | "name" | "tone" | "shelf" | "href">[] = [
-  { handle: "armani-acqua-di-gio-profondo-parfum-for-men", name: "Acqua di Giò Profondo", tone: "#1d3f8f", ...SHELVES.designer },
-  { handle: "nishane-hacivat-extrait-de-parfum", name: "Hacivat", tone: "#6b4415", ...SHELVES.niche },
-  { handle: "creed-aventus-eau-de-parfum-1", name: "Aventus", tone: "#26242b", ...SHELVES.niche },
-  { handle: "lattafa-khamrah-waha-eau-de-parfum-for-men", name: "Khamrah Waha", tone: "#06604c", ...SHELVES.middleEastern },
-  { handle: "versace-eros-parfum-for-men", name: "Eros Parfum", tone: "#04606b", ...SHELVES.designer },
-  { handle: "parfums-de-marly-haltane-eau-de-parfum-for-men", name: "Haltane", tone: "#23492d", ...SHELVES.niche },
-  { handle: "rasasi-hawas-fire-eau-de-parfum-for-men", name: "Hawas Fire", tone: "#a30f2a", ...SHELVES.middleEastern },
-  { handle: "afnan-9pm-elixir-for-men", name: "9PM Elixir", tone: "#8a3411", ...SHELVES.middleEastern },
-  { handle: "dior-sauvage-elixir", name: "Sauvage Elixir", tone: "#0a2260", ...SHELVES.designer },
+const DIAL: Pick<DialBottle, "handle" | "name" | "shelf" | "href">[] = [
+  { handle: "armani-acqua-di-gio-profondo-parfum-for-men", name: "Acqua di Giò Profondo", ...SHELVES.designer },
+  { handle: "nishane-hacivat-extrait-de-parfum", name: "Hacivat", ...SHELVES.niche },
+  { handle: "creed-aventus-eau-de-parfum-1", name: "Aventus", ...SHELVES.niche },
+  { handle: "lattafa-khamrah-waha-eau-de-parfum-for-men", name: "Khamrah Waha", ...SHELVES.middleEastern },
+  { handle: "versace-eros-parfum-for-men", name: "Eros Parfum", ...SHELVES.designer },
+  { handle: "parfums-de-marly-haltane-eau-de-parfum-for-men", name: "Haltane", ...SHELVES.niche },
+  { handle: "rasasi-hawas-fire-eau-de-parfum-for-men", name: "Hawas Fire", ...SHELVES.middleEastern },
+  { handle: "afnan-9pm-elixir-for-men", name: "9PM Elixir", ...SHELVES.middleEastern },
+  { handle: "dior-sauvage-elixir", name: "Sauvage Elixir", ...SHELVES.designer },
 ];
 
 const topNotes = (handle: string) => (getProductByHandle(handle)?.notes?.top ?? []).slice(0, 3).join(", ");

@@ -781,23 +781,19 @@
 .dial-bottle[data-on] img {
   filter: none;
 }
-/* The bottle's own outline laid on the ground, filled with the colour of its glass */
+/* The bottle's own photo as light through glass: clear parts tint the sand, caps and labels darken it */
 .dial-shadow {
   position: absolute;
   left: 0;
-  bottom: 0;
+  top: calc(var(--base) - var(--bottle));
   height: var(--bottle);
-  translate: -50% 0;
-  transform-origin: 50% 100%;
-  -webkit-mask: var(--shape) center / 100% 100% no-repeat;
-  mask: var(--shape) center / 100% 100% no-repeat;
-  background: linear-gradient(to top, #14060a, var(--tone) 55%, color-mix(in srgb, var(--tone) 35%, transparent));
-}
-.dial-shadow img {
-  height: 100%;
   width: auto;
   max-width: none;
-  visibility: hidden;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  filter: brightness(0.5) saturate(1.7) blur(calc(var(--bottle) * 0.02));
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 .dial-title {
   position: absolute;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SlidersHorizontal, X, ChevronDown, RotateCcw, Loader2 } from "lucide-react";
+import { SlidersHorizontal, X, ChevronDown, RotateCcw, Loader2 } from "@/components/icons";
 import type {
   BrandTier,
   CatalogFilters,

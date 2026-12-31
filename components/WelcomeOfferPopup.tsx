@@ -3,16 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Check,
-  Copy,
-  Gift,
-  Loader2,
-  ShieldCheck,
-  Sparkles,
-  Truck,
-  X,
-} from "lucide-react";
+import { Authentic, Check, Copy, Gift, Loader2, Truck, X } from "@/components/icons";
 import { apiUrl } from "@/lib/api";
 import { trackPopupEvent } from "@/lib/analytics";
 import { useAuth } from "@/lib/auth-context";
@@ -149,7 +140,7 @@ export default function WelcomeOfferPopup() {
       setIsOpen(true);
 
       trackPopupEvent("popup_shown", {
-        offer_code: "WELCOME10",
+        offer_code: "WELCOME5",
         trigger_source: source,
         page_path: pathname,
       });
@@ -222,7 +213,7 @@ export default function WelcomeOfferPopup() {
       if (!convertedCode && typeof window !== "undefined") {
         recordWelcomeDismissal(window.localStorage, window.sessionStorage);
         trackPopupEvent("popup_dismissed", {
-          offer_code: "WELCOME10",
+          offer_code: "WELCOME5",
           dismiss_reason: reason,
           page_path: pathname,
         });
@@ -346,7 +337,7 @@ export default function WelcomeOfferPopup() {
         return;
       }
 
-      const code = data.code || "WELCOME10";
+      const code = data.code || "WELCOME5";
       const resolvedDest = data.bestFit || getBestFitDestination(preference);
 
       if (typeof window !== "undefined") {
@@ -400,7 +391,6 @@ export default function WelcomeOfferPopup() {
         {/* Brand Top Accent Banner */}
         <div className="bg-[#1F1D1B] text-white px-5 py-3.5 border-b-2 border-brand flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-brand-light">
-            <Sparkles size={13} aria-hidden="true" />
             <span>First Order Privilege</span>
           </div>
           <button
@@ -537,7 +527,7 @@ export default function WelcomeOfferPopup() {
                   Free Shipping, No Min.
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck size={13} className="text-[#347A54]" aria-hidden="true" />
+                  <Authentic size={13} className="text-[#347A54]" aria-hidden="true" />
                   100% Sealed Original
                 </span>
               </div>

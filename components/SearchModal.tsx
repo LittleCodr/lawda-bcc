@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
-import { Search, X, ArrowRight, Loader2, Tag } from "lucide-react";
+import { Search, X, ArrowRight, Loader2, Tag } from "@/components/icons";
 import { formatPriceINR, type ProductSummary, type BrandSummary } from "@/lib/catalog-types";
 import ShimmerImage from "@/components/ShimmerImage";
 import { SearchResultsSkeleton } from "@/components/Skeleton";

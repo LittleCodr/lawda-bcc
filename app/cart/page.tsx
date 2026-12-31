@@ -3,16 +3,16 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
+  ArrowRight,
+  Authentic,
+  BundleOffer,
+  Gift,
+  Minus,
+  Plus,
   ShoppingBag,
   Trash2,
-  Plus,
-  Minus,
-  ShieldCheck,
-  Gift,
   Truck,
-  Sparkles,
-  ArrowRight,
-} from "lucide-react";
+} from "@/components/icons";
 import { useCartStore } from "@/lib/store";
 import { formatPriceINR } from "@/lib/catalog-types";
 import { COMPLIMENTARY_GIFT } from "@/lib/site-config";
@@ -93,7 +93,7 @@ export default function CartPage() {
               {/* Tiered Discount Banner */}
               <div className="p-4 rounded-[8px] bg-brand-tint border border-line flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 text-sm text-ink">
-                  <Sparkles size={16} className="text-brand-ink" />
+                  <BundleOffer size={16} className="text-brand-ink" />
                   <span className="font-medium">
                     {count >= 3
                       ? "5% Mega Bundle Discount active across all fragrances."
@@ -254,7 +254,7 @@ export default function CartPage() {
 
               <div className="space-y-2 pt-2 text-xs text-muted">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck size={14} className="text-stock" />
+                  <Authentic size={14} className="text-stock" />
                   <span>100% Genuine Sealed Perfumes with Batch Codes</span>
                 </div>
                 <div className="flex items-center gap-2">

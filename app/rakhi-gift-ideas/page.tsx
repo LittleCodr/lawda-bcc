@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Gift, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Gift } from "@/components/icons";
 
 export const metadata = {
   title: "Luxury Diwali & Festive Fragrance Gift Guide (2026) | Octopus Perfumes",
@@ -14,7 +14,7 @@ export default function FestiveGiftIdeasPage() {
     <div className="bg-canvas text-ink min-h-screen pb-24">
       {/* Festive Redirect Notice Banner */}
       <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-white text-center py-2.5 px-4 text-xs font-bold">
-        <span>🪔 Explore the latest 2026 Diwali Luxury Perfume Gift Guide & Hampers! </span>
+        <span>Explore the latest 2026 Diwali Luxury Perfume Gift Guide & Hampers! </span>
         <Link href="/diwali-gift-ideas" className="underline ml-1 hover:text-amber-100">
           View 2026 Diwali Guide
         </Link>
@@ -61,7 +61,7 @@ export default function FestiveGiftIdeasPage() {
         {/* Perfumes Highlight Section */}
         <div className="bg-canvas border border-line hover:border-line-strong rounded-[14px] p-6 sm:p-8 shadow-airbnb">
           <h2 className="text-[20px] text-ink font-bold pb-2 mb-2 flex items-center gap-2">
-            <span>👑</span> Flagship Pick: Octopus Perfume 50ML EDP Perfumes
+            Flagship Pick: Octopus Perfume 50ML EDP Perfumes
           </h2>
           <p className="text-muted mb-6 text-sm leading-relaxed">
             Crafted with 25%+ imported French perfume oil concentration, these luxury fragrances provide 12+ hours of long-lasting sillage. Featured scents include Overlord (Dior Sauvage inspired), Paradox (Louis Vuitton Les Sables Roses inspired), and Promised (Baccarat Rouge 540 inspired).

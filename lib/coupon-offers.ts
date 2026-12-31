@@ -46,7 +46,7 @@ export interface OrderPricingSummary {
   finalTotal: number;
 }
 
-export const WELCOME_OFFER_CODE = "WELCOME10";
+export const WELCOME_OFFER_CODE = "WELCOME5";
 /** No order gets more than 5% off, however many offers it qualifies for. */
 export const MAX_DISCOUNT_RATE = 0.05;
 export const WELCOME_DISCOUNT_RATE = MAX_DISCOUNT_RATE;
@@ -83,6 +83,9 @@ export const STORE_COUPON_RULES: Record<string, StoreCouponRule> = {
   AHMED250: { code: "AHMED250", discountAmount: 250, minSubtotal: 0 },
 };
 
+/** The code was called WELCOME10 until December 2026, and people still have that name in their inbox. */
+const currentCode = (code: string) => (code === "WELCOME10" ? WELCOME_OFFER_CODE : code);
+
 export function normalizePromoCodeInput(rawCode: string): {
   code: string;
   hasMultipleCodes: boolean;
@@ -91,9 +94,9 @@ export function normalizePromoCodeInput(rawCode: string): {
   if (!trimmed) return { code: "", hasMultipleCodes: false };
   const parts = trimmed.split(/[\s,;+|]+/).filter(Boolean);
   if (parts.length > 1) {
-    return { code: parts[0], hasMultipleCodes: true };
+    return { code: currentCode(parts[0]), hasMultipleCodes: true };
   }
-  return { code: parts[0] || trimmed, hasMultipleCodes: false };
+  return { code: currentCode(parts[0] || trimmed), hasMultipleCodes: false };
 }
 
 export function getBestProductCoupon(unitPrice: number): CouponTierOffer | null {
@@ -154,7 +157,7 @@ export function evaluateCheckoutPromo(
         freeShipping: false,
         firstOrderOnly: true,
         label: "",
-        error: "WELCOME10 is reserved exclusively for first-time orders.",
+        error: "WELCOME5 is reserved exclusively for first-time orders.",
       };
     }
     return {

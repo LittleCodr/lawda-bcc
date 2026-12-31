@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "@/components/icons";
 import type { EnrichedProduct, ProductSummary } from "@/lib/catalog-types";
 import { loadFullProductByHandle } from "@/lib/static-catalog";
 import ProductUI from "@/app/products/[slug]/ProductUI";

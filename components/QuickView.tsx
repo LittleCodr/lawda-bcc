@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, ShoppingBag, X } from "lucide-react";
+import { ExternalLink, ShoppingBag, X } from "@/components/icons";
 import MorphButton from "@/components/motion/MorphButton";
 import WishlistButton from "@/components/WishlistButton";
 import { trackEcommerceEvent } from "@/lib/analytics";
@@ -210,7 +210,7 @@ function QuickViewDialog({
               </a>
             ) : inStock && price > 0 ? (
               <MorphButton onAction={add} busyLabel="Adding" doneLabel="In your bag" className="btn-luxury-primary flex-1 h-12">
-                <ShoppingBag size={15} strokeWidth={2.25} /> Add to bag
+                <ShoppingBag size={15} /> Add to bag
               </MorphButton>
             ) : (
               <span className="flex-1 h-12 inline-flex items-center justify-center rounded-full bg-surface text-sm text-muted">

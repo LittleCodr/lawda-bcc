@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { X, ZoomIn } from 'lucide-react';
+import { X, ZoomIn } from "@/components/icons";
 
 export default function ZoomableImage({ src, alt, className }: { src: string, alt: string, className?: string }) {
   const [isOpen, setIsOpen] = useState(false);

@@ -119,7 +119,7 @@ export function isWelcomeSuppressed(params: {
     if (params.localStore.getItem(WELCOME_STORAGE_KEYS.hasOrdered) === "1") {
       return { suppressed: true, reason: "past_customer" };
     }
-    if (params.localStore.getItem(WELCOME_STORAGE_KEYS.pendingCoupon) === "WELCOME10") {
+    if (params.localStore.getItem(WELCOME_STORAGE_KEYS.pendingCoupon) === "WELCOME5") {
       return { suppressed: true, reason: "coupon_already_saved" };
     }
     const dismissedUntilRaw = params.localStore.getItem(WELCOME_STORAGE_KEYS.dismissedUntil);
@@ -156,7 +156,7 @@ export function recordWelcomeConversion(
   sessionStore: StorageLike
 ): void {
   try {
-    localStore.setItem(WELCOME_STORAGE_KEYS.pendingCoupon, "WELCOME10");
+    localStore.setItem(WELCOME_STORAGE_KEYS.pendingCoupon, "WELCOME5");
     localStore.setItem(WELCOME_STORAGE_KEYS.subscribed, "1");
     sessionStore.setItem(WELCOME_STORAGE_KEYS.visitShown, "1");
   } catch {

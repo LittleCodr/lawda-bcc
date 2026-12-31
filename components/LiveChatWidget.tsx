@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, FormEvent, Fragment } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X, Send, RotateCcw, Sparkles, MessageCircle } from "lucide-react";
+import { MessageCircle, RotateCcw, Send, X } from "@/components/icons";
 import { useAuth } from "@/lib/auth-context";
 import { logAppEvent } from "@/lib/app-events";
 import { apiUrl } from "@/lib/api";
@@ -714,7 +714,6 @@ export default function LiveChatWidget() {
                       onClick={() => void sendMessageText(q, "quick_prompt")}
                       className="inline-flex items-center gap-1 rounded-full border border-[#DFD8CE] bg-white px-3 py-1.5 text-xs font-medium text-[#3A3631] hover:border-brand hover:text-brand-ink transition-colors cursor-pointer text-left"
                     >
-                      <Sparkles size={11} className="text-brand-ink shrink-0" />
                       <span>{q}</span>
                     </button>
                   ))}

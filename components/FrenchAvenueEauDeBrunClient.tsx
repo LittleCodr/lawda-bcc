@@ -6,27 +6,28 @@ import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
 import CouponTicketCard from "@/components/CouponTicketCard";
 import {
-  ShoppingBag,
-  Minus,
-  Plus,
-  ShieldCheck,
-  Truck,
-  Sparkles,
-  Check,
-  Star,
-  Share2,
-  MapPin,
-  Sun,
-  ChevronDown,
+  ArrowRight,
   ArrowUpRight,
+  Authentic,
+  BundleOffer,
+  Check,
+  ChevronDown,
+  Clock,
+  Compass,
+  Droplets,
+  Gift,
   Loader2,
   Lock,
+  MapPin,
+  Minus,
+  Plus,
   Quote,
-  Award,
-  Clock,
-  Droplets,
-  Compass,
-} from "lucide-react";
+  Share2,
+  ShoppingBag,
+  Star,
+  Sun,
+  Truck,
+} from "@/components/icons";
 import toast from "react-hot-toast";
 import { whenIdle } from "@/lib/when-idle";
 import { photoSrcSet } from "@/lib/photo-sizes";
@@ -627,7 +628,7 @@ export default function FrenchAvenueEauDeBrunClient({
               <CouponTicketCard unitPrice={unitPrice} />
 
               <div className="text-xs text-[#5E574C] flex items-center gap-1.5 px-0.5">
-                <Sparkles size={13} className="text-[#84591F] shrink-0" />
+                <BundleOffer size={13} className="text-[#84591F] shrink-0" />
                 <span>
                   Bundle &amp; Save: Buy 2 bottles save <strong className="text-[#1D1B18]">3%</strong> · Buy 3+ save{" "}
                   <strong className="text-[#1D1B18]">5%</strong>
@@ -736,7 +737,7 @@ export default function FrenchAvenueEauDeBrunClient({
 
               <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#EFECE6] text-xs text-[#5E574C]">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck size={14} className="text-[#347A54] shrink-0" />
+                  <Authentic size={14} className="text-[#347A54] shrink-0" />
                   <span>Sealed Factory Batch · EAN Verify</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -744,7 +745,7 @@ export default function FrenchAvenueEauDeBrunClient({
                   <span>Free 2–5d India Express Transit</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Award size={14} className="text-[#84591F] shrink-0" />
+                  <Gift size={14} className="text-[#84591F] shrink-0" />
                   <span>Complimentary Naseem Aqua 10ml</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1016,9 +1017,9 @@ export default function FrenchAvenueEauDeBrunClient({
                 ) : (
                   <Link
                     href={`/products/${card.handle}`}
-                    className="px-4 py-2 rounded-[6px] border border-[#1D1B18] text-[#1D1B18] text-xs font-semibold hover:bg-[#1D1B18] hover:text-white transition-colors"
+                    className="px-4 py-2 rounded-[6px] border border-[#1D1B18] text-[#1D1B18] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#1D1B18] hover:text-white transition-colors"
                   >
-                    View Bottle →
+                    View bottle <ArrowRight size={13} />
                   </Link>
                 )}
               </div>

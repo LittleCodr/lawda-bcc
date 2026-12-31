@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles, ShieldCheck, Truck, Gift } from "lucide-react";
+import { Authentic, Droplets, Gift, Truck } from "@/components/icons";
 
 export default function Marquee() {
   const items = Array.from({ length: 4 }).map((_, i) => i);
@@ -13,7 +13,6 @@ export default function Marquee() {
             key={i}
             className="mx-4 md:mx-8 text-[12px] tracking-normal flex items-center gap-3 md:gap-5"
           >
-            <span className="text-amber-400 font-bold">✨</span>
             <span className="font-bold text-white">
               Prepaid Offer: Code <strong className="bg-amber-400 text-stone-950 px-2 py-0.5 rounded font-mono text-xs font-extrabold">OCTOPUS5</strong> for 5% OFF ₹5,000+
             </span>
@@ -24,7 +23,7 @@ export default function Marquee() {
             </span>
             <span className="text-stone-600">•</span>
             <span className="flex items-center gap-1.5 text-stone-300">
-              <Sparkles size={13} className="text-amber-400 shrink-0" />
+              <Droplets size={13} className="text-amber-400 shrink-0" />
               25%+ French Oils • 12H+ Beast-Mode Sillage
             </span>
             <span className="text-stone-600">•</span>
@@ -34,7 +33,7 @@ export default function Marquee() {
             </span>
             <span className="text-stone-600">•</span>
             <span className="flex items-center gap-1.5 text-stone-300">
-              <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
+              <Authentic size={13} className="text-emerald-400 shrink-0" />
               100% Authentic Sealed Bottles & Verified Batch Codes
             </span>
             <span className="text-stone-600">•</span>

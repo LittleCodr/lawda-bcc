@@ -39,7 +39,7 @@ import {
   XCircle,
   Clock,
   Truck,
-} from "lucide-react";
+} from "@/components/icons";
 import toast from "react-hot-toast";
 import { AccountSkeleton, ProductCardSkeleton, Skeleton } from "@/components/Skeleton";
 import ShimmerImage from "@/components/ShimmerImage";

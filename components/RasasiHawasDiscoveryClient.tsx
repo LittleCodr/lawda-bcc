@@ -6,30 +6,30 @@ import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
 import CouponTicketCard from "@/components/CouponTicketCard";
 import {
-  ShoppingBag,
-  Minus,
-  Plus,
-  ShieldCheck,
-  Truck,
-  Sparkles,
-  Check,
-  Star,
-  Share2,
-  MapPin,
-  Droplets,
-  Compass,
-  Sun,
-  Moon,
-  Flame,
-  Snowflake,
-  Crown,
-  Gift,
-  ChevronDown,
   ArrowUpRight,
+  Authentic,
+  BundleOffer,
+  Check,
+  ChevronDown,
+  Compass,
+  Droplets,
+  Flame,
+  Flask,
+  Gift,
   Info,
   Loader2,
   Lock,
-} from "lucide-react";
+  MapPin,
+  Minus,
+  Moon,
+  Plus,
+  Share2,
+  ShoppingBag,
+  Snowflake,
+  Star,
+  Sun,
+  Truck,
+} from "@/components/icons";
 import toast from "react-hot-toast";
 import { whenIdle } from "@/lib/when-idle";
 import { photoSrcSet } from "@/lib/photo-sizes";
@@ -409,7 +409,7 @@ export default function RasasiHawasDiscoveryClient({
       case "black":
         return Moon;
       case "elixir":
-        return Crown;
+        return Flask;
       default:
         return Droplets;
     }
@@ -433,7 +433,7 @@ export default function RasasiHawasDiscoveryClient({
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-xs text-[#C7C9D1]">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#7C3AED]/20 border border-[#8B5CF6]/40 text-[#DDD6FE] font-semibold uppercase tracking-[0.12em]">
-                <Sparkles size={12} /> Curated Five-Scent Discovery Release
+ Curated Five-Scent Discovery Release
               </span>
               <span className="hidden sm:inline text-[#9CA3AF]">
                 Decanted from authentic 100ml Rasasi Dubai retail bottles · Free Pan-India Express Shipping
@@ -660,7 +660,7 @@ export default function RasasiHawasDiscoveryClient({
                 <CouponTicketCard unitPrice={unitPrice} dark />
 
                 <div className="text-xs text-[#C7C9D1] flex items-center gap-1.5 px-0.5">
-                  <Sparkles size={13} className="text-[#A78BFA] shrink-0" />
+                  <BundleOffer size={13} className="text-[#A78BFA] shrink-0" />
                   <span>
                     Bundle &amp; Save: <strong className="text-white">3% off on 2+ sets</strong> ·{" "}
                     <strong className="text-white">5% off on 3+ sets</strong>
@@ -811,7 +811,7 @@ export default function RasasiHawasDiscoveryClient({
 
                 <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/10 text-xs text-[#C7C9D1]">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
+                    <Authentic size={14} className="text-emerald-400 shrink-0" />
                     <span>Decanted from 100ml Rasasi Bottles</span>
                   </div>
                   <div className="flex items-center gap-2">

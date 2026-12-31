@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, Tag, ShieldCheck, HelpCircle } from "lucide-react";
+import { Authentic, Gift, HelpCircle, Tag } from "@/components/icons";
 import CouponCodeClient from "@/components/CouponCodeClient";
 
 const PAGE_URL = "https://buyoctopusperfume.in/octopus-perfume-coupon-code";
@@ -173,7 +173,6 @@ export default function OctopusPerfumeCouponCodePage() {
 
           <div className="max-w-4xl mx-auto relative z-10 text-center space-y-5">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold backdrop-blur-md">
-              <Sparkles size={13} className="text-amber-400" />
               Official Promo Codes & Deals
             </div>
 
@@ -190,10 +189,10 @@ export default function OctopusPerfumeCouponCodePage() {
                 <Tag size={13} className="text-amber-400" /> Code OCTOPUS5 (5% OFF ₹5,000+)
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-amber-400" /> 100% Verified Authentic
+                <Authentic size={13} className="text-amber-400" /> 100% Verified Authentic
               </span>
               <span className="flex items-center gap-1.5">
-                <Sparkles size={13} className="text-amber-400" /> Free 10ML Decant Included
+                <Gift size={13} className="text-amber-400" /> Free 10ML Decant Included
               </span>
             </div>
           </div>

@@ -103,7 +103,7 @@ test("Welcome suppression enforces 14-day dismissal, once-per-visit, subscriber,
 
   // Subscriber / converted suppression persists across visits
   recordWelcomeConversion(local, freshSession);
-  assert.equal(local.getItem(WELCOME_STORAGE_KEYS.pendingCoupon), "WELCOME10");
+  assert.equal(local.getItem(WELCOME_STORAGE_KEYS.pendingCoupon), "WELCOME5");
   assert.equal(
     isWelcomeSuppressed({ localStore: local, sessionStore: createMemoryStorage(), now: t0 + WELCOME_DISMISS_MS + 5000 }).suppressed,
     true
@@ -122,7 +122,7 @@ test("Best-fit collection maps preference chips and defaults gracefully", () => 
   assert.equal(getBestFitDestination("unknown").href, "/collections/bestsellers");
 });
 
-test("Client & Server WELCOME10 coupon math matches identically and enforces single code & first-order eligibility", async () => {
+test("Client & Server WELCOME5 coupon math matches identically and enforces single code & first-order eligibility", async () => {
   // Single bottle Overlord (id=overlord, ₹1299)
   const clientPricing = computeOrderPricing({
     subtotal: 1299,
@@ -148,32 +148,42 @@ test("Client & Server WELCOME10 coupon math matches identically and enforces sin
   assert.equal(serverPricing.shippingFee, clientPricing.shippingFee);
   assert.equal(serverPricing.finalTotal, clientPricing.finalTotal);
 
-  // International shipping fee (₹1,500) waived with WELCOME10 (free shipping, no minimum)
+  // International shipping fee (₹1,500) waived with WELCOME5 (free shipping, no minimum)
   const intlClient = computeOrderPricing({
     subtotal: 849,
     paidItemCount: 1,
-    promoCode: "WELCOME10",
+    promoCode: "WELCOME5",
     deliveryMethod: "international",
   });
   const intlServer = await computeVerifiedServerPricing({
     items: [{ id: "darling-women", quantity: 1 }],
-    promoCode: "WELCOME10",
+    promoCode: "WELCOME5",
     deliveryMethod: "international",
   });
   assert.equal(intlClient.shippingFee, 0);
   assert.equal(intlClient.finalTotal, intlServer.finalTotal);
 
   // One code per order rule
-  const multiClient = evaluateCheckoutPromo("WELCOME10,OCTOPUS5", 5000);
-  const multiServer = evaluateCheckoutPromoServer("WELCOME10 OCTOPUS5", 5000);
+  const multiClient = evaluateCheckoutPromo("WELCOME5,OCTOPUS5", 5000);
+  const multiServer = evaluateCheckoutPromoServer("WELCOME5 OCTOPUS5", 5000);
   assert.equal(multiClient.valid, false);
   assert.match(multiClient.error, /one promo code/i);
   assert.equal(multiServer.valid, false);
 
   // First-order enforcement
-  const repeatOrderEval = evaluateCheckoutPromo("WELCOME10", 2000, { isFirstOrderEligible: false });
+  const repeatOrderEval = evaluateCheckoutPromo("WELCOME5", 2000, { isFirstOrderEligible: false });
   assert.equal(repeatOrderEval.valid, false);
   assert.match(repeatOrderEval.error, /first-time orders/i);
+});
+
+test("The old WELCOME10 name still works and becomes WELCOME5", () => {
+  for (const evaluate of [evaluateCheckoutPromo, evaluateCheckoutPromoServer]) {
+    const old = evaluate("welcome10", 3000);
+    assert.equal(old.valid, true);
+    assert.equal(old.code, "WELCOME5");
+    assert.equal(old.discountAmount, 150);
+    assert.equal(evaluate("WELCOME10", 3000, { isFirstOrderEligible: false }).valid, false);
+  }
 });
 
 test("No order gets more than 5% off, whatever codes and bundles it combines", async () => {
@@ -381,7 +391,7 @@ test("Welcome endpoint handles honeypot, validation, duplicate email idempotency
     assert.equal(okRes.status, 200);
     const okData = await okRes.json();
     assert.equal(okData.ok, true);
-    assert.equal(okData.code, "WELCOME10");
+    assert.equal(okData.code, "WELCOME5");
     assert.equal(okData.bestFit.href, "/collections/middle-eastern-perfumes");
     assert.equal(brevoEmailCount, 1);
 
@@ -441,7 +451,7 @@ test("Welcome endpoint handles honeypot, validation, duplicate email idempotency
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          code: "WELCOME10",
+          code: "WELCOME5",
           items: [{ id: "overlord", quantity: 1 }],
           email: "oldcustomer@example.com",
         }),

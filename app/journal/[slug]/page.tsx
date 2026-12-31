@@ -2,7 +2,7 @@ import { photoSrcSet } from "@/lib/photo-sizes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "@/components/icons";
 import { EDITORIAL_ARTICLES, getArticleBySlug } from "@/lib/editorial";
 import { getProductByHandle, toGridSummary, toProductSummary } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";

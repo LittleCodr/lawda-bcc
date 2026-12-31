@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ShimmerImage from "@/components/ShimmerImage";
 import { notFound } from "next/navigation";
-import { ChevronRight, ShieldCheck, Truck, RefreshCcw, Heart, Info, FileText, Lock, Box, Banknote, Calendar, CheckCircle2, Mail } from "lucide-react";
+import { ChevronRight, Authentic, Truck, RefreshCcw, Heart, Info, FileText, Lock, Box, Banknote, Calendar, CheckCircle2, Mail } from "@/components/icons";
 import ContactFormClient from "@/components/ContactFormClient";
 import OpenLiveChatButton from "@/components/OpenLiveChatButton";
 
@@ -119,7 +119,7 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
             <div className="bg-surface p-8 rounded-[14px] border border-line">
-              <ShieldCheck className="text-brand-ink mb-4" size={32} />
+              <Authentic className="text-brand-ink mb-4" size={32} />
               <h3 className="font-sans font-bold text-xl text-ink mt-0 mb-2">Factory-Sealed Authenticity</h3>
               <p className="text-sm text-body mb-0">Every third-party fragrance ships in its original sealed outer packaging with verifiable batch codes on carton and glass flacon. We also offer clearly labelled decants and discovery sets where explicitly titled as discovery sets or samples.</p>
             </div>
@@ -223,22 +223,22 @@ export default async function StaticPage({ params }: { params: Promise<{ slug: s
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
             <div className="bg-surface p-6 rounded-[14px] flex flex-col items-center text-center border border-line">
-              <Banknote size={32} strokeWidth={1.5} className="text-brand-ink mb-3" />
+              <Banknote size={32} className="text-brand-ink mb-3" />
               <span className="text-xs font-bold text-muted mb-1">Refunds</span>
               <span className="font-bold text-lg text-ink">Not Applicable</span>
             </div>
             <div className="bg-surface p-6 rounded-[14px] flex flex-col items-center text-center border border-line">
-              <Box size={32} strokeWidth={1.5} className="text-brand-ink mb-3" />
+              <Box size={32} className="text-brand-ink mb-3" />
               <span className="text-xs font-bold text-muted mb-1">Returns</span>
               <span className="font-bold text-lg text-ink">Not Applicable</span>
             </div>
             <div className="bg-surface p-6 rounded-[14px] flex flex-col items-center text-center border border-line">
-              <RefreshCcw size={32} strokeWidth={1.5} className="text-brand-ink mb-3" />
+              <RefreshCcw size={32} className="text-brand-ink mb-3" />
               <span className="text-xs font-bold text-muted mb-1">Damaged / Faulty</span>
               <span className="font-bold text-lg text-ink">Exchange Only</span>
             </div>
             <div className="bg-surface p-6 rounded-[14px] flex flex-col items-center text-center border border-line">
-              <Calendar size={32} strokeWidth={1.5} className="text-brand-ink mb-3" />
+              <Calendar size={32} className="text-brand-ink mb-3" />
               <span className="text-xs font-bold text-muted mb-1">Claim Window</span>
               <span className="font-bold text-lg text-ink">7 Days</span>
             </div>

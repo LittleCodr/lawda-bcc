@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, CheckCircle2, ArrowRight } from "lucide-react";
+import { Mail, CheckCircle2, ArrowRight } from "@/components/icons";
 import { apiUrl } from "@/lib/api";
 import { WELCOME_STORAGE_KEYS } from "@/lib/welcome-offer";
 

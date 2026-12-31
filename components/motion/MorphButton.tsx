@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons";
 
 type State = "idle" | "busy" | "done";
 
@@ -65,7 +65,7 @@ export default function MorphButton({
           {busyLabel}
         </span>
         <span data-off={state !== "done"} aria-hidden="true" className="inline-flex items-center gap-1.5">
-          <Check size={14} strokeWidth={2.5} /> {doneLabel}
+          <Check size={14} /> {doneLabel}
         </span>
       </span>
       <span className="sr-only" role="status">

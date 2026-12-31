@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "@/components/HoverLink";
-import { Search, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "@/components/icons";
 import { formatPriceINR, type BrandSummary, type BrandTier } from "@/lib/catalog-types";
 import ShimmerImage from "@/components/ShimmerImage";
 import { LinkPendingSpinner } from "@/components/LinkPendingIndicator";

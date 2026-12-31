@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { Tag, ArrowUpRight, Check } from "lucide-react";
+import { Tag, ArrowUpRight, Check } from "@/components/icons";
 import { getBestProductCoupon } from "@/lib/coupon-offers";
 
 interface CouponTicketCardProps {

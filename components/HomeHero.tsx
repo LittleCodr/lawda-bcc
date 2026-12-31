@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown } from "@/components/icons";
 import Magnetic from "@/components/motion/Magnetic";
 import { prefersReducedMotion } from "@/lib/cart-motion";
 import { formatPriceINR } from "@/lib/catalog-types";
@@ -192,7 +192,7 @@ export default function HomeHero({ stops, productCount, brandCount }: { stops: H
               className="group inline-flex items-center gap-2 min-h-11 text-base font-semibold cursor-pointer motion-reduce:hidden"
             >
               Walk through the shop
-              <ArrowDown size={18} strokeWidth={2.2} className="arcade-nudge" />
+              <ArrowDown size={18} className="arcade-nudge" />
             </button>
           </div>
         </div>

@@ -5,26 +5,22 @@ import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiUrl } from "@/lib/api";
 import {
-  Truck,
-  Package,
-  Search,
+  AlertCircle,
+  AlertTriangle,
+  ArrowRight,
+  Check,
   CheckCircle2,
   Clock,
-  ExternalLink,
-  ShieldCheck,
-  AlertCircle,
-  Copy,
-  Check,
-  ArrowRight,
   Gift,
-  Mail,
   Loader2,
-  XCircle,
-  RotateCcw,
+  Mail,
   PackageX,
+  RotateCcw,
+  Search,
+  Truck,
   Warehouse,
-  AlertTriangle,
-} from "lucide-react";
+  XCircle,
+} from "@/components/icons";
 import toast from "react-hot-toast";
 import { TrackSkeleton } from "@/components/Skeleton";
 import ShimmerImage from "@/components/ShimmerImage";

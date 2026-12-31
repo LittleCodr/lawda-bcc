@@ -2,7 +2,7 @@
 
 import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AlertCircle, Lock, RefreshCw, ShieldCheck } from "lucide-react";
+import { AlertCircle, Lock, RefreshCw, ShieldCheck } from "@/components/icons";
 import { apiUrl } from "@/lib/api";
 
 type RazorpayWidgetInstance = {

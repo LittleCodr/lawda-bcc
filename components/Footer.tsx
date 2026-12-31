@@ -1,5 +1,5 @@
 import Link from "@/components/HoverLink";
-import { ShieldCheck, Truck, Gift, Lock } from "lucide-react";
+import { Authentic, Truck, Gift, Lock } from "@/components/icons";
 
 const FOOTER_COLUMNS = [
   {
@@ -83,7 +83,7 @@ export default function Footer() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             {
-              icon: ShieldCheck,
+              icon: Authentic,
               title: "100% Original Sealed",
               desc: "Factory cellophane sealed bottles with verifiable batch codes across every house",
             },

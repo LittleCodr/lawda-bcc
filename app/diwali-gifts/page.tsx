@@ -1,22 +1,7 @@
 import Link from "next/link";
 import ShimmerImage from "@/components/ShimmerImage";
 import type { Metadata } from "next";
-import { 
-  ShieldCheck, 
-  Truck, 
-  Star, 
-  ArrowRight, 
-  Sparkles, 
-  Gift, 
-  CheckCircle2, 
-  Clock, 
-  Zap, 
-  ChevronRight,
-  Package,
-  Heart,
-  Plus,
-  Minus
-} from "lucide-react";
+import { ArrowUpRight, Check, Gift } from "@/components/icons";
 import scrapedPerfumes from "@/harsh-beniwal/octopus/perfumes/scraped_products.json";
 import { getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
 
@@ -212,9 +197,7 @@ export default function DiwaliGiftsPage() {
           </nav>
 
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3 shadow-xs">
-            <span>🪔</span>
             <span>Shubh Deepavali 2026 Special</span>
-            <span>✨</span>
           </div>
 
           <h1 className="text-[28px] sm:text-[40px] md:text-[46px] font-extrabold text-[#222222] leading-tight tracking-tight mb-4">
@@ -284,7 +267,7 @@ export default function DiwaliGiftsPage() {
                 <div className="space-y-1 bg-amber-50/60 p-3 rounded-xl border border-amber-200/60 text-xs text-[#222222]">
                   {hamper.features.map((f, i) => (
                     <p key={i} className="flex items-center gap-1.5">
-                      <span className="text-amber-700 font-bold">✓</span>
+                      <Check size={14} className="text-amber-700 shrink-0" />
                       <span>{f}</span>
                     </p>
                   ))}
@@ -328,7 +311,7 @@ export default function DiwaliGiftsPage() {
             >
               <div className="relative aspect-square bg-[#f7f7f7] rounded-[12px] overflow-hidden mb-3">
                 <span className="absolute top-2 left-2 z-10 bg-amber-700 text-white text-xs font-bold uppercase px-2 py-0.5 rounded-full">
-                  🪔 Diwali Special
+                  Diwali Special
                 </span>
                 <ShimmerImage 
                   src={perfume.images?.[0]?.src || "/logo.png"}
@@ -347,8 +330,8 @@ export default function DiwaliGiftsPage() {
                   <p className="text-[12px] text-[#6a6a6a] mt-0.5">
                     {perfume.inspiredBy ? `Inspired by ${perfume.inspiredBy}` : "25%+ French Oils"}
                   </p>
-                  <p className="text-[12px] text-amber-800 font-semibold mt-1">
-                    🎁 Free Naseem Aqua 10ML Decant + Gift Packaging
+                  <p className="text-[12px] text-amber-800 font-semibold mt-1 flex items-center gap-1.5">
+                    <Gift size={13} className="shrink-0" /> Free Naseem Aqua 10ML Decant + Gift Packaging
                   </p>
                 </div>
 
@@ -363,9 +346,9 @@ export default function DiwaliGiftsPage() {
                     href={getOfficialBuyOctopusUrl(perfume.handle)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 bg-[#1F1D1B] hover:bg-[#9A7953] text-white rounded-lg text-xs font-bold shadow-xs active:scale-95 transition-colors"
+                    className="px-4 py-2 bg-[#1F1D1B] hover:bg-[#9A7953] text-white rounded-lg text-xs font-bold shadow-xs active:scale-95 transition-colors inline-flex items-center gap-1.5"
                   >
-                    Buy on BuyOctopus ↗
+                    Buy on BuyOctopus <ArrowUpRight size={13} />
                   </a>
                 </div>
               </div>

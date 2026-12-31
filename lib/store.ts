@@ -120,6 +120,9 @@ totalPrice: () => {
     }),
     {
       name: 'everlasting-cart',
+      // Only what is in the bag is remembered. An open drawer would cover the next page, checkout included.
+      partialize: ({ items }) => ({ items }),
+      merge: (saved, current) => ({ ...current, items: (saved as Partial<CartState> | undefined)?.items ?? [] }),
     }
   )
 );

@@ -7,25 +7,25 @@ import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
 import CouponTicketCard from "@/components/CouponTicketCard";
 import {
-  ShoppingBag,
+  Authentic,
+  BundleOffer,
+  Calendar,
+  Check,
+  ChevronDown,
+  Clock,
+  Compass,
+  Droplets,
+  ExternalLink,
+  Gift,
+  Loader2,
+  MapPin,
   Minus,
   Plus,
-  ShieldCheck,
-  Truck,
-  Sparkles,
-  Gift,
-  ChevronDown,
-  MapPin,
-  Check,
-  Star,
   Share2,
-  Droplets,
-  Calendar,
-  Compass,
-  Clock,
-  Loader2,
-  ExternalLink,
-} from "lucide-react";
+  ShoppingBag,
+  Star,
+  Truck,
+} from "@/components/icons";
 import toast from "react-hot-toast";
 import { whenIdle } from "@/lib/when-idle";
 import { fetchReviews, saveReview, type ReviewItem } from "@/lib/reviews";
@@ -469,7 +469,7 @@ export default function ProductUI({
                   <CouponTicketCard unitPrice={unitPrice} />
 
                   <div className="text-xs text-muted flex items-center gap-1.5 px-0.5">
-                    <Sparkles size={13} className="text-brand-ink shrink-0" />
+                    <BundleOffer size={13} className="text-brand-ink shrink-0" />
                     <span>
                       Bundle &amp; Save: Buy 2 get <strong className="text-ink">3% off</strong> · Buy 3+ get{" "}
                       <strong className="text-ink">5% off</strong>
@@ -478,7 +478,7 @@ export default function ProductUI({
                 </>
               ) : (
                 <div className="p-3.5 rounded-[8px] border border-line-strong bg-surface text-xs text-muted flex items-center gap-2">
-                  <ShieldCheck size={14} className="text-brand-ink shrink-0" />
+                  <Authentic size={14} className="text-brand-ink shrink-0" />
                   <span>
                     Official <strong className="text-ink">Octopus Perfume</strong> edition — sold exclusively on{" "}
                     <strong className="text-ink">buyoctopus.com</strong>.
@@ -570,7 +570,7 @@ export default function ProductUI({
                         doneLabel="In your bag"
                         className="flex-1 btn-luxury-secondary h-13"
                       >
-                        <ShoppingBag size={16} strokeWidth={2.25} /> Add to bag
+                        <ShoppingBag size={16} /> Add to bag
                       </MorphButton>
                     ) : (
                       <span className="flex-1 h-13 inline-flex items-center justify-center rounded-full bg-surface text-sm text-muted">
@@ -718,7 +718,7 @@ export default function ProductUI({
               <details className="py-3">
                 <summary className="flex items-center justify-between text-xs font-semibold text-ink py-1">
                   <span className="flex items-center gap-2">
-                    <ShieldCheck size={14} className="text-stock" /> 100% Authenticity Guarantee
+                    <Authentic size={14} className="text-stock" /> 100% Authenticity Guarantee
                   </span>
                   <ChevronDown size={14} className="text-muted" />
                 </summary>

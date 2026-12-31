@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import { MessageCircle } from "@/components/icons";
 
 export function openLiveChat(initialPrompt?: string) {
   if (typeof window === "undefined") return;

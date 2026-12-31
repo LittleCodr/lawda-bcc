@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import ShimmerImage from "@/components/ShimmerImage";
-import { Check, Copy, Tag, Sparkles, ShieldCheck, Truck, Gift, ArrowRight } from "lucide-react";
+import { Authentic, Check, Copy, Coupon, Gift, Tag, Truck } from "@/components/icons";
 
 interface Coupon {
   code: string;
@@ -149,7 +149,7 @@ export default function CouponCodeClient() {
                     </h3>
                   </div>
                   <div className="w-10 h-10 rounded-full bg-amber-50 border border-amber-200/80 flex items-center justify-center shrink-0">
-                    <Sparkles size={18} className="text-amber-600" />
+                    <Coupon size={18} className="text-amber-600" />
                   </div>
                 </div>
 
@@ -186,7 +186,7 @@ export default function CouponCodeClient() {
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-muted font-medium">
-                  <span>✓ {coupon.validUntil}</span>
+                  <span className="flex items-center gap-1"><Check size={13} /> {coupon.validUntil}</span>
                   <span>{coupon.minSpend}</span>
                 </div>
               </div>
@@ -266,7 +266,7 @@ export default function CouponCodeClient() {
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div className="p-6 rounded-2xl bg-canvas border border-line text-center space-y-2">
           <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto mb-3">
-            <ShieldCheck size={22} />
+            <Authentic size={22} />
           </div>
           <h3 className="font-display font-bold text-base text-ink">100% Original Bottles</h3>
           <p className="text-xs text-muted">

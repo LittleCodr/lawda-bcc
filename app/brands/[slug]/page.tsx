@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/HoverLink";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ShieldCheck, Truck, Sparkles, BookOpen, ChevronDown } from "lucide-react";
+import { Authentic, BookOpen, ChevronDown, Coupon, Truck } from "@/components/icons";
 import {
   getAllPerfumeSummaries,
   getBrandSummaries,
@@ -181,13 +181,13 @@ export default async function BrandCollectionPage({
             </p>
             <div className="flex flex-wrap gap-3 pt-1 text-xs text-muted">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck size={14} className="text-stock" /> Sealed &amp; Batch Verified
+                <Authentic size={14} className="text-stock" /> Sealed &amp; Batch Verified
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Truck size={14} className="text-brand-ink" /> Free Pan-India Delivery
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles size={14} className="text-brand-ink" /> Code OCTOPUS5 (5% OFF ₹5,000+)
+                <Coupon size={14} className="text-brand-ink" /> Code OCTOPUS5 (5% OFF ₹5,000+)
               </span>
             </div>
 

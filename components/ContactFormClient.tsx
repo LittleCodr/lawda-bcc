@@ -14,7 +14,7 @@ import {
   Loader2,
   PackageX,
   ChevronDown,
-} from "lucide-react";
+} from "@/components/icons";
 
 const TOPICS = [
   "Order Status & Sourcing Timeline",

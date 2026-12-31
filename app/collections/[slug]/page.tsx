@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/HoverLink";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ChevronDown, BookOpen } from "lucide-react";
+import { ChevronDown, BookOpen } from "@/components/icons";
 import {
   formatPriceINR,
   getAllCollectionSlugs,

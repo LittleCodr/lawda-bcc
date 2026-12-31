@@ -24,7 +24,7 @@ import {
   Database,
   CheckCircle2,
   AlertTriangle,
-} from "lucide-react";
+} from "@/components/icons";
 import { useAuth } from "@/lib/auth-context";
 import { apiUrl } from "@/lib/api";
 

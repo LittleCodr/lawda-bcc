@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
-import { Minus, Plus, ShoppingBag, Loader2 } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Loader2 } from "@/components/icons";
 import type { Product } from "@/lib/products";
 import { formatINR } from "@/lib/products";
 import { useCartStore } from "@/lib/store";
@@ -52,7 +52,7 @@ export default function AddToCartPanel({ product }: { product: Product }) {
             aria-label="Decrease quantity"
             className="text-muted hover:text-ink transition-colors p-2 cursor-pointer"
           >
-            <Minus size={14} strokeWidth={2} />
+            <Minus size={14} />
           </button>
           <span className="w-9 text-center text-sm text-ink font-bold tabular-nums">
             {qty}
@@ -63,7 +63,7 @@ export default function AddToCartPanel({ product }: { product: Product }) {
             aria-label="Increase quantity"
             className="text-muted hover:text-ink transition-colors p-2 cursor-pointer"
           >
-            <Plus size={14} strokeWidth={2} />
+            <Plus size={14} />
           </button>
         </div>
 

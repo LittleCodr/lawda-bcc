@@ -3,17 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "@/components/HoverLink";
 import { usePathname } from "next/navigation";
-import {
-  Search,
-  ShoppingBag,
-  User,
-  Menu,
-  X,
-  ChevronDown,
-  Heart,
-  Sparkles,
-  Truck,
-} from "lucide-react";
+import { ChevronDown, Gift, Heart, Menu, Search, ShoppingBag, Truck, User, X } from "@/components/icons";
 import { useCartStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth-context";
 import LogoMenu, { type LogoMenuLink } from "@/components/motion/LogoMenu";
@@ -279,7 +269,7 @@ export default function Navbar({ topBrands = [], brandCount = topBrands.length }
           </p>
           <div className="flex items-center gap-3 shrink-0">
             <p className="hidden md:flex items-center gap-2 shrink-0 text-[#D4CFC7]">
-              <Sparkles size={12} className="text-brand-light" />
+              <Gift size={12} className="text-brand-light" />
               <span>
                 Complimentary Naseem Aqua 10ML Decant · Code:{" "}
                 <strong className="text-white font-semibold">OCTOPUS5</strong>
@@ -448,7 +438,7 @@ export default function Navbar({ topBrands = [], brandCount = topBrands.length }
               aria-label="Search perfumes"
               className="search-unroll h-10 flex items-center gap-2 px-[11px] overflow-hidden rounded-full border border-line hover:border-line-strong text-ink cursor-pointer"
             >
-              <Search size={17} strokeWidth={2.25} className="shrink-0" />
+              <Search size={17} className="shrink-0" />
               <span className="text-[13px] text-muted whitespace-nowrap">Search 16,000+ scents</span>
             </button>
 

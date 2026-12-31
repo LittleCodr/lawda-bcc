@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "@/components/icons";
 import HarshBeniwalPerfumesClient from "@/components/HarshBeniwalPerfumesClient";
 import scrapedPerfumes from "@/harsh-beniwal/octopus/perfumes/scraped_products.json";
 import {
@@ -207,7 +207,6 @@ export default function HarshBeniwalPerfumesPage() {
 
           <div className="max-w-6xl mx-auto relative z-10 text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold backdrop-blur-md">
-              <Sparkles size={13} className="text-amber-400" />
               Official Signature Series · 9 EDPs
             </div>
 

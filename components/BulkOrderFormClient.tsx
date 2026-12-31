@@ -2,16 +2,15 @@
 
 import { useState, FormEvent } from "react";
 import {
-  Send,
-  CheckCircle2,
   AlertCircle,
-  Loader2,
-  Gift,
-  Sparkles,
   Building2,
+  CheckCircle2,
+  Gift,
+  Loader2,
   Mail,
   PackageCheck,
-} from "lucide-react";
+  Send,
+} from "@/components/icons";
 import { apiUrl } from "@/lib/api";
 
 const PURPOSES = [
@@ -223,7 +222,7 @@ export default function BulkOrderFormClient() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-6">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-ink mb-1.5">
-            <Sparkles size={13} /> Wholesale, Corporate &amp; Wedding Gifting Desk
+ Wholesale, Corporate &amp; Wedding Gifting Desk
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
             Request Your Custom Bulk Quote &amp; Freebies

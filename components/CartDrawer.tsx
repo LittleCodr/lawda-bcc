@@ -5,17 +5,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
 import {
-  X,
-  Trash2,
-  Plus,
-  Minus,
-  ShoppingBag,
-  Sparkles,
   ArrowRight,
+  Authentic,
+  BundleOffer,
   Gift,
-  ShieldCheck,
   Loader2,
-} from "lucide-react";
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+  X,
+} from "@/components/icons";
 import { useCartStore } from "@/lib/store";
 import { formatPriceINR } from "@/lib/catalog-types";
 import { COMPLIMENTARY_GIFT } from "@/lib/site-config";
@@ -122,7 +122,7 @@ export default function CartDrawer() {
           <div className="px-5 sm:px-6 py-3 bg-brand-tint border-b border-line text-xs text-ink">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="font-semibold flex items-center gap-1.5">
-                <Sparkles size={13} className="text-brand-ink" />
+                <BundleOffer size={13} className="text-brand-ink" />
                 {count >= 3
                   ? "5% Mega Bundle Discount Unlocked!"
                   : count === 2
@@ -351,7 +351,7 @@ export default function CartDrawer() {
             </div>
 
             <div className="flex items-center justify-center gap-1.5 text-xs text-muted">
-              <ShieldCheck size={13} className="text-stock" />
+              <Authentic size={13} className="text-stock" />
               <span>100% Sealed &amp; Insured Delivery</span>
             </div>
           </div>

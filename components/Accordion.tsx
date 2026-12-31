@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, ReactNode } from "react";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus } from "@/components/icons";
 
 export function Accordion({ items }: { items: { title: string; content: ReactNode }[] }) {
   const [open, setOpen] = useState<number | null>(0);
@@ -16,7 +16,7 @@ export function Accordion({ items }: { items: { title: string; content: ReactNod
           >
             <span className="text-xs tracking-[0.2em] text-ink/80 group-hover:text-gold transition-colors font-medium">{item.title}</span>
             <span className="text-ink/50 group-hover:text-gold transition-colors">
-              {open === i ? <Minus size={16} strokeWidth={1.5} /> : <Plus size={16} strokeWidth={1.5} />}
+              {open === i ? <Minus size={16} /> : <Plus size={16} />}
             </span>
           </button>
           {open === i && <div className="pb-6 text-sm text-ink/70 leading-relaxed font-light animate-fade-in">{item.content}</div>}

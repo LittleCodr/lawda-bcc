@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "@/components/icons";
 import type { ProductSummary } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";
 import Rise from "@/components/motion/Rise";

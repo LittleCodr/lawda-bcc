@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/HoverLink";
-import { Expand, ExternalLink, ShoppingBag } from "lucide-react";
+import { Expand, ExternalLink, ShoppingBag } from "@/components/icons";
 import { useRef, useState } from "react";
 import type { ProductSummary } from "@/lib/catalog-types";
 import { formatPriceINR, getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
@@ -199,7 +199,7 @@ export default function ProductCard({
             aria-label={`Quick view ${p.title}`}
             className="absolute bottom-2 right-2 z-10 h-9 min-w-9 px-2.5 inline-flex items-center justify-center gap-1.5 rounded-full bg-canvas/90 hover:bg-canvas border border-line text-xs font-semibold text-ink cursor-pointer transition-[opacity,translate] duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 focus-visible:translate-y-0"
           >
-            <Expand size={14} strokeWidth={2.25} aria-hidden="true" />
+            <Expand size={14} aria-hidden="true" />
             <span className="hidden sm:inline">Quick view</span>
           </button>
         )}
@@ -234,9 +234,9 @@ export default function ProductCard({
               href={getOfficialBuyOctopusUrl(p.handle)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full h-10 rounded-full text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 bg-night text-white hover:bg-brand-ink transition-colors touch-manipulation"
+              className="w-full h-10 rounded-full text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-1.5 bg-night text-white hover:bg-brand-ink transition-colors touch-manipulation"
             >
-              Buy on BuyOctopus <ExternalLink size={13} strokeWidth={2.25} />
+              Buy on BuyOctopus <ExternalLink size={13} className="hidden sm:block" />
             </a>
           ) : p.available && p.price > 0 ? (
             <MorphButton
@@ -245,7 +245,7 @@ export default function ProductCard({
               doneLabel="In your bag"
               className="w-full h-10 rounded-full text-[13px] font-semibold bg-surface text-ink border border-line hover:bg-brand-ink hover:text-white hover:border-brand-ink touch-manipulation cursor-pointer"
             >
-              <ShoppingBag size={14} strokeWidth={2.25} /> Add to bag
+              <ShoppingBag size={14} /> Add to bag
             </MorphButton>
           ) : (
             <Link

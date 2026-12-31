@@ -4,21 +4,20 @@ import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
-  CheckCircle2,
-  Package,
-  Truck,
-  ShieldCheck,
-  Mail,
-  Copy,
-  Check,
-  ArrowRight,
   AlertCircle,
-  Loader2,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  Copy,
   Download,
   Gift,
-  Sparkles,
+  Loader2,
+  Mail,
   MapPin,
-} from "lucide-react";
+  Package,
+  ShieldCheck,
+  Truck,
+} from "@/components/icons";
 import { useCartStore } from "@/lib/store";
 import { logAppEvent } from "@/lib/app-events";
 import { apiUrl } from "@/lib/api";
@@ -555,7 +554,6 @@ function SuccessContent() {
 
               {isBlackFriday && (
                 <div className="bf-badge-glow inline-flex items-center gap-1.5 rounded-full bg-[#1F1B16] border px-3.5 py-1 text-xs font-semibold text-brand-light">
-                  <Sparkles size={12} />
                   <span>Black Friday Reserve Dispatch</span>
                 </div>
               )}

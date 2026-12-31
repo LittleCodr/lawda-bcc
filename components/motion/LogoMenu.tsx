@@ -2,7 +2,7 @@
 
 import Link from "@/components/HoverLink";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 
 export interface LogoMenuLink {
   label: string;
@@ -52,7 +52,7 @@ export default function LogoMenu({ links }: { links: LogoMenuLink[] }) {
         }}
         className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-line text-ink hover:bg-surface cursor-pointer"
       >
-        <ChevronDown size={16} strokeWidth={2.25} className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+        <ChevronDown size={16} className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <ul

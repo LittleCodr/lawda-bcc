@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/HoverLink";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import {
   getAllPerfumeSummaries,
   getBrandSummaries,

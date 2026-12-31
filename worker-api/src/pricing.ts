@@ -3,7 +3,7 @@ import { fsGetDoc, fsRunQuery, fsSetMerge } from "./firestore";
 
 const PRICE_INDEX = priceIndexRaw as Record<string, number>;
 
-export const WELCOME_OFFER_CODE = "WELCOME10";
+export const WELCOME_OFFER_CODE = "WELCOME5";
 /** No order gets more than 5% off, however many offers it qualifies for. */
 export const MAX_DISCOUNT_RATE = 0.05;
 export const WELCOME_DISCOUNT_RATE = MAX_DISCOUNT_RATE;
@@ -106,6 +106,9 @@ export function isValidEmailSyntax(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
+/** The code was called WELCOME10 until December 2026, and people still have that name in their inbox. */
+const currentCode = (code: string) => (code === "WELCOME10" ? WELCOME_OFFER_CODE : code);
+
 export function normalizePromoCodeInput(rawCode: unknown, extraPromoCodes?: unknown): {
   code: string;
   hasMultipleCodes: boolean;
@@ -120,9 +123,9 @@ export function normalizePromoCodeInput(rawCode: unknown, extraPromoCodes?: unkn
   if (!trimmed) return { code: "", hasMultipleCodes: false };
   const parts = trimmed.split(/[\s,;+|]+/).filter(Boolean);
   if (parts.length > 1) {
-    return { code: parts[0], hasMultipleCodes: true };
+    return { code: currentCode(parts[0]), hasMultipleCodes: true };
   }
-  return { code: parts[0] || trimmed, hasMultipleCodes: false };
+  return { code: currentCode(parts[0] || trimmed), hasMultipleCodes: false };
 }
 
 export function resolveCatalogUnitPrice(id: string | number, variantId?: string | number): number | null {
@@ -179,7 +182,7 @@ export function evaluateCheckoutPromoServer(
         freeShipping: false,
         firstOrderOnly: true,
         label: "",
-        error: "WELCOME10 is reserved exclusively for first-time orders.",
+        error: "WELCOME5 is reserved exclusively for first-time orders.",
       };
     }
     return {
@@ -359,8 +362,7 @@ export async function markWelcomeCodeRedeemed(params: {
   promoCode?: string | null;
   orderId?: string;
 }): Promise<void> {
-  const code = String(params.promoCode || "").trim().toUpperCase();
-  if (code !== WELCOME_OFFER_CODE) return;
+  if (normalizePromoCodeInput(params.promoCode).code !== WELCOME_OFFER_CODE) return;
   const email = normalizeEmail(params.email);
   if (!isValidEmailSyntax(email)) return;
   const emailHash = await sha256HexPrefix(email);

@@ -363,7 +363,7 @@ export async function handleWelcomeOfferPost(req: Request, env: Env): Promise<Re
           ok: false,
           firstOrderIneligible: true,
           error:
-            "WELCOME10 is reserved for first-time orders, and our records show a prior order under this email. Use OCTOPUS5 for 5% off orders ₹5,000+!",
+            "WELCOME5 is reserved for first-time orders, and our records show a prior order under this email. Use OCTOPUS5 for 5% off orders ₹5,000+!",
         },
         409
       );
@@ -382,7 +382,7 @@ export async function handleWelcomeOfferPost(req: Request, env: Env): Promise<Re
         alreadySubscribed: true,
         emailSent: false,
         bestFit,
-        message: "You're already on the list! Use WELCOME10 at checkout for 5% off your first order.",
+        message: "You're already on the list! Use WELCOME5 at checkout for 5% off your first order.",
       });
     }
 
@@ -434,7 +434,7 @@ export async function handleWelcomeOfferPost(req: Request, env: Env): Promise<Re
       alreadySubscribed: false,
       emailSent: true,
       bestFit,
-      message: "WELCOME10 unlocked and sent to your inbox!",
+      message: "WELCOME5 unlocked and sent to your inbox!",
     });
   } catch {
     return jsonResponse(

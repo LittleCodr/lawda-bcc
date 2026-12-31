@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, X } from "@/components/icons";
 
 const NAMES = [
   "Aarav", "Priya", "Rahul", "Sneha", "Aditya", "Neha", "Rohan", "Anjali", "Karan", "Kavya",

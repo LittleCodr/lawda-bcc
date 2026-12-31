@@ -1,17 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { 
-  Gift, 
-  ArrowRight, 
-  Sparkles, 
-  ShieldCheck, 
-  Truck, 
-  CheckCircle2, 
-  Clock, 
-  Star,
-  Zap
-} from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Ultimate Diwali Fragrance Gift Guide 2026 | Luxury Perfumes by Octopus Perfume",
@@ -96,7 +86,6 @@ export default function DiwaliGiftIdeasPage() {
           </nav>
           
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold px-3.5 py-1 rounded-full mb-4 shadow-2xs">
-            <span>🪔</span>
             <span>Diwali 2026 Festive Gifting Guide</span>
           </div>
 
@@ -246,7 +235,7 @@ export default function DiwaliGiftIdeasPage() {
         {/* Gifting Etiquette Tips */}
         <section className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-[18px] p-6 sm:p-8">
           <h3 className="text-[20px] font-bold text-[#222222] mb-3 flex items-center gap-2">
-            <span>✨</span> 3 Essential Rules for Diwali Perfume Gifting
+            3 Essential Rules for Diwali Perfume Gifting
           </h3>
           <ul className="space-y-3 text-sm text-[#3f3f3f]">
             <li className="flex items-start gap-2">
@@ -270,7 +259,6 @@ export default function DiwaliGiftIdeasPage() {
             href="/diwali-gifts"
             className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-4 px-8 rounded-xl text-[15px] shadow-sm transition-all"
           >
-            <span>🪔</span>
             <span>Shop All Diwali Perfume Gifts (Code: OCTOPUS5)</span>
             <ArrowRight size={16} />
           </Link>

@@ -1,15 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Gift,
-  Percent,
-  ShieldCheck,
-  Truck,
-  Building2,
-  Sparkles,
-  CheckCircle2,
-  Mail,
-} from "lucide-react";
+import { Authentic, Building2, CheckCircle2, Gift, Mail, Percent, Truck } from "@/components/icons";
 import BulkOrderFormClient from "@/components/BulkOrderFormClient";
 
 export const dynamic = "force-static";
@@ -109,7 +100,7 @@ export default function BulkOrdersPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-brand/50 bg-[#221E1A] px-3.5 py-1 text-xs font-bold text-brand-light">
-                <Sparkles size={13} /> Up to 35% OFF + Free Bonus Bottles &amp; Testers
+ Up to 35% OFF + Free Bonus Bottles &amp; Testers
               </span>
 
               <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-white">
@@ -262,7 +253,7 @@ export default function BulkOrdersPage() {
         {/* Authenticity Trust Note */}
         <div className="mt-10 rounded-[16px] border border-line bg-canvas p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <ShieldCheck size={22} className="text-brand-ink shrink-0 mt-0.5" />
+            <Authentic size={22} className="text-brand-ink shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-bold text-ink">
                 100% Original Cellophane-Sealed Stock · Verifiable Batch Codes

@@ -5,7 +5,18 @@ import Link from "next/link";
 import Script from "next/script";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, Lock, CheckCircle2, Sparkles, ChevronUp, ChevronDown, ShoppingBag, X, Loader2, AlertCircle } from "lucide-react";
+import {
+  AlertCircle,
+  Authentic,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Gift,
+  Loader2,
+  Lock,
+  ShoppingBag,
+  X,
+} from "@/components/icons";
 import { useCartStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth-context";
 import { logAppEvent, db, auth } from "@/lib/firebase";
@@ -258,7 +269,7 @@ export default function CheckoutPage() {
 
       if (data && data.valid === false) {
         setPromoApplied(false);
-        setPromoError(data.error || "WELCOME10 is only valid on your first order.");
+        setPromoError(data.error || "WELCOME5 is only valid on your first order.");
         try {
           window.localStorage.removeItem("octopus_pending_coupon");
         } catch {
@@ -1314,7 +1325,7 @@ export default function CheckoutPage() {
                     {deliveryFee > 0
                       ? `₹${deliveryFee.toLocaleString("en-IN")}`
                       : pricingSummary.promoFreeShipping
-                      ? "Free Express (WELCOME10)"
+                      ? "Free Express (WELCOME5)"
                       : "Free Express"}
                   </span>
                 </div>
@@ -1327,11 +1338,11 @@ export default function CheckoutPage() {
               {/* Trust Badges */}
               <div className="mt-8 grid grid-cols-3 gap-3 border-t border-line pt-6 text-muted">
                 <div className="flex flex-col items-center gap-1.5 text-center">
-                  <ShieldCheck size={18} className="text-stock" />
+                  <Authentic size={18} className="text-stock" />
                   <span className="text-xs font-semibold">100% Genuine<br />Sealed</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 text-center">
-                  <Sparkles size={18} className="text-brand-ink" />
+                  <Gift size={18} className="text-brand-ink" />
                   <span className="text-xs font-semibold">10ML Bonus<br />Decant Free</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 text-center">
@@ -1438,7 +1449,7 @@ export default function CheckoutPage() {
                   {deliveryFee > 0
                     ? `₹${deliveryFee.toLocaleString("en-IN")}`
                     : pricingSummary.promoFreeShipping
-                    ? "FREE (WELCOME10 Perk)"
+                    ? "FREE (WELCOME5 Perk)"
                     : "FREE Express Pan-India"}
                 </span>
               </div>
@@ -1478,7 +1489,7 @@ export default function CheckoutPage() {
             <Lock size={10} className="text-brand-light" /> 100% Encrypted Checkout
           </span>
           <span className="text-emerald-400 font-bold flex items-center gap-1">
-            <Sparkles size={10} /> Free 7ML Tester Included
+            <Gift size={10} /> Free 10ML Decant Included
           </span>
         </div>
 

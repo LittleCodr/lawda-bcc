@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Eye } from "lucide-react";
+import { Eye } from "@/components/icons";
 
 export default function LiveViewerCount() {
   const [count, setCount] = useState(0);

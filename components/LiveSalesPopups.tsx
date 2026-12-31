@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ShoppingCart, MapPin, X } from "lucide-react";
+import { ShoppingCart, MapPin, X } from "@/components/icons";
 
 const CITIES = ["Delhi", "Mumbai", "Bangalore", "Pune", "Hyderabad", "Chennai", "Kolkata", "Ahmedabad", "Gurgaon", "Noida"];
 const PRODUCTS = ["Mirage", "Overlord", "Darling", "Outlaw", "Phantom", "Siren", "Enigma"];
@@ -68,7 +68,7 @@ export default function LiveSalesPopups() {
       }`}
     >
       <div className="bg-[#fff0f3] text-brand-ink rounded-full w-9 h-9 flex items-center justify-center shrink-0 self-start mt-0.5">
-        <ShoppingCart size={16} strokeWidth={2} />
+        <ShoppingCart size={16} />
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-3 mb-0.5">

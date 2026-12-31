@@ -1,7 +1,7 @@
 "use client";
 
 import { useLinkStatus } from "next/link";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 
 export function LinkPendingSpinner({
   size = 14,

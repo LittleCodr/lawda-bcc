@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Zap, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "@/components/icons";
 import { useCartStore } from "@/lib/store";
 
 const emptySubscribe = () => () => {};
@@ -80,7 +80,6 @@ export default function MobileStickyShopBar() {
               href="/harsh-beniwal/octopus/perfumes"
               className="bg-brand-ink hover:bg-brand-deep active:scale-95 text-white font-semibold py-2 px-4 rounded-lg text-xs shadow-sm flex items-center gap-1.5 transition-all"
             >
-              <Zap size={14} className="fill-white" />
               <span>Buy Now</span>
             </Link>
           </div>

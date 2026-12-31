@@ -4,8 +4,11 @@ import { useEffect, useId, useState } from "react";
 import toast from "react-hot-toast";
 
 const STORAGE_KEY = "octopus_wishlist";
+// Phosphor heart: the filled shape holds the liquid, the bold one is the outline
 const HEART =
-  "M12 20.6C5.4 16.2 2.5 12.6 2.5 8.9 2.5 6 4.7 3.9 7.4 3.9c1.8 0 3.5 1 4.6 2.6 1.1-1.6 2.8-2.6 4.6-2.6 2.7 0 4.9 2.1 4.9 5 0 3.7-2.9 7.3-9.5 11.7Z";
+  "M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z";
+const OUTLINE =
+  "M178,36c-20.09,0-37.92,7.93-50,21.56C115.92,43.93,98.09,36,78,36a66.08,66.08,0,0,0-66,66c0,72.34,105.81,130.14,110.31,132.57a12,12,0,0,0,11.38,0C138.19,232.14,244,174.34,244,102A66.08,66.08,0,0,0,178,36Zm-5.49,142.36A328.69,328.69,0,0,1,128,210.16a328.69,328.69,0,0,1-44.51-31.8C61.82,159.77,36,131.42,36,102A42,42,0,0,1,78,60c17.8,0,32.7,9.4,38.89,24.54a12,12,0,0,0,22.22,0C145.3,69.4,160.2,60,178,60a42,42,0,0,1,42,42C220,131.42,194.18,159.77,172.51,178.36Z";
 
 export function readWishlistHandles(): string[] {
   if (typeof window === "undefined") return [];
@@ -69,12 +72,12 @@ export default function WishlistButton({
       aria-pressed={saved}
       className={`relative inline-flex items-center justify-center rounded-full bg-canvas/90 hover:bg-canvas border border-line text-muted transition-colors touch-manipulation cursor-pointer before:absolute before:-inset-1.5 ${popping ? "heart-pop" : ""} ${className}`}
     >
-      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+      <svg viewBox="0 0 256 256" width="18" height="18" aria-hidden="true">
         <clipPath id={clipId}>
           <path d={HEART} />
         </clipPath>
         <g clipPath={`url(#${clipId})`}>
-          <g className="heart-liquid">
+          <g className="heart-liquid" transform="scale(10.667)">
             <path
               className="heart-wave"
               style={{ transformOrigin: "12px 12px" }}
@@ -83,7 +86,7 @@ export default function WishlistButton({
             />
           </g>
         </g>
-        <path d={HEART} fill="none" stroke={saved ? "var(--brand)" : "currentColor"} strokeWidth="1.8" />
+        <path d={OUTLINE} fill={saved ? "var(--brand)" : "currentColor"} />
       </svg>
     </button>
   );

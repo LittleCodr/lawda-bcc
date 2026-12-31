@@ -38,7 +38,7 @@ function stopForNow(last: number) {
 
 /**
  * Nine bottles standing in the sand under one sun. Drag it across the day and every shadow swings round,
- * made from the bottle's own photo as if the light fell through it; the bottle under the light is the one described below.
+ * cast from the outline of its own photo; the bottle under the light is the one described below.
  */
 export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
   const last = bottles.length - 1;
@@ -58,7 +58,7 @@ export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
     const stands = [...root.querySelectorAll<HTMLElement>("[data-stand]")];
     const shadows = [...root.querySelectorAll<HTMLElement>(".dial-shadow")];
     const still = prefersReducedMotion();
-    let [W, H, margin, slot, horizon, high] = [0, 0, 0, 0, 0, 0];
+    let [W, H, margin, slot, horizon, high, tall] = [0, 0, 0, 0, 0, 0, 0];
     let at = 0;
     let goal = 0;
     let pace = 1;
@@ -89,22 +89,25 @@ export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
       root.style.setProperty("--dim", (0.94 - night * 0.42).toFixed(2));
       root.toggleAttribute("data-night", at > 5.55);
 
-      // A low sun throws long shadows; they fade as it touches the sand
-      const lift = clamp(up / high, 0, 1);
-      const long = 1.5 - lift;
-      const strength = clamp(up / 40, 0, 1) * (at > DUSK ? 0.75 : 0.9);
+      // Shadows fade as the light touches the sand, and moonlight is weaker
+      const strength = clamp(up / 40, 0, 1) * (at > DUSK ? 0.55 : 0.68);
+      // The light's height above the camera's eye line. It has to clear the tallest bottle or a shadow would never end
+      const sun = tall * 1.22 * (1.28 + 1.2 * clamp(up / high, 0, 1));
+      const eye = tall * 0.6;
       stands.forEach((stand, n) => {
         const d = n - at;
         const near = Math.exp(-d * d * 1.8);
         const left = X + (slot ? d * slot : x(n) - X) + d * Math.exp(0.5 - d * d) * (slot ? 14 : 34);
         const size = 0.84 + near * 0.38;
         const shadow = shadows[n];
-        const place = `translate3d(${left}px, ${near * 10}px, 0)`;
-        stand.style.transform = place;
+        const drop = near * 10;
+        stand.style.transform = `translate3d(${left}px, ${drop}px, 0)`;
         stand.style.zIndex = String(Math.round(near * 10));
         (stand.firstElementChild as HTMLElement).style.transform = `scale(${size})`;
-        const lean = clamp((left - X) / (W * 0.34 + 120), -2.2, 2.2);
-        shadow.style.transform = `${place} matrix(${size}, 0, ${-lean * long * size}, ${-long * size}, 0, 0)`;
+        // Where the line from the light over each point of the bottle meets the ground: shadows run away from
+        // the spot under the light, and widen and stretch as they come closer
+        const k = size / sun;
+        shadow.style.transform = `matrix3d(${size},0,0,0, ${X * k},${-eye * k},0,${k}, 0,0,1,0, ${left},${drop},0,1)`;
         shadow.style.opacity = String(strength);
       });
 
@@ -148,7 +151,8 @@ export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
       high = horizon - (roomy ? 178 : 176);
       root.style.setProperty("--horizon", `${horizon}px`);
       root.style.setProperty("--base", `${horizon + H * 0.075}px`);
-      root.style.setProperty("--bottle", `${Math.round(H * (roomy ? 0.28 : 0.23))}px`);
+      tall = Math.round(H * (roomy ? 0.28 : 0.23));
+      root.style.setProperty("--bottle", `${tall}px`);
       const arc = Array.from({ length: 33 }, (_, i) => (i / 32) * DUSK).map((t) => `${x(t).toFixed(1)} ${(horizon - height(t)).toFixed(1)}`);
       track.setAttribute("d", `M${arc.join("L")}`);
       // The sun's own path is too steep to read along on a phone, so the words get a flatter one
@@ -253,9 +257,9 @@ export default function SunDial({ bottles }: { bottles: DialBottle[] }) {
         <div data-glow aria-hidden="true" className="absolute top-0 left-0 w-[70vw] h-full -ml-[35vw] bg-[radial-gradient(50%_60%_at_50%_0%,rgb(255_226_170/0.34),transparent)]" />
       </div>
 
-      {/* All shadows lie under all bottles, straight on the sand, so they can darken it */}
+      {/* All shadows lie under all bottles. scripts/make-sundial-shadows.mjs draws them from the photos */}
       {bottles.map((b) => (
-        <img key={b.handle} src={b.image} alt="" loading="lazy" className="dial-shadow" />
+        <img key={b.handle} src={b.image.replace("/sundial/", "/sundial/shadow/")} alt="" loading="lazy" className="dial-shadow" />
       ))}
       {bottles.map((b, i) => (
         <div key={b.handle} data-stand data-on={i === on || undefined} className="dial-bottle">

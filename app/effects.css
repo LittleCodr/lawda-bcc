@@ -781,19 +781,26 @@
 .dial-bottle[data-on] img {
   filter: none;
 }
-/* The bottle's own photo as light through glass: clear parts tint the sand, caps and labels darken it */
+/* The picture is 8% taller than the bottle, for the soft edge around the cap */
 .dial-shadow {
   position: absolute;
   left: 0;
-  top: calc(var(--base) - var(--bottle));
-  height: var(--bottle);
+  top: calc(var(--base) - var(--bottle) * 1.08);
+  height: calc(var(--bottle) * 1.08);
   width: auto;
   max-width: none;
   translate: -50% 0;
   transform-origin: 50% 100%;
-  filter: brightness(0.5) saturate(1.7) blur(calc(var(--bottle) * 0.02));
-  mix-blend-mode: multiply;
   pointer-events: none;
+}
+/* Where the bottle meets the sand almost no light gets in */
+.dial-bottle a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -5% -2.5%;
+  height: 6%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), transparent);
 }
 .dial-title {
   position: absolute;

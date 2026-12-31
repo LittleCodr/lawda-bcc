@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import ShimmerImage from "@/components/ShimmerImage";
+import Link from "@/components/HoverLink";
 import { useRouter } from "next/navigation";
 import { useTopLoader } from "nextjs-toploader";
 import CouponTicketCard from "@/components/CouponTicketCard";
@@ -26,15 +27,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import {
-  collection,
-  addDoc,
-  getDocs,
-  query,
-  where,
-  serverTimestamp,
-} from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { whenIdle } from "@/lib/when-idle";
+import { fetchReviews, saveReview, type ReviewItem } from "@/lib/reviews";
 import { useCartStore } from "@/lib/store";
 import { trackEcommerceEvent } from "@/lib/analytics";
 import { useBlackFridayActive } from "@/lib/black-friday";
@@ -46,20 +40,15 @@ import {
 } from "@/lib/catalog-types";
 import { buildProductFaqItems, getCanonicalBrandPath, getCanonicalProductPath, type ProductFaqItem } from "@/lib/seo";
 import { COMPANY_CIN, COMPANY_GSTIN, COMPLIMENTARY_GIFT, LEGAL_ENTITY_NAME } from "@/lib/site-config";
+import MorphButton from "@/components/motion/MorphButton";
+import RollingNumber from "@/components/motion/RollingNumber";
+import ScentUnfold from "@/components/ScentUnfold";
+import { flyToCart } from "@/lib/cart-motion";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import WishlistButton from "@/components/WishlistButton";
 import ProductCarousel from "@/components/ProductCarousel";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { ReviewListSkeleton } from "@/components/Skeleton";
-
-interface ReviewItem {
-  id: string;
-  author: string;
-  rating: number;
-  title: string;
-  comment: string;
-  createdAt?: string;
-}
 
 interface ProductUIProps {
   product: EnrichedProduct;
@@ -88,7 +77,7 @@ export default function ProductUI({
     defaultVariant?.id || product.id
   );
   const [qty, setQty] = useState(1);
-  const [addedFeedback, setAddedFeedback] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
   const [buyingNow, setBuyingNow] = useState(false);
   const resolvedFaqs = faqItems ?? buildProductFaqItems(product);
 
@@ -118,6 +107,9 @@ export default function ProductUI({
   const activeVariant =
     product.variants.find((v) => v.id === selectedVariantId) || defaultVariant;
 
+  // Single-size products come from the catalogue with a placeholder variant name
+  const sizeLabel = activeVariant && activeVariant.title !== "Default Title" ? activeVariant.title : product.primarySize;
+
   const unitPrice = activeVariant ? activeVariant.price : product.price;
   const compareAt = activeVariant
     ? activeVariant.compareAtPrice
@@ -126,6 +118,8 @@ export default function ProductUI({
     compareAt && compareAt > unitPrice
       ? Math.round(((compareAt - unitPrice) / compareAt) * 100)
       : product.discountPct;
+  // "Khamrah Mira Eau de Parfum for Women" reads better as "Khamrah Mira" in a sentence
+  const shortName = product.title.replace(/\s+[-–|(]*\s*(eau de|extrait|perfume|parfum|ed[pt]\b|for (him|her|men|women|man|unisex)|\d+\s?ml).*$/i, "") || product.title;
   const inStock = activeVariant ? activeVariant.available : product.available;
   const primaryImage =
     activeVariant?.featuredImage || product.image || "/placeholder.svg";
@@ -153,37 +147,12 @@ export default function ProductUI({
 
   useEffect(() => {
     let active = true;
-    async function loadReviews() {
-      try {
-        const q = query(
-          collection(db, "reviews"),
-          where("productHandle", "==", product.handle)
-        );
-        const snap = await getDocs(q);
-        if (!active) return;
-        const loaded: ReviewItem[] = [];
-        snap.forEach((doc) => {
-          const d = doc.data();
-          loaded.push({
-            id: doc.id,
-            author: String(d.author || "Verified Collector"),
-            rating: Number(d.rating) || 5,
-            title: String(d.title || ""),
-            comment: String(d.comment || ""),
-            createdAt: d.createdAt?.toDate
-              ? d.createdAt.toDate().toLocaleDateString("en-IN")
-              : undefined,
-          });
-        });
-        setReviews(loaded);
-      } catch {
-        // Gracefully handle empty/restricted reads with clean state
-        if (active) setReviews([]);
-      } finally {
-        if (active) setReviewsLoading(false);
-      }
-    }
-    loadReviews();
+    whenIdle(() =>
+      fetchReviews(product.handle)
+        .then((loaded) => active && setReviews(loaded))
+        .catch(() => active && setReviews([]))
+        .finally(() => active && setReviewsLoading(false))
+    );
     return () => {
       active = false;
     };
@@ -205,8 +174,9 @@ export default function ProductUI({
     });
   }, [product.id, product.title, product.brand, product.primarySize, product.price]);
 
-  const handleAddToCart = (openDrawer = true) => {
+  const handleAddToCart = async () => {
     if (!inStock || unitPrice <= 0) return;
+    await flyToCart(galleryRef.current);
     addItem({
       id: product.id,
       title: product.title,
@@ -214,7 +184,7 @@ export default function ProductUI({
       image: primaryImage,
       quantity: qty,
       variantId: activeVariant?.id,
-      variantTitle: activeVariant?.title || product.primarySize,
+      variantTitle: sizeLabel,
     });
     trackEcommerceEvent("add_to_cart", {
       value: unitPrice * qty,
@@ -223,15 +193,12 @@ export default function ProductUI({
           item_id: product.id,
           item_name: product.title,
           item_brand: product.brand,
-          item_variant: activeVariant?.title || product.primarySize,
+          item_variant: sizeLabel,
           price: unitPrice,
           quantity: qty,
         },
       ],
     });
-    setAddedFeedback(true);
-    if (openDrawer) setIsOpen(true);
-    setTimeout(() => setAddedFeedback(false), 1800);
   };
 
   const handleBuyNow = () => {
@@ -245,7 +212,7 @@ export default function ProductUI({
       image: primaryImage,
       quantity: qty,
       variantId: activeVariant?.id,
-      variantTitle: activeVariant?.title || product.primarySize,
+      variantTitle: sizeLabel,
     });
     trackEcommerceEvent("add_to_cart", {
       value: unitPrice * qty,
@@ -254,7 +221,7 @@ export default function ProductUI({
           item_id: product.id,
           item_name: product.title,
           item_brand: product.brand,
-          item_variant: activeVariant?.title || product.primarySize,
+          item_variant: sizeLabel,
           price: unitPrice,
           quantity: qty,
         },
@@ -329,26 +296,15 @@ export default function ProductUI({
     }
     setRevSubmitting(true);
     try {
-      const docRef = await addDoc(collection(db, "reviews"), {
+      const saved = await saveReview({
         productHandle: product.handle,
         productTitle: product.title,
         author: revName.trim(),
         rating: revRating,
         title: revTitle.trim(),
         comment: revBody.trim(),
-        createdAt: serverTimestamp(),
       });
-      setReviews((prev) => [
-        {
-          id: docRef.id,
-          author: revName.trim(),
-          rating: revRating,
-          title: revTitle.trim(),
-          comment: revBody.trim(),
-          createdAt: "Just now",
-        },
-        ...prev,
-      ]);
+      setReviews((prev) => [saved, ...prev]);
       setRevName("");
       setRevTitle("");
       setRevBody("");
@@ -368,27 +324,27 @@ export default function ProductUI({
       : null;
 
   return (
-    <div className="bg-white">
+    <div className="bg-canvas">
       {/* Main Product Container */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12">
         {/* Breadcrumbs */}
         <nav
           aria-label="Breadcrumb"
-          className="text-xs text-[#777777] mb-6 flex flex-wrap items-center gap-2"
+          className="text-xs text-muted mb-6 flex flex-wrap items-center gap-2"
         >
-          <Link href="/" className="hover:text-[#242424]">
+          <Link href="/" className="hover:text-ink">
             Home
           </Link>
           <span>/</span>
-          <Link href="/brands" className="hover:text-[#242424]">
+          <Link href="/brands" className="hover:text-ink">
             Brands
           </Link>
           <span>/</span>
-          <Link href={getCanonicalBrandPath(product.brandSlug)} className="hover:text-[#242424]">
+          <Link href={getCanonicalBrandPath(product.brandSlug)} className="hover:text-ink">
             {product.brand}
           </Link>
           <span>/</span>
-          <span className="text-[#242424] font-medium truncate max-w-[240px] sm:max-w-none">
+          <span className="text-ink font-medium truncate max-w-[240px] sm:max-w-none">
             {product.title}
           </span>
         </nav>
@@ -396,7 +352,7 @@ export default function ProductUI({
         {/* ABOVE THE FOLD: 2-Column Asymmetric Gallery + Sticky Buy Box */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Product Gallery (7 cols) */}
-          <div className="lg:col-span-7">
+          <div ref={galleryRef} className="lg:col-span-7">
             <ProductImageGallery
               images={product.images}
               productTitle={product.title}
@@ -413,7 +369,7 @@ export default function ProductUI({
             <div className="flex items-center justify-between gap-4">
               <Link
                 href={getCanonicalBrandPath(product.brandSlug)}
-                className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7953] hover:text-[#242424] transition-colors"
+                className="text-xs font-semibold text-brand-ink hover:text-ink transition-colors"
               >
                 {product.brand}
               </Link>
@@ -428,7 +384,7 @@ export default function ProductUI({
                   type="button"
                   onClick={handleShare}
                   aria-label="Share this perfume"
-                  className="w-9 h-9 rounded-full border border-[#E8E6E1] bg-white hover:bg-[#F7F6F3] flex items-center justify-center text-[#5C5954] transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-line bg-canvas hover:bg-surface flex items-center justify-center text-muted transition-colors cursor-pointer"
                 >
                   <Share2 size={15} />
                 </button>
@@ -437,35 +393,35 @@ export default function ProductUI({
 
             {/* Title & Tagline */}
             <div>
-              <h1 className="font-serif text-[28px] sm:text-[36px] font-semibold text-[#242424] leading-[1.14] tracking-tight">
+              <h1 className="font-display text-[28px] sm:text-[36px] font-semibold text-ink leading-[1.14] tracking-tight">
                 {product.title}
               </h1>
 
               {product.tagline && (
-                <p className="text-sm text-[#5C5954] mt-2 leading-relaxed">
+                <p className="text-sm text-muted mt-2 leading-relaxed">
                   {product.tagline}
                 </p>
               )}
 
               {/* Concise Real Meta Row */}
               <div className="flex flex-wrap items-center gap-2 mt-3">
-                <span className="px-2.5 py-1 rounded-[4px] bg-[#F7F6F3] border border-[#E8E6E1] text-[11px] font-semibold text-[#242424]">
+                <span className="px-2.5 py-1 rounded-[4px] bg-surface border border-line text-xs font-semibold text-ink">
                   {product.concentration}
                 </span>
-                <span className="px-2.5 py-1 rounded-[4px] bg-[#F7F6F3] border border-[#E8E6E1] text-[11px] font-medium text-[#5C5954]">
+                <span className="px-2.5 py-1 rounded-[4px] bg-surface border border-line text-[13px] font-medium text-muted">
                   {product.gender}
                 </span>
-                <span className="px-2.5 py-1 rounded-[4px] bg-[#F7F6F3] border border-[#E8E6E1] text-[11px] font-medium text-[#5C5954]">
+                <span className="px-2.5 py-1 rounded-[4px] bg-surface border border-line text-[13px] font-medium text-muted">
                   {product.primarySize}
                 </span>
                 {avgRating && (
                   <a
                     href="#customer-reviews"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-[#F5EFE6] text-[11px] font-semibold text-[#242424]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-brand-tint text-xs font-semibold text-ink"
                   >
-                    <Star size={12} className="fill-[#9A7953] text-[#9A7953]" />
+                    <Star size={12} className="fill-brand text-brand-ink" />
                     <span>{avgRating}</span>
-                    <span className="text-[#777777] font-normal">({reviews.length})</span>
+                    <span className="text-muted font-normal">({reviews.length})</span>
                   </a>
                 )}
               </div>
@@ -475,21 +431,21 @@ export default function ProductUI({
             <div className="space-y-3">
               <div className="space-y-1.5">
                 <div className="flex items-baseline gap-2.5 flex-wrap">
-                  <span className="text-3xl sm:text-[34px] font-bold text-[#242424] tabular-nums tracking-tight">
-                    {formatPriceINR(unitPrice)}
+                  <span className="text-3xl sm:text-[34px] font-bold text-ink tabular-nums tracking-tight">
+                    <RollingNumber>{formatPriceINR(unitPrice)}</RollingNumber>
                   </span>
                   {compareAt && compareAt > unitPrice && (
-                    <span className="text-base sm:text-lg text-[#96928B] line-through tabular-nums">
+                    <span className="text-base sm:text-lg text-muted line-through tabular-nums">
                       MRP: {formatPriceINR(compareAt)}
                     </span>
                   )}
                   {variantDiscountPct > 0 && (
                     isBlackFriday ? (
-                      <span className="bf-badge-glow px-2.5 py-0.5 rounded-[4px] bg-[#141210] text-[#D4AF7A] border text-[11px] font-bold uppercase tracking-wider">
+                      <span className="bf-badge-glow px-2.5 py-0.5 rounded-[4px] bg-night text-brand-light border text-xs font-bold">
                         Black Friday · {variantDiscountPct}% off
                       </span>
                     ) : (
-                      <span className="text-base sm:text-[17px] font-medium text-[#5C5954] tabular-nums">
+                      <span className="text-base sm:text-[17px] font-medium text-muted tabular-nums">
                         {variantDiscountPct}% off
                       </span>
                     )
@@ -497,10 +453,10 @@ export default function ProductUI({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
-                  <span className="text-[#6F6B64]">(Inclusive of all taxes) · Free Express Delivery</span>
+                  <span className="text-muted">(Inclusive of all taxes) · Free Express Delivery</span>
                   <span
                     className={`font-semibold ${
-                      inStock ? "text-[#347A54]" : "text-[#B83232]"
+                      inStock ? "text-stock" : "text-brand-ink"
                     }`}
                   >
                     {inStock ? "In Stock & Ready to Ship" : "Currently Sold Out"}
@@ -512,20 +468,20 @@ export default function ProductUI({
                 <>
                   <CouponTicketCard unitPrice={unitPrice} />
 
-                  <div className="text-xs text-[#6F6B64] flex items-center gap-1.5 px-0.5">
-                    <Sparkles size={13} className="text-[#9A7953] shrink-0" />
+                  <div className="text-xs text-muted flex items-center gap-1.5 px-0.5">
+                    <Sparkles size={13} className="text-brand-ink shrink-0" />
                     <span>
-                      Bundle &amp; Save: Buy 2 get <strong className="text-[#242424]">3% off</strong> · Buy 3+ get{" "}
-                      <strong className="text-[#242424]">5% off</strong>
+                      Bundle &amp; Save: Buy 2 get <strong className="text-ink">3% off</strong> · Buy 3+ get{" "}
+                      <strong className="text-ink">5% off</strong>
                     </span>
                   </div>
                 </>
               ) : (
-                <div className="p-3.5 rounded-[8px] border border-[#E5D3B3] bg-[#FAF7F0] text-xs text-[#5C5954] flex items-center gap-2">
-                  <ShieldCheck size={14} className="text-[#9A7953] shrink-0" />
+                <div className="p-3.5 rounded-[8px] border border-line-strong bg-surface text-xs text-muted flex items-center gap-2">
+                  <ShieldCheck size={14} className="text-brand-ink shrink-0" />
                   <span>
-                    Official <strong className="text-[#242424]">Octopus Perfume</strong> edition — sold exclusively on{" "}
-                    <strong className="text-[#242424]">buyoctopus.com</strong>.
+                    Official <strong className="text-ink">Octopus Perfume</strong> edition — sold exclusively on{" "}
+                    <strong className="text-ink">buyoctopus.com</strong>.
                   </span>
                 </div>
               )}
@@ -535,11 +491,11 @@ export default function ProductUI({
             {product.variants.length > 0 && (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#242424]">
+                  <span className="text-xs font-semibold text-ink">
                     Bottle Size / Option
                   </span>
-                  <span className="text-xs text-[#777777]">
-                    {activeVariant?.title || product.primarySize}
+                  <span className="text-xs text-muted">
+                    {sizeLabel}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -549,14 +505,15 @@ export default function ProductUI({
                       <button
                         key={v.id}
                         type="button"
+                        aria-pressed={selected}
                         onClick={() => setSelectedVariantId(v.id)}
-                        className={`px-4 py-2.5 rounded-[6px] border text-xs font-semibold transition-all cursor-pointer ${
+                        className={`px-4 min-h-11 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
                           selected
-                            ? "border-[#1F1D1B] bg-[#1F1D1B] text-white"
-                            : "border-[#D4CFC7] bg-white text-[#242424] hover:border-[#242424]"
+                            ? "border-ink bg-night text-white"
+                            : "border-line-strong bg-canvas text-ink hover:border-ink"
                         } ${!v.available ? "opacity-50" : ""}`}
                       >
-                        {v.title} · {formatPriceINR(v.price)}
+                        {product.variants.length > 1 ? `${v.title} · ${formatPriceINR(v.price)}` : sizeLabel}
                       </button>
                     );
                   })}
@@ -571,12 +528,12 @@ export default function ProductUI({
                   href={getOfficialBuyOctopusUrl(product.handle)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full btn-luxury-primary py-4 text-xs tracking-[0.18em] inline-flex items-center justify-center gap-2"
+                  className="w-full btn-luxury-primary py-4 text-xs inline-flex items-center justify-center gap-2"
                 >
                   <span>Buy on Official Store (buyoctopus.com) — {formatPriceINR(unitPrice)}</span>
                   <ExternalLink size={14} />
                 </a>
-                <p className="text-[11px] text-[#6F6B64] text-center">
+                <p className="text-[13px] text-muted text-center">
                   Official Octopus Perfume are not sold internally here — clicking above opens buyoctopus.com.
                 </p>
               </div>
@@ -584,51 +541,49 @@ export default function ProductUI({
               <>
                 <div ref={primaryActionRef} className="space-y-3">
                   <div className="flex items-stretch gap-3">
-                    <div className="flex items-center border border-[#D4CFC7] rounded-[6px] bg-[#F7F6F3] px-1">
+                    <div className="flex items-center border border-line-strong rounded-[6px] bg-surface px-1">
                       <button
                         type="button"
                         onClick={() => setQty((q) => Math.max(1, q - 1))}
                         aria-label="Decrease quantity"
-                        className="p-2.5 text-[#5C5954] hover:text-[#242424] cursor-pointer"
+                        className="p-2.5 text-muted hover:text-ink cursor-pointer"
                       >
                         <Minus size={14} />
                       </button>
-                      <span className="w-9 text-center text-sm font-bold text-[#242424] tabular-nums">
-                        {qty}
+                      <span className="w-9 text-center text-sm font-bold text-ink tabular-nums">
+                        <RollingNumber>{String(qty)}</RollingNumber>
                       </span>
                       <button
                         type="button"
                         onClick={() => setQty((q) => q + 1)}
                         aria-label="Increase quantity"
-                        className="p-2.5 text-[#5C5954] hover:text-[#242424] cursor-pointer"
+                        className="p-2.5 text-muted hover:text-ink cursor-pointer"
                       >
                         <Plus size={14} />
                       </button>
                     </div>
 
-                    <button
-                      type="button"
-                      disabled={!inStock}
-                      onClick={() => handleAddToCart(true)}
-                      className="flex-1 btn-luxury-secondary py-3.5 px-5 text-xs uppercase tracking-[0.14em] disabled:opacity-45 disabled:cursor-not-allowed"
-                    >
-                      {addedFeedback ? (
-                        <>
-                          <Check size={15} className="text-[#347A54]" /> Added to Bag
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag size={15} /> {inStock ? "Add to Cart" : "Out of Stock"}
-                        </>
-                      )}
-                    </button>
+                    {inStock ? (
+                      <MorphButton
+                        onAction={() => handleAddToCart()}
+                        busyLabel="Adding"
+                        doneLabel="In your bag"
+                        className="flex-1 btn-luxury-secondary h-13"
+                      >
+                        <ShoppingBag size={16} strokeWidth={2.25} /> Add to bag
+                      </MorphButton>
+                    ) : (
+                      <span className="flex-1 h-13 inline-flex items-center justify-center rounded-full bg-surface text-sm text-muted">
+                        Out of stock
+                      </span>
+                    )}
                   </div>
 
                   <button
                     type="button"
                     disabled={!inStock || buyingNow}
                     onClick={handleBuyNow}
-                    className="w-full btn-luxury-primary py-4 text-xs tracking-[0.18em] disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full btn-luxury-primary py-4 text-xs disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {buyingNow ? (
                       <>
@@ -636,7 +591,9 @@ export default function ProductUI({
                         <span>Opening Checkout...</span>
                       </>
                     ) : inStock ? (
-                      `Buy Now — ${formatPriceINR(unitPrice * qty)}`
+                      <>
+                        Buy now for <RollingNumber>{formatPriceINR(unitPrice * qty)}</RollingNumber>
+                      </>
                     ) : (
                       "Currently Unavailable"
                     )}
@@ -644,19 +601,19 @@ export default function ProductUI({
                 </div>
 
                 {/* Complimentary Tester Highlight */}
-                <div className="p-3.5 rounded-[8px] border border-[#E8E6E1] bg-white flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-[6px] bg-[#F7F6F3] p-1 shrink-0 flex items-center justify-center">
-                    <img
-                      src={COMPLIMENTARY_GIFT.image}
+                <div className="p-3.5 rounded-[8px] border border-line bg-canvas flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-[6px] bg-surface p-1 shrink-0 flex items-center justify-center">
+                    <ShimmerImage
+                      src={COMPLIMENTARY_GIFT.image} sizes="96px"
                       alt={`Complimentary ${COMPLIMENTARY_GIFT.title}`}
                       className="w-full h-full object-contain"
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7953] flex items-center gap-1">
+                    <p className="text-xs font-bold text-brand-ink flex items-center gap-1">
                       <Gift size={12} /> Complimentary Bonus
                     </p>
-                    <p className="text-xs font-medium text-[#242424]">
+                    <p className="text-xs font-medium text-ink">
                       Free {COMPLIMENTARY_GIFT.title} added automatically with this order.
                     </p>
                   </div>
@@ -665,14 +622,14 @@ export default function ProductUI({
             )}
 
             {/* Real PIN Code Serviceability Estimator */}
-            <div className="p-4 rounded-[8px] border border-[#E8E6E1] bg-white space-y-2.5">
+            <div className="p-4 rounded-[8px] border border-line bg-canvas space-y-2.5">
               <label
                 htmlFor="pdp-pincode"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#242424] flex items-center gap-1.5"
+                className="block text-xs font-semibold text-ink flex items-center gap-1.5"
               >
-                <MapPin size={14} className="text-[#9A7953]" /> Check India Express Delivery
+                <MapPin size={14} className="text-brand-ink" /> Check India Express Delivery
               </label>
-              <p className="text-[11px] text-[#777777]">
+              <p className="text-[13px] text-muted">
                 Enter a 6-digit Indian PIN code (e.g. 110001 or 400001).
               </p>
               <form onSubmit={checkPincode} className="flex gap-2" noValidate>
@@ -712,8 +669,9 @@ export default function ProductUI({
               </form>
               {pinResult && (
                 <p
-                  className={`text-xs leading-relaxed ${
-                    pinResult.ok ? "text-[#347A54]" : "text-[#B83232]"
+                  role="status"
+                  className={`pin-result text-xs leading-relaxed ${
+                    pinResult.ok ? "text-stock" : "text-brand-ink"
                   }`}
                 >
                   {pinResult.message}
@@ -722,67 +680,67 @@ export default function ProductUI({
             </div>
 
             {/* AEO / GEO Direct-Answer Summary & Verified Product Facts */}
-            <div className="p-4 rounded-[8px] border border-[#E8E6E1] bg-[#FAF9F6] space-y-3">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7953]">
+            <div className="p-4 rounded-[8px] border border-line bg-surface space-y-3">
+              <p className="text-xs font-bold text-brand-ink">
                 Quick Facts &amp; Authenticity Overview
               </p>
-              <p className="text-xs text-[#3E3C38] leading-relaxed">
+              <p className="text-xs text-body leading-relaxed">
                 <strong>{product.title}</strong> by <strong>{product.brand}</strong> is a{" "}
-                <strong>{product.concentration}</strong> ({activeVariant?.title || product.primarySize}) for{" "}
+                <strong>{product.concentration}</strong> ({sizeLabel}) for{" "}
                 <strong>{product.gender}</strong> featuring a{" "}
                 <strong>{product.families.slice(0, 2).join(" & ")}</strong> profile
                 {product.notes?.top?.length ? ` led by ${product.notes.top.slice(0, 3).join(", ")}` : ""}. Priced at{" "}
                 <strong>{formatPriceINR(unitPrice)}</strong> at Octopus Perfumes India (billed by{" "}
                 {LEGAL_ENTITY_NAME}, GSTIN {COMPANY_GSTIN}), shipping factory cellophane sealed with a free {COMPLIMENTARY_GIFT.title}.
               </p>
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-2 border-t border-[#E8E6E1] text-[11px]">
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-2 border-t border-line text-[13px]">
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#777777]">Brand</dt>
-                  <dd className="font-semibold text-[#242424] truncate">{product.brand}</dd>
+                  <dt className="text-muted">Brand</dt>
+                  <dd className="font-semibold text-ink truncate">{product.brand}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#777777]">Strength</dt>
-                  <dd className="font-semibold text-[#242424] truncate">{product.concentrationShort || product.concentration}</dd>
+                  <dt className="text-muted">Strength</dt>
+                  <dd className="font-semibold text-ink truncate">{product.concentrationShort || product.concentration}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#777777]">Volume</dt>
-                  <dd className="font-semibold text-[#242424] truncate">{activeVariant?.title || product.primarySize}</dd>
+                  <dt className="text-muted">Volume</dt>
+                  <dd className="font-semibold text-ink truncate">{sizeLabel}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#777777]">Seller CIN</dt>
-                  <dd className="font-mono text-[#242424] truncate">{COMPANY_CIN}</dd>
+                  <dt className="text-muted">Seller CIN</dt>
+                  <dd className="font-mono text-ink truncate">{COMPANY_CIN}</dd>
                 </div>
               </dl>
             </div>
 
             {/* Concise Trust & Return Accordions */}
-            <div className="fc-accordion border-t border-[#E8E6E1]">
+            <div className="fc-accordion border-t border-line">
               <details className="py-3">
-                <summary className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.1em] text-[#242424] py-1">
+                <summary className="flex items-center justify-between text-xs font-semibold text-ink py-1">
                   <span className="flex items-center gap-2">
-                    <ShieldCheck size={14} className="text-[#347A54]" /> 100% Authenticity Guarantee
+                    <ShieldCheck size={14} className="text-stock" /> 100% Authenticity Guarantee
                   </span>
-                  <ChevronDown size={14} className="text-[#777777]" />
+                  <ChevronDown size={14} className="text-muted" />
                 </summary>
-                <p className="pt-2 text-xs text-[#5C5954] leading-relaxed">
+                <p className="pt-2 text-xs text-muted leading-relaxed">
                   Every unit is factory cellophane sealed with verifiable laser/printed batch codes on box and bottle. We never stock decants passed off as sealed originals or unverified testers.
                 </p>
               </details>
 
               <details className="py-3">
-                <summary className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.1em] text-[#242424] py-1">
+                <summary className="flex items-center justify-between text-xs font-semibold text-ink py-1">
                   <span className="flex items-center gap-2">
-                    <Truck size={14} className="text-[#9A7953]" /> Shipping &amp; Exchange Policy (No Refunds)
+                    <Truck size={14} className="text-brand-ink" /> Shipping &amp; Exchange Policy (No Refunds)
                   </span>
-                  <ChevronDown size={14} className="text-[#777777]" />
+                  <ChevronDown size={14} className="text-muted" />
                 </summary>
-                <p className="pt-2 text-xs text-[#5C5954] leading-relaxed">
+                <p className="pt-2 text-xs text-muted leading-relaxed">
                   Ready stock delivers free pan-India in 2–5 business days, while certain imported or Middle Eastern sourced bottles may take up to 90 days. Refunds and general returns are not applicable — only verified damaged or faulty products qualify for exchange within 7 days. See full{" "}
-                  <Link href="/pages/shipping-policy" className="text-[#9A7953] underline">
+                  <Link href="/pages/shipping-policy" className="text-brand-ink underline">
                     Shipping
                   </Link>{" "}
                   &amp;{" "}
-                  <Link href="/pages/returns-refund-policy" className="text-[#9A7953] underline">
+                  <Link href="/pages/returns-refund-policy" className="text-brand-ink underline">
                     Exchange Policy
                   </Link>.
                 </p>
@@ -793,77 +751,17 @@ export default function ProductUI({
       </div>
 
       {/* BELOW THE FOLD: Editorial Perfume Breakdown */}
-      <section className="bg-[#F7F6F3] border-y border-[#E8E6E1] py-12">
+      <section className="bg-surface border-y border-line py-12">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Fragrance Pyramid OR Verified Absence Notice */}
           {product.notes ? (
-            <div>
-              <div className="text-center max-w-2xl mx-auto mb-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                  Olfactory Architecture
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#242424]">
-                  Fragrance Notes Pyramid
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {[
-                  {
-                    stage: "Top Notes",
-                    subtitle: "First Impression · 0–20 Mins",
-                    list: product.notes.top,
-                  },
-                  {
-                    stage: "Heart Notes",
-                    subtitle: "Core Signature · 20 Mins–3 Hrs",
-                    list: product.notes.heart,
-                  },
-                  {
-                    stage: "Base Notes",
-                    subtitle: "Dry Down & Trail · 4+ Hours",
-                    list: product.notes.base,
-                  },
-                ].map((tier) => (
-                  <div
-                    key={tier.stage}
-                    className="bg-white border border-[#E8E6E1] rounded-[10px] p-6 shadow-luxury"
-                  >
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953]">
-                      {tier.subtitle}
-                    </p>
-                    <h3 className="font-serif text-2xl font-semibold text-[#242424] mt-1 mb-4">
-                      {tier.stage}
-                    </h3>
-                    {tier.list.length > 0 ? (
-                      <div className="flex flex-wrap gap-2">
-                        {tier.list.map((note) => (
-                          <span
-                            key={note}
-                            className="px-3 py-1.5 rounded-full bg-[#F7F6F3] border border-[#E8E6E1] text-xs font-medium text-[#242424]"
-                          >
-                            {note}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-[#777777]">
-                        Not separately itemized by manufacturer.
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <ScentUnfold title={shortName} notes={product.notes} />
           ) : (
-            <div className="bg-white border border-[#E8E6E1] rounded-[10px] p-5 sm:p-6 shadow-luxury">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                Olfactory Breakdown
-              </p>
-              <h2 className="font-serif text-2xl font-semibold text-[#242424] mb-1.5">
+            <div className="bg-canvas border border-line rounded-[10px] p-5 sm:p-6 shadow-luxury">
+              <h2 className="font-display text-2xl font-semibold text-ink mb-1.5">
                 Fragrance Composition Notes
               </h2>
-              <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted leading-relaxed">
                 Individual top, heart, and base notes are not disclosed by the manufacturer for {product.title}. Verified classification: {product.concentration} ({product.gender}), {product.families.join(", ")} family.
               </p>
             </div>
@@ -872,17 +770,14 @@ export default function ProductUI({
           {/* Characteristics & Wearing Guide */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Editorial Copy / Sanitized House Narrative */}
-            <div className="lg:col-span-7 bg-white border border-[#E8E6E1] rounded-[10px] p-6 sm:p-8 shadow-luxury space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953]">
-                About {product.brand}
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
+            <div className="lg:col-span-7 bg-canvas border border-line rounded-[10px] p-6 sm:p-8 shadow-luxury space-y-4">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
                 The Scent Profile &amp; Craft
               </h2>
 
               {product.inspiredBy && (
-                <div className="p-3.5 rounded-[8px] bg-[#F5EFE6] border border-[#E8E6E1] text-xs text-[#242424]">
-                  <strong className="uppercase tracking-wider text-[#9A7953] mr-2">
+                <div className="p-3.5 rounded-[8px] bg-brand-tint border border-line text-xs text-ink">
+                  <strong className=" text-brand-ink mr-2">
                     Fine Fragrance Profile:
                   </strong>
                   <span>{product.inspiredBy}</span>
@@ -890,7 +785,7 @@ export default function ProductUI({
               )}
 
               {product.scentStory && (
-                <p className="text-sm text-[#3E3C38] leading-relaxed">
+                <p className="text-sm text-body leading-relaxed">
                   {product.scentStory}
                 </p>
               )}
@@ -900,9 +795,9 @@ export default function ProductUI({
                   {product.goodToKnow.map((pt) => (
                     <li
                       key={pt}
-                      className="text-xs text-[#5C5954] flex items-center gap-2"
+                      className="text-xs text-muted flex items-center gap-2"
                     >
-                      <Check size={13} className="text-[#347A54] shrink-0" />
+                      <Check size={13} className="text-stock shrink-0" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -911,65 +806,62 @@ export default function ProductUI({
 
               {product.cleanHtml && !product.isFlagship && (
                 <div
-                  className="prose prose-sm max-w-none text-[#3E3C38] leading-relaxed [&_h1]:text-base [&_h1]:font-semibold [&_h4]:text-xs [&_h4]:uppercase [&_h4]:tracking-wider [&_h4]:text-[#9A7953] [&_h4]:mt-4 [&_table]:w-full [&_td]:py-1 [&_ul]:list-disc [&_ul]:pl-5"
+                  className="prose prose-sm max-w-none text-body leading-relaxed [&_h1]:text-base [&_h1]:font-semibold [&_h4]:text-xs [&_h4]: [&_h4]:tracking-wider [&_h4]:text-brand-ink [&_h4]:mt-4 [&_table]:w-full [&_td]:py-1 [&_ul]:list-disc [&_ul]:pl-5"
                   dangerouslySetInnerHTML={{ __html: product.cleanHtml }}
                 />
               )}
             </div>
 
             {/* Wearing Spec Grid */}
-            <div className="lg:col-span-5 bg-white border border-[#E8E6E1] rounded-[10px] p-6 sm:p-8 shadow-luxury space-y-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953]">
-                Wearing Guide
-              </p>
-              <h3 className="font-serif text-2xl font-semibold text-[#242424]">
+            <div className="lg:col-span-5 bg-canvas border border-line rounded-[10px] p-6 sm:p-8 shadow-luxury space-y-5">
+              <h3 className="font-display text-2xl font-semibold text-ink">
                 At-a-Glance Characteristics
               </h3>
 
-              <dl className="divide-y divide-[#E8E6E1] text-sm">
+              <dl className="divide-y divide-line text-sm">
                 <div className="py-3 flex items-center justify-between gap-4">
-                  <dt className="text-xs text-[#777777] flex items-center gap-2">
-                    <Droplets size={14} className="text-[#9A7953]" /> Concentration
+                  <dt className="text-xs text-muted flex items-center gap-2">
+                    <Droplets size={14} className="text-brand-ink" /> Concentration
                   </dt>
-                  <dd className="font-medium text-[#242424] text-right">
+                  <dd className="font-medium text-ink text-right">
                     {product.concentration}
                   </dd>
                 </div>
                 <div className="py-3 flex items-center justify-between gap-4">
-                  <dt className="text-xs text-[#777777] flex items-center gap-2">
-                    <Compass size={14} className="text-[#9A7953]" /> Scent Family
+                  <dt className="text-xs text-muted flex items-center gap-2">
+                    <Compass size={14} className="text-brand-ink" /> Scent Family
                   </dt>
-                  <dd className="font-medium text-[#242424] text-right">
+                  <dd className="font-medium text-ink text-right">
                     {product.families.join(", ")}
                   </dd>
                 </div>
                 <div className="py-3 flex items-center justify-between gap-4">
-                  <dt className="text-xs text-[#777777] flex items-center gap-2">
-                    <Calendar size={14} className="text-[#9A7953]" /> Recommended Season
+                  <dt className="text-xs text-muted flex items-center gap-2">
+                    <Calendar size={14} className="text-brand-ink" /> Recommended Season
                   </dt>
-                  <dd className="font-medium text-[#242424] text-right">
+                  <dd className="font-medium text-ink text-right">
                     {product.seasons.join(", ")}
                   </dd>
                 </div>
                 <div className="py-3 flex items-center justify-between gap-4">
-                  <dt className="text-xs text-[#777777] flex items-center gap-2">
-                    <Clock size={14} className="text-[#9A7953]" /> Best Occasions
+                  <dt className="text-xs text-muted flex items-center gap-2">
+                    <Clock size={14} className="text-brand-ink" /> Best Occasions
                   </dt>
-                  <dd className="font-medium text-[#242424] text-right">
+                  <dd className="font-medium text-ink text-right">
                     {product.occasions.join(", ")}
                   </dd>
                 </div>
                 {product.origin && (
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-xs text-[#777777]">Origin</dt>
-                    <dd className="font-medium text-[#242424] text-right max-w-[60%]">
+                    <dt className="text-xs text-muted">Origin</dt>
+                    <dd className="font-medium text-ink text-right max-w-[60%]">
                       {product.origin}
                     </dd>
                   </div>
                 )}
               </dl>
 
-              <p className="text-xs text-[#777777] bg-[#F7F6F3] p-3.5 rounded-[6px] leading-relaxed">
+              <p className="text-xs text-muted bg-surface p-3.5 rounded-[6px] leading-relaxed">
                 Tip: Spray onto moisturized pulse points (wrists, behind ears, and collarbone) without rubbing to keep top-note aromatics crisp.
               </p>
             </div>
@@ -979,28 +871,25 @@ export default function ProductUI({
 
       {/* Side-by-Side Comparison Table */}
       {comparePeers.length > 0 && (
-        <section className="py-12 border-b border-[#E8E6E1]">
+        <section className="py-12 border-b border-line">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                Collector Comparison
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
                 Compare with Similar Scents
               </h2>
             </div>
 
-            <div className="overflow-x-auto border border-[#E8E6E1] rounded-[10px]">
+            <div className="overflow-x-auto border border-line rounded-[10px]">
               <table className="w-full text-left border-collapse min-w-[680px]">
                 <thead>
-                  <tr className="bg-[#F7F6F3] border-b border-[#E8E6E1]">
-                    <th className="p-4 text-xs font-semibold uppercase tracking-wider text-[#777777] w-44">
+                  <tr className="bg-surface border-b border-line">
+                    <th className="p-4 text-xs font-semibold text-muted w-44">
                       Attribute
                     </th>
                     {[summary, ...comparePeers].map((item, idx) => (
                       <th key={item.id} className="p-4 align-top">
                         <div className="flex flex-col gap-2">
-                          <div className="w-16 h-16 rounded-[6px] bg-white border border-[#E8E6E1] p-1 flex items-center justify-center">
+                          <div className="w-16 h-16 rounded-[6px] bg-canvas border border-line p-1 flex items-center justify-center">
                             <img
                               src={item.image}
                               alt={item.title}
@@ -1009,13 +898,13 @@ export default function ProductUI({
                           </div>
                           <div>
                             {idx === 0 && (
-                              <span className="inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#9A7953] text-white rounded-[3px] mb-1">
+                              <span className="inline-block text-xs font-bold px-1.5 py-0.5 bg-brand-ink text-white rounded-[3px] mb-1">
                                 Current Bottle
                               </span>
                             )}
                             <Link
                               href={getCanonicalProductPath(item.handle)}
-                              className="block text-xs font-semibold text-[#242424] hover:text-[#9A7953] line-clamp-2"
+                              className="block text-xs font-semibold text-ink hover:text-brand-ink line-clamp-2"
                             >
                               {item.title}
                             </Link>
@@ -1025,43 +914,43 @@ export default function ProductUI({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8E6E1] text-xs">
+                <tbody className="divide-y divide-line text-xs">
                   <tr>
-                    <td className="p-4 font-semibold text-[#5C5954]">Price</td>
+                    <td className="p-4 font-semibold text-muted">Price</td>
                     {[summary, ...comparePeers].map((item) => (
-                      <td key={item.id} className="p-4 font-bold text-[#242424] tabular-nums">
+                      <td key={item.id} className="p-4 font-bold text-ink tabular-nums">
                         {formatPriceINR(item.price)}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 font-semibold text-[#5C5954]">House</td>
+                    <td className="p-4 font-semibold text-muted">House</td>
                     {[summary, ...comparePeers].map((item) => (
-                      <td key={item.id} className="p-4 text-[#242424]">
+                      <td key={item.id} className="p-4 text-ink">
                         {item.brand}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 font-semibold text-[#5C5954]">Concentration</td>
+                    <td className="p-4 font-semibold text-muted">Concentration</td>
                     {[summary, ...comparePeers].map((item) => (
-                      <td key={item.id} className="p-4 text-[#242424]">
+                      <td key={item.id} className="p-4 text-ink">
                         {item.concentration}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 font-semibold text-[#5C5954]">Size &amp; Gender</td>
+                    <td className="p-4 font-semibold text-muted">Size &amp; Gender</td>
                     {[summary, ...comparePeers].map((item) => (
-                      <td key={item.id} className="p-4 text-[#242424]">
+                      <td key={item.id} className="p-4 text-ink">
                         {item.primarySize} · {item.gender}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 font-semibold text-[#5C5954]">Scent Families</td>
+                    <td className="p-4 font-semibold text-muted">Scent Families</td>
                     {[summary, ...comparePeers].map((item) => (
-                      <td key={item.id} className="p-4 text-[#5C5954]">
+                      <td key={item.id} className="p-4 text-muted">
                         {item.families.slice(0, 2).join(", ")}
                       </td>
                     ))}
@@ -1075,22 +964,19 @@ export default function ProductUI({
 
       {/* Visible FAQ Section Matching FAQPage JSON-LD (AEO / GEO Parity) */}
       {resolvedFaqs.length > 0 && (
-        <section className="py-12 border-b border-[#E8E6E1] bg-[#FAF9F6]">
+        <section className="py-12 border-b border-line bg-surface">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-              Buyer Answers &amp; Specifications
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424] mb-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink mb-6">
               Frequently Asked Questions About {product.title}
             </h2>
-            <div className="fc-accordion bg-white border border-[#E8E6E1] rounded-[12px] px-5 sm:px-6 divide-y divide-[#E8E6E1]">
+            <div className="fc-accordion bg-canvas border border-line rounded-[12px] px-5 sm:px-6 divide-y divide-line">
               {resolvedFaqs.map((faq, idx) => (
                 <details key={idx} open={idx < 2} className="py-4">
-                  <summary className="flex items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-[#242424] cursor-pointer">
+                  <summary className="flex items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-ink cursor-pointer">
                     <span>{faq.q}</span>
-                    <ChevronDown size={15} className="text-[#777777] shrink-0" />
+                    <ChevronDown size={15} className="text-muted shrink-0" />
                   </summary>
-                  <p className="pt-2.5 text-xs sm:text-sm text-[#5C5954] leading-relaxed">
+                  <p className="pt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
                     {faq.a}
                   </p>
                 </details>
@@ -1103,15 +989,12 @@ export default function ProductUI({
       {/* Honest Firestore Product Reviews */}
       <section
         id="customer-reviews"
-        className="py-12 border-b border-[#E8E6E1] scroll-mt-24"
+        className="py-12 border-b border-line scroll-mt-24"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                Verified Collector Feedback
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
                 Reviews {reviews.length > 0 ? `(${reviews.length})` : ""}
               </h2>
             </div>
@@ -1128,11 +1011,11 @@ export default function ProductUI({
           {reviewFormOpen && (
             <form
               onSubmit={handleReviewSubmit}
-              className="mb-8 p-5 sm:p-6 rounded-[10px] border border-[#E8E6E1] bg-[#F7F6F3] space-y-4"
+              className="mb-8 p-5 sm:p-6 rounded-[10px] border border-line bg-surface space-y-4"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="rev-name" className="block text-xs font-semibold text-[#242424] mb-1">
+                  <label htmlFor="rev-name" className="block text-xs font-semibold text-ink mb-1">
                     Your Name *
                   </label>
                   <input
@@ -1146,7 +1029,7 @@ export default function ProductUI({
                   />
                 </div>
                 <div>
-                  <label htmlFor="rev-rating" className="block text-xs font-semibold text-[#242424] mb-1">
+                  <label htmlFor="rev-rating" className="block text-xs font-semibold text-ink mb-1">
                     Rating
                   </label>
                   <select
@@ -1165,7 +1048,7 @@ export default function ProductUI({
               </div>
 
               <div>
-                <label htmlFor="rev-title" className="block text-xs font-semibold text-[#242424] mb-1">
+                <label htmlFor="rev-title" className="block text-xs font-semibold text-ink mb-1">
                   Review Headline
                 </label>
                 <input
@@ -1179,7 +1062,7 @@ export default function ProductUI({
               </div>
 
               <div>
-                <label htmlFor="rev-body" className="block text-xs font-semibold text-[#242424] mb-1">
+                <label htmlFor="rev-body" className="block text-xs font-semibold text-ink mb-1">
                   Your Review *
                 </label>
                 <textarea
@@ -1217,36 +1100,36 @@ export default function ProductUI({
               {reviews.map((r) => (
                 <article
                   key={r.id}
-                  className="p-5 rounded-[10px] border border-[#E8E6E1] bg-white space-y-2"
+                  className="p-5 rounded-[10px] border border-line bg-canvas space-y-2"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-1 text-[#9A7953]">
+                    <div className="flex items-center gap-1 text-brand-ink">
                       {Array.from({ length: r.rating }).map((_, i) => (
-                        <Star key={i} size={13} className="fill-[#9A7953]" />
+                        <Star key={i} size={13} className="fill-brand" />
                       ))}
                     </div>
                     {r.createdAt && (
-                      <span className="text-[11px] text-[#777777]">{r.createdAt}</span>
+                      <span className="text-[13px] text-muted">{r.createdAt}</span>
                     )}
                   </div>
                   {r.title && (
-                    <h3 className="text-sm font-semibold text-[#242424]">{r.title}</h3>
+                    <h3 className="text-sm font-semibold text-ink">{r.title}</h3>
                   )}
-                  <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
                     {r.comment}
                   </p>
-                  <p className="text-[11px] font-semibold text-[#242424] pt-1">
+                  <p className="text-xs font-semibold text-ink pt-1">
                     — {r.author}
                   </p>
                 </article>
               ))}
             </div>
           ) : (
-            <div className="p-6 rounded-[10px] border border-[#E8E6E1] bg-[#F7F6F3] text-center space-y-2">
-              <p className="text-sm font-medium text-[#242424]">
+            <div className="p-6 rounded-[10px] border border-line bg-surface text-center space-y-2">
+              <p className="text-sm font-medium text-ink">
                 No reviews published for {product.title} yet.
               </p>
-              <p className="text-xs text-[#777777]">
+              <p className="text-xs text-muted">
                 We only show genuine customer reviews — click &ldquo;Write a Review&rdquo; to share your wearing experience.
               </p>
             </div>
@@ -1256,12 +1139,12 @@ export default function ProductUI({
 
       {/* Related Carousels & Collection Links */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
-        <div className="p-4 sm:p-5 rounded-[10px] bg-[#F7F6F3] border border-[#E8E6E1] flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span className="font-semibold text-[#242424]">Explore Related Categories:</span>
+        <div className="p-4 sm:p-5 rounded-[10px] bg-surface border border-line flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span className="font-semibold text-ink">Explore Related Categories:</span>
           <div className="flex flex-wrap gap-2">
             <Link
               href={getCanonicalBrandPath(product.brandSlug)}
-              className="px-3 py-1.5 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-[#242424] font-medium"
+              className="px-3 py-1.5 rounded-full bg-canvas border border-line-strong hover:border-ink text-ink font-medium"
             >
               All {product.brand} Perfumes
             </Link>
@@ -1273,7 +1156,7 @@ export default function ProductUI({
                     ? "/collections/women"
                     : "/collections/unisex"
               }
-              className="px-3 py-1.5 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-[#242424] font-medium"
+              className="px-3 py-1.5 rounded-full bg-canvas border border-line-strong hover:border-ink text-ink font-medium"
             >
               {product.gender} Perfumes
             </Link>
@@ -1287,7 +1170,7 @@ export default function ProductUI({
                       ? "/harsh-beniwal/octopus/perfumes"
                       : "/collections/designer-perfumes"
               }
-              className="px-3 py-1.5 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-[#242424] font-medium"
+              className="px-3 py-1.5 rounded-full bg-canvas border border-line-strong hover:border-ink text-ink font-medium"
             >
               {product.brandTier === "middle-eastern"
                 ? "Middle Eastern Perfumes"
@@ -1299,7 +1182,7 @@ export default function ProductUI({
             </Link>
             <Link
               href="/journal/edp-vs-edt-vs-extrait-concentration-explained"
-              className="px-3 py-1.5 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-[#242424] font-medium"
+              className="px-3 py-1.5 rounded-full bg-canvas border border-line-strong hover:border-ink text-ink font-medium"
             >
               EDP vs EDT Concentration Guide
             </Link>
@@ -1309,7 +1192,6 @@ export default function ProductUI({
 
       {sameBrandProducts.length > 0 && (
         <ProductCarousel
-          eyebrow={`More from ${product.brand}`}
           title={`More by ${product.brand}`}
           viewAllHref={getCanonicalBrandPath(product.brandSlug)}
           viewAllLabel={`View All ${product.brand}`}
@@ -1319,7 +1201,6 @@ export default function ProductUI({
 
       {similarProducts.length > 0 && (
         <ProductCarousel
-          eyebrow="Customers Also Explored"
           title="Similar Scent Profiles"
           viewAllHref="/collections/all"
           products={similarProducts}
@@ -1330,13 +1211,13 @@ export default function ProductUI({
 
       {/* Mobile Sticky Bottom Purchase Bar (triggers when main CTA scrolls away) */}
       {showStickyMobile && inStock && (
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E8E6E1] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-2xl">
+        <div className="buy-bar lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-canvas/95 backdrop-blur-md border-t border-line px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-2xl">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[#777777] truncate">
-              {activeVariant?.title || product.primarySize}
+            <p className="text-[13px] font-medium text-muted truncate">
+              {sizeLabel}
             </p>
-            <p className="text-base font-bold text-[#242424] tabular-nums">
-              {formatPriceINR(product.isFlagship ? unitPrice : unitPrice * qty)}
+            <p className="text-base font-bold text-ink tabular-nums">
+              <RollingNumber>{formatPriceINR(product.isFlagship ? unitPrice : unitPrice * qty)}</RollingNumber>
             </p>
           </div>
           {product.isFlagship ? (
@@ -1352,7 +1233,7 @@ export default function ProductUI({
           ) : (
             <button
               type="button"
-              onClick={() => handleAddToCart(true)}
+              onClick={() => handleAddToCart()}
               className="btn-luxury-primary px-5 py-2.5 text-xs shrink-0"
             >
               <ShoppingBag size={14} /> Add to Cart

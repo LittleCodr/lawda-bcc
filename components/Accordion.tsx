@@ -14,7 +14,7 @@ export function Accordion({ items }: { items: { title: string; content: ReactNod
             onClick={() => setOpen(open === i ? null : i)}
             className="w-full flex items-center justify-between py-5 text-left group"
           >
-            <span className="text-xs tracking-[0.2em] uppercase text-ink/80 group-hover:text-gold transition-colors font-medium">{item.title}</span>
+            <span className="text-xs tracking-[0.2em] text-ink/80 group-hover:text-gold transition-colors font-medium">{item.title}</span>
             <span className="text-ink/50 group-hover:text-gold transition-colors">
               {open === i ? <Minus size={16} strokeWidth={1.5} /> : <Plus size={16} strokeWidth={1.5} />}
             </span>

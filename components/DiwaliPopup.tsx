@@ -49,7 +49,7 @@ export default function DiwaliPopup() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="theme-light fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div 
         className="relative w-full max-w-md bg-white border-2 border-amber-400/60 rounded-[20px] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
         role="dialog"
@@ -90,7 +90,7 @@ export default function DiwaliPopup() {
           <div className="bg-gradient-to-br from-amber-50/80 via-orange-50/50 to-amber-50/80 border border-amber-300 rounded-[14px] p-4 mb-5 shadow-xs">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wide block">
+                <span className="text-xs font-bold text-amber-800 uppercase tracking-wide block">
                   Prepaid Privilege Coupon (₹5,000+)
                 </span>
                 <span className="text-2xl font-extrabold text-[#222222] font-mono tracking-wider">
@@ -100,7 +100,7 @@ export default function DiwaliPopup() {
               <button
                 type="button"
                 onClick={copyCode}
-                className="bg-[#ff385c] hover:bg-[#e00b41] active:scale-95 text-white font-semibold py-2.5 px-4 rounded-lg text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="bg-brand-ink hover:bg-brand-deep active:scale-95 text-white font-semibold py-2.5 px-4 rounded-lg text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 {copied ? <Check size={15} className="text-white" /> : <Copy size={15} />}
                 {copied ? "Copied! ✓" : "Copy Code"}
@@ -141,7 +141,7 @@ export default function DiwaliPopup() {
             </button>
           </div>
 
-          <p className="text-[11px] text-center text-[#6a6a6a] mt-3">
+          <p className="text-xs text-center text-[#6a6a6a] mt-3">
             ⚡ Guaranteed delivery before Diwali celebrations for all orders placed this week.
           </p>
         </div>

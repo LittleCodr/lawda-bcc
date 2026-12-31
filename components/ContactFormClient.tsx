@@ -104,32 +104,32 @@ export default function ContactFormClient() {
   return (
     <div className="not-prose my-10 space-y-6">
       {/* Interactive Contact Form */}
-      <div className="rounded-[16px] border border-[#ebebeb] bg-white p-6 sm:p-8 shadow-sm">
+      <div className="rounded-[16px] border border-line bg-canvas p-6 sm:p-8 shadow-sm">
         <div className="mb-6">
-          <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#222222] mb-1.5">
+          <h2 className="font-sans text-xl sm:text-2xl font-bold text-ink mb-1.5">
             Send a Direct Message to Customer Care
           </h2>
-          <p className="text-sm text-[#6a6a6a] mb-0">
+          <p className="text-sm text-muted mb-0">
             Your message is logged immediately in our order desk and forwarded directly to our founder &amp; support team for fast resolution.
           </p>
         </div>
 
         {submitted ? (
           <div className="rounded-[14px] border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8 text-center">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-stock">
               <CheckCircle2 size={26} />
             </div>
-            <h3 className="font-sans text-lg font-bold text-[#222222] mb-1">
+            <h3 className="font-sans text-lg font-bold text-ink mb-1">
               Inquiry Received — Ticket {submitted.ticketId}
             </h3>
-            <p className="text-sm text-[#4a4a4a] max-w-lg mx-auto mb-4">
-              Thank you, <strong className="text-[#222222]">{submitted.name}</strong>. Your message has been saved to our priority support desk and dispatched to our team immediately. We will respond to{" "}
-              <strong className="text-[#222222]">{submitted.email}</strong> within 24 hours.
+            <p className="text-sm text-body max-w-lg mx-auto mb-4">
+              Thank you, <strong className="text-ink">{submitted.name}</strong>. Your message has been saved to our priority support desk and dispatched to our team immediately. We will respond to{" "}
+              <strong className="text-ink">{submitted.email}</strong> within 24 hours.
             </p>
             <button
               type="button"
               onClick={() => setSubmitted(null)}
-              className="inline-flex items-center justify-center rounded-lg bg-[#222222] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#3a3a3a] transition-colors"
+              className="inline-flex items-center justify-center rounded-lg bg-night px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#3a3a3a] transition-colors"
             >
               Send Another Inquiry
             </button>
@@ -147,7 +147,7 @@ export default function ContactFormClient() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#4a4a4a] mb-1.5"
+                  className="block text-xs font-semibold text-body mb-1.5"
                 >
                   Full Name *
                 </label>
@@ -158,14 +158,14 @@ export default function ContactFormClient() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#4a4a4a] mb-1.5"
+                  className="block text-xs font-semibold text-body mb-1.5"
                 >
                   Email Address *
                 </label>
@@ -176,7 +176,7 @@ export default function ContactFormClient() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -185,7 +185,7 @@ export default function ContactFormClient() {
               <div>
                 <label
                   htmlFor="contact-phone"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#4a4a4a] mb-1.5"
+                  className="block text-xs font-semibold text-body mb-1.5"
                 >
                   Phone / WhatsApp Number *
                 </label>
@@ -196,14 +196,14 @@ export default function ContactFormClient() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98XXXXXXXX"
-                  className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-order-id"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#4a4a4a] mb-1.5"
+                  className="block text-xs font-semibold text-body mb-1.5"
                 >
                   Order ID (if applicable)
                 </label>
@@ -213,7 +213,7 @@ export default function ContactFormClient() {
                   value={orderId}
                   onChange={(e) => setOrderId(e.target.value)}
                   placeholder="e.g. ORD-1796XXXXXX"
-                  className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -221,7 +221,7 @@ export default function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-topic"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#4a4a4a] mb-1.5"
+                className="block text-xs font-semibold text-body mb-1.5"
               >
                 Inquiry Topic *
               </label>
@@ -229,7 +229,7 @@ export default function ContactFormClient() {
                 id="contact-topic"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] focus:border-[#9A7953] focus:bg-white focus:outline-none transition-colors"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink focus:border-brand focus:bg-canvas focus:outline-none transition-colors"
               >
                 {TOPICS.map((t) => (
                   <option key={t} value={t}>
@@ -242,7 +242,7 @@ export default function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#4a4a4a] mb-1.5"
+                className="block text-xs font-semibold text-body mb-1.5"
               >
                 Message *
               </label>
@@ -253,26 +253,26 @@ export default function ContactFormClient() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share your question, order details, or unboxing video link (if reporting a damaged or faulty bottle)..."
-                className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none transition-colors resize-y"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none transition-colors resize-y"
               />
             </div>
 
-            <label className="flex items-start gap-3 rounded-xl border border-[#e5dfd4] bg-[#faf8f4] p-4 cursor-pointer">
+            <label className="flex items-start gap-3 rounded-xl border border-line bg-surface p-4 cursor-pointer">
               <input
                 type="checkbox"
                 checked={acknowledgedPolicy}
                 onChange={(e) => setAcknowledgedPolicy(e.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0 rounded border-[#bfa88a] accent-[#9A7953]"
+                className="mt-1 h-4 w-4 shrink-0 rounded border-[#bfa88a] accent-brand"
               />
-              <span className="text-xs text-[#444444] leading-relaxed">
+              <span className="text-xs text-body leading-relaxed">
                 I confirm that I have read and agreed to the store policies — including the up-to-90-day sourced delivery timeline, strictly no-refunds / damaged-or-faulty-exchange-only policy, and that payment gateway or bank disputes are not permitted unless a faulty product is physically received.
               </span>
             </label>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-              <p className="text-xs text-[#777777] mb-0">
+              <p className="text-xs text-muted mb-0">
                 Or track your live order status on the{" "}
-                <Link href="/track" className="text-[#9A7953] font-semibold underline">
+                <Link href="/track" className="text-brand-ink font-semibold underline">
                   Track Order page
                 </Link>
                 .
@@ -280,7 +280,7 @@ export default function ContactFormClient() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#222222] px-7 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#9A7953] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-night px-7 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-brand-ink disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -298,7 +298,7 @@ export default function ContactFormClient() {
       </div>
 
       {/* Creative Pre-Contact Store Policy Briefing (Below Form, Folded by Default) */}
-      <div className="rounded-[16px] border border-[#e5dfd4] bg-gradient-to-br from-[#faf8f4] via-[#f7f7f7] to-[#f4efe6] shadow-sm overflow-hidden">
+      <div className="rounded-[16px] border border-line bg-gradient-to-br from-[#faf8f4] via-[#f7f7f7] to-[#f4efe6] shadow-sm overflow-hidden">
         <button
           type="button"
           onClick={() => setBriefingOpen((prev) => !prev)}
@@ -306,19 +306,19 @@ export default function ContactFormClient() {
           className="w-full px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] transition-colors cursor-pointer"
         >
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7953]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-ink">
               <ShieldAlert size={14} /> Quick Briefing Before Reaching Customer Care
             </span>
-            <h2 className="font-sans text-lg sm:text-xl font-bold text-[#222222] mt-1 mb-0">
+            <h2 className="font-sans text-lg sm:text-xl font-bold text-ink mt-1 mb-0">
               4 Things to Know Before You Message Us
             </h2>
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden sm:inline-block text-xs font-medium text-[#6a6a6a] bg-white px-3 py-1.5 rounded-full border border-[#e5dfd4]">
+            <span className="hidden sm:inline-block text-xs font-medium text-muted bg-canvas px-3 py-1.5 rounded-full border border-line">
               {briefingOpen ? "Hide details" : "Tap to view"}
             </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-[#e5dfd4] text-[#9A7953]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-canvas border border-line text-brand-ink">
               <ChevronDown
                 size={18}
                 className={`transition-transform duration-200 ${briefingOpen ? "rotate-180" : ""}`}
@@ -328,76 +328,76 @@ export default function ContactFormClient() {
         </button>
 
         {briefingOpen && (
-          <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#e5dfd4]">
-            <p className="text-sm text-[#4a4a4a] leading-relaxed mt-3 mb-5">
+          <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-line">
+            <p className="text-sm text-body leading-relaxed mt-3 mb-5">
               Most questions are resolved instantly once you review how our catalogue is sourced and protected. By placing any order on{" "}
-              <strong className="text-[#222222]">buyoctopusperfume.in</strong>, every customer agrees to these binding terms:
+              <strong className="text-ink">buyoctopusperfume.in</strong>, every customer agrees to these binding terms:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
-                <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
+              <div className="bg-canvas/90 rounded-[12px] border border-line p-4 flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-brand-tint text-brand-ink flex items-center justify-center">
                   <Clock size={18} />
                 </div>
                 <div>
-                  <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
+                  <h3 className="font-sans text-sm font-bold text-ink mb-1">
                     1. Sourced Fragrances: Up to 90 Days
                   </h3>
                   <p className="text-xs text-[#555555] leading-relaxed mb-0">
                     We are curators and resellers, not manufacturers. Imported bottles &amp; Middle Eastern retail pulls may take{" "}
-                    <strong className="text-[#222222]">up to 90 days</strong> for sourcing, customs clearance, and India dispatch.{" "}
-                    <Link href="/pages/shipping-policy" className="text-[#9A7953] font-semibold underline">
+                    <strong className="text-ink">up to 90 days</strong> for sourcing, customs clearance, and India dispatch.{" "}
+                    <Link href="/pages/shipping-policy" className="text-brand-ink font-semibold underline">
                       Shipping Policy
                     </Link>
                   </p>
                 </div>
               </div>
 
-              <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
-                <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
+              <div className="bg-canvas/90 rounded-[12px] border border-line p-4 flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-brand-tint text-brand-ink flex items-center justify-center">
                   <PackageX size={18} />
                 </div>
                 <div>
-                  <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
+                  <h3 className="font-sans text-sm font-bold text-ink mb-1">
                     2. Strictly No Refunds or General Returns
                   </h3>
                   <p className="text-xs text-[#555555] leading-relaxed mb-0">
                     Once sourced or dispatched, monetary refunds and preference returns are not offered. We{" "}
-                    <strong className="text-[#222222]">only exchange damaged or factory-faulty products</strong>.{" "}
-                    <Link href="/pages/returns-refund-policy" className="text-[#9A7953] font-semibold underline">
+                    <strong className="text-ink">only exchange damaged or factory-faulty products</strong>.{" "}
+                    <Link href="/pages/returns-refund-policy" className="text-brand-ink font-semibold underline">
                       Exchange Policy
                     </Link>
                   </p>
                 </div>
               </div>
 
-              <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
-                <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
+              <div className="bg-canvas/90 rounded-[12px] border border-line p-4 flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-brand-tint text-brand-ink flex items-center justify-center">
                   <Video size={18} />
                 </div>
                 <div>
-                  <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
+                  <h3 className="font-sans text-sm font-bold text-ink mb-1">
                     3. Mandatory 360° Unboxing Video
                   </h3>
                   <p className="text-xs text-[#555555] leading-relaxed mb-0">
                     Reporting transit damage or a faulty spray? Keep a continuous, unedited{" "}
-                    <strong className="text-[#222222]">360° unboxing video</strong> (starting from the sealed shipping label) and raise it within 7 days of delivery.
+                    <strong className="text-ink">360° unboxing video</strong> (starting from the sealed shipping label) and raise it within 7 days of delivery.
                   </p>
                 </div>
               </div>
 
-              <div className="bg-white/90 rounded-[12px] border border-[#ebebeb] p-4 flex gap-3.5">
-                <div className="h-9 w-9 shrink-0 rounded-lg bg-[#f5efe6] text-[#9A7953] flex items-center justify-center">
+              <div className="bg-canvas/90 rounded-[12px] border border-line p-4 flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-brand-tint text-brand-ink flex items-center justify-center">
                   <Scale size={18} />
                 </div>
                 <div>
-                  <h3 className="font-sans text-sm font-bold text-[#222222] mb-1">
+                  <h3 className="font-sans text-sm font-bold text-ink mb-1">
                     4. No Payment Gateway / Bank Disputes
                   </h3>
                   <p className="text-xs text-[#555555] leading-relaxed mb-0">
                     Chargebacks or bank/UPI disputes on Razorpay or PayU are{" "}
-                    <strong className="text-[#222222]">not acceptable</strong> unless you physically receive a faulty item and follow our exchange process.{" "}
-                    <Link href="/pages/terms-conditions" className="text-[#9A7953] font-semibold underline">
+                    <strong className="text-ink">not acceptable</strong> unless you physically receive a faulty item and follow our exchange process.{" "}
+                    <Link href="/pages/terms-conditions" className="text-brand-ink font-semibold underline">
                       Terms &amp; Conditions
                     </Link>
                   </p>

@@ -63,7 +63,7 @@ export default function OctopusPerfumeCouponCodePage() {
     "@type": "WebPage",
     "name": "Octopus Perfume Coupon Code & Discounts",
     "url": PAGE_URL,
-    "description": "Verified promo codes and discounts for Octopus Perfume. Save up to 25% on original 50ML Eau De Parfum bottles.",
+    "description": "Verified promo codes and discounts for Octopus Perfume. Save 5% on orders of ₹5,000 or more, or automatically on three bottles.",
     "publisher": {
       "@type": "Organization",
       "name": "Octopus Perfume",
@@ -166,18 +166,18 @@ export default function OctopusPerfumeCouponCodePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <main className="min-h-screen bg-[#fafaf9] text-stone-900 pt-6 pb-24">
+      <main className="theme-light min-h-screen bg-[#fafaf9] text-ink pt-6 pb-24">
         {/* Luxury Hero Banner */}
         <section className="relative overflow-hidden bg-gradient-to-b from-[#141210] via-[#1a1714] to-[#25201b] text-white py-16 md:py-20 px-6 md:px-12 border-b border-amber-900/30">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent pointer-events-none" />
 
           <div className="max-w-4xl mx-auto relative z-10 text-center space-y-5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-widest backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold backdrop-blur-md">
               <Sparkles size={13} className="text-amber-400" />
               Official Promo Codes & Deals
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-stone-50 leading-tight">
+            <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-stone-50 leading-tight">
               Octopus Perfume <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200">Coupon Code & Offers</span>
             </h1>
 
@@ -202,74 +202,74 @@ export default function OctopusPerfumeCouponCodePage() {
         {/* Content Container */}
         <div className="max-w-6xl mx-auto px-6 md:px-12 pt-10">
           {/* Breadcrumb nav */}
-          <nav className="flex items-center gap-2 text-xs font-medium text-stone-500 mb-8">
+          <nav className="flex items-center gap-2 text-xs font-medium text-muted mb-8">
             <Link href="/" className="hover:text-amber-800 transition-colors">Home</Link>
             <span>/</span>
             <Link href="/harsh-beniwal/octopus/perfumes" className="hover:text-amber-800 transition-colors">Octopus Perfume Collection</Link>
             <span>/</span>
-            <span className="text-stone-900 font-semibold">Coupon Codes</span>
+            <span className="text-ink font-semibold">Coupon Codes</span>
           </nav>
 
           <CouponCodeClient />
 
           {/* Answer Engine Optimization FAQ Section */}
-          <section className="mt-20 pt-16 border-t border-stone-200">
+          <section className="mt-20 pt-16 border-t border-line">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 text-stone-800 text-xs font-bold uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface text-body text-xs font-bold mb-2">
                   <HelpCircle size={14} className="text-amber-700" />
                   Frequently Asked Questions
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-ink">
                   Octopus Perfume Coupon Codes & Discounts FAQ
                 </h2>
-                <p className="text-xs sm:text-sm text-stone-600 mt-2">
+                <p className="text-xs sm:text-sm text-muted mt-2">
                   Everything you need to know about redeeming discount vouchers on authentic Octopus Perfume perfumes.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-2xs">
-                  <h3 className="font-serif font-bold text-base text-stone-900 mb-2">
+                <div className="bg-canvas rounded-2xl p-6 border border-line shadow-2xs">
+                  <h3 className="font-display font-bold text-base text-ink mb-2">
                     What is the best working Octopus perfume coupon code?
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    The active official prepaid coupon code is <strong className="font-mono text-stone-900">OCTOPUS5</strong>, providing an instant 5% OFF on minimum orders of ₹5,000+ alongside automatic 3% (2 bottles) and 5% (3+ bottles) bundle tiers.
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    The active official prepaid coupon code is <strong className="font-mono text-ink">OCTOPUS5</strong>, providing an instant 5% OFF on minimum orders of ₹5,000+ alongside automatic 3% (2 bottles) and 5% (3+ bottles) bundle tiers.
                   </p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-2xs">
-                  <h3 className="font-serif font-bold text-base text-stone-900 mb-2">
+                <div className="bg-canvas rounded-2xl p-6 border border-line shadow-2xs">
+                  <h3 className="font-display font-bold text-base text-ink mb-2">
                     What is the coupon code for Octopus Perfume perfume?
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    You can apply <strong className="font-mono text-stone-900">OCTOPUS5</strong> at checkout whenever your cart total is ₹5,000 or more. Octopus Perfume 50ML EDPs are already priced at ₹1,299 (down ₹800 from ₹2,099 MRP).
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    You can apply <strong className="font-mono text-ink">OCTOPUS5</strong> at checkout whenever your cart total is ₹5,000 or more. Octopus Perfume 50ML EDPs are already priced at ₹1,299 (down ₹800 from ₹2,099 MRP).
                   </p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-2xs">
-                  <h3 className="font-serif font-bold text-base text-stone-900 mb-2">
+                <div className="bg-canvas rounded-2xl p-6 border border-line shadow-2xs">
+                  <h3 className="font-display font-bold text-base text-ink mb-2">
                     How much can I save on Octopus perfume with a coupon code?
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
                     On top of flagship markdowns and automatic bundle tiers (up to 5% OFF), code OCTOPUS5 saves an additional 5% on ₹5,000+ orders, plus every order includes a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women and free pan-India express delivery.
                   </p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-2xs">
-                  <h3 className="font-serif font-bold text-base text-stone-900 mb-2">
+                <div className="bg-canvas rounded-2xl p-6 border border-line shadow-2xs">
+                  <h3 className="font-display font-bold text-base text-ink mb-2">
                     How do I apply the coupon code at checkout?
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    Add ₹5,000+ of fragrances to your bag, proceed to checkout, enter <strong className="font-mono text-stone-900">OCTOPUS5</strong> into the &apos;Enter code&apos; field, and click &apos;Apply&apos;. The 5% discount deducts automatically.
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    Add ₹5,000+ of fragrances to your bag, proceed to checkout, enter <strong className="font-mono text-ink">OCTOPUS5</strong> into the &apos;Enter code&apos; field, and click &apos;Apply&apos;. The 5% discount deducts automatically.
                   </p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-2xs">
-                  <h3 className="font-serif font-bold text-base text-stone-900 mb-2">
+                <div className="bg-canvas rounded-2xl p-6 border border-line shadow-2xs">
+                  <h3 className="font-display font-bold text-base text-ink mb-2">
                     Is free shipping included with the coupon code?
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
                     Yes, all orders shipped within India receive 100% free express air delivery with no minimum delivery fee required.
                   </p>
                 </div>

@@ -166,50 +166,50 @@ export default function BulkOrderFormClient() {
 
   if (submitted) {
     return (
-      <div className="rounded-[18px] border border-emerald-200 bg-white p-6 sm:p-10 shadow-sm">
+      <div className="rounded-[18px] border border-emerald-200 bg-canvas p-6 sm:p-10 shadow-sm">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-stock">
             <CheckCircle2 size={30} />
           </div>
-          <span className="inline-block rounded-full bg-[#141210] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4AF7A] mb-3">
+          <span className="inline-block rounded-full bg-night px-3.5 py-1 text-xs font-bold text-brand-light mb-3">
             Quote Ref: #{submitted.quoteId}
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#141210] mb-2">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink mb-2">
             Bulk Order Request Received
           </h2>
-          <p className="text-sm sm:text-base text-[#5C5954] leading-relaxed mb-6">
-            Thank you, <strong className="text-[#141210]">{submitted.name}</strong>. Your requirement for{" "}
-            <strong className="text-[#141210]">{submitted.exactQuantity} units</strong> has been forwarded immediately to our wholesale desk &amp; founder, and{" "}
+          <p className="text-sm sm:text-base text-muted leading-relaxed mb-6">
+            Thank you, <strong className="text-ink">{submitted.name}</strong>. Your requirement for{" "}
+            <strong className="text-ink">{submitted.exactQuantity} units</strong> has been forwarded immediately to our wholesale desk &amp; founder, and{" "}
             {submitted.confirmationEmailSent
               ? `a confirmation email has been dispatched to ${submitted.email}.`
               : `recorded for fast callback on your email (${submitted.email}) and WhatsApp.`}
           </p>
 
-          <div className="rounded-[14px] border border-[#E5D3B3] bg-[#FAF7F0] p-5 text-left mb-6">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#9A7953] mb-1.5 flex items-center gap-1.5">
+          <div className="rounded-[14px] border border-[#E5D3B3] bg-surface p-5 text-left mb-6">
+            <p className="text-xs font-bold text-brand-ink mb-1.5 flex items-center gap-1.5">
               <Mail size={14} /> Dedicated Bulk &amp; Corporate Desk Email
             </p>
-            <p className="text-sm text-[#4A4742] mb-2">
+            <p className="text-sm text-body mb-2">
               Want to share an SKU sheet, GST details, brand logo artwork, or custom delivery list? Reach us directly anytime at:
             </p>
             <a
               href={`mailto:${submitted.bulkEmail}?subject=Bulk%20Order%20${encodeURIComponent(submitted.quoteId)}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#141210] px-4 py-2.5 text-sm font-bold text-[#D4AF7A] hover:bg-[#2a2622] transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-night px-4 py-2.5 text-sm font-bold text-brand-light hover:bg-[#2a2622] transition-colors"
             >
               <Mail size={15} />
               <span>{submitted.bulkEmail}</span>
             </a>
           </div>
 
-          <div className="rounded-[12px] border border-[#E8E6E1] bg-[#FAF9F6] p-4 text-left text-xs text-[#5C5954] mb-6">
-            <strong className="text-[#141210] block mb-1">Unlocked Tier Deals &amp; Freebies:</strong>
+          <div className="rounded-[12px] border border-line bg-surface p-4 text-left text-xs text-muted mb-6">
+            <strong className="text-ink block mb-1">Unlocked Tier Deals &amp; Freebies:</strong>
             {submitted.unlockedPerks}
           </div>
 
           <button
             type="button"
             onClick={() => setSubmitted(null)}
-            className="inline-flex items-center justify-center rounded-lg border border-[#141210] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#141210] hover:bg-[#141210] hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center rounded-lg border border-ink px-6 py-2.5 text-xs font-bold text-ink hover:bg-night hover:text-white transition-colors cursor-pointer"
           >
             Submit Another Bulk Requirement
           </button>
@@ -219,21 +219,21 @@ export default function BulkOrderFormClient() {
   }
 
   return (
-    <div id="bulk-quote-form" className="rounded-[18px] border border-[#E8E6E1] bg-white p-6 sm:p-9 shadow-sm">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E8E6E1] pb-5 mb-6">
+    <div id="bulk-quote-form" className="rounded-[18px] border border-line bg-canvas p-6 sm:p-9 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A7953] mb-1.5">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-ink mb-1.5">
             <Sparkles size={13} /> Wholesale, Corporate &amp; Wedding Gifting Desk
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#141210]">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
             Request Your Custom Bulk Quote &amp; Freebies
           </h2>
         </div>
-        <div className="text-xs text-[#5C5954]">
+        <div className="text-xs text-muted">
           Direct Bulk Desk:{" "}
           <a
             href="mailto:bulkorders@buyoctopusperfume.in"
-            className="font-bold text-[#9A7953] underline hover:text-[#141210]"
+            className="font-bold text-brand-ink underline hover:text-ink"
           >
             bulkorders@buyoctopusperfume.in
           </a>
@@ -241,17 +241,17 @@ export default function BulkOrderFormClient() {
       </div>
 
       {/* Live Unlocked Tier Banner */}
-      <div className="rounded-[12px] border border-[#E5D3B3] bg-[#FAF7F0] p-4 sm:p-5 mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-[12px] border border-[#E5D3B3] bg-surface p-4 sm:p-5 mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7953] flex items-center gap-1.5">
+          <p className="text-xs font-bold text-brand-ink flex items-center gap-1.5">
             <Gift size={14} /> {livePerks.tierName}
           </p>
-          <p className="text-sm sm:text-base font-bold text-[#141210]">{livePerks.discount}</p>
-          <p className="text-xs text-[#5C5954] leading-relaxed">{livePerks.freebies}</p>
+          <p className="text-sm sm:text-base font-bold text-ink">{livePerks.discount}</p>
+          <p className="text-xs text-muted leading-relaxed">{livePerks.freebies}</p>
         </div>
-        <div className="shrink-0 rounded-lg bg-[#141210] px-3.5 py-2 text-center">
-          <span className="block text-[10px] uppercase tracking-widest text-[#B5B0A8]">Qty Selected</span>
-          <span className="text-lg font-bold text-[#D4AF7A] tabular-nums">{exactQuantity} Units</span>
+        <div className="shrink-0 rounded-lg bg-night px-3.5 py-2 text-center">
+          <span className="block text-xs text-[#B5B0A8]">Qty Selected</span>
+          <span className="text-lg font-bold text-brand-light tabular-nums">{exactQuantity} Units</span>
         </div>
       </div>
 
@@ -266,7 +266,7 @@ export default function BulkOrderFormClient() {
         {/* Section 1: Contact & Organisation Details */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="bulk-name" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-name" className="block text-xs font-semibold text-body mb-1.5">
               Full Name *
             </label>
             <input
@@ -276,12 +276,12 @@ export default function BulkOrderFormClient() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your full name"
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="bulk-email" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-email" className="block text-xs font-semibold text-body mb-1.5">
               Email Address *
             </label>
             <input
@@ -291,12 +291,12 @@ export default function BulkOrderFormClient() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="bulk-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-phone" className="block text-xs font-semibold text-body mb-1.5">
               Phone / WhatsApp *
             </label>
             <input
@@ -306,14 +306,14 @@ export default function BulkOrderFormClient() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98XXXXXXXX"
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="bulk-company" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-company" className="block text-xs font-semibold text-body mb-1.5">
               Company / Event / Store Name
             </label>
             <div className="relative">
@@ -323,13 +323,13 @@ export default function BulkOrderFormClient() {
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Company, Wedding Family or Retail Shop"
-                className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="bulk-gstin" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-gstin" className="block text-xs font-semibold text-body mb-1.5">
               GSTIN (Optional - B2B Tax Invoice)
             </label>
             <input
@@ -338,19 +338,19 @@ export default function BulkOrderFormClient() {
               value={gstin}
               onChange={(e) => setGstin(e.target.value.toUpperCase())}
               placeholder="e.g. 08AABCU9603R1ZM"
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm uppercase text-[#222222] placeholder:text-[#999999] placeholder:normal-case focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted placeholder:normal-case focus:border-brand focus:bg-canvas focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="bulk-purpose" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-purpose" className="block text-xs font-semibold text-body mb-1.5">
               Order Purpose *
             </label>
             <select
               id="bulk-purpose"
               value={purpose}
               onChange={(e) => setPurpose(e.target.value)}
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink focus:border-brand focus:bg-canvas focus:outline-none"
             >
               {PURPOSES.map((p) => (
                 <option key={p} value={p}>
@@ -364,14 +364,14 @@ export default function BulkOrderFormClient() {
         {/* Section 2: Quantity, Format, Budget */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="bulk-tier" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-tier" className="block text-xs font-semibold text-body mb-1.5">
               Quantity Slab *
             </label>
             <select
               id="bulk-tier"
               value={quantityTier}
               onChange={(e) => handleTierChange(e.target.value)}
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink focus:border-brand focus:bg-canvas focus:outline-none"
             >
               {QUANTITY_TIERS.map((t) => (
                 <option key={t.label} value={t.label}>
@@ -382,7 +382,7 @@ export default function BulkOrderFormClient() {
           </div>
 
           <div>
-            <label htmlFor="bulk-exact-qty" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-exact-qty" className="block text-xs font-semibold text-body mb-1.5">
               Exact Units (Min 10) *
             </label>
             <input
@@ -393,19 +393,19 @@ export default function BulkOrderFormClient() {
               required
               value={exactQuantity}
               onChange={(e) => setExactQuantity(Math.max(10, Number(e.target.value) || 10))}
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm font-semibold text-[#222222] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm font-semibold text-ink focus:border-brand focus:bg-canvas focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="bulk-format" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-format" className="block text-xs font-semibold text-body mb-1.5">
               Bottle / Pack Format *
             </label>
             <select
               id="bulk-format"
               value={bottleFormat}
               onChange={(e) => setBottleFormat(e.target.value)}
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink focus:border-brand focus:bg-canvas focus:outline-none"
             >
               {FORMAT_OPTIONS.map((f) => (
                 <option key={f} value={f}>
@@ -416,14 +416,14 @@ export default function BulkOrderFormClient() {
           </div>
 
           <div>
-            <label htmlFor="bulk-budget" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-budget" className="block text-xs font-semibold text-body mb-1.5">
               Target Price Range *
             </label>
             <select
               id="bulk-budget"
               value={budgetPerUnit}
               onChange={(e) => setBudgetPerUnit(e.target.value)}
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink focus:border-brand focus:bg-canvas focus:outline-none"
             >
               {BUDGET_OPTIONS.map((b) => (
                 <option key={b} value={b}>
@@ -437,7 +437,7 @@ export default function BulkOrderFormClient() {
         {/* Section 3: Fragrance Preferences & Logistics */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="bulk-brands" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+            <label htmlFor="bulk-brands" className="block text-xs font-semibold text-body mb-1.5">
               Preferred Brands, Perfumes or Assortment Ratio *
             </label>
             <input
@@ -447,13 +447,13 @@ export default function BulkOrderFormClient() {
               value={preferredBrands}
               onChange={(e) => setPreferredBrands(e.target.value)}
               placeholder="e.g. 20x Rasasi Hawas Ice, 15x Lattafa Khamrah, 15x Designer Women..."
-              className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="bulk-location" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+              <label htmlFor="bulk-location" className="block text-xs font-semibold text-body mb-1.5">
                 Delivery City, State &amp; Pincode *
               </label>
               <input
@@ -463,12 +463,12 @@ export default function BulkOrderFormClient() {
                 value={cityStatePincode}
                 onChange={(e) => setCityStatePincode(e.target.value)}
                 placeholder="e.g. Bengaluru, KA - 560001"
-                className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="bulk-date" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+              <label htmlFor="bulk-date" className="block text-xs font-semibold text-body mb-1.5">
                 Target Delivery Date (Optional)
               </label>
               <input
@@ -476,14 +476,14 @@ export default function BulkOrderFormClient() {
                 type="date"
                 value={deliveryDate}
                 onChange={(e) => setDeliveryDate(e.target.value)}
-                className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink focus:border-brand focus:bg-canvas focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         <div>
-          <label htmlFor="bulk-notes" className="block text-xs font-semibold uppercase tracking-wider text-[#4A4742] mb-1.5">
+          <label htmlFor="bulk-notes" className="block text-xs font-semibold text-body mb-1.5">
             Gift Wrapping, Custom Message Cards, Freebies or Additional Requirements
           </label>
           <textarea
@@ -492,32 +492,32 @@ export default function BulkOrderFormClient() {
             value={giftCustomization}
             onChange={(e) => setGiftCustomization(e.target.value)}
             placeholder="Share gift wrapping preferences, men/women ratio, complimentary tester requests, sample needs, or multi-city courier requirements..."
-            className="w-full rounded-xl border border-[#dcdcdc] bg-[#fafafa] px-4 py-3 text-sm text-[#222222] placeholder:text-[#999999] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:bg-canvas focus:outline-none"
           />
         </div>
 
-        <label className="flex items-start gap-3 rounded-xl border border-[#E8E6E1] bg-[#FAF9F6] px-4 py-3.5 text-sm text-[#4A4742] cursor-pointer">
+        <label className="flex items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3.5 text-sm text-body cursor-pointer">
           <input
             type="checkbox"
             checked={multiAddressDispatch}
             onChange={(e) => setMultiAddressDispatch(e.target.checked)}
-            className="mt-1 h-4 w-4 accent-[#9A7953] rounded cursor-pointer"
+            className="mt-1 h-4 w-4 accent-brand rounded cursor-pointer"
           />
           <span>
-            <strong className="text-[#141210]">Split / Multi-Address Dispatch Needed:</strong> Ship gift boxes directly to multiple employee, client, or wedding guest pin codes across India.
+            <strong className="text-ink">Split / Multi-Address Dispatch Needed:</strong> Ship gift boxes directly to multiple employee, client, or wedding guest pin codes across India.
           </span>
         </label>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-          <div className="flex items-center gap-2 text-xs text-[#6E6A63]">
-            <Building2 size={15} className="text-[#9A7953] shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-muted">
+            <Building2 size={15} className="text-brand-ink shrink-0" />
             <span>Custom tiered quote + freebie breakdown emailed within 4 - 12 hours via <strong>bulkorders@buyoctopusperfume.in</strong>.</span>
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#141210] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-[#9A7953] transition-colors disabled:opacity-60 cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-night px-7 py-3.5 text-xs font-bold text-white hover:bg-brand-ink transition-colors disabled:opacity-60 cursor-pointer shrink-0"
           >
             {submitting ? (
               <>
@@ -533,17 +533,17 @@ export default function BulkOrderFormClient() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[#F0EEE9] text-xs text-[#5C5954]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[#F0EEE9] text-xs text-muted">
           <div className="flex items-center gap-2">
-            <PackageCheck size={15} className="text-[#9A7953] shrink-0" />
+            <PackageCheck size={15} className="text-brand-ink shrink-0" />
             <span>100% Factory-Sealed &amp; Batch Coded</span>
           </div>
           <div className="flex items-center gap-2">
-            <Gift size={15} className="text-[#9A7953] shrink-0" />
+            <Gift size={15} className="text-brand-ink shrink-0" />
             <span>Free 7ML Testers &amp; Bonus Bottles</span>
           </div>
           <div className="flex items-center gap-2">
-            <Building2 size={15} className="text-[#9A7953] shrink-0" />
+            <Building2 size={15} className="text-brand-ink shrink-0" />
             <span>Full B2B GST Input Credit Invoice</span>
           </div>
         </div>

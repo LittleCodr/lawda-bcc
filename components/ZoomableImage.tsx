@@ -48,7 +48,7 @@ export default function ZoomableImage({ src, alt, className }: { src: string, al
               alt={alt} 
               loading="eager"
               decoding="async"
-              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl bg-white" 
+              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl bg-canvas" 
             />
           </div>
         </div>

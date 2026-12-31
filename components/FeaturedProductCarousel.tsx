@@ -49,7 +49,7 @@ export default function FeaturedProductCarousel() {
           <span
             key={idx}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              idx === currentIndex ? "bg-[#ff385c] w-4" : "bg-black/20 w-1.5"
+              idx === currentIndex ? "bg-brand-ink w-4" : "bg-black/20 w-1.5"
             }`}
           />
         ))}

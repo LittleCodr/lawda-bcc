@@ -31,15 +31,9 @@ import {
   Lock,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import {
-  collection,
-  addDoc,
-  getDocs,
-  query,
-  where,
-  serverTimestamp,
-} from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { whenIdle } from "@/lib/when-idle";
+import { photoSrcSet } from "@/lib/photo-sizes";
+import { fetchReviews, saveReview, type ReviewItem } from "@/lib/reviews";
 import { useCartStore } from "@/lib/store";
 import { trackEcommerceEvent } from "@/lib/analytics";
 import {
@@ -73,15 +67,6 @@ export interface HawasFlankerSpec {
 export interface DiscoveryFaqItem {
   q: string;
   a: string;
-}
-
-interface ReviewItem {
-  id: string;
-  author: string;
-  rating: number;
-  title: string;
-  comment: string;
-  createdAt?: string;
 }
 
 interface RasasiHawasDiscoveryClientProps {
@@ -259,36 +244,12 @@ export default function RasasiHawasDiscoveryClient({
 
   useEffect(() => {
     let active = true;
-    async function loadReviews() {
-      try {
-        const q = query(
-          collection(db, "reviews"),
-          where("productHandle", "==", product.handle)
-        );
-        const snap = await getDocs(q);
-        if (!active) return;
-        const loaded: ReviewItem[] = [];
-        snap.forEach((doc) => {
-          const d = doc.data();
-          loaded.push({
-            id: doc.id,
-            author: String(d.author || "Verified Collector"),
-            rating: Number(d.rating) || 5,
-            title: String(d.title || ""),
-            comment: String(d.comment || ""),
-            createdAt: d.createdAt?.toDate
-              ? d.createdAt.toDate().toLocaleDateString("en-IN")
-              : undefined,
-          });
-        });
-        setReviews(loaded);
-      } catch {
-        if (active) setReviews([]);
-      } finally {
-        if (active) setReviewsLoading(false);
-      }
-    }
-    loadReviews();
+    whenIdle(() =>
+      fetchReviews(product.handle)
+        .then((loaded) => active && setReviews(loaded))
+        .catch(() => active && setReviews([]))
+        .finally(() => active && setReviewsLoading(false))
+    );
     return () => {
       active = false;
     };
@@ -412,26 +373,14 @@ export default function RasasiHawasDiscoveryClient({
     }
     setRevSubmitting(true);
     try {
-      const payload = {
+      const saved = await saveReview({
         productHandle: product.handle,
         author: revName.trim(),
         rating: revRating,
         title: revTitle.trim(),
         comment: revBody.trim(),
-        createdAt: serverTimestamp(),
-      };
-      const docRef = await addDoc(collection(db, "reviews"), payload);
-      setReviews((prev) => [
-        {
-          id: docRef.id,
-          author: payload.author,
-          rating: payload.rating,
-          title: payload.title,
-          comment: payload.comment,
-          createdAt: "Just now",
-        },
-        ...prev,
-      ]);
+      });
+      setReviews((prev) => [saved, ...prev]);
       setRevName("");
       setRevTitle("");
       setRevBody("");
@@ -467,7 +416,7 @@ export default function RasasiHawasDiscoveryClient({
   };
 
   return (
-    <div className="bg-[#0B0B0F] text-[#F4F4F6] min-h-screen selection:bg-[#7C3AED]/40 selection:text-white">
+    <div className="theme-light bg-[#0B0B0F] text-[#F4F4F6] min-h-screen selection:bg-[#7C3AED]/40 selection:text-white">
       {/* Subtle Ambient Obsidian / Violet-Blue Studio Backdrop */}
       <div className="relative overflow-hidden border-b border-white/10">
         <div
@@ -481,7 +430,7 @@ export default function RasasiHawasDiscoveryClient({
 
         {/* Launch / Discovery Positioning Strip */}
         <div className="relative border-b border-white/10 bg-[#111118]/90 backdrop-blur-md">
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#C7C9D1]">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-xs text-[#C7C9D1]">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#7C3AED]/20 border border-[#8B5CF6]/40 text-[#DDD6FE] font-semibold uppercase tracking-[0.12em]">
                 <Sparkles size={12} /> Curated Five-Scent Discovery Release
@@ -532,6 +481,8 @@ export default function RasasiHawasDiscoveryClient({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={activePhoto.src}
+                    srcSet={photoSrcSet(activePhoto.src, [480, 900])}
+                    sizes="(min-width: 1024px) 640px, 92vw"
                     alt={activePhoto.alt}
                     width={activePhoto.width}
                     height={activePhoto.height}
@@ -553,7 +504,7 @@ export default function RasasiHawasDiscoveryClient({
                     {activePhoto.caption}
                   </p>
                   {activePhoto.isConcept && (
-                    <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                    <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-semibold uppercase tracking-wider shrink-0">
                       Studio Concept Visual
                     </span>
                   )}
@@ -580,6 +531,8 @@ export default function RasasiHawasDiscoveryClient({
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.src}
+                          srcSet={photoSrcSet(item.src, [480, 900])}
+                          sizes="90px"
                           alt={item.label}
                           width={120}
                           height={120}
@@ -587,7 +540,7 @@ export default function RasasiHawasDiscoveryClient({
                           className="w-full h-full object-contain rounded-[4px]"
                         />
                       </div>
-                      <span className="block truncate px-1 py-1 text-[10px] text-center font-medium text-[#D1D5DB]">
+                      <span className="block truncate px-1 py-1 text-xs text-center font-medium text-[#D1D5DB]">
                         {item.label}
                       </span>
                     </button>
@@ -647,19 +600,19 @@ export default function RasasiHawasDiscoveryClient({
 
                 {/* Spec Badges */}
                 <div className="flex flex-wrap items-center gap-2 mt-3.5">
-                  <span className="px-2.5 py-1 rounded-[5px] bg-[#161622] border border-white/10 text-[11px] font-semibold text-white">
+                  <span className="px-2.5 py-1 rounded-[5px] bg-[#161622] border border-white/10 text-xs font-semibold text-white">
                     Eau de Parfum (5 Scents)
                   </span>
-                  <span className="px-2.5 py-1 rounded-[5px] bg-[#161622] border border-white/10 text-[11px] font-medium text-[#C7C9D1]">
+                  <span className="px-2.5 py-1 rounded-[5px] bg-[#161622] border border-white/10 text-xs font-medium text-[#C7C9D1]">
                     {activeVariant?.title || "5 × 5ml (25ml Total)"}
                   </span>
-                  <span className="px-2.5 py-1 rounded-[5px] bg-[#161622] border border-white/10 text-[11px] font-medium text-[#C7C9D1]">
+                  <span className="px-2.5 py-1 rounded-[5px] bg-[#161622] border border-white/10 text-xs font-medium text-[#C7C9D1]">
                     Curated Retail Decants
                   </span>
                   {avgRating && (
                     <a
                       href="#verified-reviews"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-[#7C3AED]/20 border border-[#8B5CF6]/40 text-[11px] font-semibold text-[#EDE9FE]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-[#7C3AED]/20 border border-[#8B5CF6]/40 text-xs font-semibold text-[#EDE9FE]"
                     >
                       <Star size={12} className="fill-amber-400 text-amber-400" />
                       <span>{avgRating}</span>
@@ -740,7 +693,7 @@ export default function RasasiHawasDiscoveryClient({
                         }`}
                       >
                         <div className="text-xs font-semibold">{v.title}</div>
-                        <div className="text-[11px] text-[#9CA3AF] mt-0.5 tabular-nums">
+                        <div className="text-xs text-[#9CA3AF] mt-0.5 tabular-nums">
                           {formatPriceINR(v.price)} ·{" "}
                           {v.title.includes("10ml")
                             ? "~600–750 total sprays"
@@ -856,7 +809,7 @@ export default function RasasiHawasDiscoveryClient({
                   </p>
                 )}
 
-                <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/10 text-[11px] text-[#C7C9D1]">
+                <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/10 text-xs text-[#C7C9D1]">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
                     <span>Decanted from 100ml Rasasi Bottles</span>
@@ -877,7 +830,7 @@ export default function RasasiHawasDiscoveryClient({
               </div>
 
               {/* Honest Curation Disclosure Banner */}
-              <div className="p-3.5 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-start gap-2.5 text-[11px] text-[#B8BCC8] leading-relaxed">
+              <div className="p-3.5 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-start gap-2.5 text-xs text-[#B8BCC8] leading-relaxed">
                 <Info size={15} className="text-[#93C5FD] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white">Retailer Disclosure:</strong> Rasasi
@@ -951,7 +904,7 @@ export default function RasasiHawasDiscoveryClient({
                 key={stat.label}
                 className="p-4 sm:p-5 rounded-[12px] bg-[#13131C] border border-white/10"
               >
-                <p className="text-[11px] uppercase tracking-[0.12em] text-[#9CA3AF]">
+                <p className="text-xs uppercase tracking-[0.12em] text-[#9CA3AF]">
                   {stat.label}
                 </p>
                 <p className="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1">
@@ -993,12 +946,12 @@ export default function RasasiHawasDiscoveryClient({
               >
                 <div className="relative h-56 bg-gradient-to-b from-white to-[#F3F4F6] p-5 flex items-center justify-center">
                   <span
-                    className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0B0B0F]/85 text-white"
+                    className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#0B0B0F]/85 text-white"
                   >
                     0{index + 1} · {flanker.concentration}
                   </span>
                   <span
-                    className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold border"
+                    className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold border"
                     style={{
                       backgroundColor: `${flanker.accentHex}20`,
                       borderColor: `${flanker.accentHex}66`,
@@ -1010,6 +963,8 @@ export default function RasasiHawasDiscoveryClient({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={flanker.bottleImage}
+                    srcSet={photoSrcSet(flanker.bottleImage, [480, 900])}
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
                     alt={`${flanker.name} bottle reference`}
                     width={220}
                     height={220}
@@ -1022,7 +977,7 @@ export default function RasasiHawasDiscoveryClient({
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A78BFA] flex items-center gap-1.5">
+                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#A78BFA] flex items-center gap-1.5">
                           <Icon size={13} /> {flanker.family}
                         </p>
                         <h3 className="font-serif text-xl font-semibold text-white mt-1">
@@ -1085,7 +1040,7 @@ export default function RasasiHawasDiscoveryClient({
           {/* 6th Card: Note on Tropical Variant Visual & Explorer Value */}
           <aside className="rounded-[14px] bg-gradient-to-br from-[#191628] via-[#13131E] to-[#111927] border border-[#7C3AED]/30 p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#7C3AED]/20 border border-[#8B5CF6]/40 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#DDD6FE]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#7C3AED]/20 border border-[#8B5CF6]/40 text-xs font-semibold uppercase tracking-[0.12em] text-[#DDD6FE]">
                 <Compass size={12} /> Series Companion Note
               </span>
               <h3 className="font-serif text-xl font-semibold text-white">
@@ -1142,7 +1097,7 @@ export default function RasasiHawasDiscoveryClient({
         <div className="overflow-x-auto rounded-[12px] border border-white/10 bg-[#12121B]">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-white/10 bg-[#171724] text-[#D1D5DB] uppercase text-[11px] tracking-wider">
+              <tr className="border-b border-white/10 bg-[#171724] text-[#D1D5DB] uppercase text-xs tracking-wider">
                 <th className="py-3.5 px-4 font-semibold">Fragrance</th>
                 <th className="py-3.5 px-4 font-semibold">Olfactory Profile</th>
                 <th className="py-3.5 px-4 font-semibold">Key Signature Notes</th>
@@ -1561,14 +1516,14 @@ export default function RasasiHawasDiscoveryClient({
                     ))}
                   </div>
                   {rev.createdAt && (
-                    <span className="text-[11px] text-[#6B7280]">{rev.createdAt}</span>
+                    <span className="text-xs text-[#6B7280]">{rev.createdAt}</span>
                   )}
                 </div>
                 {rev.title && (
                   <p className="text-sm font-semibold text-white">{rev.title}</p>
                 )}
                 <p className="text-xs text-[#C7C9D1] leading-relaxed">{rev.comment}</p>
-                <p className="text-[11px] text-[#9CA3AF] pt-1 font-medium">— {rev.author}</p>
+                <p className="text-xs text-[#9CA3AF] pt-1 font-medium">— {rev.author}</p>
               </div>
             ))}
           </div>
@@ -1618,7 +1573,6 @@ export default function RasasiHawasDiscoveryClient({
         {relatedProducts.length > 0 && (
           <div className="rounded-[16px] bg-white text-[#242424] overflow-hidden shadow-2xl">
             <ProductCarousel
-              eyebrow="Upgrade to a Full Flacon"
               title="Popular Rasasi & Signature Scents"
               viewAllHref="/brands/rasasi"
               viewAllLabel="View All Rasasi Perfumes"

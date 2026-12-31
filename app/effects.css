@@ -1,0 +1,918 @@
+/*
+ * Motion layer. Scroll effects run on CSS scroll timelines, so they cost no main-thread
+ * JavaScript; browsers without support simply show the finished state.
+ */
+
+/* ---------- Media: white product backdrops disappear into the plate ---------- */
+.plate {
+  background-color: var(--plate);
+}
+.plate img {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Skeleton handoff: the shimmer band itself uncovers the photo ---------- */
+.sk-img[data-phase="loading"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sk-img[data-phase="reveal"] {
+    mask-image: linear-gradient(100deg, #000 0 42%, transparent 58% 100%);
+    mask-size: 260% 100%;
+    animation: skReveal 620ms var(--ease-out-quint) both;
+  }
+}
+@keyframes skReveal {
+  from { mask-position: 100% 0; }
+  to { mask-position: 0 0; }
+}
+
+/* ---------- Icon swap: a touch of blur hides the cut ---------- */
+.icon-swap {
+  display: inline-grid;
+  place-items: center;
+}
+.icon-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity 180ms ease, filter 180ms ease, scale 220ms var(--ease-out-quint);
+}
+.icon-swap > [data-off="true"] {
+  opacity: 0;
+  filter: blur(4px);
+  scale: 0.6;
+}
+
+/* ---------- Button morph ---------- */
+.morph {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, scale 160ms ease;
+}
+.morph:active:not([aria-disabled="true"]) {
+  scale: 0.97;
+}
+.morph-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--stock);
+  transform-origin: left;
+  scale: 0 1;
+}
+.morph[data-state="busy"] .morph-fill {
+  scale: 1 1;
+  transition: scale 620ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.morph[data-state="done"] .morph-fill {
+  scale: 1 1;
+}
+.morph[data-state="busy"],
+.morph[data-state="done"] {
+  color: #fff;
+  border-color: var(--stock);
+}
+
+/* ---------- Button to progress: the button collapses into the bar and back ---------- */
+.to-bar {
+  position: relative;
+  overflow: hidden;
+  transition: height 360ms var(--ease-out-quint), color 160ms ease, background-color 200ms ease, border-color 200ms ease;
+  height: 3rem;
+}
+.to-bar[data-busy="true"] {
+  height: 0.5rem;
+  color: transparent;
+  background: var(--border-subtle);
+  border-color: transparent;
+}
+.to-bar[data-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg in oklch, var(--brand), var(--brand-accent));
+  transform-origin: left;
+  animation: toBar 2.4s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+@keyframes toBar {
+  from { scale: 0 1; }
+  to { scale: 0.92 1; }
+}
+
+/* ---------- Hold to confirm ---------- */
+.hold {
+  position: relative;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.hold circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 260ms ease-out;
+}
+.hold[data-holding="true"] circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--hold-ms, 650ms) linear;
+}
+
+/* ---------- Toggle squash ---------- */
+.squash {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.squash::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  /* inner radius = outer radius - padding */
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 3px oklch(0.25 0.02 26 / 0.3);
+}
+.squash:checked {
+  background: var(--brand-ink);
+}
+.squash:checked::before {
+  left: 21px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .squash::before { animation: squashOff 340ms var(--ease-out-quint); }
+  .squash:checked::before { animation: squashOn 340ms var(--ease-out-quint); }
+}
+@keyframes squashOn {
+  0% { left: 3px; width: 18px; height: 18px; top: 3px; }
+  45% { left: 8px; width: 28px; height: 15px; top: 4.5px; }
+  100% { left: 21px; width: 18px; height: 18px; top: 3px; }
+}
+@keyframes squashOff {
+  0% { left: 21px; width: 18px; height: 18px; top: 3px; }
+  45% { left: 7px; width: 28px; height: 15px; top: 4.5px; }
+  100% { left: 3px; width: 18px; height: 18px; top: 3px; }
+}
+
+/* ---------- Tab pill glide: leading edge first, trailing edge catches up ---------- */
+.glide-pill {
+  position: absolute;
+  inset-block: 4px;
+  left: var(--l, 4px);
+  right: var(--r, 100%);
+  border-radius: 999px;
+  background: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glide-pill[data-dir="right"] { transition: right 200ms var(--ease-out-quint), left 460ms var(--ease-out-quint); }
+  .glide-pill[data-dir="left"] { transition: left 200ms var(--ease-out-quint), right 460ms var(--ease-out-quint); }
+}
+
+/* ---------- Carousels: masked edges and velocity tilt ---------- */
+.fade-track {
+  --fl: 0px;
+  --fr: 0px;
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+}
+@media (min-width: 640px) {
+  .fade-track[data-prev="true"] { --fl: 44px; }
+  .fade-track[data-next="true"] { --fr: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tilt-item {
+    rotate: var(--tilt, 0deg);
+    transform-origin: 50% -20%;
+    transition: rotate 420ms var(--ease-spring);
+  }
+  [data-swinging="true"] > .tilt-item { transition-duration: 90ms; transition-timing-function: linear; }
+}
+
+/* ---------- Liquid heart ---------- */
+.heart-liquid {
+  translate: 0 100%;
+}
+[aria-pressed="true"] > svg .heart-liquid {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heart-liquid { transition: translate 520ms cubic-bezier(0.3, 0.9, 0.4, 1); }
+  .heart-pop > svg { animation: heartPop 520ms var(--ease-spring); }
+  .heart-pop .heart-wave { animation: heartSlosh 1100ms ease-out; }
+  .heart-pop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--brand);
+    animation: heartRing 480ms ease-out both;
+    pointer-events: none;
+  }
+}
+@keyframes heartPop {
+  0% { scale: 0.7; }
+  100% { scale: 1; }
+}
+@keyframes heartSlosh {
+  0% { transform: translateX(-7px) rotate(-9deg); }
+  35% { transform: translateX(4px) rotate(7deg); }
+  65% { transform: translateX(-2px) rotate(-3deg); }
+  100% { transform: none; }
+}
+@keyframes heartRing {
+  from { scale: 0.7; opacity: 0.9; }
+  to { scale: 1.6; opacity: 0; }
+}
+
+/* ---------- Add to cart fly ---------- */
+.fly-ghost {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -12px oklch(0.25 0.04 26 / 0.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cart-land { animation: cartLand 520ms var(--ease-spring); }
+}
+@keyframes cartLand {
+  0% { scale: 1.22; }
+  100% { scale: 1; }
+}
+
+/* ---------- Origin-aware menu ---------- */
+.origin-menu {
+  transform-origin: var(--ox, 0) var(--oy, 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .origin-menu { animation: originGrow 260ms var(--ease-out-quint); }
+}
+@keyframes originGrow {
+  from { opacity: 0; scale: 0.72; }
+}
+
+/* ---------- Search expand ---------- */
+.search-unroll {
+  width: 2.5rem;
+  transition: width 380ms var(--ease-out-quint), border-color 180ms ease;
+}
+.search-unroll > span {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .search-unroll:is(:hover, :focus-visible) { width: 11.5rem; }
+  .search-unroll:is(:hover, :focus-visible) > span { opacity: 1; transition-delay: 120ms; }
+}
+
+/* ---------- Photo sweep used by scent and size switches ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .sweep-in { animation: sweepIn 640ms cubic-bezier(0.65, 0, 0.2, 1) both; }
+}
+@keyframes sweepIn {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* ---------- Film grain ---------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Scroll timelines ---------- */
+.rise-word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.05em;
+  padding-block: 0.08em 0.16em;
+  margin-block: -0.08em -0.16em;
+  vertical-align: top;
+}
+.rise-word > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise-word > span {
+      animation: riseIn linear both;
+      animation-timeline: --rise;
+      animation-range: cover calc(3% + var(--i) * 1.4%) cover calc(16% + var(--i) * 1.4%);
+    }
+    .rise {
+      view-timeline: --rise block;
+    }
+
+    .hero-zoom {
+      animation: heroZoom linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    .parallax-view {
+      animation: parallaxView linear both;
+      animation-timeline: view();
+    }
+    .circle-reveal {
+      animation: circleReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes riseIn { from { translate: 0 115%; } to { translate: 0 0; } }
+@keyframes heroZoom { to { scale: 1.16; } }
+@keyframes parallax { to { translate: 0 var(--depth, 40px); } }
+@keyframes parallaxView {
+  from { translate: 0 var(--depth, 40px); }
+  to { translate: 0 calc(var(--depth, 40px) * -1); }
+}
+@keyframes circleReveal {
+  from { clip-path: circle(14% at 50% 30%); }
+  to { clip-path: circle(120% at 50% 30%); }
+}
+
+/* ---------- Ink ---------- */
+/* ---------- Arcade: the homepage hero you walk through ---------- */
+.arcade {
+  --header: 66px;
+  background: #8e1730;
+  height: calc(100svh - var(--header) + var(--stops) * 78svh);
+}
+[data-theme="dark"] .arcade {
+  background: #0f2138;
+}
+.arcade-stage {
+  position: sticky;
+  top: var(--header);
+  height: calc(100svh - var(--header));
+  min-height: 34rem;
+  overflow: clip;
+}
+.arcade-poster,
+.arcade-canvas,
+.arcade-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.arcade-poster {
+  object-fit: cover;
+  transform: scale(calc(1 + var(--walk, 0) * 0.3));
+}
+.arcade-night {
+  display: none;
+  background: url("/images/arcade/night-tall.webp") center / cover;
+}
+[data-theme="dark"] .arcade-night {
+  display: block;
+}
+.arcade-canvas {
+  opacity: 0;
+  transition: opacity 600ms linear;
+}
+.arcade-shade {
+  background: linear-gradient(to top, rgb(28 4 14 / 0.86), rgb(28 4 14 / 0.62) 34%, transparent 62%);
+  transition: opacity 500ms;
+}
+[data-theme="dark"] .arcade-shade {
+  background: linear-gradient(to top, rgb(4 12 24 / 0.86), rgb(4 12 24 / 0.6) 34%, transparent 62%);
+}
+.arcade-shade[data-off="true"],
+.arcade-side[data-off="true"] {
+  opacity: 0;
+}
+.arcade-words {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1.75rem;
+  max-width: 34rem;
+}
+.arcade-side {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  text-align: right;
+  transition: opacity 400ms;
+}
+.arcade-label {
+  display: none;
+}
+.arcade-words,
+.arcade-label {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms, visibility 0s 260ms;
+}
+.arcade-words[data-on="true"],
+.arcade-label[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 420ms 120ms, visibility 0s;
+}
+/* The department name comes up out of the water with its bottle */
+.arcade-rise {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 260ms;
+}
+[data-on="true"] > * > .arcade-rise {
+  transform: none;
+  transition: transform 900ms var(--ease-out-quint) 80ms;
+}
+/* Doors: one small arch per stop, filling in as you reach it */
+.arcade-doors {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.arcade-doors button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.arcade-doors button::before {
+  content: "";
+  width: 18px;
+  height: 25px;
+  border-radius: 9px 9px 2px 2px;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.8);
+  transition: background-color 300ms, scale 420ms var(--ease-spring);
+}
+.arcade-doors button:hover::before {
+  background: rgb(255 255 255 / 0.3);
+}
+.arcade-doors button[aria-current]::before {
+  background: #fff;
+  scale: 1.25;
+}
+@media (min-width: 1024px) {
+  .arcade {
+    --header: 72px;
+  }
+  .arcade-night {
+    background-image: url("/images/arcade/night-wide.webp");
+  }
+  .arcade-shade {
+    background: linear-gradient(80deg, rgb(28 4 14 / 0.8), rgb(28 4 14 / 0.4) 32%, transparent 52%), linear-gradient(to top, rgb(28 4 14 / 0.5), transparent 30%);
+  }
+  [data-theme="dark"] .arcade-shade {
+    background: linear-gradient(80deg, rgb(4 12 24 / 0.82), rgb(4 12 24 / 0.4) 32%, transparent 52%), linear-gradient(to top, rgb(4 12 24 / 0.5), transparent 30%);
+  }
+  .arcade-words {
+    left: max(2rem, calc((100% - 1376px) / 2));
+    bottom: 4.75rem;
+  }
+  .arcade-side {
+    top: auto;
+    right: max(2rem, calc((100% - 1376px) / 2));
+    bottom: 7.5rem;
+  }
+  .arcade-label[data-on="true"] {
+    display: block;
+  }
+  .arcade-doors {
+    flex-direction: row;
+    margin-right: -13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arcade-nudge {
+    animation: nudge 2.2s var(--ease-out-quint) infinite;
+  }
+}
+@keyframes nudge {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(5px); }
+}
+/* No walk without motion or WebGL: just the entrance */
+.arcade[data-flat] {
+  height: auto;
+}
+.arcade[data-flat] .arcade-doors {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade {
+    height: auto;
+  }
+  .arcade-doors {
+    display: none;
+  }
+  .arcade-poster {
+    transform: none;
+  }
+}
+
+/* The new mode is poured over the old one; the clip itself is animated from lib/ink.ts */
+[data-pouring]::view-transition-old(root),
+[data-pouring]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Pull back: one bottle becomes a tile in the next photo ---------- */
+.pull {
+  background: #17100c;
+}
+.pull-stage {
+  position: relative;
+  overflow: hidden;
+  height: 100dvh;
+}
+.pull figure,
+.pull figure img,
+.pull canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pull figure img {
+  object-fit: cover;
+  opacity: 0;
+}
+.pull figure[data-on] img {
+  opacity: 1;
+}
+.pull canvas {
+  z-index: 1;
+  opacity: 0;
+}
+.pull-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(12 7 4 / 0.88), rgb(12 7 4 / 0.58) 34%, transparent 64%);
+  transition: opacity 500ms;
+}
+.pull-title,
+.pull figcaption {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 1rem;
+  transition: opacity 300ms, visibility 300ms;
+}
+.pull-title {
+  bottom: 13.25rem;
+  max-width: 9ch;
+}
+.pull figcaption {
+  bottom: 4.5rem;
+}
+.pull figure:not([data-on]) figcaption,
+.pull[data-shown="wall"] :is(.pull-title, figcaption) {
+  opacity: 0;
+  visibility: hidden;
+}
+.pull[data-shown="wall"] .pull-stage::after,
+.pull[data-shown="-1"] .pull-stage::after {
+  opacity: 0.7;
+}
+.pull[data-shown="wall"] .pull-stage::after {
+  opacity: 0;
+}
+.pull-end {
+  position: absolute;
+  z-index: 3;
+  inset: auto 1rem 4.75rem;
+  padding: 1.75rem;
+  border-radius: 28px;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  visibility: hidden;
+  transition: opacity 260ms, transform 700ms var(--ease-out-quint), visibility 260ms;
+}
+.pull[data-shown="wall"] .pull-end {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+@media (min-width: 768px) {
+  .pull-title,
+  .pull figcaption {
+    bottom: 3.5rem;
+    inset-inline: max(2rem, calc((100% - 1376px) / 2));
+  }
+  .pull figcaption {
+    left: auto;
+    max-width: 34ch;
+    text-align: right;
+    bottom: 5.5rem;
+  }
+  .pull-end {
+    inset: 50% auto auto 50%;
+    width: 30rem;
+    padding: 2.5rem;
+    translate: -50% -50%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pull {
+    height: calc(100dvh + var(--scenes) * 95vh);
+  }
+  .pull-stage {
+    position: sticky;
+    top: 0;
+  }
+}
+/* Without motion the photos are a strip to swipe through */
+@media (prefers-reduced-motion: reduce) {
+  .pull-stage {
+    display: flex;
+    height: 72dvh;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .pull-title {
+    top: 6rem;
+    bottom: auto;
+  }
+  .pull figure {
+    position: relative;
+    flex: 0 0 min(86vw, 900px);
+    scroll-snap-align: start;
+  }
+  .pull figure img {
+    opacity: 1;
+  }
+  .pull figure:not([data-on]) figcaption {
+    opacity: 1;
+    visibility: visible;
+  }
+  .pull canvas,
+  .pull-end,
+  .pull-stage::after {
+    display: none;
+  }
+  .pull figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(12 7 4 / 0.86), transparent 60%);
+  }
+}
+
+/* ---------- Sundial: drag the sun, nine shadows follow ---------- */
+.dial {
+  position: relative;
+  overflow: clip;
+  height: clamp(700px, calc(100svh - 66px), 900px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  color: #fff;
+  background: var(--ground);
+}
+.dial[data-dragging] {
+  cursor: grabbing;
+}
+.dial-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--horizon);
+  overflow: hidden;
+  background: linear-gradient(var(--sky-high), var(--sky-low));
+}
+.dial-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 40px 60px, #fff, transparent), radial-gradient(1px 1px at 130px 20px, #fff, transparent),
+    radial-gradient(1px 1px at 210px 130px, #fff, transparent), radial-gradient(2px 2px at 300px 80px, #ffe9c4, transparent),
+    radial-gradient(1px 1px at 370px 170px, #fff, transparent), radial-gradient(1.5px 1.5px at 90px 200px, #cfe0ff, transparent);
+  background-size: 420px 240px;
+}
+.dial-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #3a1405;
+  background: radial-gradient(circle at 38% 34%, #fffbe8, #ffe39a 55%, #ffc24d);
+  box-shadow: 0 0 60px 18px rgb(255 214 120 / 0.65), 0 0 220px 90px rgb(255 190 110 / 0.4);
+}
+.dial-light[data-moon] {
+  color: #10183a;
+  background:
+    radial-gradient(circle at 68% 26%, rgb(160 172 205 / 0.55) 0 9px, transparent 10px), radial-gradient(circle at 24% 72%, rgb(160 172 205 / 0.45) 0 12px, transparent 13px),
+    radial-gradient(circle at 80% 72%, rgb(160 172 205 / 0.4) 0 6px, transparent 7px), radial-gradient(circle at 38% 34%, #ffffff, #dfe6f7 70%, #c3cdea);
+  box-shadow: 0 0 50px 10px rgb(200 214 255 / 0.4), 0 0 200px 80px rgb(130 150 230 / 0.25);
+}
+.dial-range:focus-visible ~ .dial-sky .dial-light {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.dial-dunes {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 34%;
+  color: var(--dune);
+}
+.dial-ground {
+  position: absolute;
+  inset: var(--horizon) 0 0;
+  background: linear-gradient(rgb(255 255 255 / 0.14), transparent 26%, rgb(0 0 0 / 0.28));
+}
+.dial-bottle {
+  position: absolute;
+  left: 0;
+  top: var(--base);
+  width: 0;
+  height: 0;
+}
+.dial-bottle a {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  height: var(--bottle);
+  width: max-content;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  -webkit-user-drag: none;
+}
+.dial-bottle img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  filter: brightness(var(--dim, 0.9));
+  transition: filter 500ms;
+  pointer-events: none;
+}
+.dial-bottle[data-on] img {
+  filter: none;
+}
+/* The bottle's own outline laid on the ground, filled with the colour of its glass */
+.dial-shadow {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: var(--bottle);
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  -webkit-mask: var(--shape) center / 100% 100% no-repeat;
+  mask: var(--shape) center / 100% 100% no-repeat;
+  background: linear-gradient(to top, #14060a, var(--tone) 55%, color-mix(in srgb, var(--tone) 35%, transparent));
+}
+.dial-shadow img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  visibility: hidden;
+}
+.dial-title {
+  position: absolute;
+  top: clamp(1.75rem, 5vh, 3.5rem);
+  left: max(1rem, calc((100% - 1376px) / 2));
+  max-width: calc(100% - 2rem);
+}
+.dial-ink {
+  color: #2b0d10;
+  transition: color 600ms;
+}
+.dial[data-night] .dial-ink {
+  color: #fff;
+}
+.dial-facts {
+  position: absolute;
+  /* The chat button sits below this on phones, and to the right of it on wide screens */
+  inset: auto 1rem 4.75rem;
+}
+@media (min-width: 1024px) {
+  .dial-title {
+    left: max(2rem, calc((100% - 1376px) / 2));
+  }
+  .dial-facts {
+    inset-inline: max(2rem, calc((100% - 1376px) / 2));
+    bottom: 2.25rem;
+    padding-right: 13rem;
+  }
+}
+
+/* ---------- Product page ---------- */
+/* Notes condense out of the mist: top first, base last */
+.unfold[data-state="waiting"] li {
+  opacity: 0;
+}
+.unfold[data-state="sprayed"] li {
+  animation: condense 1100ms var(--ease-out-quint) calc(220ms + var(--tier) * 620ms + var(--i) * 110ms) both;
+}
+@keyframes condense {
+  from { opacity: 0; filter: blur(16px); transform: translate(-28px, 10px) scale(1.12); }
+}
+@media (max-width: 767px) {
+  .unfold[data-state="sprayed"] li {
+    animation-name: condenseDown;
+  }
+  @keyframes condenseDown {
+    from { opacity: 0; filter: blur(16px); transform: translateY(-26px) scale(1.12); }
+  }
+}
+.mist {
+  color: #d98a6a;
+}
+[data-theme="dark"] .mist {
+  color: #ffdcc4;
+}
+.spray {
+  transition: scale 420ms var(--ease-spring);
+}
+.spray svg {
+  translate: 0 -10px;
+}
+.spray-cap {
+  transition: transform 300ms var(--ease-spring);
+}
+.spray:active {
+  scale: 0.94;
+}
+.spray:active .spray-cap,
+.unfold[data-state="sprayed"] .spray-cap {
+  animation: sprayPress 420ms var(--ease-out-quint);
+}
+@keyframes sprayPress {
+  40% { transform: translateY(3px); }
+}
+/* A glint crosses the coupon once, when it comes into view */
+.coupon-glint {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coupon-glint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.5) 50%, transparent 62%);
+    transform: translateX(-100%);
+    animation: glint 1300ms ease-in-out 900ms;
+  }
+  @keyframes glint {
+    to { transform: translateX(100%); }
+  }
+  .buy-bar {
+    animation: buyBar 460ms var(--ease-out-quint);
+  }
+  @keyframes buyBar {
+    from { transform: translateY(100%); }
+  }
+  .pin-result {
+    animation: condense 700ms var(--ease-out-quint);
+  }
+}
+
+/* ---------- Quick view: the card photo becomes the dialog photo ---------- */
+::view-transition-group(quick-photo) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

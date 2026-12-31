@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   computeOrderPricing,
   evaluateCheckoutPromo,
+  STORE_COUPON_RULES,
   WELCOME_OFFER_CODE,
 } from "../lib/coupon-offers.ts";
 import {
@@ -138,9 +139,9 @@ test("Client & Server WELCOME10 coupon math matches identically and enforces sin
 
   assert.equal(serverPricing.ok, true);
   assert.equal(clientPricing.subtotal, 1299);
-  assert.equal(clientPricing.promoDiscountAmount, 129); // Math.floor(1299 * 0.10)
+  assert.equal(clientPricing.promoDiscountAmount, 64); // Math.floor(1299 * 0.05)
   assert.equal(clientPricing.shippingFee, 0);
-  assert.equal(clientPricing.finalTotal, 1170);
+  assert.equal(clientPricing.finalTotal, 1235);
 
   assert.equal(serverPricing.subtotal, clientPricing.subtotal);
   assert.equal(serverPricing.promoDiscountAmount, clientPricing.promoDiscountAmount);
@@ -173,6 +174,19 @@ test("Client & Server WELCOME10 coupon math matches identically and enforces sin
   const repeatOrderEval = evaluateCheckoutPromo("WELCOME10", 2000, { isFirstOrderEligible: false });
   assert.equal(repeatOrderEval.valid, false);
   assert.match(repeatOrderEval.error, /first-time orders/i);
+});
+
+test("No order gets more than 5% off, whatever codes and bundles it combines", async () => {
+  for (const code of ["", WELCOME_OFFER_CODE, "OCTOPUS5", "LUXURY5", ...Object.keys(STORE_COUPON_RULES)]) {
+    for (const quantity of [1, 2, 3, 9]) {
+      const subtotal = 1299 * quantity;
+      const client = computeOrderPricing({ subtotal, paidItemCount: quantity, promoCode: code });
+      const server = await computeVerifiedServerPricing({ items: [{ id: "overlord", quantity }], promoCode: code });
+      assert.ok(client.totalDiscount <= subtotal * 0.05, `${code} x${quantity} gives ${client.totalDiscount} off ${subtotal}`);
+      assert.ok(client.promoDiscountAmount >= 0);
+      if (server.ok) assert.equal(server.finalTotal, client.finalTotal, `${code} x${quantity}`);
+    }
+  }
 });
 
 test("Server pricing rejects client price tampering on PayU hash", async () => {

@@ -358,7 +358,7 @@ export default function WelcomeOfferPopup() {
       setBestFit(resolvedDest);
       setConvertedMessage(
         data.message ||
-          "Your 10% welcome code is saved for checkout and on its way to your inbox."
+          "Your 5% welcome code is saved for checkout and on its way to your inbox."
       );
       setConvertedCode(code);
 
@@ -382,7 +382,7 @@ export default function WelcomeOfferPopup() {
 
   return (
     <div
-      className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 bg-[#141210]/55 backdrop-blur-[2px] motion-safe:transition-opacity"
+      className="theme-light fixed inset-0 z-[110] flex items-end sm:items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:p-4 bg-[#141210]/55 backdrop-blur-[2px] motion-safe:transition-opacity"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           closePopup("backdrop");
@@ -395,11 +395,11 @@ export default function WelcomeOfferPopup() {
         aria-modal="true"
         aria-labelledby="welcome-offer-heading"
         aria-describedby="welcome-offer-description"
-        className="relative w-full max-w-[420px] max-h-[88dvh] overflow-y-auto rounded-[16px] bg-white border border-[#E8E6E1] shadow-[0_24px_60px_rgba(20,18,16,0.28)] text-[#242424] motion-safe:transition-transform motion-safe:duration-200"
+        className="relative w-full max-w-[420px] max-h-[88dvh] overflow-y-auto rounded-[16px] bg-white border border-line shadow-[0_24px_60px_rgba(20,18,16,0.28)] text-[#242424] motion-safe:transition-transform motion-safe:duration-200"
       >
         {/* Brand Top Accent Banner */}
-        <div className="bg-[#1F1D1B] text-white px-5 py-3.5 border-b-2 border-[#9A7953] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#D4AF7A]">
+        <div className="bg-[#1F1D1B] text-white px-5 py-3.5 border-b-2 border-brand flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-brand-light">
             <Sparkles size={13} aria-hidden="true" />
             <span>First Order Privilege</span>
           </div>
@@ -420,23 +420,23 @@ export default function WelcomeOfferPopup() {
               <div className="space-y-2">
                 <h2
                   id="welcome-offer-heading"
-                  className="font-serif text-[26px] sm:text-[29px] leading-[1.15] font-semibold text-[#1F1D1B]"
+                  className="font-display text-[26px] sm:text-[29px] leading-[1.15] font-semibold text-[#1F1D1B]"
                 >
-                  Take 10% Off Your First Fragrance
+                  Take 5% off your first fragrance
                 </h2>
                 <p
                   id="welcome-offer-description"
                   className="text-[13px] sm:text-[13.5px] leading-relaxed text-[#5C5954]"
                 >
-                  Unlock <strong className="text-[#1F1D1B]">10% OFF your first order</strong> plus{" "}
+                  Unlock <strong className="text-[#1F1D1B]">5% off your first order</strong> plus{" "}
                   <strong className="text-[#1F1D1B]">Free Pan-India Shipping</strong> with no minimum cart value on 16,400+ factory-sealed perfumes.
                 </p>
               </div>
 
               {/* Optional Preference Chips */}
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777] mb-2">
-                  Pick your scent mood <span className="font-normal lowercase text-[#96928B]">(optional)</span>
+                <p className="text-xs font-semibold text-muted mb-2">
+                  Pick your scent mood <span className="font-normal lowercase text-muted">(optional)</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Fragrance category preferences">
                   {WELCOME_PREFERENCE_OPTIONS.map((opt) => {
@@ -447,10 +447,10 @@ export default function WelcomeOfferPopup() {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setPreference((prev) => (prev === opt.id ? "" : opt.id))}
-                        className={`rounded-full px-3 py-1.5 text-[11.5px] font-medium border transition-colors cursor-pointer ${
+                        className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                           selected
                             ? "bg-[#1F1D1B] text-white border-[#1F1D1B]"
-                            : "bg-[#F7F6F3] text-[#3E3C38] border-[#E8E6E1] hover:border-[#9A7953]"
+                            : "bg-surface text-[#3E3C38] border-line hover:border-brand"
                         }`}
                       >
                         {opt.label}
@@ -489,13 +489,13 @@ export default function WelcomeOfferPopup() {
                     setEmail(e.target.value);
                     if (errorMsg) setErrorMsg("");
                   }}
-                  placeholder="Enter your email for 10% off..."
+                  placeholder="Enter your email for 5% off"
                   aria-invalid={Boolean(errorMsg)}
                   aria-describedby={errorMsg ? "welcome-offer-error" : "welcome-offer-consent"}
-                  className="w-full rounded-[8px] border border-[#D4CFC7] bg-[#FAF9F6] px-3.5 py-3 text-sm text-[#1F1D1B] placeholder:text-[#96928B] focus:border-[#9A7953] focus:bg-white focus:outline-none"
+                  className="w-full rounded-[8px] border border-line-strong bg-[#FAF9F6] px-3.5 py-3 text-sm text-[#1F1D1B] placeholder:text-muted focus:border-brand focus:bg-white focus:outline-none"
                 />
                 {errorMsg && (
-                  <p id="welcome-offer-error" role="alert" className="text-xs font-semibold text-[#B83232]">
+                  <p id="welcome-offer-error" role="alert" className="text-xs font-semibold text-brand-ink">
                     {errorMsg}
                   </p>
                 )}
@@ -504,36 +504,36 @@ export default function WelcomeOfferPopup() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full btn-luxury-primary py-3.5 text-xs tracking-[0.16em] disabled:opacity-70"
+                className="w-full btn-luxury-primary py-3.5 text-xs disabled:opacity-70"
               >
                 {submitting ? (
                   <>
                     <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-                    <span>Unlocking WELCOME10...</span>
+                    <span>Saving your code</span>
                   </>
                 ) : (
-                  <span>Unlock 10% Off + Free Shipping</span>
+                  <span>Get 5% off and free shipping</span>
                 )}
               </button>
 
               <p
                 id="welcome-offer-consent"
-                className="text-[11px] leading-relaxed text-[#6E6A63]"
+                className="text-xs leading-relaxed text-[#6E6A63]"
               >
                 By entering your email, you consent to receive your one-time first-order code and curated fragrance updates from Octopus Perfumes in accordance with our{" "}
                 <Link
                   href="/pages/privacy-policy"
                   onClick={() => closePopup("policy_navigation")}
-                  className="font-semibold text-[#9A7953] underline hover:text-[#7F6240]"
+                  className="font-semibold text-brand-ink underline hover:text-brand-ink"
                 >
                   Privacy Policy
                 </Link>
                 . Unsubscribe anytime.
               </p>
 
-              <div className="pt-2 border-t border-[#E8E6E1] flex items-center justify-between text-[11px] text-[#5C5954]">
+              <div className="pt-2 border-t border-line flex items-center justify-between text-xs text-[#5C5954]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Truck size={13} className="text-[#9A7953]" aria-hidden="true" />
+                  <Truck size={13} className="text-brand-ink" aria-hidden="true" />
                   Free Shipping, No Min.
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -544,14 +544,14 @@ export default function WelcomeOfferPopup() {
             </form>
           ) : (
             <div className="space-y-4 text-center">
-              <div className="mx-auto w-11 h-11 rounded-full bg-[#F5EFE6] border border-[#E5D3B3] flex items-center justify-center text-[#9A7953]">
+              <div className="mx-auto w-11 h-11 rounded-full bg-brand-tint border border-[#E5D3B3] flex items-center justify-center text-brand-ink">
                 <Gift size={20} aria-hidden="true" />
               </div>
 
               <div className="space-y-1.5">
                 <h2
                   id="welcome-offer-heading"
-                  className="font-serif text-[25px] leading-tight font-semibold text-[#1F1D1B]"
+                  className="font-display text-[25px] leading-tight font-semibold text-[#1F1D1B]"
                 >
                   Your Welcome Code Is Ready
                 </h2>
@@ -561,19 +561,19 @@ export default function WelcomeOfferPopup() {
               </div>
 
               {/* Coupon Code Box */}
-              <div className="rounded-[10px] border border-dashed border-[#9A7953] bg-[#F7F6F3] px-4 py-3.5 flex items-center justify-between gap-3">
+              <div className="rounded-[10px] border border-dashed border-brand bg-surface px-4 py-3.5 flex items-center justify-between gap-3">
                 <div className="text-left">
-                  <span className="block text-[10px] uppercase tracking-[0.16em] text-[#7F6240] font-bold">
+                  <span className="block text-xs text-brand-ink font-bold">
                     Auto-Applied at Checkout
                   </span>
-                  <span className="font-mono text-lg font-bold tracking-[0.16em] text-[#1F1D1B]">
+                  <span className="font-mono text-lg font-bold text-[#1F1D1B]">
                     {convertedCode}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => void tryCopyCode(convertedCode)}
-                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#D4CFC7] bg-white px-3 py-1.5 text-xs font-semibold text-[#1F1D1B] hover:border-[#9A7953] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-line-strong bg-white px-3 py-1.5 text-xs font-semibold text-[#1F1D1B] hover:border-brand transition-colors cursor-pointer"
                 >
                   {clipboardCopied ? (
                     <>
@@ -592,13 +592,13 @@ export default function WelcomeOfferPopup() {
               <Link
                 href={targetCollection.href}
                 onClick={() => closePopup("cta_navigation")}
-                className="w-full btn-luxury-primary py-3.5 text-xs tracking-[0.16em]"
+                className="w-full btn-luxury-primary py-3.5 text-xs"
               >
-                {targetCollection.ctaLabel} &rarr;
+                {targetCollection.ctaLabel}
               </Link>
 
-              <p className="text-[11px] text-[#6E6A63] leading-relaxed">
-                10% off your first order &middot; Free shipping with no minimum cart value &middot; Limit 1 promo code per order.
+              <p className="text-xs text-[#6E6A63] leading-relaxed">
+                5% off your first order &middot; Free shipping with no minimum cart value &middot; Limit 1 promo code per order.
               </p>
             </div>
           )}

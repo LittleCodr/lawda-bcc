@@ -73,13 +73,13 @@ export default function SearchPageClient() {
   };
 
   return (
-    <div className="bg-white min-h-screen py-8 sm:py-12">
+    <div className="bg-canvas min-h-screen py-8 sm:py-12">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#F7F6F3] border border-[#E8E6E1] rounded-[10px] p-6 sm:p-8 mb-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1.5">
+        <div className="bg-surface border border-line rounded-[10px] p-6 sm:p-8 mb-8">
+          <p className="text-xs font-semibold text-brand-ink mb-1.5">
             Catalog Search
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#242424] mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-ink mb-4">
             {query ? `Results for "${query}"` : "Search All Fragrances"}
           </h1>
 
@@ -102,15 +102,15 @@ export default function SearchPageClient() {
           </form>
 
           {matchingBrands.length > 0 && (
-            <div className="mt-5 pt-4 border-t border-[#E8E6E1] flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-[#5C5954] mr-1">
+            <div className="mt-5 pt-4 border-t border-line flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-muted mr-1">
                 Matching Houses:
               </span>
               {matchingBrands.map((b) => (
                 <Link
                   key={b.slug}
                   href={`/brands/${b.slug}`}
-                  className="px-3 py-1 rounded-full bg-white border border-[#D4CFC7] hover:border-[#242424] text-xs font-semibold text-[#242424]"
+                  className="px-3 py-1 rounded-full bg-canvas border border-line-strong hover:border-ink text-xs font-semibold text-ink"
                 >
                   {b.name} ({b.count})
                 </Link>
@@ -120,7 +120,7 @@ export default function SearchPageClient() {
         </div>
 
         {loading ? (
-          <div className="py-16 text-center text-sm text-[#777777]">
+          <div className="py-16 text-center text-sm text-muted">
             Loading catalog index...
           </div>
         ) : (

@@ -1,3 +1,4 @@
+import { photoSrcSet } from "@/lib/photo-sizes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -104,7 +105,7 @@ export default async function JournalArticlePage({
   };
 
   return (
-    <article className="bg-white min-h-screen py-10 sm:py-14">
+    <article className="bg-canvas min-h-screen py-10 sm:py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -121,64 +122,67 @@ export default async function JournalArticlePage({
       )}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="text-xs text-[#777777] mb-6 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#242424]">
+        <nav aria-label="Breadcrumb" className="text-xs text-muted mb-6 flex items-center gap-2">
+          <Link href="/" className="hover:text-ink">
             Home
           </Link>
           <span>/</span>
-          <Link href="/journal" className="hover:text-[#242424]">
+          <Link href="/journal" className="hover:text-ink">
             Journal
           </Link>
           <span>/</span>
-          <span className="text-[#242424] font-medium truncate">{article.title}</span>
+          <span className="text-ink font-medium truncate">{article.title}</span>
         </nav>
 
         <header className="space-y-4 mb-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953]">
+          <p className="text-xs font-semibold text-brand-ink">
             {article.category} · {article.publishedAt} · {article.readTime}
           </p>
-          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#242424] leading-[1.1]">
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-ink leading-[1.1]">
             {article.title}
           </h1>
-          <p className="text-base sm:text-lg text-[#5C5954] leading-relaxed">
+          <p className="text-base sm:text-lg text-muted leading-relaxed">
             {article.excerpt}
           </p>
-          <p className="text-xs text-[#777777]">
-            By <strong className="text-[#242424]">Octopus Fragrance Editorial Desk</strong>
+          <p className="text-xs text-muted">
+            By <strong className="text-ink">Octopus Fragrance Editorial Desk</strong>
           </p>
         </header>
 
-        <div className="aspect-[16/9] bg-[#F7F6F3] border border-[#E8E6E1] rounded-[12px] p-6 mb-10 flex items-center justify-center">
+        <div className="aspect-[16/9] bg-surface border border-line rounded-[12px] p-6 mb-10 flex items-center justify-center">
           <img
             src={article.heroImage}
+            srcSet={photoSrcSet(article.heroImage, [480, 900])}
+            sizes="(min-width: 900px) 800px, 88vw"
+            fetchPriority="high"
             alt={article.title}
             className="w-full h-full object-contain"
           />
         </div>
 
         {article.quickAnswer && (
-          <div className="mb-10 rounded-[10px] border border-[#E5D3B3] bg-[#FAF7F0] p-5 sm:p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1.5">
+          <div className="mb-10 rounded-[10px] border border-[#E5D3B3] bg-surface p-5 sm:p-6">
+            <p className="text-xs font-semibold text-brand-ink mb-1.5">
               Quick Summary (2026)
             </p>
-            <p className="text-sm sm:text-[15px] text-[#242424] leading-relaxed mb-0">
+            <p className="text-sm sm:text-[15px] text-ink leading-relaxed mb-0">
               {article.quickAnswer}
             </p>
           </div>
         )}
 
-        <div className="space-y-8 border-b border-[#E8E6E1] pb-10">
+        <div className="space-y-8 border-b border-line pb-10">
           {article.comparisonTable && (
             <section className="space-y-3">
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
                 {article.comparisonTable.heading}
               </h2>
-              <div className="overflow-x-auto rounded-[10px] border border-[#E8E6E1]">
+              <div className="overflow-x-auto rounded-[10px] border border-line">
                 <table className="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
-                    <tr className="bg-[#F7F6F3] border-b border-[#E8E6E1]">
+                    <tr className="bg-surface border-b border-line">
                       {article.comparisonTable.columns.map((col) => (
-                        <th key={col} className="px-4 py-3 font-semibold text-[#242424]">
+                        <th key={col} className="px-4 py-3 font-semibold text-ink">
                           {col}
                         </th>
                       ))}
@@ -191,7 +195,7 @@ export default async function JournalArticlePage({
                           <td
                             key={cIdx}
                             className={`px-4 py-3 ${
-                              cIdx === 0 ? "font-semibold text-[#242424]" : "text-[#5C5954]"
+                              cIdx === 0 ? "font-semibold text-ink" : "text-muted"
                             }`}
                           >
                             {cell}
@@ -207,11 +211,11 @@ export default async function JournalArticlePage({
 
           {article.sections.map((sec) => (
             <section key={sec.heading} className="space-y-3">
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
                 {sec.heading}
               </h2>
               {sec.paragraphs.map((p, i) => (
-                <p key={i} className="text-[15px] text-[#3E3C38] leading-[1.8]">
+                <p key={i} className="text-[15px] text-body leading-[1.8]">
                   {p}
                 </p>
               ))}
@@ -230,7 +234,7 @@ export default async function JournalArticlePage({
               <Link
                 key={b.href}
                 href={b.href}
-                className="px-4 py-2.5 rounded-[6px] border border-[#D4CFC7] bg-white hover:border-[#242424] text-xs font-semibold text-[#242424]"
+                className="px-4 py-2.5 rounded-[6px] border border-line-strong bg-canvas hover:border-ink text-xs font-semibold text-ink"
               >
                 {b.label}
               </Link>
@@ -239,8 +243,8 @@ export default async function JournalArticlePage({
         </div>
 
         {featuredProducts.length > 0 && (
-          <section className="pt-10 pb-10 border-b border-[#E8E6E1]">
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424] mb-6">
+          <section className="pt-10 pb-10 border-b border-line">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink mb-6">
               Mentioned Fragrances
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
@@ -252,18 +256,18 @@ export default async function JournalArticlePage({
         )}
 
         {article.faqs && article.faqs.length > 0 && (
-          <section className="pt-10 pb-10 border-b border-[#E8E6E1]">
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424] mb-5">
+          <section className="pt-10 pb-10 border-b border-line">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink mb-5">
               Frequently Asked Questions
             </h2>
-            <div className="fc-accordion border-t border-[#E8E6E1]">
+            <div className="fc-accordion border-t border-line">
               {article.faqs.map((faq, idx) => (
                 <details key={idx} className="py-3.5" open={idx === 0}>
-                  <summary className="flex items-center justify-between gap-3 text-sm sm:text-base font-semibold text-[#242424] py-1 cursor-pointer">
+                  <summary className="flex items-center justify-between gap-3 text-sm sm:text-base font-semibold text-ink py-1 cursor-pointer">
                     <span>{faq.q}</span>
-                    <ChevronDown size={15} className="text-[#777777] shrink-0" />
+                    <ChevronDown size={15} className="text-muted shrink-0" />
                   </summary>
-                  <p className="pt-2 text-sm text-[#5C5954] leading-relaxed">
+                  <p className="pt-2 text-sm text-muted leading-relaxed">
                     {faq.a}
                   </p>
                 </details>
@@ -274,7 +278,7 @@ export default async function JournalArticlePage({
 
         {relatedArticles.length > 0 && (
           <section className="pt-10">
-            <h2 className="font-serif text-2xl font-semibold text-[#242424] mb-5">
+            <h2 className="font-display text-2xl font-semibold text-ink mb-5">
               Continue Reading
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -282,17 +286,17 @@ export default async function JournalArticlePage({
                 <Link
                   key={rel.slug}
                   href={`/journal/${rel.slug}`}
-                  className="p-4 rounded-[8px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#9A7953] transition-colors flex flex-col justify-between"
+                  className="p-4 rounded-[8px] border border-line bg-surface hover:border-brand transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9A7953]">
+                    <span className="text-xs font-semibold text-brand-ink">
                       {rel.category}
                     </span>
-                    <h3 className="font-serif text-lg font-semibold text-[#242424] mt-1">
+                    <h3 className="font-display text-lg font-semibold text-ink mt-1">
                       {rel.title}
                     </h3>
                   </div>
-                  <span className="text-xs font-semibold text-[#242424] mt-3 inline-flex items-center gap-1">
+                  <span className="text-xs font-semibold text-ink mt-3 inline-flex items-center gap-1">
                     Read Guide <ArrowRight size={12} />
                   </span>
                 </Link>

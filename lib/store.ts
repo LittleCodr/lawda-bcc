@@ -21,7 +21,8 @@ interface CartState {
   items: CartItem[];
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
-  addItem: (item: CartItem) => void;
+  /** open: false keeps the drawer shut, for adds that already show the product landing in the bag */
+  addItem: (item: CartItem, options?: { open?: boolean }) => void;
   removeItem: (cartItemId: string) => void;
   updateQuantity: (cartItemId: string, quantity: number) => void;
   clearCart: () => void;
@@ -38,7 +39,7 @@ export const useCartStore = create<CartState>()(
       items: [],
       isOpen: false,
       setIsOpen: (isOpen) => set({ isOpen }),
-      addItem: (item) => {
+      addItem: (item, { open = true } = {}) => {
         let updatedItems: CartItem[] = [];
         set((state) => {
           // Check if an EXACT same item exists (same id, variant, name, photo, gift)
@@ -56,13 +57,13 @@ export const useCartStore = create<CartState>()(
             const newItems = [...state.items];
             newItems[existingItemIndex].quantity += item.quantity;
             updatedItems = newItems;
-            return { items: newItems, isOpen: true };
+            return { items: newItems, isOpen: open || state.isOpen };
           }
           
           // Generate a unique ID for this specific cart entry if not provided
           const newItem = { ...item, cartItemId: item.cartItemId || `${item.id}-${item.variantId || 'default'}-${Date.now()}` };
           updatedItems = [...state.items, newItem];
-          return { items: updatedItems, isOpen: true };
+          return { items: updatedItems, isOpen: open || state.isOpen };
         });
 
         // Trigger real-time tracking (Telegram alert with device info & rate-limited Firestore session write)

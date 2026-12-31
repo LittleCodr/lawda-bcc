@@ -201,17 +201,17 @@ export default function HarshBeniwalPerfumesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <main className="min-h-screen bg-[#fafaf9] text-stone-900 pt-6 pb-24">
+      <main className="theme-light min-h-screen bg-[#fafaf9] text-ink pt-6 pb-24">
         <section className="relative overflow-hidden bg-gradient-to-b from-[#141210] via-[#1a1714] to-[#25201b] text-white py-16 md:py-24 px-6 md:px-12 border-b border-amber-900/30">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent pointer-events-none" />
 
           <div className="max-w-6xl mx-auto relative z-10 text-center space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-widest backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold backdrop-blur-md">
               <Sparkles size={13} className="text-amber-400" />
               Official Signature Series · 9 EDPs
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-stone-50 max-w-4xl mx-auto leading-tight">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-stone-50 max-w-4xl mx-auto leading-tight">
               Octopus Perfumes{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200">
                 Octopus Perfume
@@ -222,7 +222,7 @@ export default function HarshBeniwalPerfumesPage() {
               Explore all 9 original 50ML Eau De Parfum editions crafted with 25%+ imported French fragrance oils—including Somersault (Summer Salt), Overlord, Outlaw, Mirage, Paradox, Promised, Rhapsody, Your Move &amp; Darling.
             </p>
 
-            <div className="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-4 text-xs font-semibold uppercase tracking-wider text-amber-200/90">
+            <div className="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-4 text-xs font-semibold text-amber-200/90">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-amber-400" /> 25%+ French Oil EDP
               </span>
@@ -233,14 +233,14 @@ export default function HarshBeniwalPerfumesPage() {
                 <CheckCircle2 size={14} className="text-amber-400" /> Free Pan-India Shipping
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-amber-400" /> 7-Day Sealed Returns
+                <CheckCircle2 size={14} className="text-amber-400" /> 7-day exchange if damaged
               </span>
             </div>
           </div>
         </section>
 
         <div className="max-w-7xl mx-auto px-6 md:px-12 pt-10">
-          <nav className="flex items-center gap-2 text-xs font-medium text-stone-500 mb-6">
+          <nav className="flex items-center gap-2 text-xs font-medium text-muted mb-6">
             <Link href="/" className="hover:text-amber-800 transition-colors">
               Home
             </Link>
@@ -249,7 +249,7 @@ export default function HarshBeniwalPerfumesPage() {
               Brands
             </Link>
             <span>/</span>
-            <span className="text-stone-900 font-semibold">
+            <span className="text-ink font-semibold">
               Octopus Perfume Collection
             </span>
           </nav>
@@ -260,7 +260,7 @@ export default function HarshBeniwalPerfumesPage() {
               <Link
                 key={p.handle}
                 href={`/harsh-beniwal/octopus/perfumes/${p.handle}`}
-                className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 hover:border-stone-900 text-xs font-medium text-stone-800 transition-colors"
+                className="px-3.5 py-1.5 rounded-full bg-canvas border border-line hover:border-ink text-xs font-medium text-body transition-colors"
               >
                 Octopus {p.title}
                 {p.handle === "somersault" ? " (Summer Salt)" : ""} · ₹{p.price}

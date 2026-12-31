@@ -160,7 +160,7 @@ export async function handleTrack(req: Request, env: Env): Promise<Response> {
     return jsonResponse(
       {
         success: false,
-        error: `No shipment found for reference "${rawQuery}". Please verify your Order ID (e.g. ORD-1793902511615) or contact our concierge desk at support@buyoctopusperfume.in.`,
+        error: `No shipment found for reference "${rawQuery}". Please verify your Order ID (e.g. ORD-1700000000000) or contact our concierge desk at support@buyoctopusperfume.in.`,
       },
       404
     );

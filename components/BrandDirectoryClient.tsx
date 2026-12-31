@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import { Search, ArrowRight } from "lucide-react";
 import { formatPriceINR, type BrandSummary, type BrandTier } from "@/lib/catalog-types";
 import ShimmerImage from "@/components/ShimmerImage";
@@ -120,7 +120,7 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
   return (
     <div className="space-y-8">
       {/* Filter Controls */}
-      <div className="bg-[#F7F6F3] border border-[#E8E6E1] rounded-[10px] p-4 sm:p-5 flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
+      <div className="bg-surface border border-line rounded-[10px] p-4 sm:p-5 flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
         <div className="flex flex-wrap gap-2">
           {TIER_TABS.map((t) => (
             <button
@@ -129,8 +129,8 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
               onClick={() => setTier(t.value)}
               className={`px-3.5 py-2 rounded-[6px] text-xs font-semibold transition-colors cursor-pointer ${
                 tier === t.value
-                  ? "bg-[#1F1D1B] text-white"
-                  : "bg-white border border-[#D4CFC7] text-[#3E3C38] hover:border-[#242424]"
+                  ? "bg-night text-white"
+                  : "bg-canvas border border-line-strong text-body hover:border-ink"
               }`}
             >
               {t.label}
@@ -141,7 +141,7 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
         <div className="relative w-full lg:w-72">
           <Search
             size={15}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#777777]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted"
           />
           <label htmlFor="brand-filter-input" className="sr-only">
             Filter fragrance houses by name
@@ -159,12 +159,12 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
 
       {/* Alphabet Quick Jump Pills */}
       {grouped.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 pb-4 border-b border-[#E8E6E1]">
+        <div className="flex flex-wrap gap-1.5 pb-4 border-b border-line">
           {grouped.map(([letter]) => (
             <a
               key={letter}
               href={`#brand-letter-${letter}`}
-              className="w-8 h-8 rounded-[6px] border border-[#E8E6E1] bg-white hover:bg-[#1F1D1B] hover:text-white text-xs font-semibold text-[#242424] flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded-[6px] border border-line bg-canvas hover:bg-night hover:text-white text-xs font-semibold text-ink flex items-center justify-center transition-colors"
             >
               {letter}
             </a>
@@ -178,11 +178,11 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
           {grouped.map(([letter, list]) => (
             <section key={letter} id={`brand-letter-${letter}`} className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
-                <h2 className="font-serif text-3xl font-semibold text-[#242424]">
+                <h2 className="font-display text-3xl font-semibold text-ink">
                   {letter}
                 </h2>
                 <span className="h-px flex-1 bg-[#E8E6E1]" />
-                <span className="text-xs text-[#777777]">{list.length} houses</span>
+                <span className="text-xs text-muted">{list.length} houses</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
@@ -190,9 +190,9 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
                   <Link
                     key={b.slug}
                     href={`/brands/${b.slug}`}
-                    className="group p-3.5 rounded-[8px] border border-[#E8E6E1] bg-white hover:border-[#9A7953] shadow-luxury hover:shadow-luxury-hover transition-all flex items-center gap-3.5"
+                    className="group p-3.5 rounded-[8px] border border-line bg-canvas hover:border-brand shadow-luxury hover:shadow-luxury-hover transition-all flex items-center gap-3.5"
                   >
-                    <div className="w-14 h-14 rounded-[6px] bg-[#F7F6F3] p-1.5 shrink-0 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-[6px] bg-surface p-1.5 shrink-0 flex items-center justify-center">
                       <ShimmerImage
                         src={b.sampleImage}
                         alt={b.name}
@@ -201,18 +201,18 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-[#242424] group-hover:text-[#9A7953] transition-colors truncate">
+                      <p className="text-sm font-semibold text-ink group-hover:text-brand-ink transition-colors truncate">
                         {b.name}
                       </p>
-                      <p className="text-[11px] text-[#777777] mt-0.5">
+                      <p className="text-xs text-muted mt-0.5">
                         {b.count} {b.count === 1 ? "perfume" : "perfumes"} · From{" "}
                         {formatPriceINR(b.minPrice)}
                       </p>
                     </div>
-                    <LinkPendingSpinner size={14} className="text-[#9A7953]" />
+                    <LinkPendingSpinner size={14} className="text-brand-ink" />
                     <ArrowRight
                       size={14}
-                      className="text-[#96928B] group-hover:text-[#9A7953] shrink-0"
+                      className="text-muted group-hover:text-brand-ink shrink-0"
                     />
                   </Link>
                 ))}
@@ -221,11 +221,11 @@ export default function BrandDirectoryClient({ brands }: BrandDirectoryClientPro
           ))}
         </div>
       ) : (
-        <div className="text-center py-14 bg-[#F7F6F3] rounded-[10px] border border-[#E8E6E1]">
-          <p className="font-serif text-2xl text-[#242424] mb-1">
+        <div className="text-center py-14 bg-surface rounded-[10px] border border-line">
+          <p className="font-display text-2xl text-ink mb-1">
             No houses match your search
           </p>
-          <p className="text-xs text-[#777777]">
+          <p className="text-xs text-muted">
             Clear your search filter or switch to All Houses.
           </p>
         </div>

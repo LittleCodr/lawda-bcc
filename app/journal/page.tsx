@@ -1,3 +1,4 @@
+import { photoSrcSet } from "@/lib/photo-sizes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
@@ -12,57 +13,61 @@ export const metadata: Metadata = {
 
 export default function JournalPage() {
   return (
-    <div className="bg-white min-h-screen py-10 sm:py-14">
+    <div className="bg-canvas min-h-screen py-10 sm:py-14">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="text-xs text-[#777777] mb-5 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#242424]">
+        <nav aria-label="Breadcrumb" className="text-xs text-muted mb-5 flex items-center gap-2">
+          <Link href="/" className="hover:text-ink">
             Home
           </Link>
           <span>/</span>
-          <span className="text-[#242424] font-medium">Fragrance Journal</span>
+          <span className="text-ink font-medium">Fragrance Journal</span>
         </nav>
 
-        <header className="pb-8 border-b border-[#E8E6E1] mb-10 max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1.5">
+        <header className="pb-8 border-b border-line mb-10 max-w-3xl">
+          <p className="text-xs font-semibold text-brand-ink mb-1.5">
             Editorial &amp; Education
           </p>
-          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#242424] leading-tight mb-3">
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-ink leading-tight mb-3">
             The Fragrance Journal
           </h1>
-          <p className="text-sm sm:text-base text-[#5C5954] leading-relaxed">
+          <p className="text-sm sm:text-base text-muted leading-relaxed">
             Practical guides on longevity in Indian humidity, perfume oil concentrations, batch authentication, and curating versatile scent wardrobes.
           </p>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {EDITORIAL_ARTICLES.map((post) => (
+          {EDITORIAL_ARTICLES.map((post, i) => (
             <Link
               key={post.slug}
               href={`/journal/${post.slug}`}
-              className="group bg-white border border-[#E8E6E1] hover:border-[#9A7953] rounded-[12px] overflow-hidden shadow-luxury hover:shadow-luxury-hover transition-all flex flex-col"
+              className="group bg-canvas border border-line hover:border-brand rounded-[12px] overflow-hidden shadow-luxury hover:shadow-luxury-hover transition-all flex flex-col"
             >
-              <div className="aspect-[16/9] bg-[#F7F6F3] p-6 flex items-center justify-center">
+              <div className="aspect-[16/9] bg-surface p-6 flex items-center justify-center">
                 <img
                   src={post.heroImage}
+                  srcSet={photoSrcSet(post.heroImage, [480, 900])}
+                  sizes="(min-width: 768px) 46vw, 88vw"
+                  loading={i < 2 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : undefined}
                   alt={post.title}
                   className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>
               <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-2">
+                <div className="flex items-center justify-between text-xs font-semibold text-brand-ink mb-2">
                   <span>{post.category}</span>
-                  <span className="text-[#777777]">
+                  <span className="text-muted">
                     {post.publishedAt} · {post.readTime}
                   </span>
                 </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424] group-hover:text-[#9A7953] transition-colors leading-snug mb-2.5">
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink group-hover:text-brand-ink transition-colors leading-snug mb-2.5">
                   {post.title}
                 </h2>
-                <p className="text-sm text-[#5C5954] leading-relaxed mb-5">
+                <p className="text-sm text-muted leading-relaxed mb-5">
                   {post.excerpt}
                 </p>
-                <span className="mt-auto text-xs font-semibold text-[#242424] inline-flex items-center gap-1.5">
-                  <BookOpen size={14} className="text-[#9A7953]" /> Read Full Guide{" "}
+                <span className="mt-auto text-xs font-semibold text-ink inline-flex items-center gap-1.5">
+                  <BookOpen size={14} className="text-brand-ink" /> Read Full Guide{" "}
                   <ArrowRight size={13} />
                 </span>
               </div>

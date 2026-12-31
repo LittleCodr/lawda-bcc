@@ -12,7 +12,6 @@ export interface StoreCouponRule {
   code: string;
   discountAmount: number;
   minSubtotal: number;
-  label: string;
 }
 
 export interface PricingLineItem {
@@ -48,37 +47,40 @@ export interface OrderPricingSummary {
 }
 
 export const WELCOME_OFFER_CODE = "WELCOME10";
-export const WELCOME_DISCOUNT_RATE = 0.1;
+/** No order gets more than 5% off, however many offers it qualifies for. */
+export const MAX_DISCOUNT_RATE = 0.05;
+export const WELCOME_DISCOUNT_RATE = MAX_DISCOUNT_RATE;
+export const maxDiscount = (subtotal: number) => Math.floor(Math.max(0, subtotal) * MAX_DISCOUNT_RATE);
 export const INTERNATIONAL_SHIPPING_FEE = 1500;
 export const COMPLIMENTARY_GIFT_ID = "naseem-aqua-10ml-decant";
 
 export const STORE_COUPON_RULES: Record<string, StoreCouponRule> = {
   // Legacy ₹1,000 vouchers (₹10,000+)
-  TF1000: { code: "TF1000", discountAmount: 1000, minSubtotal: 10000, label: "₹1,000 Luxury Bottle Discount Applied!" },
-  VISHWAJEET1000: { code: "VISHWAJEET1000", discountAmount: 1000, minSubtotal: 10000, label: "₹1,000 Luxury Bottle Discount Applied!" },
-  OUDWOOD1000: { code: "OUDWOOD1000", discountAmount: 1000, minSubtotal: 10000, label: "₹1,000 Luxury Bottle Discount Applied!" },
-  LUXURY1000: { code: "LUXURY1000", discountAmount: 1000, minSubtotal: 10000, label: "₹1,000 Luxury Bottle Discount Applied!" },
+  TF1000: { code: "TF1000", discountAmount: 1000, minSubtotal: 10000 },
+  VISHWAJEET1000: { code: "VISHWAJEET1000", discountAmount: 1000, minSubtotal: 10000 },
+  OUDWOOD1000: { code: "OUDWOOD1000", discountAmount: 1000, minSubtotal: 10000 },
+  LUXURY1000: { code: "LUXURY1000", discountAmount: 1000, minSubtotal: 10000 },
   // Legacy ₹500 goodwill vouchers
-  SORRY500: { code: "SORRY500", discountAmount: 500, minSubtotal: 0, label: "₹500 Patron Discount Applied!" },
-  APOLOGY500: { code: "APOLOGY500", discountAmount: 500, minSubtotal: 0, label: "₹500 Patron Discount Applied!" },
-  GOODWILL500: { code: "GOODWILL500", discountAmount: 500, minSubtotal: 0, label: "₹500 Patron Discount Applied!" },
-  VIP500: { code: "VIP500", discountAmount: 500, minSubtotal: 0, label: "₹500 VIP Discount Applied!" },
-  PATRON500: { code: "PATRON500", discountAmount: 500, minSubtotal: 0, label: "₹500 Patron Discount Applied!" },
+  SORRY500: { code: "SORRY500", discountAmount: 500, minSubtotal: 0 },
+  APOLOGY500: { code: "APOLOGY500", discountAmount: 500, minSubtotal: 0 },
+  GOODWILL500: { code: "GOODWILL500", discountAmount: 500, minSubtotal: 0 },
+  VIP500: { code: "VIP500", discountAmount: 500, minSubtotal: 0 },
+  PATRON500: { code: "PATRON500", discountAmount: 500, minSubtotal: 0 },
   // Legacy ₹250 VIP vouchers
-  GARVIT250: { code: "GARVIT250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  SECRET250: { code: "SECRET250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  VIP250: { code: "VIP250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  HAWAS250: { code: "HAWAS250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  PORTBLAIR250: { code: "PORTBLAIR250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  VENOM250: { code: "VENOM250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  DELHI250: { code: "DELHI250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  LION250: { code: "LION250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  RAYHAAN250: { code: "RAYHAAN250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  KHRISH250: { code: "KHRISH250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  MUSAMAM250: { code: "MUSAMAM250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  YASEEN250: { code: "YASEEN250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  BINSHAIKH250: { code: "BINSHAIKH250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
-  AHMED250: { code: "AHMED250", discountAmount: 250, minSubtotal: 0, label: "₹250 Secret VIP Discount Applied!" },
+  GARVIT250: { code: "GARVIT250", discountAmount: 250, minSubtotal: 0 },
+  SECRET250: { code: "SECRET250", discountAmount: 250, minSubtotal: 0 },
+  VIP250: { code: "VIP250", discountAmount: 250, minSubtotal: 0 },
+  HAWAS250: { code: "HAWAS250", discountAmount: 250, minSubtotal: 0 },
+  PORTBLAIR250: { code: "PORTBLAIR250", discountAmount: 250, minSubtotal: 0 },
+  VENOM250: { code: "VENOM250", discountAmount: 250, minSubtotal: 0 },
+  DELHI250: { code: "DELHI250", discountAmount: 250, minSubtotal: 0 },
+  LION250: { code: "LION250", discountAmount: 250, minSubtotal: 0 },
+  RAYHAAN250: { code: "RAYHAAN250", discountAmount: 250, minSubtotal: 0 },
+  KHRISH250: { code: "KHRISH250", discountAmount: 250, minSubtotal: 0 },
+  MUSAMAM250: { code: "MUSAMAM250", discountAmount: 250, minSubtotal: 0 },
+  YASEEN250: { code: "YASEEN250", discountAmount: 250, minSubtotal: 0 },
+  BINSHAIKH250: { code: "BINSHAIKH250", discountAmount: 250, minSubtotal: 0 },
+  AHMED250: { code: "AHMED250", discountAmount: 250, minSubtotal: 0 },
 };
 
 export function normalizePromoCodeInput(rawCode: string): {
@@ -161,7 +163,7 @@ export function evaluateCheckoutPromo(
       discountAmount: Math.floor(Math.max(0, subtotal) * WELCOME_DISCOUNT_RATE),
       freeShipping: true,
       firstOrderOnly: true,
-      label: "10% OFF First Order + Free Shipping Applied!",
+      label: "5% off your first order and free shipping applied",
       error: "",
     };
   }
@@ -177,16 +179,17 @@ export function evaluateCheckoutPromo(
         freeShipping: false,
         firstOrderOnly: false,
         label: "",
-        error: `Minimum order of ₹${rule.minSubtotal.toLocaleString("en-IN")} required for ${code}. Add ₹${shortfall} more to unlock ₹${rule.discountAmount.toLocaleString("en-IN")} OFF.`,
+        error: `Minimum order of ₹${rule.minSubtotal.toLocaleString("en-IN")} required for ${code}. Add ₹${shortfall} more to use it.`,
       };
     }
+    const discountAmount = Math.min(rule.discountAmount, maxDiscount(subtotal));
     return {
       valid: true,
       code,
-      discountAmount: Math.min(rule.discountAmount, Math.max(0, subtotal)),
+      discountAmount,
       freeShipping: false,
       firstOrderOnly: false,
-      label: rule.label,
+      label: `₹${discountAmount.toLocaleString("en-IN")} off applied`,
       error: "",
     };
   }
@@ -245,7 +248,10 @@ export function computeOrderPricing(params: {
       })
     : null;
 
-  const promoDiscountAmount = promoEval?.valid ? promoEval.discountAmount : 0;
+  // The bundle saving counts towards the 5% limit, so a code only tops it up
+  const promoDiscountAmount = promoEval?.valid
+    ? Math.min(promoEval.discountAmount, maxDiscount(subtotal) - autoDiscountAmount)
+    : 0;
   const promoFreeShipping = Boolean(promoEval?.valid && promoEval.freeShipping);
   const totalDiscount = Math.min(subtotal, autoDiscountAmount + promoDiscountAmount);
 

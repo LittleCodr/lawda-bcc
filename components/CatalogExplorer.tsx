@@ -355,45 +355,47 @@ export default function CatalogExplorer({
   );
 
   const renderFilterSections = (idPrefix: string) => (
-    <div className="fc-accordion divide-y divide-[#E8E6E1] text-sm">
+    <div className="fc-accordion divide-y divide-line text-sm">
       {/* Availability & Deals */}
       <details open className="py-3.5 first:pt-0">
-        <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+        <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
           <span>Availability &amp; Offers</span>
-          <ChevronDown size={14} className="text-[#777777]" />
+          <ChevronDown size={14} className="text-muted" />
         </summary>
         <div className="pt-2.5 space-y-2">
-          <label className="flex items-center gap-2.5 cursor-pointer text-[13px] text-[#3E3C38]">
+          <label className="flex items-center justify-between gap-2.5 min-h-8 cursor-pointer text-[13px] text-body">
+            <span>In stock only</span>
             <input
               type="checkbox"
+              role="switch"
               checked={!!filters.inStockOnly}
               onChange={(e) => updateFilters({ inStockOnly: e.target.checked })}
-              className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+              className="squash"
             />
-            <span>In Stock Only</span>
           </label>
-          <label className="flex items-center gap-2.5 cursor-pointer text-[13px] text-[#3E3C38]">
+          <label className="flex items-center justify-between gap-2.5 min-h-8 cursor-pointer text-[13px] text-body">
+            <span>On offer only</span>
             <input
               type="checkbox"
+              role="switch"
               checked={!!filters.discountedOnly}
               onChange={(e) => updateFilters({ discountedOnly: e.target.checked })}
-              className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+              className="squash"
             />
-            <span>Verified Markdowns Only</span>
           </label>
         </div>
       </details>
 
       {/* Price Bracket */}
       <details open className="py-3.5">
-        <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+        <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
           <span>Price Range (INR)</span>
-          <ChevronDown size={14} className="text-[#777777]" />
+          <ChevronDown size={14} className="text-muted" />
         </summary>
         <div className="pt-3 space-y-2.5">
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label htmlFor={`${idPrefix}-min-price`} className="block text-[10px] uppercase text-[#777777] mb-1">
+              <label htmlFor={`${idPrefix}-min-price`} className="block text-xs text-muted mb-1">
                 Min ₹
               </label>
               <input
@@ -408,11 +410,11 @@ export default function CatalogExplorer({
                     minPrice: e.target.value ? Number(e.target.value) : undefined,
                   })
                 }
-                className="w-full px-2.5 py-1.5 text-xs rounded-[6px] border border-[#D4CFC7] bg-white text-[#242424]"
+                className="w-full px-2.5 py-1.5 text-xs rounded-[6px] border border-line-strong bg-canvas text-ink"
               />
             </div>
             <div>
-              <label htmlFor={`${idPrefix}-max-price`} className="block text-[10px] uppercase text-[#777777] mb-1">
+              <label htmlFor={`${idPrefix}-max-price`} className="block text-xs text-muted mb-1">
                 Max ₹
               </label>
               <input
@@ -427,7 +429,7 @@ export default function CatalogExplorer({
                     maxPrice: e.target.value ? Number(e.target.value) : undefined,
                   })
                 }
-                className="w-full px-2.5 py-1.5 text-xs rounded-[6px] border border-[#D4CFC7] bg-white text-[#242424]"
+                className="w-full px-2.5 py-1.5 text-xs rounded-[6px] border border-line-strong bg-canvas text-ink"
               />
             </div>
           </div>
@@ -443,10 +445,10 @@ export default function CatalogExplorer({
                 key={b.label}
                 type="button"
                 onClick={() => updateFilters({ minPrice: b.min, maxPrice: b.max })}
-                className={`px-2 py-1 rounded-[4px] text-[11px] border transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-[4px] text-xs border transition-colors cursor-pointer ${
                   filters.minPrice === b.min && filters.maxPrice === b.max
-                    ? "bg-[#1F1D1B] text-white border-[#1F1D1B]"
-                    : "bg-[#F7F6F3] text-[#3E3C38] border-[#E8E6E1] hover:border-[#D4CFC7]"
+                    ? "bg-night text-white border-ink"
+                    : "bg-surface text-body border-line hover:border-line-strong"
                 }`}
               >
                 {b.label}
@@ -459,13 +461,13 @@ export default function CatalogExplorer({
       {/* Gender */}
       {facets.genders.length > 1 && (
         <details open className="py-3.5">
-          <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+          <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
             <span>Gender</span>
-            <ChevronDown size={14} className="text-[#777777]" />
+            <ChevronDown size={14} className="text-muted" />
           </summary>
           <div className="pt-2.5 space-y-2">
             {facets.genders.map((g) => (
-              <label key={g.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-[#3E3C38]">
+              <label key={g.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-body">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -475,11 +477,11 @@ export default function CatalogExplorer({
                         genders: toggleArrayValue(filters.genders, g.value as FragranceGender),
                       })
                     }
-                    className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+                    className="rounded border-line-strong accent-[#1F1D1B]"
                   />
                   <span>{g.value}</span>
                 </span>
-                <span className="text-[11px] text-[#96928B] tabular-nums">{g.count}</span>
+                <span className="text-xs text-muted tabular-nums">{g.count}</span>
               </label>
             ))}
           </div>
@@ -489,13 +491,13 @@ export default function CatalogExplorer({
       {/* Concentration */}
       {facets.concentrations.length > 1 && (
         <details open className="py-3.5">
-          <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+          <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
             <span>Concentration</span>
-            <ChevronDown size={14} className="text-[#777777]" />
+            <ChevronDown size={14} className="text-muted" />
           </summary>
           <div className="pt-2.5 space-y-2">
             {facets.concentrations.map((c) => (
-              <label key={c.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-[#3E3C38]">
+              <label key={c.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-body">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -505,11 +507,11 @@ export default function CatalogExplorer({
                         concentrations: toggleArrayValue(filters.concentrations, c.value),
                       })
                     }
-                    className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+                    className="rounded border-line-strong accent-[#1F1D1B]"
                   />
                   <span className="truncate">{c.value}</span>
                 </span>
-                <span className="text-[11px] text-[#96928B] tabular-nums">{c.count}</span>
+                <span className="text-xs text-muted tabular-nums">{c.count}</span>
               </label>
             ))}
           </div>
@@ -519,9 +521,9 @@ export default function CatalogExplorer({
       {/* House / Brand */}
       {!hideBrandFilter && facets.brands.length > 1 && (
         <details className="py-3.5">
-          <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+          <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
             <span>Perfume House ({facets.brands.length})</span>
-            <ChevronDown size={14} className="text-[#777777]" />
+            <ChevronDown size={14} className="text-muted" />
           </summary>
           <div className="pt-2.5 space-y-2">
             {facets.brands.length > 8 && (
@@ -530,12 +532,12 @@ export default function CatalogExplorer({
                 value={brandSearch}
                 onChange={(e) => setBrandSearch(e.target.value)}
                 placeholder="Filter houses..."
-                className="w-full px-2.5 py-1.5 text-xs rounded-[6px] border border-[#D4CFC7] bg-[#F7F6F3] mb-1.5"
+                className="w-full px-2.5 py-1.5 text-xs rounded-[6px] border border-line-strong bg-surface mb-1.5"
               />
             )}
             <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
               {visibleBrandFacets.slice(0, 40).map((b) => (
-                <label key={b.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-[#3E3C38]">
+                <label key={b.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-body">
                   <span className="flex items-center gap-2 min-w-0">
                     <input
                       type="checkbox"
@@ -543,11 +545,11 @@ export default function CatalogExplorer({
                       onChange={() =>
                         updateFilters({ brands: toggleArrayValue(filters.brands, b.value) })
                       }
-                      className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+                      className="rounded border-line-strong accent-[#1F1D1B]"
                     />
                     <span className="truncate">{b.label}</span>
                   </span>
-                  <span className="text-[11px] text-[#96928B] tabular-nums shrink-0">{b.count}</span>
+                  <span className="text-xs text-muted tabular-nums shrink-0">{b.count}</span>
                 </label>
               ))}
             </div>
@@ -558,13 +560,13 @@ export default function CatalogExplorer({
       {/* Bottle Size */}
       {facets.sizes.length > 1 && (
         <details className="py-3.5">
-          <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+          <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
             <span>Bottle Size</span>
-            <ChevronDown size={14} className="text-[#777777]" />
+            <ChevronDown size={14} className="text-muted" />
           </summary>
           <div className="pt-2.5 space-y-2">
             {facets.sizes.map((s) => (
-              <label key={s.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-[#3E3C38]">
+              <label key={s.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-body">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -572,11 +574,11 @@ export default function CatalogExplorer({
                     onChange={() =>
                       updateFilters({ sizes: toggleArrayValue(filters.sizes, s.value as SizeBucket) })
                     }
-                    className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+                    className="rounded border-line-strong accent-[#1F1D1B]"
                   />
                   <span>{s.value}</span>
                 </span>
-                <span className="text-[11px] text-[#96928B] tabular-nums">{s.count}</span>
+                <span className="text-xs text-muted tabular-nums">{s.count}</span>
               </label>
             ))}
           </div>
@@ -586,13 +588,13 @@ export default function CatalogExplorer({
       {/* Fragrance Family */}
       {facets.families.length > 1 && (
         <details className="py-3.5">
-          <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+          <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
             <span>Fragrance Family</span>
-            <ChevronDown size={14} className="text-[#777777]" />
+            <ChevronDown size={14} className="text-muted" />
           </summary>
           <div className="pt-2.5 space-y-2">
             {facets.families.map((f) => (
-              <label key={f.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-[#3E3C38]">
+              <label key={f.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-body">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -600,11 +602,11 @@ export default function CatalogExplorer({
                     onChange={() =>
                       updateFilters({ families: toggleArrayValue(filters.families, f.value) })
                     }
-                    className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+                    className="rounded border-line-strong accent-[#1F1D1B]"
                   />
                   <span>{f.value}</span>
                 </span>
-                <span className="text-[11px] text-[#96928B] tabular-nums">{f.count}</span>
+                <span className="text-xs text-muted tabular-nums">{f.count}</span>
               </label>
             ))}
           </div>
@@ -614,13 +616,13 @@ export default function CatalogExplorer({
       {/* Origin Tier */}
       {!hideBrandFilter && facets.tiers.length > 1 && (
         <details className="py-3.5">
-          <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+          <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
             <span>Perfume Origin Tier</span>
-            <ChevronDown size={14} className="text-[#777777]" />
+            <ChevronDown size={14} className="text-muted" />
           </summary>
           <div className="pt-2.5 space-y-2">
             {facets.tiers.map((t) => (
-              <label key={t.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-[#3E3C38]">
+              <label key={t.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-body">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -628,11 +630,11 @@ export default function CatalogExplorer({
                     onChange={() =>
                       updateFilters({ tiers: toggleArrayValue(filters.tiers, t.value as BrandTier) })
                     }
-                    className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+                    className="rounded border-line-strong accent-[#1F1D1B]"
                   />
                   <span>{TIER_LABELS[t.value as BrandTier] || t.value}</span>
                 </span>
-                <span className="text-[11px] text-[#96928B] tabular-nums">{t.count}</span>
+                <span className="text-xs text-muted tabular-nums">{t.count}</span>
               </label>
             ))}
           </div>
@@ -642,13 +644,13 @@ export default function CatalogExplorer({
       {/* Occasion */}
       {facets.occasions.length > 1 && (
         <details className="py-3.5">
-          <summary className="flex items-center justify-between font-semibold text-xs uppercase tracking-[0.12em] text-[#242424] py-1">
+          <summary className="flex items-center justify-between font-semibold text-xs text-ink py-1">
             <span>Occasion</span>
-            <ChevronDown size={14} className="text-[#777777]" />
+            <ChevronDown size={14} className="text-muted" />
           </summary>
           <div className="pt-2.5 space-y-2">
             {facets.occasions.map((o) => (
-              <label key={o.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-[#3E3C38]">
+              <label key={o.value} className="flex items-center justify-between gap-2 cursor-pointer text-[13px] text-body">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -658,11 +660,11 @@ export default function CatalogExplorer({
                         occasions: toggleArrayValue(filters.occasions, o.value),
                       })
                     }
-                    className="rounded border-[#D4CFC7] accent-[#1F1D1B]"
+                    className="rounded border-line-strong accent-[#1F1D1B]"
                   />
                   <span>{o.value}</span>
                 </span>
-                <span className="text-[11px] text-[#96928B] tabular-nums">{o.count}</span>
+                <span className="text-xs text-muted tabular-nums">{o.count}</span>
               </label>
             ))}
           </div>
@@ -676,17 +678,17 @@ export default function CatalogExplorer({
       {/* Desktop Sticky Sidebar Filters */}
       <aside
         aria-label="Filter fragrances"
-        className="hidden lg:block w-[265px] shrink-0 sticky top-24 bg-white border border-[#E8E6E1] rounded-[10px] p-5 shadow-luxury"
+        className="hidden lg:block w-[265px] shrink-0 sticky top-24 bg-canvas border border-line rounded-[10px] p-5 shadow-luxury"
       >
-        <div className="flex items-center justify-between pb-3.5 mb-3 border-b border-[#E8E6E1]">
-          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#242424]">
+        <div className="flex items-center justify-between pb-3.5 mb-3 border-b border-line">
+          <h2 className="text-xs font-bold text-ink">
             Refine Results
           </h2>
           {activeChips.length > 0 && (
             <button
               type="button"
               onClick={resetFilters}
-              className="text-[11px] font-semibold text-[#9A7953] hover:text-[#242424] inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-brand-ink hover:text-ink inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw size={11} /> Reset
             </button>
@@ -698,24 +700,24 @@ export default function CatalogExplorer({
       {/* Main Content Area */}
       <div className="flex-1 w-full min-w-0">
         {/* Top Utility Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E8E6E1]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-line">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-[#D4CFC7] bg-white hover:bg-[#F7F6F3] text-xs font-semibold text-[#242424] cursor-pointer"
+              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-line-strong bg-canvas hover:bg-surface text-xs font-semibold text-ink cursor-pointer"
             >
               <SlidersHorizontal size={14} />
               <span>Filters{activeChips.length > 0 ? ` (${activeChips.length})` : ""}</span>
             </button>
 
-            <p className="text-xs sm:text-sm text-[#5C5954] flex items-center gap-2">
+            <p className="text-xs sm:text-sm text-muted flex items-center gap-2">
               <span>
-                Showing <strong className="text-[#242424] tabular-nums">{totalMatchingCount.toLocaleString("en-IN")}</strong>{" "}
+                Showing <strong className="text-ink tabular-nums">{totalMatchingCount.toLocaleString("en-IN")}</strong>{" "}
                 {totalMatchingCount === 1 ? "perfume" : "perfumes"}
               </span>
               {loadingServer && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A7953] bg-[#F5EFE6] px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink bg-brand-tint px-2.5 py-0.5 rounded-full">
                   <Loader2 size={12} className="animate-spin" />
                   <span>Updating…</span>
                 </span>
@@ -724,14 +726,14 @@ export default function CatalogExplorer({
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
-            <label htmlFor="catalog-sort" className="text-xs text-[#777777] hidden sm:inline">
+            <label htmlFor="catalog-sort" className="text-xs text-muted max-sm:sr-only">
               Sort by:
             </label>
             <select
               id="catalog-sort"
               value={sort}
               onChange={(e) => handleSortChange(e.target.value as SortKey)}
-              className="px-3 py-2 rounded-[6px] border border-[#D4CFC7] bg-white text-xs sm:text-[13px] font-medium text-[#242424] cursor-pointer"
+              className="px-3 py-2 rounded-[6px] border border-line-strong bg-canvas text-xs sm:text-[13px] font-medium text-ink cursor-pointer"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -750,7 +752,7 @@ export default function CatalogExplorer({
                 key={chip.label}
                 type="button"
                 onClick={chip.onClear}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F6F3] border border-[#D4CFC7] hover:border-[#242424] text-xs font-medium text-[#242424] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-line-strong hover:border-ink text-xs font-medium text-ink transition-colors cursor-pointer"
               >
                 <span>{chip.label}</span>
                 <X size={12} />
@@ -759,7 +761,7 @@ export default function CatalogExplorer({
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-semibold text-[#9A7953] hover:text-[#242424] underline underline-offset-4 px-1.5 cursor-pointer"
+              className="text-xs font-semibold text-brand-ink hover:text-ink underline underline-offset-4 px-1.5 cursor-pointer"
             >
               Clear all
             </button>
@@ -776,6 +778,7 @@ export default function CatalogExplorer({
         {/* Product Grid or Honest Empty State */}
         {visibleProducts.length > 0 ? (
           <>
+            <h2 className="sr-only">Perfumes in this list</h2>
             <div
               className={`grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-5 transition-opacity duration-200 ${
                 loadingServer && loadingMode === "filter" ? "opacity-55 pointer-events-none" : ""
@@ -795,27 +798,23 @@ export default function CatalogExplorer({
                 <button
                   type="button"
                   disabled={loadingServer}
+                  data-busy={loadingServer}
                   onClick={handleLoadMore}
-                  className="btn-luxury-secondary px-8 py-3 text-xs uppercase tracking-[0.12em] disabled:opacity-60"
+                  className="to-bar btn-luxury-secondary w-72 max-w-full"
                 >
-                  {loadingServer ? (
-                    <>
-                      <Loader2 size={14} className="animate-spin" />
-                      <span>Loading more fragrances...</span>
-                    </>
-                  ) : (
-                    `Load More (${(totalMatchingCount - visibleCount).toLocaleString("en-IN")} remaining)`
-                  )}
+                  {loadingServer
+                    ? "Loading more"
+                    : `Show more (${(totalMatchingCount - visibleCount).toLocaleString("en-IN")} left)`}
                 </button>
               </div>
             )}
           </>
         ) : (
-          <div className="text-center py-16 px-4 bg-[#F7F6F3] border border-[#E8E6E1] rounded-[10px]">
-            <h3 className="font-serif text-2xl font-semibold text-[#242424] mb-2">
+          <div className="text-center py-16 px-4 bg-surface border border-line rounded-[10px]">
+            <h3 className="font-display text-2xl font-semibold text-ink mb-2">
               {emptyTitle}
             </h3>
-            <p className="text-sm text-[#777777] max-w-md mx-auto mb-6">
+            <p className="text-sm text-muted max-w-md mx-auto mb-6">
               {emptyDescription}
             </p>
             <button
@@ -849,9 +848,9 @@ export default function CatalogExplorer({
         aria-label="Filter fragrances"
         className="fc-drawer"
       >
-        <div className="fc-drawer-panel w-[min(90vw,360px)] h-full bg-white flex flex-col shadow-2xl">
-          <div className="px-5 py-4 border-b border-[#E8E6E1] bg-[#F7F6F3] flex items-center justify-between">
-            <h3 className="font-serif text-lg font-semibold text-[#242424]">
+        <div className="fc-drawer-panel w-[min(90vw,360px)] h-full bg-canvas flex flex-col shadow-2xl">
+          <div className="px-5 py-4 border-b border-line bg-surface flex items-center justify-between">
+            <h3 className="font-display text-lg font-semibold text-ink">
               Filters
             </h3>
             <div className="flex items-center gap-3">
@@ -859,7 +858,7 @@ export default function CatalogExplorer({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-xs font-semibold text-[#9A7953] cursor-pointer"
+                  className="text-xs font-semibold text-brand-ink cursor-pointer"
                 >
                   Reset
                 </button>
@@ -868,7 +867,7 @@ export default function CatalogExplorer({
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close filters"
-                className="p-1.5 rounded-full hover:bg-white text-[#242424] cursor-pointer"
+                className="p-1.5 rounded-full hover:bg-canvas text-ink cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -879,7 +878,7 @@ export default function CatalogExplorer({
             {renderFilterSections("mobile")}
           </div>
 
-          <div className="p-4 border-t border-[#E8E6E1] bg-[#F7F6F3]">
+          <div className="p-4 border-t border-line bg-surface">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}

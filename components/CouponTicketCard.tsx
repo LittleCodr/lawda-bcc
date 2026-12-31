@@ -43,15 +43,15 @@ export default function CouponTicketCard({
 
   return (
     <div
-      className={`rounded-[10px] overflow-hidden border transition-shadow ${
+      className={`coupon-glint rounded-[10px] overflow-hidden border transition-shadow ${
         dark
-          ? "border-[#D4AF7A]/30 shadow-lg"
-          : "border-[#E5D3B3] shadow-[0_2px_10px_rgba(154,121,83,0.08)]"
+          ? "border-brand-light/30 shadow-lg"
+          : "border-line-strong"
       }`}
       style={{
         background: dark
           ? "linear-gradient(100deg, rgba(212,175,122,0.14) 0%, rgba(22,22,36,0.92) 52%, rgba(17,17,25,0.98) 100%)"
-          : "linear-gradient(100deg, #F5EFE4 0%, #FAF7F0 48%, #FFFFFF 100%)",
+          : "linear-gradient(in oklch 100deg, var(--brand-tint), var(--bg-surface) 55%)",
       }}
     >
       {/* Top Row: Get for ₹X + Extra ₹Y Off badge */}
@@ -69,12 +69,12 @@ export default function CouponTicketCard({
           <Tag
             size={15}
             className={`shrink-0 ${
-              dark ? "text-[#D4AF7A]" : "text-[#9A7953] fill-[#F5EFE6]"
+              dark ? "text-brand-light" : "text-[color:var(--brand-text)]"
             }`}
           />
           <span
             className={`text-[13.5px] sm:text-sm font-medium ${
-              dark ? "text-[#E7E2D8]" : "text-[#5C5954]"
+              dark ? "text-[#E7E2D8]" : "text-body"
             }`}
           >
             {offer.eligibleNow ? (
@@ -82,7 +82,7 @@ export default function CouponTicketCard({
                 Get for{" "}
                 <strong
                   className={`text-lg sm:text-[19px] font-bold tabular-nums ml-0.5 ${
-                    dark ? "text-white" : "text-[#242424]"
+                    dark ? "text-white" : "text-ink"
                   }`}
                 >
                   ₹{offer.finalPrice.toLocaleString("en-IN")}
@@ -90,8 +90,8 @@ export default function CouponTicketCard({
               </>
             ) : (
               <>
-                Extra <strong className={dark ? "text-white" : "text-[#242424]"}>5% Off</strong> on orders{" "}
-                <strong className={`tabular-nums ${dark ? "text-white" : "text-[#242424]"}`}>
+                Extra <strong className={dark ? "text-white" : "text-ink"}>5% Off</strong> on orders{" "}
+                <strong className={`tabular-nums ${dark ? "text-white" : "text-ink"}`}>
                   ₹{offer.minOrder.toLocaleString("en-IN")}+
                 </strong>
               </>
@@ -115,7 +115,7 @@ export default function CouponTicketCard({
       {/* Dashed Ticket Perforation Line */}
       <div
         className={`mx-3 border-t border-dashed ${
-          dark ? "border-[#D4AF7A]/25" : "border-[#DFD4C2]"
+          dark ? "border-brand-light/25" : "border-line-strong"
         }`}
       />
 
@@ -127,22 +127,22 @@ export default function CouponTicketCard({
           className={`inline-flex items-center gap-1.5 font-medium cursor-pointer transition-colors ${
             dark
               ? "text-[#C7C9D1] hover:text-white"
-              : "text-[#5C5954] hover:text-[#242424]"
+              : "text-body hover:text-ink"
           }`}
         >
           <span>With code</span>
           <strong
-            className={`px-2 py-0.5 rounded-[4px] border font-bold tracking-wider uppercase ${
+            className={`px-2 py-0.5 rounded-[4px] border font-bold ${
               dark
-                ? "bg-white/10 border-[#D4AF7A]/35 text-[#F5DFC6]"
-                : "bg-white border-[#E5D3B3] text-[#242424]"
+                ? "bg-white/10 border-brand-light/35 text-[#F5DFC6]"
+                : "bg-canvas border-line-strong text-ink"
             }`}
           >
             {offer.code}
           </strong>
           {copied && (
             <span
-              className={`inline-flex items-center gap-0.5 rounded-[4px] px-1.5 py-0.5 text-[10px] font-bold text-white ${
+              className={`inline-flex items-center gap-0.5 rounded-[4px] px-1.5 py-0.5 text-xs font-bold text-white ${
                 dark ? "bg-emerald-600" : "bg-[#347A54]"
               }`}
             >
@@ -155,8 +155,8 @@ export default function CouponTicketCard({
           href={eligibleHref}
           className={`inline-flex items-center gap-1 font-medium underline-offset-2 hover:underline whitespace-nowrap ${
             dark
-              ? "text-[#D4AF7A] hover:text-[#F5DFC6]"
-              : "text-[#7D5725] hover:text-[#242424]"
+              ? "text-brand-light hover:text-[#F5DFC6]"
+              : "text-ink"
           }`}
         >
           <span>View Eligible Products</span>

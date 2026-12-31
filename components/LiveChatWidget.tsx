@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, Send, RotateCcw, Sparkles, MessageCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
-import { logAppEvent } from "@/lib/firebase";
+import { logAppEvent } from "@/lib/app-events";
 import { apiUrl } from "@/lib/api";
 import { searchStaticCatalog } from "@/lib/static-catalog";
 
@@ -64,7 +64,7 @@ function renderFormattedText(text: string) {
               <Link
                 key={idx}
                 href={rel}
-                className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+                className="font-semibold text-brand-ink underline underline-offset-2 hover:text-[#7a5d3b]"
               >
                 {label}
               </Link>
@@ -77,7 +77,7 @@ function renderFormattedText(text: string) {
               <Link
                 key={idx}
                 href={cleanPath}
-                className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+                className="font-semibold text-brand-ink underline underline-offset-2 hover:text-[#7a5d3b]"
               >
                 {cleanPath}
               </Link>
@@ -93,7 +93,7 @@ function renderFormattedText(text: string) {
               <a
                 key={idx}
                 href={`mailto:${part}`}
-                className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+                className="font-semibold text-brand-ink underline underline-offset-2 hover:text-[#7a5d3b]"
               >
                 {part}
               </a>
@@ -106,7 +106,7 @@ function renderFormattedText(text: string) {
               <Link
                 key={idx}
                 href={rel}
-                className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+                className="font-semibold text-brand-ink underline underline-offset-2 hover:text-[#7a5d3b]"
               >
                 {part}
               </Link>
@@ -120,7 +120,7 @@ function renderFormattedText(text: string) {
               <Fragment key={idx}>
                 <Link
                   href={cleanPath}
-                  className="font-semibold text-[#9A7953] underline underline-offset-2 hover:text-[#7a5d3b]"
+                  className="font-semibold text-brand-ink underline underline-offset-2 hover:text-[#7a5d3b]"
                 >
                   {cleanPath}
                 </Link>
@@ -577,6 +577,8 @@ export default function LiveChatWidget() {
 
   const hasCheckoutStickyBar = pathname.startsWith("/checkout");
   const hasProductStickyBar =
+    // Pages stamped after the build report the template's path until the next navigation
+    pathname.startsWith("/product-shell") ||
     pathname.startsWith("/product/") ||
     pathname.startsWith("/products/") ||
     pathname.startsWith("/harsh-beniwal/octopus/perfumes/") ||
@@ -588,11 +590,12 @@ export default function LiveChatWidget() {
     : hasCheckoutStickyBar
     ? "bottom-[calc(6.75rem+env(safe-area-inset-bottom,0px))] right-3 lg:bottom-6 lg:right-6"
     : hasProductStickyBar
-    ? "bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] right-3 lg:bottom-6 lg:right-6"
+    ? // On wide screens the buy box is on the right, so the button moves out of its way
+      "bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] right-3 lg:bottom-6 lg:right-auto lg:left-6"
     : "bottom-4 right-4 sm:bottom-6 sm:right-6";
 
   return (
-    <div ref={containerRef} className={`fixed z-[90] ${positionClass}`}>
+    <div ref={containerRef} className={`theme-light !bg-transparent fixed z-[90] ${positionClass}`}>
       {isOpen ? (
         <div
           role="dialog"
@@ -604,11 +607,11 @@ export default function LiveChatWidget() {
             <div className="flex items-center gap-3">
               <div className="relative shrink-0">
                 <img
-                  src="/images/ayesha-concierge.jpg"
+                  src="/images/ayesha-120.webp"
                   alt="Ayesha"
                   width={42}
                   height={42}
-                  className="h-10 w-10 rounded-full object-cover border border-[#9A7953]"
+                  className="h-10 w-10 rounded-full object-cover border border-brand"
                 />
                 <span
                   aria-hidden="true"
@@ -617,14 +620,14 @@ export default function LiveChatWidget() {
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-sans text-sm font-bold tracking-wide text-white">
+                  <span className="font-sans text-sm font-bold text-white">
                     Ayesha
                   </span>
-                  <span className="rounded-full bg-[#9A7953]/25 border border-[#9A7953]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E6C999]">
+                  <span className="rounded-full bg-brand-ink/25 border border-brand/40 px-2 py-0.5 text-xs font-semibold text-[#E6C999]">
                     Live Care
                   </span>
                 </div>
-                <p className="text-[11px] text-[#B5B0A8] mb-0">
+                <p className="text-xs text-[#B5B0A8] mb-0">
                   Senior Client Concierge · Octopus Perfumes
                 </p>
               </div>
@@ -660,13 +663,13 @@ export default function LiveChatWidget() {
               msg.role === "assistant" ? (
                 <div key={msg.id} className="flex items-start gap-2.5 max-w-[92%]">
                   <img
-                    src="/images/ayesha-concierge.jpg"
+                    src="/images/ayesha-120.webp"
                     alt="Ayesha"
                     width={28}
                     height={28}
                     className="h-7 w-7 rounded-full object-cover border border-[#DED9D0] shrink-0 mt-0.5"
                   />
-                  <div className="rounded-2xl rounded-tl-sm bg-white border border-[#E8E6E1] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#2D2A26] shadow-xs">
+                  <div className="rounded-2xl rounded-tl-sm bg-white border border-line px-3.5 py-2.5 text-[13px] leading-relaxed text-[#2D2A26] shadow-xs">
                     {renderFormattedText(msg.content)}
                   </div>
                 </div>
@@ -682,17 +685,17 @@ export default function LiveChatWidget() {
             {isLoading && (
               <div className="flex items-start gap-2.5">
                 <img
-                  src="/images/ayesha-concierge.jpg"
+                  src="/images/ayesha-120.webp"
                   alt="Ayesha"
                   width={28}
                   height={28}
                   className="h-7 w-7 rounded-full object-cover border border-[#DED9D0] shrink-0 mt-0.5"
                 />
-                <div className="rounded-2xl rounded-tl-sm bg-white border border-[#E8E6E1] px-4 py-3 text-xs text-[#777777] flex items-center gap-1.5 shadow-xs">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#9A7953] animate-bounce [animation-delay:-0.2s]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#9A7953] animate-bounce [animation-delay:-0.1s]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#9A7953] animate-bounce" />
-                  <span className="ml-1 text-[11px] font-medium">Ayesha is typing</span>
+                <div className="rounded-2xl rounded-tl-sm bg-white border border-line px-4 py-3 text-xs text-muted flex items-center gap-1.5 shadow-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-ink animate-bounce [animation-delay:-0.2s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-ink animate-bounce [animation-delay:-0.1s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-ink animate-bounce" />
+                  <span className="ml-1 text-xs font-medium">Ayesha is typing</span>
                 </div>
               </div>
             )}
@@ -700,7 +703,7 @@ export default function LiveChatWidget() {
             {/* Starter Quick Questions when first opened */}
             {messages.length === 1 && !isLoading && (
               <div className="pt-1 space-y-2">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8B857C] px-1">
+                <p className="text-xs font-semibold text-[#8B857C] px-1">
                   Quick Topics
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -709,9 +712,9 @@ export default function LiveChatWidget() {
                       key={q}
                       type="button"
                       onClick={() => void sendMessageText(q, "quick_prompt")}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#DFD8CE] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#3A3631] hover:border-[#9A7953] hover:text-[#9A7953] transition-colors cursor-pointer text-left"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#DFD8CE] bg-white px-3 py-1.5 text-xs font-medium text-[#3A3631] hover:border-brand hover:text-brand-ink transition-colors cursor-pointer text-left"
                     >
-                      <Sparkles size={11} className="text-[#9A7953] shrink-0" />
+                      <Sparkles size={11} className="text-brand-ink shrink-0" />
                       <span>{q}</span>
                     </button>
                   ))}
@@ -723,7 +726,7 @@ export default function LiveChatWidget() {
           {/* Composer */}
           <form
             onSubmit={handleSubmit}
-            className="border-t border-[#E8E6E1] bg-white px-3 py-3 flex items-center gap-2"
+            className="border-t border-line bg-white px-3 py-3 flex items-center gap-2"
           >
             <input
               ref={inputRef}
@@ -732,22 +735,22 @@ export default function LiveChatWidget() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask Ayesha anything..."
               disabled={isLoading}
-              className="flex-1 rounded-xl border border-[#DCDCDC] bg-[#FAFAFA] px-3.5 py-2.5 text-[13px] text-[#222222] placeholder:text-[#8E8E8E] focus:border-[#9A7953] focus:bg-white focus:outline-none disabled:opacity-60"
+              className="flex-1 rounded-xl border border-[#DCDCDC] bg-[#FAFAFA] px-3.5 py-2.5 text-[13px] text-[#222222] placeholder:text-[#8E8E8E] focus:border-brand focus:bg-white focus:outline-none disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
               aria-label="Send message"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#222222] text-white hover:bg-[#9A7953] disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#222222] text-white hover:bg-brand-ink disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <Send size={16} />
             </button>
           </form>
 
-          <div className="bg-[#F7F6F3] px-3 py-1.5 text-center border-t border-[#ECE9E2]">
-            <p className="text-[10px] text-[#7D7870] mb-0">
+          <div className="bg-surface px-3 py-1.5 text-center border-t border-[#ECE9E2]">
+            <p className="text-xs text-[#7D7870] mb-0">
               Octopus Perfumes Concierge ·{" "}
-              <Link href="/pages/contact" className="underline text-[#9A7953] font-medium">
+              <Link href="/pages/contact" className="underline text-brand-ink font-medium">
                 Email / Form Support
               </Link>
             </p>
@@ -762,15 +765,15 @@ export default function LiveChatWidget() {
             setIsOpen(true);
           }}
           aria-label="Open Live Chat with Ayesha"
-          className="group flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#1F1D1B] pl-1.5 pr-3 py-1.5 sm:pl-2 sm:pr-4 sm:py-2 text-white shadow-xl border border-[#3B3630] hover:border-[#9A7953] hover:bg-[#2A2622] transition-all cursor-pointer"
+          className="group flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#1F1D1B] pl-1.5 pr-3 py-1.5 sm:pl-2 sm:pr-4 sm:py-2 text-white shadow-xl border border-[#3B3630] hover:border-brand hover:bg-[#2A2622] transition-all cursor-pointer"
         >
           <div className="relative shrink-0">
             <img
-              src="/images/ayesha-concierge.jpg"
+              src="/images/ayesha-120.webp"
               alt="Ayesha Live Support"
               width={40}
               height={40}
-              className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover border border-[#9A7953]"
+              className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover border border-brand"
             />
             <span
               aria-hidden="true"
@@ -779,16 +782,16 @@ export default function LiveChatWidget() {
             {hasUnreadHint && (
               <span
                 aria-hidden="true"
-                className="absolute -top-0.5 -left-0.5 h-2.5 w-2.5 rounded-full bg-[#9A7953] animate-ping"
+                className="absolute -top-0.5 -left-0.5 h-2.5 w-2.5 rounded-full bg-brand-ink animate-ping"
               />
             )}
           </div>
           <div className="text-left leading-tight">
-            <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-white">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-white">
               <span>Live Chat</span>
               <MessageCircle size={12} className="text-[#E6C999]" />
             </div>
-            <span className="text-[11px] text-[#CFC9BF] group-hover:text-white transition-colors">
+            <span className="text-xs text-[#CFC9BF] group-hover:text-white transition-colors">
               Ask Ayesha
             </span>
           </div>

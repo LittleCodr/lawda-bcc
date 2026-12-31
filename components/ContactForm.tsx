@@ -33,13 +33,13 @@ export default function ContactForm() {
   if (status === "success") {
     return (
       <div className="bg-ink/5 border border-ink/10 p-6 text-center">
-        <h3 className="font-serif-display text-2xl mb-2">Thank You</h3>
+        <h3 className="font-display-display text-2xl mb-2">Thank You</h3>
         <p className="text-sm text-ink/70">
           Your message has been received. We will get back to you shortly.
         </p>
         <button 
           onClick={() => setStatus("idle")}
-          className="mt-6 text-xs tracking-[0.2em] uppercase text-ink underline hover:opacity-70 transition-opacity"
+          className="mt-6 text-xs tracking-[0.2em] text-ink underline hover:opacity-70 transition-opacity"
         >
           Send another message
         </button>
@@ -90,7 +90,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="mt-2 bg-ink text-paper py-3.5 text-[11px] tracking-[0.25em] uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
+        className="mt-2 bg-ink text-canvas py-3.5 text-xs hover:opacity-90 transition-opacity disabled:opacity-50"
       >
         {status === "loading" ? "Sending..." : "Send Message"}
       </button>

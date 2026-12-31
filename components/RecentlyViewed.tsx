@@ -41,14 +41,14 @@ export default function RecentlyViewed({
   return (
     <section
       aria-label="Recently viewed perfumes"
-      className="py-10 sm:py-12 border-t border-[#E8E6E1]"
+      className="py-10 sm:py-12 border-t border-line"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
+          <p className="text-xs font-semibold text-brand-ink mb-1">
             Your Session History
           </p>
-          <h2 className="font-serif text-[26px] sm:text-[32px] font-semibold text-[#242424]">
+          <h2 className="font-display text-[26px] sm:text-[32px] font-semibold text-ink">
             Recently Viewed Bottles
           </h2>
         </div>

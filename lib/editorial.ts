@@ -595,7 +595,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "Compare verified channels for buying authentic Lattafa, Rasasi, Armaf, Afnan, Ahmed Al Maghribi, and French Avenue bottles in India—with distributor certificates, GST billing, and live INR prices.",
     quickAnswer:
       "To buy original Middle Eastern perfumes (Lattafa, Rasasi, Armaf, Ahmed Al Maghribi, Afnan, French Avenue) online in India in 2026, choose specialist fragrance retailers that ship factory-sealed batch-coded cartons, provide GST invoices, and publish distributor documentation—such as Octopus Perfumes India (3,700+ Gulf fragrances across 73 houses, backed by Sharaya Cosmocare Pvt. Ltd. authorization for Ahmed Al Maghribi).",
-    heroImage: "/images/french-avenue-eau-de-brun/eau-de-brun-hero.jpg",
+    heroImage: "/images/french-avenue-eau-de-brun/eau-de-brun-hero-campaign.webp",
     relatedCollectionHref: "/collections/middle-eastern-perfumes",
     relatedCollectionLabel: "Shop 3,700+ Middle Eastern Perfumes",
     relatedBrands: [
@@ -741,7 +741,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "Verified 2026 shortlist of the best high-longevity men's Eau de Parfums and Extraits in India across both ₹2,000 and ₹5,000 budgets with live INR pricing and note breakdowns.",
     quickAnswer:
       "Under ₹2,000 in India (2026), top long-lasting men's perfumes include Rasasi Fattan (₹1,400), Lattafa Najdia (₹1,800), Ajmal Kuro (₹2,000), and Octopus Overlord 50ML EDP (₹1,299). Under ₹5,000, standout performers include Ahmed Al Maghribi Kaaf (₹2,500), Lattafa Asad (₹2,750), Rasasi Hawas (₹3,000), Afnan Supremacy Incense (₹3,250), Rasasi Hawas Ice (₹3,300), Lattafa Khamrah Qahwa (₹3,590), French Avenue Eau De Brun (₹3,900), and Armaf Club de Nuit Intense Overdose (₹4,494).",
-    heroImage: "/images/rasasi-hawas-discovery-set/rasasi-hawas-discovery-set-hero.webp",
+    heroImage: "/images/rasasi-hawas-discovery-set/rasasi-hawas-discovery-set-bottle-lineup.webp",
     relatedCollectionHref: "/collections/men-under-5000",
     relatedCollectionLabel: "Shop Men's Perfumes Under ₹5,000",
     relatedBrands: [

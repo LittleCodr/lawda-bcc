@@ -1,137 +1,63 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import {
-  User,
-  onAuthStateChanged,
-  signInWithPopup,
-  GoogleAuthProvider,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  sendSignInLinkToEmail,
-  isSignInWithEmailLink,
-  signInWithEmailLink,
-  signOut,
-  signInAnonymously,
-} from "firebase/auth";
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { auth, db } from "./firebase";
+import type { User } from "firebase/auth";
+import { whenIdle } from "./when-idle";
 
-type AuthContextValue = {
-  user: User | null;
-  loading: boolean;
-  loginWithGoogle: () => Promise<void>;
-  loginWithEmail: (email: string, password: string) => Promise<void>;
-  signupWithEmail: (email: string, password: string) => Promise<void>;
-  sendMagicLink: (email: string) => Promise<void>;
-  loginAnonymously: () => Promise<void>;
-  logout: () => Promise<void>;
-};
+type AuthClient = typeof import("./auth-client");
+type AuthActions = Pick<
+  AuthClient,
+  "loginWithGoogle" | "loginWithEmail" | "signupWithEmail" | "sendMagicLink" | "loginAnonymously" | "logout"
+>;
+type AuthContextValue = AuthActions & { user: User | null; loading: boolean };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const googleProvider = new GoogleAuthProvider();
+// The sign-in code is large and most visits never need it, so it is fetched on its own
+let client: Promise<AuthClient> | null = null;
+const loadClient = () => (client ??= import("./auth-client"));
+
+const actions: AuthActions = {
+  loginWithGoogle: async () => (await loadClient()).loginWithGoogle(),
+  loginWithEmail: async (...args) => (await loadClient()).loginWithEmail(...args),
+  signupWithEmail: async (...args) => (await loadClient()).signupWithEmail(...args),
+  sendMagicLink: async (...args) => (await loadClient()).sendMagicLink(...args),
+  loginAnonymously: async () => (await loadClient()).loginAnonymously(),
+  logout: async () => (await loadClient()).logout(),
+};
+
+/** These pages show nothing useful until we know who is signed in, so they do not wait. */
+const NEEDS_USER_NOW = /^\/(auth|account|checkout|admin)|[?&]oobCode=/;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser);
-      setLoading(false);
-    });
-    return () => unsubscribe();
-  }, []);
-
-  // Check for magic link sign-in on mount
-  useEffect(() => {
-    if (isSignInWithEmailLink(auth, window.location.href)) {
-      let email = window.localStorage.getItem("emailForSignIn");
-      if (!email) {
-        email = window.prompt("Please provide your email for confirmation");
-      }
-      if (email) {
-        signInWithEmailLink(auth, email, window.location.href)
-          .then(() => {
-            window.localStorage.removeItem("emailForSignIn");
-          })
-          .catch((error) => {
-            console.error("Magic link sign-in error:", error);
+    let stop = () => {};
+    let gone = false;
+    const start = () => {
+      if (gone) return;
+      loadClient()
+        .then((auth) => {
+          if (gone) return;
+          stop = auth.watchUser((next) => {
+            setUser(next);
+            setLoading(false);
           });
-      }
-    }
+          auth.finishMagicLink();
+        })
+        .catch(() => setLoading(false));
+    };
+    if (NEEDS_USER_NOW.test(window.location.pathname + window.location.search)) start();
+    else whenIdle(start);
+    return () => {
+      gone = true;
+      stop();
+    };
   }, []);
 
-  const loginWithGoogle = async () => {
-    const result = await signInWithPopup(auth, googleProvider);
-    const user = result.user;
-    if (user) {
-      const userRef = doc(db, "users", user.uid);
-      const userSnap = await getDoc(userRef);
-      if (!userSnap.exists()) {
-        await setDoc(userRef, {
-          name: user.displayName || "",
-          email: user.email,
-          photoURL: user.photoURL || "",
-          createdAt: new Date(),
-        }, { merge: true });
-      } else if (!userSnap.data().photoURL && user.photoURL) {
-        await setDoc(userRef, { photoURL: user.photoURL }, { merge: true });
-      }
-    }
-  };
-
-  const loginWithEmail = async (email: string, password: string) => {
-    await signInWithEmailAndPassword(auth, email, password);
-  };
-
-  const signupWithEmail = async (email: string, password: string) => {
-    const result = await createUserWithEmailAndPassword(auth, email, password);
-    const user = result.user;
-    if (user) {
-      await setDoc(doc(db, "users", user.uid), {
-        email: user.email,
-        createdAt: new Date(),
-      }, { merge: true });
-    }
-  };
-
-  const sendMagicLink = async (email: string) => {
-    const actionCodeSettings = {
-      url: window.location.origin + "/auth",
-      handleCodeInApp: true,
-    };
-    await sendSignInLinkToEmail(auth, email, actionCodeSettings);
-    window.localStorage.setItem("emailForSignIn", email);
-  };
-
-  const loginAnonymously = async () => {
-    const result = await signInAnonymously(auth);
-    const user = result.user;
-    if (user) {
-      const userRef = doc(db, "users", user.uid);
-      const userSnap = await getDoc(userRef);
-      if (!userSnap.exists()) {
-        await setDoc(userRef, {
-          createdAt: new Date(),
-          isAnonymous: true,
-        }, { merge: true });
-      }
-    }
-  };
-
-  const logout = async () => {
-    await signOut(auth);
-  };
-
-  return (
-    <AuthContext.Provider
-      value={{ user, loading, loginWithGoogle, loginWithEmail, signupWithEmail, sendMagicLink, loginAnonymously, logout }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, loading, ...actions }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

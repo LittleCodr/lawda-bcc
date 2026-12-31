@@ -193,7 +193,7 @@ async function sendWelcomeOfferEmail(
         Code: <span style="font-family:monospace;letter-spacing:1px;">${WELCOME_OFFER_CODE}</span>
       </p>
       <p style="margin:0 0 6px 0;font-size:13.5px;color:#3E3C38;">
-        - Applies a 10 percent reduction on your first order with zero minimum cart value.
+        - Applies a 5 percent reduction on your first order with zero minimum cart value.
       </p>
       <p style="margin:0 0 6px 0;font-size:13.5px;color:#3E3C38;">
         - Includes complimentary pan-India dispatch with no minimum cart value.
@@ -232,7 +232,7 @@ async function sendWelcomeOfferEmail(
     `Thank you for reaching out on Octopus Perfumes. Here is your first-order code, which is also saved for checkout.`,
     ``,
     `Code: ${WELCOME_OFFER_CODE}`,
-    `- 10 percent reduction on your first order with no minimum cart requirement`,
+    `- 5 percent reduction on your first order with no minimum cart requirement`,
     `- Complimentary pan-India delivery with no minimum cart value`,
     `- Valid on first-time orders only, one code per order`,
     ``,
@@ -382,7 +382,7 @@ export async function handleWelcomeOfferPost(req: Request, env: Env): Promise<Re
         alreadySubscribed: true,
         emailSent: false,
         bestFit,
-        message: "You're already on the list! Use WELCOME10 at checkout for 10% off your first order.",
+        message: "You're already on the list! Use WELCOME10 at checkout for 5% off your first order.",
       });
     }
 

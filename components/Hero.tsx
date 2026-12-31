@@ -65,8 +65,8 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="relative z-10 bg-white/90 backdrop-blur-xl border border-white/20 p-8 rounded-3xl shadow-2xl w-full max-w-sm text-center"
         >
-          <p className="text-gold text-[10px] tracking-[0.4em] uppercase mb-3 font-bold">Octopus Perfume · Est. 2025</p>
-          <h1 className="font-serif-display text-stone-900 text-4xl leading-[1.15] mb-4">
+          <p className="text-gold text-xs tracking-[0.4em] mb-3 font-bold">Octopus Perfume · Est. 2025</p>
+          <h1 className="font-display-display text-stone-900 text-4xl leading-[1.15] mb-4">
             The Art of<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-600">Fine Fragrance</span>
           </h1>
@@ -75,7 +75,7 @@ export default function Hero() {
           </p>
           <Link
             href="#shop"
-            className="inline-flex justify-center w-full items-center gap-2 px-6 py-4 bg-stone-900 text-white font-bold tracking-[0.1em] uppercase text-xs hover:bg-gold transition-colors rounded-xl shadow-lg shadow-stone-900/20"
+            className="inline-flex justify-center w-full items-center gap-2 px-6 py-4 bg-stone-900 text-white font-bold tracking-[0.1em] text-xs hover:bg-gold transition-colors rounded-xl shadow-lg shadow-stone-900/20"
           >
             Explore Collection
             <ArrowRight size={16} />
@@ -94,10 +94,10 @@ export default function Hero() {
           >
             <div className="flex items-center gap-4 mb-8">
               <div className="w-12 h-[2px] bg-gold" />
-              <p className="text-gold text-[10px] tracking-[0.3em] uppercase font-bold">Est. 2025 · Octopus Perfume</p>
+              <p className="text-gold text-xs tracking-[0.3em] font-bold">Est. 2025 · Octopus Perfume</p>
             </div>
             
-            <h1 className="font-serif-display text-stone-900 text-6xl xl:text-7xl 2xl:text-8xl leading-[1.05] mb-8">
+            <h1 className="font-display-display text-stone-900 text-6xl xl:text-7xl 2xl:text-8xl leading-[1.05] mb-8">
               Octopus<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-600">Perfumes</span>
             </h1>
@@ -107,14 +107,14 @@ export default function Hero() {
             <div className="flex items-center gap-6">
               <Link
                 href="#shop"
-                className="group inline-flex items-center gap-3 px-8 py-5 bg-stone-900 text-white font-bold tracking-[0.15em] uppercase text-xs hover:bg-gold transition-colors duration-300 rounded-lg shadow-xl shadow-stone-900/10"
+                className="group inline-flex items-center gap-3 px-8 py-5 bg-stone-900 text-white font-bold text-xs hover:bg-gold transition-colors duration-300 rounded-lg shadow-xl shadow-stone-900/10"
               >
                 Explore Collection
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/pages/about-us"
-                className="text-xs tracking-[0.15em] uppercase text-stone-500 hover:text-stone-900 transition-colors font-medium border-b border-transparent hover:border-stone-900 pb-1"
+                className="text-xs text-stone-500 hover:text-stone-900 transition-colors font-medium border-b border-transparent hover:border-stone-900 pb-1"
               >
                 Our Story
               </Link>

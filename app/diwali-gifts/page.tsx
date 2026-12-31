@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import ShimmerImage from "@/components/ShimmerImage";
 import type { Metadata } from "next";
 import { 
   ShieldCheck, 
@@ -196,7 +196,7 @@ export default function DiwaliGiftsPage() {
   };
 
   return (
-    <div className="bg-white text-[#222222] min-h-screen pb-20">
+    <div className="theme-light bg-white text-[#222222] min-h-screen pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -211,7 +211,7 @@ export default function DiwaliGiftsPage() {
             <span className="text-amber-900 font-bold">Diwali Gifts 2026</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-[11px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3 shadow-xs">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3 shadow-xs">
             <span>🪔</span>
             <span>Shubh Deepavali 2026 Special</span>
             <span>✨</span>
@@ -231,7 +231,7 @@ export default function DiwaliGiftsPage() {
             <span className="font-mono text-base font-extrabold text-[#222222] bg-amber-100 px-3 py-1 rounded-md border border-amber-300">
               OCTOPUS5
             </span>
-            <span className="text-sm font-bold text-[#9A7953]">5% OFF on Orders ₹5,000+ · Free Naseem Aqua 10ML Decant</span>
+            <span className="text-sm font-bold text-[#80613B]">5% OFF on Orders ₹5,000+ · Free Naseem Aqua 10ML Decant</span>
           </div>
 
         </div>
@@ -259,19 +259,19 @@ export default function DiwaliGiftsPage() {
             >
               <div>
                 <div className="relative aspect-square bg-[#f7f7f7] rounded-[14px] overflow-hidden mb-4">
-                  <span className="absolute top-2 left-2 z-10 bg-amber-600 text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">
+                  <span className="absolute top-2 left-2 z-10 bg-amber-700 text-white text-xs font-bold uppercase px-2.5 py-0.5 rounded-full">
                     {hamper.tag}
                   </span>
-                  <Image 
+                  <ShimmerImage 
                     src={hamper.image}
                     alt={hamper.title}
-                    fill
-                    unoptimized
-                    className="object-contain p-4 group-hover:scale-105 transition-transform"
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 33vw, 92vw"
+                    className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform"
                   />
                 </div>
 
-                <span className="text-[11px] font-bold text-amber-800 uppercase block mb-1">
+                <span className="text-xs font-bold text-amber-800 uppercase block mb-1">
                   {hamper.forWhom}
                 </span>
                 <h3 className="text-[17px] font-bold text-[#222222] leading-snug">
@@ -281,10 +281,10 @@ export default function DiwaliGiftsPage() {
                   {hamper.subtitle}
                 </p>
 
-                <div className="space-y-1 bg-amber-50/60 p-3 rounded-xl border border-amber-200/60 text-[11px] text-[#222222]">
+                <div className="space-y-1 bg-amber-50/60 p-3 rounded-xl border border-amber-200/60 text-xs text-[#222222]">
                   {hamper.features.map((f, i) => (
                     <p key={i} className="flex items-center gap-1.5">
-                      <span className="text-amber-600 font-bold">✓</span>
+                      <span className="text-amber-700 font-bold">✓</span>
                       <span>{f}</span>
                     </p>
                   ))}
@@ -293,9 +293,9 @@ export default function DiwaliGiftsPage() {
 
               <div className="mt-4 pt-3 border-t border-[#ebebeb] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] text-[#6a6a6a] line-through block">MRP ₹{hamper.mrp}</span>
+                  <span className="text-xs text-[#6a6a6a] line-through block">MRP ₹{hamper.mrp}</span>
                   <span className="text-[18px] font-bold text-[#222222]">₹{hamper.price}</span>
-                  <span className="text-[10px] text-amber-800 font-bold block">Multi-bottle Bundle Value</span>
+                  <span className="text-xs text-amber-800 font-bold block">Multi-bottle Bundle Value</span>
                 </div>
                 <Link
                   href={hamper.link}
@@ -327,15 +327,15 @@ export default function DiwaliGiftsPage() {
               className="bg-white border border-[#ebebeb] hover:border-amber-300 rounded-[16px] p-4 shadow-sm hover:shadow-lg transition-all flex flex-col"
             >
               <div className="relative aspect-square bg-[#f7f7f7] rounded-[12px] overflow-hidden mb-3">
-                <span className="absolute top-2 left-2 z-10 bg-amber-600 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">
+                <span className="absolute top-2 left-2 z-10 bg-amber-700 text-white text-xs font-bold uppercase px-2 py-0.5 rounded-full">
                   🪔 Diwali Special
                 </span>
-                <Image 
+                <ShimmerImage 
                   src={perfume.images?.[0]?.src || "/logo.png"}
                   alt={`${perfume.title} Diwali Perfume Gift`}
-                  fill
-                  unoptimized
-                  className="object-contain p-6 hover:scale-105 transition-transform"
+                  loading="lazy"
+                    sizes="(min-width: 1024px) 33vw, 92vw"
+                    className="w-full h-full object-contain p-6 hover:scale-105 transition-transform"
                 />
               </div>
 
@@ -343,7 +343,6 @@ export default function DiwaliGiftsPage() {
                 <div>
                   <div className="flex items-center justify-between">
                     <h3 className="text-[16px] font-bold text-[#222222]">{perfume.title} 50ML EDP</h3>
-                    <span className="text-[13px] font-bold text-amber-600">★ 4.92</span>
                   </div>
                   <p className="text-[12px] text-[#6a6a6a] mt-0.5">
                     {perfume.inspiredBy ? `Inspired by ${perfume.inspiredBy}` : "25%+ French Oils"}
@@ -355,9 +354,9 @@ export default function DiwaliGiftsPage() {
 
                 <div className="mt-4 pt-3 border-t border-[#ebebeb] flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] text-[#6a6a6a] line-through mr-1">₹2,099</span>
+                    <span className="text-xs text-[#6a6a6a] line-through mr-1">₹2,099</span>
                     <span className="text-[16px] font-bold text-[#222222]">₹{perfume.price}</span>
-                    <span className="text-[10px] text-amber-800 block font-semibold">5% OFF ₹5,000+ (OCTOPUS5)</span>
+                    <span className="text-xs text-amber-800 block font-semibold">5% OFF ₹5,000+ (OCTOPUS5)</span>
                   </div>
 
                   <a
@@ -379,7 +378,7 @@ export default function DiwaliGiftsPage() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 border-t border-[#ebebeb]">
         <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-[20px] p-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-white border border-amber-300 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-900 bg-white border border-amber-300 px-3 py-1 rounded-full">
               Editorial Guide
             </span>
             <h3 className="text-[20px] sm:text-[24px] font-bold text-[#222222] mt-2">

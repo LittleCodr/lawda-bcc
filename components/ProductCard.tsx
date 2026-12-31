@@ -1,18 +1,22 @@
 "use client";
 
-import Link from "next/link";
-import { ShoppingBag, Check, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import Link from "@/components/HoverLink";
+import { Expand, ExternalLink, ShoppingBag } from "lucide-react";
+import { useRef, useState } from "react";
 import type { ProductSummary } from "@/lib/catalog-types";
 import { formatPriceINR, getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
 import { getCanonicalProductPath, getCanonicalBrandPath } from "@/lib/seo";
 import type { Product as LegacyProduct } from "@/lib/products";
 import { useCartStore } from "@/lib/store";
+import MorphButton from "@/components/motion/MorphButton";
 import WishlistButton from "@/components/WishlistButton";
 import ShimmerImage from "@/components/ShimmerImage";
 import { CardLinkPendingPill } from "@/components/LinkPendingIndicator";
 import { trackEcommerceEvent } from "@/lib/analytics";
 import { useBlackFridayActive } from "@/lib/black-friday";
+import { flyToCart } from "@/lib/cart-motion";
+import { photoSrcSet } from "@/lib/photo-sizes";
+import { openQuickView } from "@/lib/quick-view";
 
 type CardInput = ProductSummary | LegacyProduct;
 
@@ -85,24 +89,31 @@ export default function ProductCard({
   index?: number;
   priority?: boolean;
 }) {
-  const { addItem, setIsOpen } = useCartStore();
+  const addItem = useCartStore((s) => s.addItem);
   const isBlackFriday = useBlackFridayActive();
-  const [justAdded, setJustAdded] = useState(false);
+  const plateRef = useRef<HTMLDivElement>(null);
+  // The second photo is only fetched once someone points at the card
+  const [hovered, setHovered] = useState(false);
+  const [secondReady, setSecondReady] = useState(false);
 
   const p = normalizeCardProduct(product);
   const href = getCanonicalProductPath(p.handle);
+  const canQuickView = "handle" in product;
 
-  const handleQuickAdd = () => {
-    if (!p.available || p.price <= 0) return;
-    addItem({
-      id: p.id,
-      title: p.title,
-      price: p.price,
-      image: p.image,
-      quantity: 1,
-      variantId: p.variantId,
-      variantTitle: p.variantTitle,
-    });
+  const handleQuickAdd = async () => {
+    await flyToCart(plateRef.current);
+    addItem(
+      {
+        id: p.id,
+        title: p.title,
+        price: p.price,
+        image: p.image,
+        quantity: 1,
+        variantId: p.variantId,
+        variantTitle: p.variantTitle,
+      },
+      { open: false }
+    );
     trackEcommerceEvent("add_to_cart", {
       value: p.price,
       items: [
@@ -116,26 +127,33 @@ export default function ProductCard({
         },
       ],
     });
-    setJustAdded(true);
-    setIsOpen(true);
-    setTimeout(() => setJustAdded(false), 1600);
   };
+
+  const badge = !p.available
+    ? { text: "Sold out", tone: "bg-night text-white" }
+    : p.discountPct > 0
+      ? { text: `${isBlackFriday ? "Black Friday " : ""}−${p.discountPct}%`, tone: "bg-brand-ink text-white" }
+      : p.isFlagship
+        ? { text: "House scent", tone: "bg-brand-deep text-white" }
+        : p.isNewArrival
+          ? { text: "New", tone: "bg-brand-accent text-white" }
+          : null;
+
+  const specs = [
+    p.primarySize,
+    p.concentrationShort && !p.primarySize.toLowerCase().includes(p.concentrationShort.toLowerCase())
+      ? p.concentrationShort
+      : "",
+    p.gender,
+  ].filter(Boolean);
 
   return (
     <article
-      className={`group flex flex-col h-full bg-white border ${
-        isBlackFriday && p.discountPct > 0
-          ? "bf-card-border hover:border-[#9A7953]"
-          : "border-[#E8E6E1] hover:border-[#D4CFC7]"
-      } rounded-[8px] overflow-hidden shadow-luxury hover:shadow-luxury-hover transition-all duration-200`}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      className="group flex flex-col h-full bg-canvas border border-line hover:border-line-strong rounded-[16px] p-1.5 hover:shadow-luxury-hover transition-[box-shadow,border-color] duration-200"
     >
-      {/* Studio Image Container */}
-      <div className="relative aspect-[4/5] w-full bg-[#F7F6F3] overflow-hidden">
-        <Link
-          href={href}
-          className="block w-full h-full p-4 sm:p-5 flex items-center justify-center relative"
-          aria-label={p.title}
-        >
+      <div ref={plateRef} className="plate relative aspect-[4/5] rounded-[10px] overflow-hidden">
+        <Link href={href} className="relative block w-full h-full p-4 sm:p-5" aria-label={p.title}>
           <ShimmerImage
             src={p.image}
             alt={`${p.brand} ${p.title} bottle`}
@@ -143,132 +161,98 @@ export default function ProductCard({
             height={500}
             priority={priority}
             loading={priority ? "eager" : "lazy"}
-            className={`w-full h-full object-contain transition-all duration-300 ${
-              p.secondaryImage
-                ? "group-hover:opacity-0 group-hover:scale-[1.03]"
-                : "group-hover:scale-[1.04]"
-            } ${!p.available ? "opacity-55 grayscale-[35%]" : ""}`}
+            className={`w-full h-full object-contain transition-[opacity,scale] duration-300 ${
+              secondReady ? "group-hover:opacity-0" : ""
+            } group-hover:scale-[1.04] motion-reduce:transition-none ${!p.available ? "opacity-55 grayscale-[35%]" : ""}`}
           />
-          {p.secondaryImage && (
+          {hovered && p.secondaryImage && (
             <img
               src={p.secondaryImage}
+              srcSet={photoSrcSet(p.secondaryImage, [360, 540])}
+              sizes="(min-width: 1280px) 230px, 28vw"
               alt=""
-              aria-hidden="true"
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-contain p-4 sm:p-5 opacity-0 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
+              onLoad={() => setSecondReady(true)}
+              className={`absolute inset-0 w-full h-full object-contain p-4 sm:p-5 opacity-0 transition-[opacity,scale] duration-300 motion-reduce:transition-none ${
+                secondReady ? "group-hover:opacity-100 group-hover:scale-[1.04]" : ""
+              }`}
             />
           )}
           <CardLinkPendingPill />
         </Link>
 
-        {/* Top-left Status / Savings Badge */}
-        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 pointer-events-none">
-          {!p.available ? (
-            <span className="inline-block bg-[#242424] text-white text-[10px] font-semibold uppercase tracking-[0.08em] px-2 py-0.5 rounded-[4px]">
-              Sold Out
-            </span>
-          ) : p.discountPct > 0 ? (
-            isBlackFriday ? (
-              <span className="bf-badge-glow inline-block bg-[#141210] text-[#D4AF7A] border text-[10px] font-bold uppercase tracking-[0.06em] px-2 py-0.5 rounded-[4px]">
-                Black Friday · -{p.discountPct}%
-              </span>
-            ) : (
-              <span className="inline-block bg-[#B83232] text-white text-[10px] font-bold uppercase tracking-[0.06em] px-2 py-0.5 rounded-[4px]">
-                -{p.discountPct}% Off
-              </span>
-            )
-          ) : p.isFlagship ? (
-            <span className="inline-block bg-[#9A7953] text-white text-[10px] font-semibold uppercase tracking-[0.08em] px-2 py-0.5 rounded-[4px]">
-              25% Oil EDP
-            </span>
-          ) : p.isNewArrival ? (
-            <span className="inline-block bg-[#1F1D1B] text-white text-[10px] font-semibold uppercase tracking-[0.08em] px-2 py-0.5 rounded-[4px]">
-              New
-            </span>
-          ) : null}
+        {badge && (
+          <span
+            className={`absolute top-2 left-2 pointer-events-none text-xs font-semibold px-2 py-0.5 rounded-full tabular-nums ${badge.tone}`}
+          >
+            {badge.text}
+          </span>
+        )}
+
+        <div className="absolute top-2 right-2 z-10">
+          <WishlistButton handle={p.handle} title={p.title} className="w-9 h-9" />
         </div>
 
-        {/* Wishlist Action */}
-        <div className="absolute top-2.5 right-2.5 z-10">
-          <WishlistButton handle={p.handle} title={p.title} className="w-8 h-8" />
-        </div>
+        {canQuickView && (
+          <button
+            type="button"
+            onClick={() => openQuickView(product, plateRef.current)}
+            aria-label={`Quick view ${p.title}`}
+            className="absolute bottom-2 right-2 z-10 h-9 min-w-9 px-2.5 inline-flex items-center justify-center gap-1.5 rounded-full bg-canvas/90 hover:bg-canvas border border-line text-xs font-semibold text-ink cursor-pointer transition-[opacity,translate] duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 focus-visible:translate-y-0"
+          >
+            <Expand size={14} strokeWidth={2.25} aria-hidden="true" />
+            <span className="hidden sm:inline">Quick view</span>
+          </button>
+        )}
       </div>
 
-      {/* Product Info */}
-      <div className="flex-1 flex flex-col p-3.5 sm:p-4">
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <Link
-            href={getCanonicalBrandPath(p.brandSlug)}
-            className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.11em] text-[#777777] hover:text-[#9A7953] transition-colors truncate"
-          >
-            {p.brand}
-          </Link>
-        </div>
+      <div className="flex-1 flex flex-col px-2 pt-3 pb-1.5">
+        <Link
+          href={getCanonicalBrandPath(p.brandSlug)}
+          className="self-start max-w-full min-h-6 min-w-6 leading-6 text-xs text-muted hover:text-brand-ink transition-colors truncate"
+        >
+          {p.brand}
+        </Link>
 
         <Link href={href} className="block">
-          <h3 className="text-[13px] sm:text-[14px] font-medium text-[#242424] group-hover:text-[#9A7953] transition-colors leading-[1.38] line-clamp-2 min-h-[2.4rem]">
+          <h3 className="text-[13px] sm:text-[14px] font-semibold text-ink group-hover:text-brand-ink transition-colors leading-[1.35] line-clamp-2 min-h-[2.7em]">
             {p.title}
           </h3>
         </Link>
 
-        <p className="text-[11px] text-[#777777] mt-1 truncate">
-          {p.primarySize}
-          {p.concentrationShort && !p.primarySize.toLowerCase().includes(p.concentrationShort.toLowerCase())
-            ? ` · ${p.concentrationShort}`
-            : ""}
-          {p.gender ? ` · ${p.gender}` : ""}
-        </p>
+        <p className="text-xs text-muted mt-1 truncate">{specs.join(", ")}</p>
 
-        {/* Price Row */}
         <div className="mt-auto pt-3 flex items-baseline gap-2 flex-wrap">
-          <span className="text-[15px] sm:text-[16px] font-bold text-[#242424] tabular-nums">
-            {formatPriceINR(p.price)}
-          </span>
+          <span className="text-base font-bold text-ink tabular-nums">{formatPriceINR(p.price)}</span>
           {p.compareAtPrice && p.compareAtPrice > p.price && (
-            <span className="text-[12px] text-[#96928B] line-through tabular-nums">
-              {formatPriceINR(p.compareAtPrice)}
-            </span>
+            <s className="text-xs text-muted tabular-nums">{formatPriceINR(p.compareAtPrice)}</s>
           )}
         </div>
 
-        {/* Quick Add / Official Redirect CTA */}
         <div className="mt-3">
           {p.isFlagship ? (
             <a
               href={getOfficialBuyOctopusUrl(p.handle)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2 px-3 rounded-[6px] text-[11px] font-semibold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-1.5 border bg-[#1F1D1B] text-white border-[#1F1D1B] hover:bg-[#9A7953] hover:border-[#9A7953] transition-colors touch-manipulation"
+              className="w-full h-10 rounded-full text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 bg-night text-white hover:bg-brand-ink transition-colors touch-manipulation"
             >
-              <span>Buy on BuyOctopus</span>
-              <ExternalLink size={12} />
+              Buy on BuyOctopus <ExternalLink size={13} strokeWidth={2.25} />
             </a>
           ) : p.available && p.price > 0 ? (
-            <button
-              type="button"
-              onClick={handleQuickAdd}
-              className={`w-full py-2 px-3 rounded-[6px] text-[11px] font-semibold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-1.5 border transition-colors touch-manipulation cursor-pointer ${
-                justAdded
-                  ? "bg-[#347A54] text-white border-[#347A54]"
-                  : "bg-[#F7F6F3] text-[#242424] border-[#E8E6E1] hover:bg-[#1F1D1B] hover:text-white hover:border-[#1F1D1B]"
-              }`}
+            <MorphButton
+              onAction={handleQuickAdd}
+              busyLabel="Adding"
+              doneLabel="In your bag"
+              className="w-full h-10 rounded-full text-[13px] font-semibold bg-surface text-ink border border-line hover:bg-brand-ink hover:text-white hover:border-brand-ink touch-manipulation cursor-pointer"
             >
-              {justAdded ? (
-                <>
-                  <Check size={13} /> Added
-                </>
-              ) : (
-                <>
-                  <ShoppingBag size={13} /> Quick Add
-                </>
-              )}
-            </button>
+              <ShoppingBag size={14} strokeWidth={2.25} /> Add to bag
+            </MorphButton>
           ) : (
             <Link
               href={href}
-              className="w-full py-2 px-3 rounded-[6px] text-[11px] font-semibold uppercase tracking-[0.08em] inline-flex items-center justify-center border border-[#E8E6E1] text-[#777777] bg-white hover:border-[#D4CFC7] transition-colors"
+              className="w-full h-10 rounded-full text-[13px] font-semibold inline-flex items-center justify-center border border-line text-muted hover:border-line-strong transition-colors"
             >
-              View Details
+              View details
             </Link>
           )}
         </div>

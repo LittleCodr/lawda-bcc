@@ -342,6 +342,22 @@ function parseNoteList(raw: string): string[] {
   return Array.from(new Set(items)).slice(0, 10);
 }
 
+/** "Grapefruit Middle Notes: Lavender" inside the top notes means everything after it is a middle note. */
+function untangleNotes(notes: FragranceNotes | null): FragranceNotes | null {
+  if (!notes) return null;
+  const out: Required<Pick<FragranceNotes, "top" | "heart" | "base">> = { top: [], heart: [], base: [] };
+  for (const start of ["top", "heart", "base"] as const) {
+    let level: "top" | "heart" | "base" = start;
+    for (const item of notes[start] || []) {
+      item.split(/\s*(top|heart|middle|base)\s*notes?\s*:\s*/i).forEach((part, i) => {
+        if (i % 2) level = part.toLowerCase() === "middle" ? "heart" : (part.toLowerCase() as typeof level);
+        else if (part.trim() && !out[level].includes(part.trim())) out[level].push(part.trim());
+      });
+    }
+  }
+  return out;
+}
+
 function extractNotesFromHtml(html?: string | null): FragranceNotes | null {
   if (!html) return null;
 
@@ -362,7 +378,10 @@ function extractNotesFromHtml(html?: string | null): FragranceNotes | null {
   }
 
   // Pattern 2: Bullet list items like <li><strong>Top Notes:</strong> ...</li> or plain "Top Notes: ..."
-  const textLines = stripTags(html).split(/\n+/);
+  // Many suppliers put all three labels on one line, so each "Middle Notes:" starts a new one
+  const textLines = stripTags(html)
+    .replace(/\s*\b(top|head|opening|heart|middle|base|dry\s*down)\s*notes?\s*:/gi, "\n$1 notes:")
+    .split(/\n+/);
   for (const line of textLines) {
     const mTop = line.match(/^(?:top|head|opening)\s*notes?\s*[:\-–]\s*(.+)$/i);
     if (mTop && top.length === 0) top.push(...parseNoteList(mTop[1]));
@@ -779,7 +798,7 @@ function buildCatalog(): EnrichedProduct[] {
           }
         : null;
 
-    const notes = extractedLocalNotes || metadataNotes || provenanceRecord?.notes || null;
+    const notes = untangleNotes(extractedLocalNotes || metadataNotes || provenanceRecord?.notes || null);
 
     const isGiftSet = /\bgift set\b|\bdiscovery set\b|\bsampling set\b|\bcombo\b|\btrio\b|\bduo\b/i.test(
       raw.title || ""

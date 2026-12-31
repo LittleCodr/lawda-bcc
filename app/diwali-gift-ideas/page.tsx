@@ -81,7 +81,7 @@ export default function DiwaliGiftIdeasPage() {
   };
 
   return (
-    <div className="bg-white text-[#222222] min-h-screen pb-24">
+    <div className="theme-light bg-white text-[#222222] min-h-screen pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
       {/* Hero Header */}
@@ -95,7 +95,7 @@ export default function DiwaliGiftIdeasPage() {
             <span className="text-amber-900 font-bold truncate">2026 Gift Guide</span>
           </nav>
           
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-[11px] font-bold px-3.5 py-1 rounded-full mb-4 shadow-2xs">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold px-3.5 py-1 rounded-full mb-4 shadow-2xs">
             <span>🪔</span>
             <span>Diwali 2026 Festive Gifting Guide</span>
           </div>
@@ -134,7 +134,7 @@ export default function DiwaliGiftIdeasPage() {
         {/* Category 1: For Him */}
         <section className="bg-white border-2 border-amber-300/80 rounded-[18px] p-6 sm:p-8 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-1 rounded-full">
               Best for Boyfriend / Husband / Brother
             </span>
             <span className="text-sm font-bold text-amber-700">Under ₹1,100</span>
@@ -164,7 +164,7 @@ export default function DiwaliGiftIdeasPage() {
             </span>
             <Link
               href="/products/overlord"
-              className="px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-xs font-bold rounded-lg shadow-xs"
+              className="px-5 py-2.5 bg-brand-ink hover:bg-brand-deep text-white text-xs font-bold rounded-lg shadow-xs"
             >
               Shop Overlord
             </Link>
@@ -174,7 +174,7 @@ export default function DiwaliGiftIdeasPage() {
         {/* Category 2: For Her */}
         <section className="bg-white border-2 border-amber-300/80 rounded-[18px] p-6 sm:p-8 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-rose-900 bg-rose-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-rose-900 bg-rose-100 px-3 py-1 rounded-full">
               Best for Girlfriend / Wife / Sister
             </span>
             <span className="text-sm font-bold text-amber-700">Under ₹1,100</span>
@@ -214,7 +214,7 @@ export default function DiwaliGiftIdeasPage() {
         {/* Category 3: Couple Gifting */}
         <section className="bg-white border-2 border-amber-400 rounded-[18px] p-6 sm:p-8 shadow-md">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-1 rounded-full">
               Couple & Host Gifting
             </span>
             <span className="text-sm font-bold text-amber-700">Save 60%</span>
@@ -232,11 +232,11 @@ export default function DiwaliGiftIdeasPage() {
               <span className="text-base font-bold text-[#222222]">
                 ₹2,520 Bundle <span className="text-xs text-[#6a6a6a] line-through font-normal">₹4,298</span>
               </span>
-              <span className="text-[11px] text-amber-800 font-bold block">3% Auto Duo Tier · Extra 5% on ₹5,000+ (OCTOPUS5)</span>
+              <span className="text-xs text-amber-800 font-bold block">3% Auto Duo Tier · Extra 5% on ₹5,000+ (OCTOPUS5)</span>
             </div>
             <Link
               href="/diwali-gifts"
-              className="px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-xs font-bold rounded-lg shadow-xs"
+              className="px-5 py-2.5 bg-brand-ink hover:bg-brand-deep text-white text-xs font-bold rounded-lg shadow-xs"
             >
               View Hamper
             </Link>

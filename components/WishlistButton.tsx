@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Heart } from "lucide-react";
+import { useEffect, useId, useState } from "react";
 import toast from "react-hot-toast";
 
 const STORAGE_KEY = "octopus_wishlist";
+const HEART =
+  "M12 20.6C5.4 16.2 2.5 12.6 2.5 8.9 2.5 6 4.7 3.9 7.4 3.9c1.8 0 3.5 1 4.6 2.6 1.1-1.6 2.8-2.6 4.6-2.6 2.7 0 4.9 2.1 4.9 5 0 3.7-2.9 7.3-9.5 11.7Z";
 
 export function readWishlistHandles(): string[] {
   if (typeof window === "undefined") return [];
@@ -27,6 +28,8 @@ export default function WishlistButton({
   className?: string;
 }) {
   const [saved, setSaved] = useState(false);
+  const [popping, setPopping] = useState(false);
+  const clipId = useId();
 
   useEffect(() => {
     const sync = () => {
@@ -52,27 +55,36 @@ export default function WishlistButton({
       // Ignore storage quota errors
     }
     setSaved(!exists);
-    toast.success(
-      exists
-        ? `Removed ${title ? `"${title}"` : "item"} from wishlist`
-        : `Saved ${title ? `"${title}"` : "item"} to wishlist`,
-      { duration: 1800 }
-    );
+    setPopping(!exists);
+    // Saving is shown by the heart itself; only removal needs words
+    if (exists) toast(`Removed ${title ? `"${title}"` : "item"} from wishlist`, { duration: 1800 });
   };
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
+      onAnimationEnd={(e) => e.animationName === "heartSlosh" && setPopping(false)}
+      aria-label={`Save ${title || "item"} to wishlist`}
       aria-pressed={saved}
-      className={`inline-flex items-center justify-center rounded-full bg-white/90 hover:bg-white border border-[#E8E6E1] text-[#242424] shadow-sm transition-colors touch-manipulation cursor-pointer ${className}`}
+      className={`relative inline-flex items-center justify-center rounded-full bg-canvas/90 hover:bg-canvas border border-line text-muted transition-colors touch-manipulation cursor-pointer before:absolute before:-inset-1.5 ${popping ? "heart-pop" : ""} ${className}`}
     >
-      <Heart
-        size={15}
-        className={saved ? "fill-[#B83232] text-[#B83232]" : "text-[#5C5954]"}
-      />
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+        <clipPath id={clipId}>
+          <path d={HEART} />
+        </clipPath>
+        <g clipPath={`url(#${clipId})`}>
+          <g className="heart-liquid">
+            <path
+              className="heart-wave"
+              style={{ transformOrigin: "12px 12px" }}
+              d="M-14 1q6-3.4 12 0t12 0 12 0 12 0v34h-48Z"
+              fill="var(--brand)"
+            />
+          </g>
+        </g>
+        <path d={HEART} fill="none" stroke={saved ? "var(--brand)" : "currentColor"} strokeWidth="1.8" />
+      </svg>
     </button>
   );
 }
-

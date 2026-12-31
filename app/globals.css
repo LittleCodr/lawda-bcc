@@ -1,47 +1,123 @@
 @import "tailwindcss";
+@import "./effects.css";
 
 :root {
-  --font-plus-jakarta: "Plus Jakarta Sans";
-  --font-cormorant: "Cormorant Garamond";
-  /* FridayCharm-Inspired Quiet Luxury Palette */
+  /*
+   * One colour in, a palette out. Everything derives from the red on the Octopus carton
+   * (#ea1d25, HSB 358/88/92):
+   *   accent = hue - 137.5deg, brightness 95%
+   *   light  = saturation x 0.382, brightness 81%
+   *   deep   = brightness x 0.382
+   * Stored as OKLCH so tints and gradients stay perceptually even.
+   */
+  --brand: oklch(0.598 0.2317 26.84);
+  --brand-accent: oklch(0.5529 0.2242 262.23);
+  --brand-light: oklch(0.7021 0.0849 16.89);
+  --brand-deep: oklch(0.3025 0.1098 25.28);
+  /* The carton red is 4.47:1 on white; this step clears AA for text and buttons */
+  --brand-ink: oklch(0.535 0.21 26.84);
+
+  /* Dark fills that carry white text in both modes */
+  --night: #1f1d1b;
+
+  --color-primary: var(--brand-ink);
+  --color-primary-active: oklch(0.46 0.18 26.84);
+  --color-accent: var(--brand);
+  --color-sale: var(--brand-ink);
+
+  --shadow-subtle: 0 1px 2px oklch(0.25 0.02 26 / 0.05);
+  --shadow-hover: 0 14px 30px -10px oklch(0.25 0.04 26 / 0.18);
+  --shadow-mega: 0 18px 42px oklch(0.25 0.04 26 / 0.14);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077,
+    1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%,
+    1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1
+  );
+}
+
+/*
+ * Neutrals, light mode. Areas that keep their own colours in dark mode (ink sections, pale notices,
+ * pages designed as one light piece) take this set back for whatever is inside them.
+ */
+:root,
+.on-ink,
+.theme-light,
+.bg-night,
+.bg-brand,
+.bg-brand-ink,
+.bg-brand-deep,
+[class^="bg-[#F"], [class*=" bg-[#F"],
+[class^="bg-[#E"], [class*=" bg-[#E"],
+[class*="bg-amber-50"], [class*="bg-amber-100"],
+[class*="bg-emerald-50"], [class*="bg-red-50"] {
   --bg-canvas: #ffffff;
-  --bg-surface: #f7f6f3;
-  --bg-card-plate: #f2f0eb;
-  --bg-dark-strip: #1f1d1b;
-  --border-subtle: #e8e6e1;
-  --border-strong: #d4cfc7;
-
-  /* Text Hierarchy */
-  --color-ink: #242424;
-  --color-body: #3e3c38;
-  --color-muted: #777777;
-  --color-muted-soft: #96928b;
-
-  /* Accents & Status */
-  --color-primary: #1f1d1b;
-  --color-primary-active: #35312d;
-  --color-primary-disabled: #c8c3bb;
-  --color-accent: #9a7953;
-  --color-accent-dark: #7f6240;
-  --color-accent-soft: #f5efe6;
-  --color-sale: #b83232;
-  --color-stock: #347a54;
-
-  /* Elevation */
-  --shadow-subtle: 0 2px 10px rgba(31, 29, 27, 0.04);
-  --shadow-hover: 0 12px 28px rgba(31, 29, 27, 0.09);
-  --shadow-mega: 0 18px 42px rgba(31, 29, 27, 0.12);
+  --bg-surface: oklch(0.972 0.003 26);
+  --plate: oklch(0.972 0.003 26);
+  /* Alpha hairlines pick up whatever is behind them */
+  --border-subtle: oklch(0.25 0.02 26 / 0.12);
+  --border-strong: oklch(0.25 0.02 26 / 0.24);
+  --ink: #242424;
+  --body: #3e3c38;
+  --muted-ink: oklch(0.49 0.008 26);
+  --brand-text: var(--brand-ink);
+  --brand-tint: oklch(0.965 0.014 16.89);
+  --stock: #2f6f4c;
+}
+/* Dark mode: depth comes from lighter surfaces, not shadows. Product plates stay lit like a display case. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: oklch(0.175 0.012 26);
+  --bg-surface: oklch(0.218 0.014 26);
+  --plate: oklch(0.93 0.004 26);
+  --border-subtle: oklch(1 0 0 / 0.13);
+  --border-strong: oklch(1 0 0 / 0.28);
+  --ink: oklch(0.955 0.005 26);
+  --body: oklch(0.84 0.007 26);
+  --muted-ink: oklch(0.72 0.01 26);
+  --brand-text: oklch(0.72 0.17 25);
+  --brand-tint: oklch(0.28 0.06 25);
+  --stock: oklch(0.76 0.12 158);
+  --night: oklch(0.31 0.02 26);
+  --shadow-subtle: 0 1px 2px oklch(0 0 0 / 0.4);
+  --shadow-hover: 0 14px 30px -10px oklch(0 0 0 / 0.6);
+  --shadow-mega: 0 18px 42px oklch(0 0 0 / 0.55);
 }
 
 @theme inline {
   --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-bricolage), var(--font-plus-jakarta), sans-serif;
+  --font-serif: var(--font-display);
+
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-light: var(--brand-light);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-tint: var(--brand-tint);
+  --color-surface: var(--bg-surface);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-muted: var(--muted-ink);
+  --color-canvas: var(--bg-canvas);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-night: var(--night);
+  --color-stock: var(--stock);
+  --text-color-brand-ink: var(--brand-text);
 }
 
 @layer base {
+  .theme-light {
+    color-scheme: light;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+  }
+
   html {
     background-color: var(--bg-canvas);
-    color: var(--color-ink);
+    color: var(--ink);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -49,12 +125,12 @@
 
   body {
     background-color: var(--bg-canvas);
-    color: var(--color-ink);
+    color: var(--ink);
     overflow-x: clip;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--brand-accent);
     outline-offset: 2px;
   }
 }
@@ -71,6 +147,8 @@
 /* Carousel Track (scroll-behavior strictly inside motion preference) */
 .carousel-track {
   scroll-snap-type: x mandatory;
+  /* Snap to the padding, or the first card slides off its margin on load */
+  scroll-padding-inline: 1rem;
   overflow-x: auto;
   overflow-y: hidden;
   touch-action: manipulation;
@@ -101,11 +179,9 @@
   gap: 0.5rem;
   background-color: var(--color-primary);
   color: #ffffff;
-  border-radius: 6px;
+  border-radius: 999px;
   font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   cursor: pointer;
 }
@@ -120,13 +196,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #ffffff;
-  color: var(--color-ink);
+  background-color: var(--bg-canvas);
+  color: var(--ink);
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
+  border-radius: 999px;
   font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+  font-size: 0.875rem;
   padding: 0.6875rem 1.25rem;
   transition: background-color 180ms ease, border-color 180ms ease;
   cursor: pointer;
@@ -135,7 +210,7 @@
 .btn-luxury-secondary:hover,
 .btn-secondary-airbnb:hover {
   background-color: var(--bg-surface);
-  border-color: var(--color-ink);
+  border-color: var(--ink);
 }
 
 /* Native Details / Summary Accordion Transitions (modern-web-guidance) */
@@ -191,8 +266,8 @@ dialog.fc-drawer:modal {
   background: transparent;
   width: 100%;
   max-width: 100%;
-  height: 100svh;
-  max-height: 100svh;
+  height: 100dvh;
+  max-height: 100dvh;
 }
 
 dialog.fc-dialog::backdrop,
@@ -239,24 +314,24 @@ dialog.fc-drawer::backdrop {
   width: 100%;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background-color: #ffffff;
-  color: var(--color-ink);
+  background-color: var(--bg-canvas);
+  color: var(--ink);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .fc-input:focus {
   outline: none;
-  border-color: var(--color-ink);
-  box-shadow: 0 0 0 1px var(--color-ink);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 
 .fc-input:is(:user-invalid, .user-invalid-fallback) {
   border-color: var(--color-sale);
-  background-color: #fff9f9;
+  background-color: var(--brand-tint);
 }
 
 .fc-input:is(:user-valid, .user-valid-fallback) {
-  border-color: var(--color-stock);
+  border-color: var(--stock);
 }
 
 .fc-field-error {
@@ -340,7 +415,7 @@ dialog.fc-drawer::backdrop {
 .fc-shimmer-sweep {
   position: relative;
   overflow: hidden;
-  background-color: #efede8;
+  background-color: var(--plate);
 }
 
 .fc-shimmer-sweep::after {
@@ -361,7 +436,7 @@ dialog.fc-drawer::backdrop {
   position: relative;
   width: 100%;
   height: 3px;
-  background-color: #e8e6e1;
+  background-color: var(--border-subtle);
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -370,7 +445,7 @@ dialog.fc-drawer::backdrop {
   position: absolute;
   inset: 0;
   width: 60%;
-  background: linear-gradient(90deg, #9a7953, #d4af7a, #9a7953);
+  background: linear-gradient(90deg in oklch, var(--brand), var(--brand-accent), var(--brand));
   border-radius: 9999px;
   animation: fcIndeterminate 1.25s infinite ease-in-out;
 }

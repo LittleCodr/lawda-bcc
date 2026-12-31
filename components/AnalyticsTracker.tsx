@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useSearchParams, usePathname } from "next/navigation";
-import { logAppEvent, setAppUserProperties } from "@/lib/firebase";
+import { logAppEvent, setAppUserProperties } from "@/lib/app-events";
 
 export default function AnalyticsTracker() {
   const searchParams = useSearchParams();
@@ -19,7 +19,7 @@ export default function AnalyticsTracker() {
     // Send the augmented data to the page_view to ensure GA4 captures acquisition!
     logAppEvent("page_view", {
       page_location: window.location.href,
-      page_path: pathname,
+      page_path: window.location.pathname,
       campaign,
       source,
       medium,

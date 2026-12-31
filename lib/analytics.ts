@@ -1,6 +1,6 @@
 "use client";
 
-import { logAppEvent } from "@/lib/firebase";
+import { logAppEvent } from "@/lib/app-events";
 
 export type EcommerceEventName =
   | "view_item"

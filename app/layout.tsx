@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 // import { AuthProvider } from "@/lib/auth-context"; // Keep disabled if not needed
-import Navbar, { type NavBrandItem } from "@/components/Navbar";
+import Navbar from "@/components/Navbar";
+import { THEME_KEY } from "@/lib/ink";
+import QuickView from "@/components/QuickView";
+import { getNavBrands } from "@/lib/nav-brands";
 import Footer from "@/components/Footer";
 import { getBrandSummaries } from "@/lib/catalog";
 import { Toaster } from "react-hot-toast";
-import Script from "next/script";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 
 import {
   BRAND_NAME,
@@ -16,6 +19,9 @@ import {
   SITE_ORIGIN,
   SITE_SOCIAL_URLS,
 } from "@/lib/site-config";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-plus-jakarta", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
@@ -105,6 +111,7 @@ import WelcomeOfferPopup from "@/components/WelcomeOfferPopup";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import MetaPixel from "@/components/MetaPixel";
 import TopProgressBar from "@/components/TopProgressBar";
+import PushPrompt from "@/components/PushPrompt";
 
 import { AuthProvider } from "@/lib/auth-context";
 import { Suspense } from "react";
@@ -117,61 +124,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className="font-sans h-full antialiased"
+      className={`${jakarta.variable} ${bricolage.variable} font-sans h-full antialiased`}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        <link rel="preconnect" href="https://cdn.shopify.com" />
+        {/* Sets the saved mode before first paint; the attribute differs from the server's, hence suppressHydrationWarning */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("${THEME_KEY}")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`,
+          }}
         />
         <meta name="google-site-verification" content="XQaAb9-zmptsXukJTTJVgCRaHZqgXc--RDKB95cdUzA" />
         <meta name="google-site-verification" content="5aIetIuABLCTsPQxJA8B9V2ok8kB2svuMyaziUcrj7I" />
-        <Script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" strategy="lazyOnload" />
-        <Script id="onesignal-init" strategy="lazyOnload" dangerouslySetInnerHTML={{
-          __html: `
-            window.OneSignalDeferred = window.OneSignalDeferred || [];
-            OneSignalDeferred.push(async function(OneSignal) {
-              await OneSignal.init({
-                appId: "112b9c69-6c71-44be-8b41-6b47147772ae",
-                safari_web_id: "web.onesignal.auto.11512f5d-61af-48e1-99c6-cc09fe5cc2c2",
-                notifyButton: {
-                  enable: false,
-                },
-              });
-
-              // Automatically prompt user after 5 seconds if they haven't opted in
-              setTimeout(() => {
-                if (!OneSignal.User.PushSubscription.optedIn) {
-                  OneSignal.Slidedown.promptPush();
-                }
-              }, 5000);
-
-              // Listen for subscription changes
-              OneSignal.User.PushSubscription.addEventListener("change", async (event) => {
-                if (event.current.optedIn) {
-                  const subscriptionId = OneSignal.User.PushSubscription.id;
-                  if (subscriptionId) {
-                    try {
-                      await fetch('${(process.env.NEXT_PUBLIC_API_BASE || "").replace(/\/+$/, "")}/api/onesignal/welcome', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ subscriptionId })
-                      });
-                    } catch (e) {
-                      console.error("Failed to send welcome push", e);
-                    }
-                  }
-                }
-              });
-            });
-          `
-        }} />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-[#242424] font-sans">
+      <body className="min-h-full flex flex-col bg-canvas text-ink font-sans">
         <TopProgressBar />
+        <PushPrompt />
         <AuthProvider>
           <Suspense fallback={null}>
             <AnalyticsTracker />
@@ -258,20 +228,14 @@ export default function RootLayout({
           />
 
           {/* Navbar */}
-          <Navbar
-            topBrands={getBrandSummaries().map((b): NavBrandItem => ({
-              name: b.name,
-              slug: b.slug,
-              tier: b.tier,
-              count: b.count,
-            }))}
-          />
+          <Navbar topBrands={getNavBrands(getBrandSummaries())} brandCount={getBrandSummaries().length} />
 
           <main className="flex-1">{children}</main>
 
           {/* Footer */}
           <Footer />
           <CartDrawer />
+          <QuickView />
           <LiveChatWidget />
           <WelcomeOfferPopup />
           <Toaster

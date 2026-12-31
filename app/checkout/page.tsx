@@ -374,12 +374,12 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-3xl px-5 py-32 text-center bg-stone-50 min-h-screen">
-        <h1 className="font-serif text-4xl mb-6 text-stone-900">Your Cart is Empty</h1>
-        <p className="text-stone-500 mb-10">Add items to your cart before proceeding to checkout.</p>
+      <div className="mx-auto max-w-3xl px-5 py-32 text-center bg-surface min-h-screen">
+        <h1 className="font-display text-4xl mb-6 text-ink">Your Cart is Empty</h1>
+        <p className="text-muted mb-10">Add items to your cart before proceeding to checkout.</p>
         <button
           onClick={() => router.push("/collections/all")}
-          className="bg-stone-900 text-white px-8 py-4 text-xs tracking-widest uppercase hover:bg-stone-800 transition-colors"
+          className="bg-night text-white px-8 py-4 text-xs hover:bg-stone-800 transition-colors"
         >
           Continue Shopping
         </button>
@@ -854,7 +854,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="bg-white min-h-screen pt-10 pb-36 sm:py-14">
+    <div className="bg-canvas min-h-screen pt-10 pb-36 sm:py-14">
       {ACTIVE_GATEWAY === "razorpay" ? (
         <Script
           id="razorpay-checkout"
@@ -881,18 +881,18 @@ export default function CheckoutPage() {
 
           {/* Main Content Area */}
           <div className="lg:col-span-7">
-            <div className="bg-white p-6 sm:p-10 border border-[#E8E6E1] rounded-[12px] shadow-luxury">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
+            <div className="bg-canvas p-6 sm:p-10 border border-line rounded-[12px] shadow-luxury">
+              <p className="text-xs font-semibold text-brand-ink mb-1">
                 Step 1 of 1 · Express Checkout
               </p>
-              <h1 className="font-serif text-3xl sm:text-4xl font-semibold mb-8 text-[#242424]">
+              <h1 className="font-display text-3xl sm:text-4xl font-semibold mb-8 text-ink">
                 Shipping Details
               </h1>
 
               <form id="checkout-form" onSubmit={handlePayment} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="checkout-name" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-1">
+                    <label htmlFor="checkout-name" className="block text-xs font-semibold text-ink mb-1">
                       Full Name *
                     </label>
                     <input
@@ -909,7 +909,7 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="checkout-email" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-1">
+                    <label htmlFor="checkout-email" className="block text-xs font-semibold text-ink mb-1">
                       Email Address *
                     </label>
                     <input
@@ -929,10 +929,10 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="checkout-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-0.5">
+                  <label htmlFor="checkout-phone" className="block text-xs font-semibold text-ink mb-0.5">
                     Mobile Number *
                   </label>
-                  <p className="text-[11px] text-[#777777] mb-1.5">
+                  <p className="text-xs text-muted mb-1.5">
                     10-digit Indian mobile number for courier SMS &amp; tracking updates
                   </p>
                   <input
@@ -953,7 +953,7 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="checkout-address" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-1">
+                  <label htmlFor="checkout-address" className="block text-xs font-semibold text-ink mb-1">
                     Street Address *
                   </label>
                   <input
@@ -971,7 +971,7 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="checkout-country" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-1">
+                  <label htmlFor="checkout-country" className="block text-xs font-semibold text-ink mb-1">
                     Country
                   </label>
                   <select
@@ -1007,7 +1007,7 @@ export default function CheckoutPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                   <div>
-                    <label htmlFor="checkout-zip" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-1">
+                    <label htmlFor="checkout-zip" className="block text-xs font-semibold text-ink mb-1">
                       {formData.country === "India" ? "6-Digit PIN Code *" : "Postal / ZIP Code *"}
                     </label>
                     <div className="relative">
@@ -1042,18 +1042,18 @@ export default function CheckoutPage() {
                         />
                       )}
                       {fetchingPin && (
-                        <div className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 border-2 border-[#D4CFC7] border-t-[#1F1D1B] rounded-full animate-spin" />
+                        <div className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 border-2 border-line-strong border-t-[#1F1D1B] rounded-full animate-spin" />
                       )}
                     </div>
                     {fetchingPin && (
-                      <p className="mt-1 text-[11px] font-medium text-[#9A7953] flex items-center gap-1">
+                      <p className="mt-1 text-xs font-medium text-brand-ink flex items-center gap-1">
                         <Loader2 size={11} className="animate-spin" />
                         <span>Detecting city &amp; state...</span>
                       </p>
                     )}
                   </div>
                   <div>
-                    <label htmlFor="checkout-city" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-1">
+                    <label htmlFor="checkout-city" className="block text-xs font-semibold text-ink mb-1">
                       City *
                     </label>
                     <input
@@ -1070,7 +1070,7 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="checkout-state" className="block text-xs font-semibold uppercase tracking-wider text-[#242424] mb-1">
+                    <label htmlFor="checkout-state" className="block text-xs font-semibold text-ink mb-1">
                       State *
                     </label>
                     <input
@@ -1088,40 +1088,40 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                <div className="pt-5 border-t border-[#E8E6E1]">
-                  <h2 className="font-serif text-2xl font-semibold mb-3 text-[#242424]">
+                <div className="pt-5 border-t border-line">
+                  <h2 className="font-display text-2xl font-semibold mb-3 text-ink">
                     Delivery Method
                   </h2>
                   <div className="space-y-3">
                     {formData.country === "India" ? (
-                      <label className="flex items-center gap-4 p-4 border rounded-[8px] cursor-pointer transition-colors border-[#1F1D1B] bg-[#F7F6F3]">
+                      <label className="flex items-center gap-4 p-4 border rounded-[8px] cursor-pointer transition-colors border-ink bg-surface">
                         <input type="radio" name="delivery" value="standard" checked={deliveryMethod === "standard"} onChange={() => setDeliveryMethod("standard")} className="w-4 h-4 accent-[#1F1D1B] cursor-pointer" />
                         <div className="flex flex-col">
-                          <span className="font-semibold text-sm text-[#242424]">Free Express Pan-India Delivery</span>
-                          <span className="text-xs text-[#5C5954]">2–5 business days with protective honeycomb packing &amp; tracking</span>
+                          <span className="font-semibold text-sm text-ink">Free Express Pan-India Delivery</span>
+                          <span className="text-xs text-muted">2–5 business days with protective honeycomb packing &amp; tracking</span>
                         </div>
                       </label>
                     ) : (
-                      <label className={`flex items-center gap-4 p-4 border rounded-[8px] cursor-pointer transition-colors ${deliveryMethod === "international" ? "border-[#1F1D1B] bg-[#F7F6F3]" : "border-[#E8E6E1] hover:border-[#1F1D1B]"}`}>
+                      <label className={`flex items-center gap-4 p-4 border rounded-[8px] cursor-pointer transition-colors ${deliveryMethod === "international" ? "border-ink bg-surface" : "border-line hover:border-ink"}`}>
                         <input type="radio" name="delivery" value="international" checked={deliveryMethod === "international"} onChange={() => setDeliveryMethod("international")} className="w-4 h-4 accent-[#1F1D1B] cursor-pointer" />
                         <div className="flex flex-col">
-                          <span className="font-semibold text-sm text-[#242424]">International Insured Delivery (+₹1,500)</span>
-                          <span className="text-xs text-[#5C5954]">7–10 business days worldwide</span>
+                          <span className="font-semibold text-sm text-ink">International Insured Delivery (+₹1,500)</span>
+                          <span className="text-xs text-muted">7–10 business days worldwide</span>
                         </div>
                       </label>
                     )}
                   </div>
                 </div>
 
-                <div className="pt-5 border-t border-[#E8E6E1]">
-                  <h2 className="font-serif text-2xl font-semibold mb-3 text-[#242424]">
+                <div className="pt-5 border-t border-line">
+                  <h2 className="font-display text-2xl font-semibold mb-3 text-ink">
                     Payment Method
                   </h2>
-                  <div className="flex items-center gap-4 p-4 border rounded-[8px] border-[#1F1D1B] bg-[#F7F6F3]">
+                  <div className="flex items-center gap-4 p-4 border rounded-[8px] border-ink bg-surface">
                     <input type="radio" name="payment" value="prepaid" checked readOnly className="w-4 h-4 accent-[#1F1D1B]" />
                     <div className="flex flex-col">
-                      <span className="font-semibold text-sm text-[#242424]">100% Secure In-Page Payment (Prepaid)</span>
-                      <span className="text-xs text-[#5C5954]">
+                      <span className="font-semibold text-sm text-ink">100% Secure In-Page Payment (Prepaid)</span>
+                      <span className="text-xs text-muted">
                         Pay right here without leaving Octopus Perfumes — UPI (GPay, PhonePe, Paytm), Cards, Wallets &amp; NetBanking via {GATEWAY_LABEL}.
                       </span>
                     </div>
@@ -1131,18 +1131,18 @@ export default function CheckoutPage() {
                 {paymentNotice && (
                   <div
                     role="alert"
-                    className="p-3.5 rounded-[8px] bg-[#FFF5F5] border border-[#F2D0D0] flex items-start gap-2.5 text-xs text-[#802020]"
+                    className="p-3.5 rounded-[8px] bg-brand-tint border border-[#F2D0D0] flex items-start gap-2.5 text-xs text-[#802020]"
                   >
-                    <AlertCircle size={16} className="text-[#B83232] shrink-0 mt-0.5" />
+                    <AlertCircle size={16} className="text-brand-ink shrink-0 mt-0.5" />
                     <div className="flex-1 leading-relaxed">
-                      <p className="font-semibold text-[#B83232] mb-0.5">Payment not completed</p>
+                      <p className="font-semibold text-brand-ink mb-0.5">Payment not completed</p>
                       <p>{paymentNotice}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setPaymentNotice(null)}
                       aria-label="Dismiss notice"
-                      className="text-[#802020] hover:text-[#141210] p-0.5 cursor-pointer"
+                      className="text-[#802020] hover:text-ink p-0.5 cursor-pointer"
                     >
                       <X size={14} />
                     </button>
@@ -1152,7 +1152,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={loading || paymentModalOpen || verifyingSuccess}
-                  className="w-full btn-luxury-primary py-4 text-xs tracking-[0.16em] disabled:opacity-70 mt-4"
+                  className="w-full btn-luxury-primary py-4 text-xs disabled:opacity-70 mt-4"
                 >
                   {loading ? (
                     <>
@@ -1176,11 +1176,11 @@ export default function CheckoutPage() {
                   )}
                 </button>
 
-                <p className="text-[11px] leading-relaxed text-[#5C5954] bg-[#FAF9F6] border border-[#E8E6E1] rounded-[8px] px-3.5 py-2.5 mt-3">
-                  By making a purchase on <strong className="text-[#242424]">buyoctopusperfume.in</strong>, you agree to our{" "}
-                  <Link href="/pages/terms-conditions" className="underline text-[#9A7953] font-semibold">Terms &amp; Conditions</Link>,{" "}
-                  <Link href="/pages/shipping-policy" className="underline text-[#9A7953] font-semibold">Shipping Policy</Link> (some sourced/imported items may take up to 90 days), and{" "}
-                  <Link href="/pages/returns-refund-policy" className="underline text-[#9A7953] font-semibold">Refund &amp; Exchange Policy</Link> (no refunds or general returns; exchanges apply only to damaged or faulty items, and no payment gateway or bank disputes are acceptable unless a faulty product is received).
+                <p className="text-xs leading-relaxed text-muted bg-surface border border-line rounded-[8px] px-3.5 py-2.5 mt-3">
+                  By making a purchase on <strong className="text-ink">buyoctopusperfume.in</strong>, you agree to our{" "}
+                  <Link href="/pages/terms-conditions" className="underline text-brand-ink font-semibold">Terms &amp; Conditions</Link>,{" "}
+                  <Link href="/pages/shipping-policy" className="underline text-brand-ink font-semibold">Shipping Policy</Link> (some sourced/imported items may take up to 90 days), and{" "}
+                  <Link href="/pages/returns-refund-policy" className="underline text-brand-ink font-semibold">Refund &amp; Exchange Policy</Link> (no refunds or general returns; exchanges apply only to damaged or faulty items, and no payment gateway or bank disputes are acceptable unless a faulty product is received).
                 </p>
               </form>
             </div>
@@ -1188,43 +1188,43 @@ export default function CheckoutPage() {
 
           {/* Sticky Order Summary */}
           <div className="lg:col-span-5">
-            <div className="bg-white p-8 border border-stone-200 sticky top-32">
-              <h2 className="font-serif text-2xl mb-8 text-stone-900">Order Summary</h2>
+            <div className="bg-canvas p-8 border border-line sticky top-32">
+              <h2 className="font-display text-2xl mb-8 text-ink">Order Summary</h2>
 
               {/* Items List */}
               <ul className="space-y-6 mb-8 max-h-[400px] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-stone-200">
                 {(allDisplayItems as DisplayCheckoutItem[]).map((item) => (
                   <li key={item.cartItemId || `${item.id}-${item.variantId}`} className="flex gap-4">
-                    <div className="relative w-20 h-20 bg-stone-50 shrink-0 border border-stone-100 rounded-md overflow-hidden">
-                      <ShimmerImage src={item.image || "/logo.png"} fallbackSrc="/logo.png" alt={item.title} className="w-full h-full object-cover" />
+                    <div className="relative w-20 h-20 bg-surface shrink-0 border border-line rounded-md overflow-hidden">
+                      <ShimmerImage sizes="96px" src={item.image || "/logo.png"} fallbackSrc="/logo.png" alt={item.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 flex flex-col justify-center">
-                      <p className="font-serif text-lg leading-tight text-stone-900 mb-0.5">{item.title}</p>
+                      <p className="font-display text-lg leading-tight text-ink mb-0.5">{item.title}</p>
                       {!item.isFree && (
-                        <p className="text-[10px] uppercase tracking-widest text-[#9A7953] font-semibold mb-1">Authentic Sealed Fragrance</p>
+                        <p className="text-xs text-brand-ink font-semibold mb-1">Authentic Sealed Fragrance</p>
                       )}
                       {item.variantTitle && (
-                        <p className="text-xs text-stone-500">{item.variantTitle}</p>
+                        <p className="text-xs text-muted">{item.variantTitle}</p>
                       )}
 
                       {/* Personalization Details Summary */}
                       {(item.customName || item.customPhotoUrl || item.isGift) && (
                         <div className="mt-1 flex flex-col gap-0.5">
-                          {item.customName && <p className="text-[10px] text-stone-500 uppercase tracking-widest">Engraving: {item.customName}</p>}
-                          {item.customPhotoUrl && <p className="text-[10px] text-stone-500 uppercase tracking-widest">Photo Included</p>}
-                          {item.isGift && !item.isFree && <p className="text-[10px] text-[#9A7953] font-bold uppercase tracking-widest">Premium Gift</p>}
+                          {item.customName && <p className="text-xs text-muted">Engraving: {item.customName}</p>}
+                          {item.customPhotoUrl && <p className="text-xs text-muted">Photo Included</p>}
+                          {item.isGift && !item.isFree && <p className="text-xs text-brand-ink font-bold">Premium Gift</p>}
                         </div>
                       )}
 
                       <div className="flex justify-between items-center mt-2">
                         {item.isFree ? (
-                          <p className="text-sm font-bold text-emerald-600 uppercase tracking-widest flex items-center gap-1">
+                          <p className="text-sm font-bold text-emerald-600 flex items-center gap-1">
                             FREE
                           </p>
                         ) : (
-                          <p className="text-sm font-medium text-stone-700">₹{item.price}</p>
+                          <p className="text-sm font-medium text-body">₹{item.price}</p>
                         )}
-                        <p className="text-xs text-stone-400 uppercase tracking-widest">Qty: {item.quantity}</p>
+                        <p className="text-xs text-stone-400">Qty: {item.quantity}</p>
                       </div>
                     </div>
                   </li>
@@ -1233,7 +1233,7 @@ export default function CheckoutPage() {
 
               {/* Promo Code */}
               <div className="mb-8">
-                <label className="block text-xs uppercase tracking-widest text-stone-500 mb-2 font-bold">Promo Code</label>
+                <label className="block text-xs text-muted mb-2 font-bold">Promo Code</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -1241,7 +1241,7 @@ export default function CheckoutPage() {
                     onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                     disabled={promoApplied}
                     placeholder="Enter code"
-                    className="w-full border border-stone-300 rounded-xl px-4 py-2.5 bg-white/80 backdrop-blur-md focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 transition-all text-sm font-bold uppercase shadow-sm"
+                    className="w-full border border-line-strong rounded-xl px-4 py-2.5 bg-canvas/80 backdrop-blur-md focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 transition-all text-sm font-bold shadow-sm"
                   />
                   {!promoApplied ? (
                     <button
@@ -1250,7 +1250,7 @@ export default function CheckoutPage() {
                       onClick={() => {
                         void validatePromoOnServer(promoCode);
                       }}
-                      className="bg-[#222222] hover:bg-black text-white rounded-lg px-6 text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                      className="bg-night hover:bg-black text-white rounded-lg px-6 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
                     >
                       {promoValidating ? "Checking..." : "Apply"}
                     </button>
@@ -1267,46 +1267,50 @@ export default function CheckoutPage() {
                           // ignore storage restrictions
                         }
                       }}
-                      className="bg-[#FFF5F5] text-[#B83232] border border-[#E8C5C5] rounded-[6px] px-5 text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer"
+                      className="bg-brand-tint text-brand-ink border border-[#E8C5C5] rounded-[6px] px-5 text-xs font-semibold transition-colors cursor-pointer"
                     >
                       Remove
                     </button>
                   )}
                 </div>
-                {promoError && <p className="text-[#B83232] font-semibold text-xs mt-2">{promoError}</p>}
+                {promoError && <p className="text-brand-ink font-semibold text-xs mt-2">{promoError}</p>}
                 {promoApplied && evaluatedPromo && (
                   evaluatedPromo.valid ? (
-                    <p className="text-[#347A54] font-semibold text-xs mt-2 flex items-center gap-1.5 bg-[#F2F8F5] border border-[#CBE4D7] px-3 py-1.5 rounded-[6px] w-fit">
-                      <CheckCircle2 size={14} className="text-[#347A54]" />
-                      <span>{evaluatedPromo.label}</span>
+                    <p className="text-stock font-semibold text-xs mt-2 flex items-center gap-1.5 bg-[#F2F8F5] border border-[#CBE4D7] px-3 py-1.5 rounded-[6px] w-fit">
+                      <CheckCircle2 size={14} className="text-stock" />
+                      <span>
+                        {promoDiscountAmount < evaluatedPromo.discountAmount
+                          ? "Code applied. Your total saving is 5%, the most we give on one order."
+                          : evaluatedPromo.label}
+                      </span>
                     </p>
                   ) : (
-                    <p className="text-[#B83232] font-semibold text-xs mt-2">{evaluatedPromo.error}</p>
+                    <p className="text-brand-ink font-semibold text-xs mt-2">{evaluatedPromo.error}</p>
                   )
                 )}
               </div>
 
               {/* Totals */}
-              <div className="border-t border-[#E8E6E1] pt-6 space-y-3">
-                <div className="flex justify-between text-sm text-[#5C5954]">
+              <div className="border-t border-line pt-6 space-y-3">
+                <div className="flex justify-between text-sm text-muted">
                   <span>Subtotal</span>
                   <span className="tabular-nums">₹{baseTotal.toLocaleString("en-IN")}</span>
                 </div>
                 {cartAutoDiscount > 0 && (
-                  <div className="flex justify-between text-sm font-semibold text-[#347A54]">
+                  <div className="flex justify-between text-sm font-semibold text-stock">
                     <span>Auto Bundle ({cartDiscountPercent}%)</span>
                     <span className="tabular-nums">−₹{cartAutoDiscount.toLocaleString("en-IN")}</span>
                   </div>
                 )}
                 {promoApplied && (
-                  <div className="flex justify-between text-sm font-semibold text-[#347A54]">
+                  <div className="flex justify-between text-sm font-semibold text-stock">
                     <span>Promo ({promoCode})</span>
                     <span className="tabular-nums">−₹{promoDiscountAmount.toLocaleString("en-IN")}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-sm text-[#5C5954]">
+                <div className="flex justify-between text-sm text-muted">
                   <span>Shipping</span>
-                  <span className="font-medium text-[#242424]">
+                  <span className="font-medium text-ink">
                     {deliveryFee > 0
                       ? `₹${deliveryFee.toLocaleString("en-IN")}`
                       : pricingSummary.promoFreeShipping
@@ -1314,33 +1318,33 @@ export default function CheckoutPage() {
                       : "Free Express"}
                   </span>
                 </div>
-                <div className="flex justify-between items-end pt-4 mt-2 border-t border-[#E8E6E1]">
-                  <span className="font-serif text-2xl text-[#242424]">Total</span>
-                  <span className="text-2xl font-bold text-[#242424] tabular-nums">₹{finalTotal.toLocaleString("en-IN")}</span>
+                <div className="flex justify-between items-end pt-4 mt-2 border-t border-line">
+                  <span className="font-display text-2xl text-ink">Total</span>
+                  <span className="text-2xl font-bold text-ink tabular-nums">₹{finalTotal.toLocaleString("en-IN")}</span>
                 </div>
               </div>
 
               {/* Trust Badges */}
-              <div className="mt-8 grid grid-cols-3 gap-3 border-t border-[#E8E6E1] pt-6 text-[#5C5954]">
+              <div className="mt-8 grid grid-cols-3 gap-3 border-t border-line pt-6 text-muted">
                 <div className="flex flex-col items-center gap-1.5 text-center">
-                  <ShieldCheck size={18} className="text-[#347A54]" />
-                  <span className="text-[10px] uppercase tracking-wider font-semibold">100% Genuine<br />Sealed</span>
+                  <ShieldCheck size={18} className="text-stock" />
+                  <span className="text-xs font-semibold">100% Genuine<br />Sealed</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 text-center">
-                  <Sparkles size={18} className="text-[#9A7953]" />
-                  <span className="text-[10px] uppercase tracking-wider font-semibold">10ML Bonus<br />Decant Free</span>
+                  <Sparkles size={18} className="text-brand-ink" />
+                  <span className="text-xs font-semibold">10ML Bonus<br />Decant Free</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 text-center">
-                  <CheckCircle2 size={18} className="text-[#242424]" />
-                  <span className="text-[10px] uppercase tracking-wider font-semibold">Encrypted<br />{GATEWAY_LABEL} Gateway</span>
+                  <CheckCircle2 size={18} className="text-ink" />
+                  <span className="text-xs font-semibold">Encrypted<br />{GATEWAY_LABEL} Gateway</span>
                 </div>
               </div>
 
               {/* Support Contact */}
-              <div className="mt-6 pt-4 border-t border-[#E8E6E1] text-center">
-                <p className="text-[11.5px] text-[#777777]">
+              <div className="mt-6 pt-4 border-t border-line text-center">
+                <p className="text-xs text-muted">
                   Need order assistance? Support:{" "}
-                  <a href="mailto:support@buyoctopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">
+                  <a href="mailto:support@buyoctopusperfume.in" className="font-semibold text-brand-ink hover:underline">
                     support@buyoctopusperfume.in
                   </a>
                 </p>
@@ -1361,16 +1365,16 @@ export default function CheckoutPage() {
           />
 
           {/* Drawer Sheet */}
-          <div className="relative z-10 bg-white rounded-t-2xl max-h-[82vh] flex flex-col shadow-2xl border-t border-[#E8E6E1] overflow-hidden">
+          <div className="relative z-10 bg-canvas rounded-t-2xl max-h-[82vh] flex flex-col shadow-2xl border-t border-line overflow-hidden">
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8E6E1] bg-[#FAF9F6]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-line bg-surface">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#141210] text-[#D4AF7A] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-night text-brand-light flex items-center justify-center">
                   <ShoppingBag size={15} />
                 </div>
                 <div>
-                  <h3 className="font-serif text-base font-semibold text-[#242424] leading-tight">Order Summary</h3>
-                  <p className="text-[11px] text-[#777777]">
+                  <h3 className="font-display text-base font-semibold text-ink leading-tight">Order Summary</h3>
+                  <p className="text-xs text-muted">
                     {items.reduce((acc, i) => acc + i.quantity, 0)} {items.reduce((acc, i) => acc + i.quantity, 0) === 1 ? "bottle" : "bottles"} + 1 complimentary 10ML decant
                   </p>
                 </div>
@@ -1378,7 +1382,7 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => setMobileSummaryOpen(false)}
-                className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-surface hover:bg-stone-200 text-muted flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close summary"
               >
                 <X size={16} />
@@ -1386,24 +1390,24 @@ export default function CheckoutPage() {
             </div>
 
             {/* Items Scrollable List */}
-            <div className="px-5 py-4 overflow-y-auto max-h-[42vh] divide-y divide-[#E8E6E1]">
+            <div className="px-5 py-4 overflow-y-auto max-h-[42vh] divide-y divide-line">
               {(allDisplayItems as DisplayCheckoutItem[]).map((item) => (
                 <div key={item.cartItemId || `${item.id}-${item.variantId}`} className="py-3 flex gap-3.5 first:pt-0 last:pb-0 items-center">
-                  <div className="relative w-14 h-14 bg-stone-50 shrink-0 border border-stone-200 rounded-md overflow-hidden">
-                    <ShimmerImage src={item.image || "/logo.png"} fallbackSrc="/logo.png" alt={item.title} className="w-full h-full object-cover" />
+                  <div className="relative w-14 h-14 bg-surface shrink-0 border border-line rounded-md overflow-hidden">
+                    <ShimmerImage sizes="96px" src={item.image || "/logo.png"} fallbackSrc="/logo.png" alt={item.title} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-serif text-sm font-semibold text-[#242424] truncate leading-tight">{item.title}</p>
+                    <p className="font-display text-sm font-semibold text-ink truncate leading-tight">{item.title}</p>
                     {item.variantTitle && (
-                      <p className="text-[11px] text-[#777777] truncate">{item.variantTitle}</p>
+                      <p className="text-xs text-muted truncate">{item.variantTitle}</p>
                     )}
-                    <p className="text-[11px] text-stone-400 mt-0.5">Qty: {item.quantity}</p>
+                    <p className="text-xs text-stone-400 mt-0.5">Qty: {item.quantity}</p>
                   </div>
                   <div className="text-right shrink-0">
                     {item.isFree ? (
                       <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">FREE</span>
                     ) : (
-                      <span className="text-sm font-bold text-[#242424] tabular-nums">₹{item.price.toLocaleString("en-IN")}</span>
+                      <span className="text-sm font-bold text-ink tabular-nums">₹{item.price.toLocaleString("en-IN")}</span>
                     )}
                   </div>
                 </div>
@@ -1411,26 +1415,26 @@ export default function CheckoutPage() {
             </div>
 
             {/* Price Breakdown Footer */}
-            <div className="px-5 py-3.5 bg-[#FAF9F6] border-t border-[#E8E6E1] space-y-2 text-xs">
-              <div className="flex justify-between text-[#5C5954]">
+            <div className="px-5 py-3.5 bg-surface border-t border-line space-y-2 text-xs">
+              <div className="flex justify-between text-muted">
                 <span>Subtotal</span>
                 <span className="tabular-nums">₹{baseTotal.toLocaleString("en-IN")}</span>
               </div>
               {cartAutoDiscount > 0 && (
-                <div className="flex justify-between font-semibold text-[#347A54]">
+                <div className="flex justify-between font-semibold text-stock">
                   <span>Auto Bundle ({cartDiscountPercent}%)</span>
                   <span className="tabular-nums">−₹{cartAutoDiscount.toLocaleString("en-IN")}</span>
                 </div>
               )}
               {promoApplied && (
-                <div className="flex justify-between font-semibold text-[#347A54]">
+                <div className="flex justify-between font-semibold text-stock">
                   <span>Promo Discount ({promoCode})</span>
                   <span className="tabular-nums">−₹{promoDiscountAmount.toLocaleString("en-IN")}</span>
                 </div>
               )}
-              <div className="flex justify-between text-[#5C5954]">
+              <div className="flex justify-between text-muted">
                 <span>Shipping</span>
-                <span className="font-semibold text-emerald-700">
+                <span className="font-semibold text-stock">
                   {deliveryFee > 0
                     ? `₹${deliveryFee.toLocaleString("en-IN")}`
                     : pricingSummary.promoFreeShipping
@@ -1438,26 +1442,26 @@ export default function CheckoutPage() {
                     : "FREE Express Pan-India"}
                 </span>
               </div>
-              <div className="flex justify-between items-baseline pt-2 border-t border-[#E8E6E1] text-sm">
-                <span className="font-serif text-base font-semibold text-[#242424]">Total Payable</span>
-                <span className="text-base font-bold text-[#242424] tabular-nums">₹{finalTotal.toLocaleString("en-IN")}</span>
+              <div className="flex justify-between items-baseline pt-2 border-t border-line text-sm">
+                <span className="font-display text-base font-semibold text-ink">Total Payable</span>
+                <span className="text-base font-bold text-ink tabular-nums">₹{finalTotal.toLocaleString("en-IN")}</span>
               </div>
             </div>
 
             {/* Quick Action in Drawer */}
-            <div className="p-4 bg-white border-t border-[#E8E6E1] space-y-2">
+            <div className="p-4 bg-canvas border-t border-line space-y-2">
               <button
                 type="submit"
                 form="checkout-form"
                 onClick={() => setMobileSummaryOpen(false)}
                 disabled={loading || paymentModalOpen || verifyingSuccess}
-                className="w-full btn-luxury-primary py-3.5 text-xs tracking-[0.14em] cursor-pointer flex items-center justify-center gap-2 disabled:opacity-65"
+                className="w-full btn-luxury-primary py-3.5 text-xs cursor-pointer flex items-center justify-center gap-2 disabled:opacity-65"
               >
                 <Lock size={13} /> Continue to Pay ₹{finalTotal.toLocaleString("en-IN")}
               </button>
-              <p className="text-center text-[10.5px] text-[#777777]">
+              <p className="text-center text-xs text-muted">
                 Concierge Support:{" "}
-                <a href="mailto:support@buyoctopusperfume.in" className="text-[#9A7953] font-semibold hover:underline">
+                <a href="mailto:support@buyoctopusperfume.in" className="text-brand-ink font-semibold hover:underline">
                   support@buyoctopusperfume.in
                 </a>
               </p>
@@ -1467,11 +1471,11 @@ export default function CheckoutPage() {
       )}
 
       {/* Mobile Sticky Bottom Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8E6E1] shadow-[0_-6px_25px_rgba(0,0,0,0.12)]">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-canvas/95 backdrop-blur-md border-t border-line shadow-[0_-6px_25px_rgba(0,0,0,0.12)]">
         {/* Security / Perks micro-banner */}
-        <div className="bg-[#141210] text-[#D4AF7A] px-4 py-1 text-[10px] font-semibold tracking-wider flex items-center justify-between uppercase">
+        <div className="bg-night text-brand-light px-4 py-1 text-xs font-semibold flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-stone-200">
-            <Lock size={10} className="text-[#D4AF7A]" /> 100% Encrypted Checkout
+            <Lock size={10} className="text-brand-light" /> 100% Encrypted Checkout
           </span>
           <span className="text-emerald-400 font-bold flex items-center gap-1">
             <Sparkles size={10} /> Free 7ML Tester Included
@@ -1486,20 +1490,20 @@ export default function CheckoutPage() {
             className="text-left flex flex-col justify-center min-w-0 group cursor-pointer"
             aria-label="Toggle order summary"
           >
-            <div className="flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#9A7953]">
+            <div className="flex items-center gap-1 text-xs font-semibold text-brand-ink">
               <span>Total</span>
               {mobileSummaryOpen ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
               {totalDiscount > 0 && (
-                <span className="text-[9.5px] bg-emerald-50 text-emerald-700 font-bold px-1.5 py-0.2 rounded border border-emerald-200">
+                <span className="text-xs bg-emerald-50 text-stock font-bold px-1.5 py-0.2 rounded border border-emerald-200">
                   Save ₹{totalDiscount.toLocaleString("en-IN")}
                 </span>
               )}
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold text-[#242424] tabular-nums leading-tight">
+              <span className="text-lg font-bold text-ink tabular-nums leading-tight">
                 ₹{finalTotal.toLocaleString("en-IN")}
               </span>
-              <span className="text-[11px] text-[#777777] underline decoration-stone-300 group-hover:text-stone-900 transition-colors">
+              <span className="text-xs text-muted underline decoration-stone-300 group-hover:text-ink transition-colors">
                 View items
               </span>
             </div>
@@ -1510,7 +1514,7 @@ export default function CheckoutPage() {
             type="submit"
             form="checkout-form"
             disabled={loading || paymentModalOpen || verifyingSuccess}
-            className="btn-luxury-primary px-5 py-3 text-xs tracking-[0.12em] shrink-0 disabled:opacity-50 flex items-center justify-center gap-2 shadow-md cursor-pointer"
+            className="btn-luxury-primary px-5 py-3 text-xs shrink-0 disabled:opacity-50 flex items-center justify-center gap-2 shadow-md cursor-pointer"
           >
             {loading || paymentModalOpen || verifyingSuccess ? (
               <span className="flex items-center gap-2">
@@ -1532,27 +1536,27 @@ export default function CheckoutPage() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed inset-0 z-[100] bg-[#141210]/70 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-night/70 backdrop-blur-xs flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-md bg-white border border-[#E8E6E1] rounded-[14px] shadow-2xl overflow-hidden">
-            <div className="bg-[#141210] px-6 py-5 border-b-2 border-[#9A7953] flex items-center justify-between">
+          <div className="w-full max-w-md bg-canvas border border-line rounded-[14px] shadow-2xl overflow-hidden">
+            <div className="bg-night px-6 py-5 border-b-2 border-brand flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4AF7A]">
+                <p className="text-xs font-bold text-brand-light">
                   256-Bit Encrypted Checkout
                 </p>
-                <h3 className="font-serif text-xl font-semibold text-white mt-0.5">
+                <h3 className="font-display text-xl font-semibold text-white mt-0.5">
                   {verifyingSuccess ? "Confirming Your Payment" : "Preparing Secure Payment"}
                 </h3>
               </div>
               <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-                <Loader2 size={20} className="text-[#D4AF7A] animate-spin" />
+                <Loader2 size={20} className="text-brand-light animate-spin" />
               </div>
             </div>
 
             <div className="p-6 space-y-5">
               {/* Step Progress Bar */}
               <div className="space-y-2">
-                <div className="flex justify-between text-xs font-semibold text-[#242424]">
+                <div className="flex justify-between text-xs font-semibold text-ink">
                   <span>
                     {verifyingSuccess
                       ? "Payment approved! Generating your order receipt..."
@@ -1562,7 +1566,7 @@ export default function CheckoutPage() {
                       ? `Generating encrypted ${GATEWAY_LABEL} session...`
                       : "Opening in-page payment window..."}
                   </span>
-                  <span className="text-[#9A7953] tabular-nums">
+                  <span className="text-brand-ink tabular-nums">
                     {verifyingSuccess
                       ? "100%"
                       : checkoutStage === 1
@@ -1574,7 +1578,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="w-full h-2 bg-[#E8E6E1] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#9A7953] to-[#D4AF7A] transition-all duration-500 ease-out rounded-full"
+                    className="h-full bg-gradient-to-r from-brand to-brand-light transition-all duration-500 ease-out rounded-full"
                     style={{
                       width: verifyingSuccess
                         ? "100%"
@@ -1601,18 +1605,18 @@ export default function CheckoutPage() {
                       key={step.id}
                       className={`flex items-center gap-2.5 ${
                         done
-                          ? "text-[#347A54] font-semibold"
+                          ? "text-stock font-semibold"
                           : active
-                          ? "text-[#141210] font-semibold"
-                          : "text-[#96928B]"
+                          ? "text-ink font-semibold"
+                          : "text-muted"
                       }`}
                     >
                       {done ? (
-                        <CheckCircle2 size={15} className="text-[#347A54] shrink-0" />
+                        <CheckCircle2 size={15} className="text-stock shrink-0" />
                       ) : active ? (
-                        <Loader2 size={15} className="text-[#9A7953] animate-spin shrink-0" />
+                        <Loader2 size={15} className="text-brand-ink animate-spin shrink-0" />
                       ) : (
-                        <span className="w-3.5 h-3.5 rounded-full border border-[#D4CFC7] inline-block shrink-0" />
+                        <span className="w-3.5 h-3.5 rounded-full border border-line-strong inline-block shrink-0" />
                       )}
                       <span>{step.label}</span>
                     </li>
@@ -1620,7 +1624,7 @@ export default function CheckoutPage() {
                 })}
               </ul>
 
-              <p className="text-[11px] text-[#777777] text-center pt-2 border-t border-[#E8E6E1]">
+              <p className="text-xs text-muted text-center pt-2 border-t border-line">
                 Please do not close or refresh this tab.
               </p>
             </div>

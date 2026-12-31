@@ -67,21 +67,21 @@ export default function LiveSalesPopups() {
         visible ? "translate-y-0 opacity-100 scale-100" : "translate-y-6 opacity-0 scale-95 pointer-events-none"
       }`}
     >
-      <div className="bg-[#fff0f3] text-[#ff385c] rounded-full w-9 h-9 flex items-center justify-center shrink-0 self-start mt-0.5">
+      <div className="bg-[#fff0f3] text-brand-ink rounded-full w-9 h-9 flex items-center justify-center shrink-0 self-start mt-0.5">
         <ShoppingCart size={16} strokeWidth={2} />
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-3 mb-0.5">
           <p className="text-[13px] font-semibold text-[#222222]">Verified order in {popup.city}</p>
-          <button onClick={() => setVisible(false)} className="text-[#929292] hover:text-[#222222] p-0.5 cursor-pointer">
+          <button onClick={() => setVisible(false)} className="text-muted hover:text-[#222222] p-0.5 cursor-pointer">
             <X size={13} />
           </button>
         </div>
         <p className="text-[12px] text-[#6a6a6a] leading-tight">
           {popup.name} just ordered <strong className="text-[#222222] font-semibold">{popup.product} EDP</strong>
-          {popup.promo && <span className="text-[#ff385c] font-medium ml-1 inline-block">{popup.promo}</span>}
+          {popup.promo && <span className="text-brand-ink font-medium ml-1 inline-block">{popup.promo}</span>}
         </p>
-        <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#929292]">
+        <div className="flex items-center gap-1.5 mt-1 text-xs text-muted">
           <MapPin size={10} />
           <span>{popup.time} • Free Express Shipping</span>
         </div>

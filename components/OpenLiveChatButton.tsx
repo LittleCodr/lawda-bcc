@@ -27,7 +27,7 @@ export default function OpenLiveChatButton({
       onClick={() => openLiveChat(prompt)}
       className={
         className ||
-        "inline-flex items-center justify-center gap-2 rounded-xl bg-[#222222] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9A7953] transition-colors cursor-pointer"
+        "inline-flex items-center justify-center gap-2 rounded-xl bg-night px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-ink transition-colors cursor-pointer"
       }
     >
       <MessageCircle size={16} />

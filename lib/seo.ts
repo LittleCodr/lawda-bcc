@@ -912,12 +912,8 @@ export function buildBrandSeoProfile(brand: BrandInfo, products: ProductSummary[
 
   const title = `Buy ${brand.name} Perfumes Online in India | Original ${brand.name} Fragrances | Octopus Perfumes`;
 
-  const descriptionParts = [
-    `Shop ${brand.count} authentic ${brand.name} fragrances in India starting at ${minPriceFmt}`,
-    concentrations.length > 0 ? `across ${concentrations.slice(0, 3).join(", ")}` : "",
-    "100% original sealed batch-coded bottles with free pan-India express shipping.",
-  ].filter(Boolean);
-  let metaDescription = descriptionParts.join(". ");
+  const formats = concentrations.length > 0 ? `, in ${concentrations.slice(0, 2).join(" and ")}` : "";
+  let metaDescription = `Shop ${brand.count} original ${brand.name} ${brand.count === 1 ? "perfume" : "perfumes"} in India from ${minPriceFmt.replace(/\.$/, "")}${formats}. Sealed, batch-coded bottles with free express shipping.`;
   if (metaDescription.length > 165) {
     metaDescription = metaDescription.slice(0, 162).replace(/[,\s.;]+$/, "") + "...";
   }

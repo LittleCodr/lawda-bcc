@@ -26,7 +26,7 @@ export default function LiveViewerCount() {
   return (
     <div className="flex items-center gap-1.5 text-rose-600 bg-rose-50 border border-rose-100 px-3 py-1.5 w-fit rounded-sm">
       <Eye size={14} className="animate-pulse" />
-      <p className="text-[11px] font-medium tracking-wide uppercase">{count} people looking</p>
+      <p className="text-xs font-medium">{count} people looking</p>
     </div>
   );
 }

@@ -29,7 +29,7 @@ export default function ProductCardCarousel({
 
   if (cleanImages.length === 0) {
     return (
-      <div className="w-full h-full flex items-center justify-center text-[#6a6a6a] bg-[#f7f7f7]">
+      <div className="w-full h-full flex items-center justify-center text-muted bg-surface">
         No Image
       </div>
     );
@@ -54,7 +54,7 @@ export default function ProductCardCarousel({
   };
 
   return (
-    <div className="relative w-full h-full aspect-square bg-[#f7f7f7] overflow-hidden group select-none">
+    <div className="relative w-full h-full aspect-square bg-surface overflow-hidden group select-none">
       {/* Active Carousel Image */}
       <div className="relative w-full h-full">
         <Image
@@ -76,7 +76,7 @@ export default function ProductCardCarousel({
             type="button"
             onClick={handlePrev}
             aria-label="Previous image"
-            className="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-white/90 hover:bg-white text-stone-800 rounded-full flex items-center justify-center shadow-md z-20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 active:scale-95"
+            className="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-canvas/90 hover:bg-canvas text-body rounded-full flex items-center justify-center shadow-md z-20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 active:scale-95"
           >
             <ChevronLeft size={16} />
           </button>
@@ -84,7 +84,7 @@ export default function ProductCardCarousel({
             type="button"
             onClick={handleNext}
             aria-label="Next image"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-white/90 hover:bg-white text-stone-800 rounded-full flex items-center justify-center shadow-md z-20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 active:scale-95"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-canvas/90 hover:bg-canvas text-body rounded-full flex items-center justify-center shadow-md z-20 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:scale-110 active:scale-95"
           >
             <ChevronRight size={16} />
           </button>
@@ -99,13 +99,13 @@ export default function ProductCardCarousel({
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`transition-all duration-200 rounded-full ${
                   currentIndex === idx
-                    ? "w-4 h-1.5 bg-[#222222] shadow-xs"
-                    : "w-1.5 h-1.5 bg-[#222222]/30 hover:bg-[#222222]/60"
+                    ? "w-4 h-1.5 bg-night shadow-xs"
+                    : "w-1.5 h-1.5 bg-night/30 hover:bg-night/60"
                 }`}
               />
             ))}
             {cleanImages.length > 7 && (
-              <span className="text-[9px] font-bold text-[#222222]/70 ml-0.5">
+              <span className="text-xs font-bold text-ink/70 ml-0.5">
                 +{cleanImages.length - 7}
               </span>
             )}
@@ -115,7 +115,7 @@ export default function ProductCardCarousel({
 
       {/* Multiple Images Badge */}
       {cleanImages.length > 1 && (
-        <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-xs text-white text-[10px] font-medium px-2 py-0.5 rounded-full z-10 opacity-75 group-hover:opacity-100 transition-opacity">
+        <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-xs text-white text-xs font-medium px-2 py-0.5 rounded-full z-10 opacity-75 group-hover:opacity-100 transition-opacity">
           {currentIndex + 1}/{cleanImages.length}
         </div>
       )}

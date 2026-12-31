@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import ShimmerImage from "@/components/ShimmerImage";
 import Link from "next/link";
 import { ChevronDown, ExternalLink } from "lucide-react";
-import { getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
+import { formatPriceINR, getOfficialBuyOctopusUrl } from "@/lib/catalog-types";
 
 interface Perfume {
   id: number;
@@ -84,12 +84,12 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
   return (
     <div className="space-y-16">
       {/* Category Filter Pills (Airbnb Category Strip) */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#ebebeb] pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
         <div>
-          <h2 className="text-[22px] font-semibold text-[#222222] tracking-tight">
+          <h2 className="text-[22px] font-semibold text-ink tracking-tight">
             The Complete 50ML EDP Lineup
           </h2>
-          <p className="text-[14px] text-[#6a6a6a] mt-1">
+          <p className="text-[14px] text-muted mt-1">
             Showing all {filteredPerfumes.length} official niche fragrances by Octopus Perfume
           </p>
         </div>
@@ -107,8 +107,8 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
               onClick={() => setFilter(tab.id)}
               className={`px-4 py-2 rounded-full text-[13px] font-medium transition-all cursor-pointer ${
                 filter === tab.id
-                  ? "bg-[#222222] text-white border border-[#222222]"
-                  : "bg-white text-[#222222] border border-[#dddddd] hover:border-[#222222]"
+                  ? "bg-night text-white border border-ink"
+                  : "bg-canvas text-ink border border-line-strong hover:border-ink"
               }`}
             >
               {tab.label}
@@ -127,40 +127,34 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
               key={perfume.handle}
               className="group flex flex-col relative"
             >
-              {/* Photo Plate (14px Corner Clipping) */}
-              <div className="relative aspect-square rounded-[14px] overflow-hidden bg-[#f7f7f7] group-hover:shadow-airbnb-hover transition-shadow duration-300">
-                {/* Floating "Guest favorite" Badge */}
-                <div className="guest-favorite-badge">
-                  <span>Guest favorite</span>
-                </div>
-
+              {/* Photo */}
+              <div className="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-surface group-hover:shadow-airbnb-hover transition-shadow duration-300">
                 <div className="absolute top-3 right-3 z-20">
-                  <span className="text-[11px] font-medium bg-white text-[#222222] px-2.5 py-0.5 rounded-full shadow-xs">
+                  <span className="text-xs font-medium bg-canvas text-ink px-2.5 py-0.5 rounded-full shadow-xs">
                     {perfume.gender}
                   </span>
                 </div>
 
                 <Link
                   href={`/harsh-beniwal/octopus/perfumes/${perfume.handle}`}
-                  className="w-full h-full relative flex items-center justify-center p-6"
+                  className="block w-full h-full"
                 >
-                  <Image
+                  <ShimmerImage
                     src={primaryImg}
                     alt={`${perfume.title} - Octopus Perfume EDP`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-contain p-4 group-hover:scale-105 transition-all duration-400"
+                    loading="lazy"
+                    sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 92vw"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-[scale] duration-300"
                   />
                 </Link>
 
                 {/* Quick Official Buy CTA Bar (Desktop) */}
-                <div className="absolute inset-x-3 bottom-3 translate-y-[120%] group-hover:translate-y-0 transition-transform duration-200 z-20 hidden sm:block">
+                <div className="absolute inset-x-3 bottom-3 translate-y-[150%] group-hover:translate-y-0 group-focus-within:translate-y-0 transition-[translate] duration-200 z-20 hidden sm:block">
                   <a
                     href={getOfficialBuyOctopusUrl(perfume.handle)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-[#1F1D1B] hover:bg-[#9A7953] active:scale-95 text-white py-2.5 rounded-[8px] text-[13px] font-semibold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                    className="w-full bg-night hover:bg-brand-ink active:scale-95 text-white py-2.5 rounded-[8px] text-[13px] font-semibold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                   >
                     <span>Buy on BuyOctopus.com</span>
                     <ExternalLink size={14} />
@@ -172,30 +166,30 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
               <div className="mt-3 flex flex-col gap-1">
                 <div className="flex items-baseline justify-between gap-2">
                   <Link href={`/harsh-beniwal/octopus/perfumes/${perfume.handle}`} className="flex-1 truncate">
-                    <h3 className="text-[15px] font-semibold text-[#222222] hover:text-[#ff385c] transition-colors truncate">
+                    <h3 className="text-[15px] font-semibold text-ink hover:text-brand-ink transition-colors truncate">
                       {perfume.title}
                       {perfume.handle === "somersault" ? " (Summer Salt)" : ""}
                     </h3>
                   </Link>
-                  <span className="text-[11px] font-semibold text-[#9A7953] uppercase tracking-wider shrink-0">
+                  <span className="text-xs font-semibold text-brand-ink shrink-0">
                     50ML EDP
                   </span>
                 </div>
 
-                <p className="text-[13px] text-[#6a6a6a] truncate">
+                <p className="text-[13px] text-muted truncate">
                   Inspired by {perfume.inspiredBy}
                 </p>
 
-                <p className="text-[13px] text-[#6a6a6a] truncate">
+                <p className="text-[13px] text-muted truncate">
                   25%+ French Oils • 12H Longevity
                 </p>
 
                 <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-[15px] font-semibold text-[#222222]">
-                    ₹{perfume.price}
+                  <span className="text-[15px] font-semibold text-ink">
+                    {formatPriceINR(perfume.price)}
                   </span>
-                  <span className="text-[13px] text-[#6a6a6a]">total</span>
-                  <span className="text-[12px] text-[#ff385c] font-medium ml-auto">
+                  <span className="text-[13px] text-muted">total</span>
+                  <span className="text-[12px] text-brand-ink font-medium ml-auto">
                     Save {perfume.discountPercent}%
                   </span>
                 </div>
@@ -206,14 +200,14 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
                     href={getOfficialBuyOctopusUrl(perfume.handle)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 bg-[#1F1D1B] active:bg-[#9A7953] text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-xs"
+                    className="flex-1 bg-night active:bg-brand-ink text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-xs"
                   >
                     <span>Buy on BuyOctopus</span>
                     <ExternalLink size={13} />
                   </a>
                   <Link
                     href={`/harsh-beniwal/octopus/perfumes/${perfume.handle}`}
-                    className="px-3.5 py-2 bg-white text-[#222222] border border-[#dddddd] rounded-lg text-xs font-semibold active:scale-95 transition-all text-center"
+                    className="px-3.5 py-2 bg-canvas text-ink border border-line-strong rounded-lg text-xs font-semibold active:scale-95 transition-all text-center"
                   >
                     Details
                   </Link>
@@ -225,71 +219,71 @@ export default function HarshBeniwalPerfumesClient({ perfumes }: HarshBeniwalPer
       </div>
 
       {/* Brand & Quality Highlights Section (Airbnb Host Card / Editorial Band) */}
-      <section className="bg-[#f7f7f7] border border-[#ebebeb] rounded-[16px] p-8 md:p-12 text-[#222222]">
+      <section className="bg-surface border border-line rounded-[16px] p-8 md:p-12 text-ink">
         <div className="max-w-2xl mx-auto text-center space-y-3">
-          <span className="text-[12px] font-semibold uppercase tracking-wider text-[#ff385c]">
+          <span className="text-[12px] font-semibold text-brand-ink">
             Formulation Standard
           </span>
-          <h2 className="text-[26px] md:text-[30px] font-semibold text-[#222222]">
+          <h2 className="text-[26px] md:text-[30px] font-semibold text-ink">
             Why Octopus Perfume Stands Apart
           </h2>
-          <p className="text-[15px] text-[#6a6a6a] leading-relaxed">
+          <p className="text-[15px] text-muted leading-relaxed">
             Every bottle is blended with imported French absolute perfume oils, macerated for maximum depth, and bottled at 25%+ Eau De Parfum concentration to withstand humid Indian conditions with 12+ hours of consistent sillage.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 pt-10 border-t border-[#dddddd] text-center">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 pt-10 border-t border-line-strong text-center">
           <div className="space-y-1">
-            <div className="text-[28px] font-bold text-[#222222]">25%+</div>
-            <div className="text-[13px] font-semibold text-[#222222]">Oil Concentration</div>
-            <div className="text-[12px] text-[#6a6a6a]">Eau De Parfum grade</div>
+            <div className="text-[28px] font-bold text-ink">25%+</div>
+            <div className="text-[13px] font-semibold text-ink">Oil Concentration</div>
+            <div className="text-[12px] text-muted">Eau De Parfum grade</div>
           </div>
           <div className="space-y-1">
-            <div className="text-[28px] font-bold text-[#222222]">12+ Hrs</div>
-            <div className="text-[13px] font-semibold text-[#222222]">Projection & Sillage</div>
-            <div className="text-[12px] text-[#6a6a6a]">All-day wear guarantee</div>
+            <div className="text-[28px] font-bold text-ink">12+ Hrs</div>
+            <div className="text-[13px] font-semibold text-ink">Projection & Sillage</div>
+            <div className="text-[12px] text-muted">All-day wear guarantee</div>
           </div>
           <div className="space-y-1">
-            <div className="text-[28px] font-bold text-[#222222]">IFRA</div>
-            <div className="text-[13px] font-semibold text-[#222222]">Certified Safe</div>
-            <div className="text-[12px] text-[#6a6a6a]">Dermatologically clean</div>
+            <div className="text-[28px] font-bold text-ink">IFRA</div>
+            <div className="text-[13px] font-semibold text-ink">Certified Safe</div>
+            <div className="text-[12px] text-muted">Dermatologically clean</div>
           </div>
           <div className="space-y-1">
-            <div className="text-[28px] font-bold text-[#222222]">100% Free</div>
-            <div className="text-[13px] font-semibold text-[#222222]">Naseem Aqua 10ML Decant</div>
-            <div className="text-[12px] text-[#6a6a6a]">Included with every order</div>
+            <div className="text-[28px] font-bold text-ink">100% Free</div>
+            <div className="text-[13px] font-semibold text-ink">Naseem Aqua 10ML Decant</div>
+            <div className="text-[12px] text-muted">Included with every order</div>
           </div>
         </div>
       </section>
 
       {/* FAQ Section (Airbnb Clean Accordion Style) */}
       <section className="max-w-3xl mx-auto space-y-6 pt-6">
-        <div className="text-left space-y-1 pb-4 border-b border-[#ebebeb]">
-          <h2 className="text-[22px] font-semibold text-[#222222]">
+        <div className="text-left space-y-1 pb-4 border-b border-line">
+          <h2 className="text-[22px] font-semibold text-ink">
             Frequently Asked Questions
           </h2>
-          <p className="text-[14px] text-[#6a6a6a]">
+          <p className="text-[14px] text-muted">
             Everything you need to know about ordering Octopus Perfume perfumes
           </p>
         </div>
 
-        <div className="divide-y divide-[#ebebeb]">
+        <div className="divide-y divide-line">
           {faqs.map((faq, idx) => (
             <div key={idx} className="py-4">
               <button
                 onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                className="w-full text-left flex items-center justify-between gap-4 font-medium text-[16px] text-[#222222] hover:text-[#ff385c] transition-colors cursor-pointer py-1"
+                className="w-full text-left flex items-center justify-between gap-4 font-medium text-[16px] text-ink hover:text-brand-ink transition-colors cursor-pointer py-1"
               >
                 <span>{faq.q}</span>
                 <ChevronDown
                   size={18}
-                  className={`text-[#6a6a6a] transition-transform duration-200 shrink-0 ${
-                    activeFaq === idx ? "rotate-180 text-[#222222]" : ""
+                  className={`text-muted transition-transform duration-200 shrink-0 ${
+                    activeFaq === idx ? "rotate-180 text-ink" : ""
                   }`}
                 />
               </button>
               {activeFaq === idx && (
-                <div className="pt-3 pb-2 text-[14px] text-[#6a6a6a] leading-relaxed">
+                <div className="pt-3 pb-2 text-[14px] text-muted leading-relaxed">
                   {faq.a}
                 </div>
               )}

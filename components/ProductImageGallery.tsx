@@ -38,6 +38,7 @@ export default function ProductImageGallery({
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const [isZooming, setIsZooming] = useState(false);
+  const [hasSwitched, setHasSwitched] = useState(false);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -46,7 +47,10 @@ export default function ProductImageGallery({
     setPrevSelectedSrc(selectedImageSrc);
     if (selectedImageSrc) {
       const found = safeImages.findIndex((im) => im.src === selectedImageSrc);
-      if (found >= 0) setActiveIndex(found);
+      if (found >= 0 && found !== activeIndex) {
+        setActiveIndex(found);
+        setHasSwitched(true);
+      }
     }
   }
 
@@ -59,9 +63,11 @@ export default function ProductImageGallery({
 
   const current = safeImages[activeIndex] || safeImages[0];
 
-  const stepImage = (dir: -1 | 1) => {
-    setActiveIndex((prev) => (prev + dir + safeImages.length) % safeImages.length);
+  const showImage = (next: number) => {
+    setHasSwitched(true);
+    setActiveIndex((next + safeImages.length) % safeImages.length);
   };
+  const stepImage = (dir: -1 | 1) => showImage(activeIndex + dir);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -74,10 +80,10 @@ export default function ProductImageGallery({
     <div className="space-y-3.5">
       {/* Main Studio Stage */}
       <div
-        onMouseEnter={() => setIsZooming(true)}
-        onMouseLeave={() => setIsZooming(false)}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setIsZooming(true)}
+        onPointerLeave={() => setIsZooming(false)}
         onMouseMove={handleMouseMove}
-        className="relative aspect-square w-full rounded-[10px] border border-[#E8E6E1] bg-[#F7F6F3] overflow-hidden select-none group"
+        className="plate relative aspect-square w-full rounded-[20px] border border-line overflow-hidden select-none group"
       >
         <ShimmerImage
           key={current.src}
@@ -85,34 +91,37 @@ export default function ProductImageGallery({
           alt={current.alt || `${productTitle} front view`}
           width={800}
           height={800}
+          widths={[540, 900, 1600]}
+          // Zooming asks for the large photo; until then the screen-sized one is enough
+          sizes={isZooming ? "1600px" : "(min-width: 1024px) 640px, 92vw"}
           priority={activeIndex === 0}
           loading={activeIndex === 0 ? "eager" : "lazy"}
           fetchPriority={activeIndex === 0 ? "high" : undefined}
-          showSpinner={activeIndex !== 0}
           style={
             isZooming
               ? {
                   transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-                  transform: "scale(1.35)",
+                  transform: "scale(2.2)",
                 }
               : undefined
           }
-          className="w-full h-full object-contain p-5 sm:p-8 transition-transform duration-200 cursor-zoom-in"
+          wrapperClassName={hasSwitched ? "sweep-in" : ""}
+          className="w-full h-full object-contain p-5 sm:p-8 transition-transform duration-200 motion-reduce:transition-none cursor-zoom-in"
           onClick={() => setLightboxOpen(true)}
         />
 
         {/* Top-left Status / Savings Badge */}
         <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 pointer-events-none">
           {!available ? (
-            <span className="bg-[#242424] text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-[4px]">
+            <span className="bg-night text-white text-xs font-semibold px-2.5 py-1 rounded-[4px]">
               Sold Out
             </span>
           ) : discountPct > 0 ? (
-            <span className="bg-[#B83232] text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[4px]">
+            <span className="bg-brand-ink text-white text-xs font-bold px-2.5 py-1 rounded-[4px]">
               Save {discountPct}%
             </span>
           ) : isFlagship ? (
-            <span className="bg-[#9A7953] text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-[4px]">
+            <span className="bg-brand-ink text-white text-xs font-semibold px-2.5 py-1 rounded-[4px]">
               25%+ French Oil EDP
             </span>
           ) : null}
@@ -123,7 +132,7 @@ export default function ProductImageGallery({
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label="Open full-screen photo lightbox"
-          className="absolute top-3.5 right-3.5 p-2 rounded-full bg-white/90 hover:bg-white border border-[#E8E6E1] text-[#242424] shadow-sm transition-colors cursor-pointer"
+          className="absolute top-3.5 right-3.5 p-2 rounded-full bg-canvas/90 hover:bg-canvas border border-line text-ink shadow-sm transition-colors cursor-pointer"
         >
           <Maximize2 size={15} />
         </button>
@@ -135,7 +144,7 @@ export default function ProductImageGallery({
               type="button"
               onClick={() => stepImage(-1)}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E8E6E1] text-[#242424] flex items-center justify-center shadow-sm cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-canvas/90 hover:bg-canvas border border-line text-ink flex items-center justify-center shadow-sm cursor-pointer"
             >
               <ChevronLeft size={16} />
             </button>
@@ -143,12 +152,12 @@ export default function ProductImageGallery({
               type="button"
               onClick={() => stepImage(1)}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E8E6E1] text-[#242424] flex items-center justify-center shadow-sm cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-canvas/90 hover:bg-canvas border border-line text-ink flex items-center justify-center shadow-sm cursor-pointer"
             >
               <ChevronRight size={16} />
             </button>
 
-            <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 border border-[#E8E6E1] text-[11px] font-medium text-[#5C5954] tabular-nums">
+            <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-canvas/90 border border-line text-xs font-medium text-muted tabular-nums">
               {activeIndex + 1} / {safeImages.length}
             </span>
           </>
@@ -162,13 +171,13 @@ export default function ProductImageGallery({
             <button
               key={`${img.src}-${idx}`}
               type="button"
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => showImage(idx)}
               aria-label={`View image ${idx + 1} of ${productTitle}`}
               aria-pressed={activeIndex === idx}
-              className={`shrink-0 w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-[8px] bg-[#F7F6F3] p-1.5 border-2 transition-colors cursor-pointer ${
+              className={`shrink-0 w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] plate rounded-[12px] p-1.5 border-2 transition-colors cursor-pointer ${
                 activeIndex === idx
-                  ? "border-[#1F1D1B]"
-                  : "border-[#E8E6E1] hover:border-[#D4CFC7]"
+                  ? "border-ink"
+                  : "border-line hover:border-line-strong"
               }`}
             >
               <ShimmerImage
@@ -176,6 +185,7 @@ export default function ProductImageGallery({
                 alt={img.alt || `${productTitle} gallery image ${idx + 1}`}
                 width={78}
                 height={78}
+                sizes="80px"
                 loading="lazy"
                 className="w-full h-full object-contain"
               />
@@ -208,27 +218,28 @@ export default function ProductImageGallery({
         aria-label={`Zoomed view of ${productTitle}`}
         className="fc-dialog w-full max-w-4xl p-4 sm:p-6"
       >
-        <div className="bg-white rounded-[12px] border border-[#E8E6E1] overflow-hidden shadow-2xl">
-          <div className="px-5 py-3.5 border-b border-[#E8E6E1] flex items-center justify-between bg-[#F7F6F3]">
-            <p className="text-xs sm:text-sm font-semibold text-[#242424] truncate pr-4">
+        <div className="bg-canvas rounded-[12px] border border-line overflow-hidden shadow-2xl">
+          <div className="px-5 py-3.5 border-b border-line flex items-center justify-between bg-surface">
+            <p className="text-xs sm:text-sm font-semibold text-ink truncate pr-4">
               {productTitle}
             </p>
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
               aria-label="Close zoomed image"
-              className="p-1.5 rounded-full hover:bg-white text-[#242424] cursor-pointer"
+              className="p-1.5 rounded-full hover:bg-canvas text-ink cursor-pointer"
             >
               <X size={18} />
             </button>
           </div>
 
-          <div className="relative aspect-square sm:aspect-[16/10] bg-[#F7F6F3] p-4 sm:p-8 flex items-center justify-center">
+          <div className="plate relative aspect-square sm:aspect-[16/10] p-4 sm:p-8 flex items-center justify-center">
             <ShimmerImage
               key={`lb-${current.src}`}
               src={current.src}
               alt={current.alt || productTitle}
-              showSpinner={true}
+              widths={[900, 1600]}
+              sizes="100vw"
               wrapperClassName="flex items-center justify-center"
               className="w-full h-full object-contain"
             />
@@ -238,7 +249,7 @@ export default function ProductImageGallery({
                   type="button"
                   onClick={() => stepImage(-1)}
                   aria-label="Previous lightbox photo"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-[#E8E6E1] text-[#242424] flex items-center justify-center shadow cursor-pointer"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-canvas border border-line text-ink flex items-center justify-center shadow cursor-pointer"
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -246,7 +257,7 @@ export default function ProductImageGallery({
                   type="button"
                   onClick={() => stepImage(1)}
                   aria-label="Next lightbox photo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-[#E8E6E1] text-[#242424] flex items-center justify-center shadow cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-canvas border border-line text-ink flex items-center justify-center shadow cursor-pointer"
                 >
                   <ChevronRight size={18} />
                 </button>

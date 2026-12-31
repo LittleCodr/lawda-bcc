@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import ShimmerImage from "@/components/ShimmerImage";
 import { Check, Copy, Tag, Sparkles, ShieldCheck, Truck, Gift, ArrowRight } from "lucide-react";
 
 interface Coupon {
@@ -109,14 +109,14 @@ export default function CouponCodeClient() {
       {/* Active Coupons Grid */}
       <section>
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3">
             <Tag size={13} className="text-amber-700" />
             Verified Active Today
           </div>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-ink">
             Latest Octopus Perfume Coupon Codes & Deals
           </h2>
-          <p className="text-sm text-stone-600 mt-2">
+          <p className="text-sm text-muted mt-2">
             Click &quot;Copy Code&quot; and paste at checkout to receive immediate discounts on original Octopus Perfume fragrances.
           </p>
         </div>
@@ -130,21 +130,21 @@ export default function CouponCodeClient() {
                 className={`relative rounded-2xl p-6 sm:p-8 border transition-all ${
                   coupon.isPopular
                     ? "bg-gradient-to-br from-amber-50 via-white to-stone-50 border-amber-300 shadow-md ring-1 ring-amber-400/40"
-                    : "bg-white border-stone-200 shadow-xs hover:shadow-sm"
+                    : "bg-canvas border-line shadow-xs hover:shadow-sm"
                 }`}
               >
                 {coupon.isPopular && (
-                  <span className="absolute -top-3 right-6 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-xs">
+                  <span className="absolute -top-3 right-6 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-xs">
                     Official · 5% OFF ₹5,000+
                   </span>
                 )}
 
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
-                    <span className="inline-block text-xs font-bold uppercase tracking-widest text-amber-800">
+                    <span className="inline-block text-xs font-bold text-amber-800">
                       {coupon.discount}
                     </span>
-                    <h3 className="text-lg font-serif font-bold text-stone-900 mt-1">
+                    <h3 className="text-lg font-display font-bold text-ink mt-1">
                       {coupon.title}
                     </h3>
                   </div>
@@ -153,14 +153,14 @@ export default function CouponCodeClient() {
                   </div>
                 </div>
 
-                <p className="text-xs text-stone-600 leading-relaxed mb-6">
+                <p className="text-xs text-muted leading-relaxed mb-6">
                   {coupon.description}
                 </p>
 
                 {/* Coupon Code Strip */}
-                <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-stone-100/80 border border-stone-200 mb-4">
-                  <div className="px-3 py-1 bg-white rounded-lg border border-stone-300">
-                    <span className="font-mono text-base font-extrabold tracking-wider text-stone-900">
+                <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-surface/80 border border-line mb-4">
+                  <div className="px-3 py-1 bg-canvas rounded-lg border border-line-strong">
+                    <span className="font-mono text-base font-extrabold text-ink">
                       {coupon.code}
                     </span>
                   </div>
@@ -170,7 +170,7 @@ export default function CouponCodeClient() {
                     className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                       isCopied
                         ? "bg-emerald-600 text-white shadow-xs"
-                        : "bg-stone-900 hover:bg-black text-white"
+                        : "bg-night hover:bg-black text-white"
                     }`}
                   >
                     {isCopied ? (
@@ -185,7 +185,7 @@ export default function CouponCodeClient() {
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-stone-500 font-medium">
+                <div className="flex items-center justify-between text-xs text-muted font-medium">
                   <span>✓ {coupon.validUntil}</span>
                   <span>{coupon.minSpend}</span>
                 </div>
@@ -196,13 +196,13 @@ export default function CouponCodeClient() {
       </section>
 
       {/* Best Sellers Price with Coupon Applied */}
-      <section className="bg-stone-900 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+      <section className="bg-night text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden">
         <div className="relative z-10">
           <div className="max-w-2xl mb-8">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest">
+            <span className="text-amber-400 text-xs font-bold">
               Instant Savings Simulation
             </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-white mt-1">
               Popular Octopus Perfumes + Code OCTOPUS5 Eligibility
             </h2>
             <p className="text-xs sm:text-sm text-stone-300 mt-2">
@@ -218,39 +218,40 @@ export default function CouponCodeClient() {
               >
                 <div>
                   <div className="relative aspect-square w-full rounded-xl overflow-hidden mb-4 bg-stone-950">
-                    <Image
+                    <ShimmerImage
                       src={perfume.image}
                       alt={perfume.name}
-                      fill
-                      className="object-contain p-2"
+                      loading="lazy"
+                    sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 92vw"
+                    className="w-full h-full object-contain p-2"
                     />
                   </div>
-                  <h3 className="font-serif font-bold text-base text-white">
+                  <h3 className="font-display font-bold text-base text-white">
                     {perfume.name}
                   </h3>
-                  <p className="text-[11px] text-stone-400 mt-1 line-clamp-1">
+                  <p className="text-xs text-stone-300 mt-1 line-clamp-1">
                     {perfume.subtitle}
                   </p>
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-white/10">
                   <div className="flex items-baseline gap-2 mb-1">
-                    <span className="text-xl font-bold text-amber-400 font-serif">
+                    <span className="text-xl font-bold text-amber-400 font-display">
                       {perfume.couponPrice}
                     </span>
-                    <span className="text-xs text-stone-500 line-through">
+                    <span className="text-xs text-stone-300 line-through">
                       {perfume.originalPrice}
                     </span>
-                    <span className="text-[10px] text-emerald-400 font-semibold ml-auto">
+                    <span className="text-xs text-emerald-400 font-semibold ml-auto">
                       Save ₹800 vs MRP
                     </span>
                   </div>
-                  <span className="text-[10px] text-stone-400 block mb-3">
+                  <span className="text-xs text-stone-300 block mb-3">
                     Eligible for extra 5% OFF (₹5,000+ orders) with <strong className="text-white font-mono">OCTOPUS5</strong>
                   </span>
                   <Link
                     href={`/products/${perfume.slug}`}
-                    className="w-full py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs uppercase tracking-wider rounded-lg text-center block transition-all"
+                    className="w-full py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs rounded-lg text-center block transition-all"
                   >
                     Shop Bottle
                   </Link>
@@ -263,67 +264,67 @@ export default function CouponCodeClient() {
 
       {/* Trust & Guarantee Section */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="p-6 rounded-2xl bg-white border border-stone-200 text-center space-y-2">
+        <div className="p-6 rounded-2xl bg-canvas border border-line text-center space-y-2">
           <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto mb-3">
             <ShieldCheck size={22} />
           </div>
-          <h3 className="font-serif font-bold text-base text-stone-900">100% Original Bottles</h3>
-          <p className="text-xs text-stone-600">
+          <h3 className="font-display font-bold text-base text-ink">100% Original Bottles</h3>
+          <p className="text-xs text-muted">
             Guaranteed authentic Octopus Perfume perfumes directly from the official flagship warehouse.
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-white border border-stone-200 text-center space-y-2">
+        <div className="p-6 rounded-2xl bg-canvas border border-line text-center space-y-2">
           <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto mb-3">
             <Truck size={22} />
           </div>
-          <h3 className="font-serif font-bold text-base text-stone-900">Free Express Air Shipping</h3>
-          <p className="text-xs text-stone-600">
+          <h3 className="font-display font-bold text-base text-ink">Free Express Air Shipping</h3>
+          <p className="text-xs text-muted">
             Complimentary express pan-India delivery dispatched within 24 hours with real-time tracking.
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-white border border-stone-200 text-center space-y-2">
+        <div className="p-6 rounded-2xl bg-canvas border border-line text-center space-y-2">
           <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto mb-3">
             <Gift size={22} />
           </div>
-          <h3 className="font-serif font-bold text-base text-stone-900">Free Naseem Aqua 10ML Decant</h3>
-          <p className="text-xs text-stone-600">
+          <h3 className="font-display font-bold text-base text-ink">Free Naseem Aqua 10ML Decant</h3>
+          <p className="text-xs text-muted">
             Every order includes a Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women completely free.
           </p>
         </div>
       </section>
 
       {/* How to Apply Guide */}
-      <section className="bg-stone-50 border border-stone-200 rounded-3xl p-8 sm:p-10">
-        <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mb-6 text-center">
+      <section className="bg-surface border border-line rounded-3xl p-8 sm:p-10">
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-ink mb-6 text-center">
           How to Redeem Octopus Perfume Coupon Code in 3 Simple Steps
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-2">
-            <span className="w-8 h-8 rounded-full bg-stone-900 text-white font-bold text-sm flex items-center justify-center">
+            <span className="w-8 h-8 rounded-full bg-night text-white font-bold text-sm flex items-center justify-center">
               1
             </span>
-            <h3 className="font-serif font-bold text-base text-stone-900">Select Your Fragrance</h3>
-            <p className="text-xs text-stone-600">
+            <h3 className="font-display font-bold text-base text-ink">Select Your Fragrance</h3>
+            <p className="text-xs text-muted">
               Browse our collection of 50ML Eau De Parfums (Overlord, Rhapsody, Mirage, Paradox, Promised, Outlaw) and click &quot;Buy Now&quot;.
             </p>
           </div>
           <div className="space-y-2">
-            <span className="w-8 h-8 rounded-full bg-stone-900 text-white font-bold text-sm flex items-center justify-center">
+            <span className="w-8 h-8 rounded-full bg-night text-white font-bold text-sm flex items-center justify-center">
               2
             </span>
-            <h3 className="font-serif font-bold text-base text-stone-900">Paste Coupon at Checkout</h3>
-            <p className="text-xs text-stone-600">
-              In the order summary section on ₹5,000+ carts, paste <strong className="font-mono text-stone-900">OCTOPUS5</strong> and click &quot;Apply&quot;.
+            <h3 className="font-display font-bold text-base text-ink">Paste Coupon at Checkout</h3>
+            <p className="text-xs text-muted">
+              In the order summary section on ₹5,000+ carts, paste <strong className="font-mono text-ink">OCTOPUS5</strong> and click &quot;Apply&quot;.
             </p>
           </div>
           <div className="space-y-2">
-            <span className="w-8 h-8 rounded-full bg-stone-900 text-white font-bold text-sm flex items-center justify-center">
+            <span className="w-8 h-8 rounded-full bg-night text-white font-bold text-sm flex items-center justify-center">
               3
             </span>
-            <h3 className="font-serif font-bold text-base text-stone-900">Enjoy Instant Savings</h3>
-            <p className="text-xs text-stone-600">
+            <h3 className="font-display font-bold text-base text-ink">Enjoy Instant Savings</h3>
+            <p className="text-xs text-muted">
               Watch your total reduce instantly. Complete payment via UPI, Debit/Credit Card, or NetBanking with zero shipping fee!
             </p>
           </div>

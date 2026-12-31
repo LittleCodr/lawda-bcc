@@ -28,15 +28,9 @@ import {
   Compass,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import {
-  collection,
-  addDoc,
-  getDocs,
-  query,
-  where,
-  serverTimestamp,
-} from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { whenIdle } from "@/lib/when-idle";
+import { photoSrcSet } from "@/lib/photo-sizes";
+import { fetchReviews, saveReview, type ReviewItem } from "@/lib/reviews";
 import { useCartStore } from "@/lib/store";
 import { trackEcommerceEvent } from "@/lib/analytics";
 import {
@@ -62,15 +56,6 @@ export interface BrunSiblingCard {
   summary: string;
   image: string;
   isCurrent?: boolean;
-}
-
-interface ReviewItem {
-  id: string;
-  author: string;
-  rating: number;
-  title: string;
-  comment: string;
-  createdAt?: string;
 }
 
 interface FrenchAvenueEauDeBrunClientProps {
@@ -281,36 +266,12 @@ export default function FrenchAvenueEauDeBrunClient({
 
   useEffect(() => {
     let active = true;
-    async function loadReviews() {
-      try {
-        const q = query(
-          collection(db, "reviews"),
-          where("productHandle", "==", product.handle)
-        );
-        const snap = await getDocs(q);
-        if (!active) return;
-        const loaded: ReviewItem[] = [];
-        snap.forEach((doc) => {
-          const d = doc.data();
-          loaded.push({
-            id: doc.id,
-            author: String(d.author || "Verified Collector"),
-            rating: Number(d.rating) || 5,
-            title: String(d.title || ""),
-            comment: String(d.comment || ""),
-            createdAt: d.createdAt?.toDate
-              ? d.createdAt.toDate().toLocaleDateString("en-IN")
-              : undefined,
-          });
-        });
-        setReviews(loaded);
-      } catch {
-        if (active) setReviews([]);
-      } finally {
-        if (active) setReviewsLoading(false);
-      }
-    }
-    loadReviews();
+    whenIdle(() =>
+      fetchReviews(product.handle)
+        .then((loaded) => active && setReviews(loaded))
+        .catch(() => active && setReviews([]))
+        .finally(() => active && setReviewsLoading(false))
+    );
     return () => {
       active = false;
     };
@@ -434,26 +395,14 @@ export default function FrenchAvenueEauDeBrunClient({
     }
     setRevSubmitting(true);
     try {
-      const payload = {
+      const saved = await saveReview({
         productHandle: product.handle,
         author: revName.trim(),
         rating: revRating,
         title: revTitle.trim(),
         comment: revBody.trim(),
-        createdAt: serverTimestamp(),
-      };
-      const docRef = await addDoc(collection(db, "reviews"), payload);
-      setReviews((prev) => [
-        {
-          id: docRef.id,
-          author: payload.author,
-          rating: payload.rating,
-          title: payload.title,
-          comment: payload.comment,
-          createdAt: "Just now",
-        },
-        ...prev,
-      ]);
+      });
+      setReviews((prev) => [saved, ...prev]);
       setRevName("");
       setRevTitle("");
       setRevBody("");
@@ -474,10 +423,10 @@ export default function FrenchAvenueEauDeBrunClient({
       : null;
 
   return (
-    <div className="bg-[#FAF8F4] text-[#1D1B18] min-h-screen selection:bg-[#C69249]/25">
+    <div className="theme-light bg-[#FAF8F4] text-[#1D1B18] min-h-screen selection:bg-[#C69249]/25">
       {/* Top Launch Strip */}
       <div className="bg-[#161411] text-[#F5EFE6] border-b border-[#2E2922]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-xs">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C69249]/20 border border-[#C69249]/40 text-[#F3D39C] font-semibold uppercase tracking-[0.12em]">
               <Sun size={12} /> 2026 India Arrival · Sunlit Brun Chapter
@@ -525,6 +474,8 @@ export default function FrenchAvenueEauDeBrunClient({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={activePhoto.src}
+                  srcSet={photoSrcSet(activePhoto.src, [480, 900])}
+                  sizes="(min-width: 1024px) 640px, 92vw"
                   alt={activePhoto.alt}
                   width={activePhoto.width}
                   height={activePhoto.height}
@@ -554,14 +505,16 @@ export default function FrenchAvenueEauDeBrunClient({
                     aria-label={`View ${item.label}`}
                     className={`rounded-[10px] overflow-hidden border transition-all cursor-pointer bg-white ${
                       selected
-                        ? "border-[#9A6E34] ring-2 ring-[#C69249]/35"
-                        : "border-[#E7E1D7] hover:border-[#9A6E34]/60 opacity-80 hover:opacity-100"
+                        ? "border-[#84591F] ring-2 ring-[#C69249]/35"
+                        : "border-[#E7E1D7] hover:border-[#84591F]/60 opacity-80 hover:opacity-100"
                     }`}
                   >
                     <div className="aspect-square bg-[#F4F1EA] p-1.5 flex items-center justify-center">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={item.src}
+                        srcSet={photoSrcSet(item.src, [480, 900])}
+                        sizes="90px"
                         alt={item.label}
                         width={160}
                         height={160}
@@ -569,7 +522,7 @@ export default function FrenchAvenueEauDeBrunClient({
                         className="w-full h-full object-contain rounded-[4px]"
                       />
                     </div>
-                    <span className="block truncate px-1.5 py-1 text-[10px] font-medium text-[#4D473E] text-center">
+                    <span className="block truncate px-1.5 py-1 text-xs font-medium text-[#4D473E] text-center">
                       {item.label}
                     </span>
                   </button>
@@ -583,7 +536,7 @@ export default function FrenchAvenueEauDeBrunClient({
             <div className="flex items-center justify-between gap-3">
               <Link
                 href="/brands/french-avenue"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A6E34] hover:text-[#1D1B18] transition-colors"
+                className="text-xs font-semibold uppercase tracking-[0.18em] text-[#84591F] hover:text-[#1D1B18] transition-colors"
               >
                 French Avenue · By Fragrance World
               </Link>
@@ -606,7 +559,7 @@ export default function FrenchAvenueEauDeBrunClient({
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6E34] mb-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#84591F] mb-1">
                 Worn in the Light · Lighter Golden Chapter
               </p>
               <h1 className="font-serif text-[30px] sm:text-[40px] font-semibold text-[#1D1B18] leading-[1.12] tracking-tight">
@@ -627,21 +580,21 @@ export default function FrenchAvenueEauDeBrunClient({
               </p>
 
               <div className="flex flex-wrap items-center gap-2 mt-3.5">
-                <span className="px-2.5 py-1 rounded-[5px] bg-white border border-[#E7E1D7] text-[11px] font-semibold text-[#1D1B18]">
+                <span className="px-2.5 py-1 rounded-[5px] bg-white border border-[#E7E1D7] text-xs font-semibold text-[#1D1B18]">
                   100ml Eau de Parfum
                 </span>
-                <span className="px-2.5 py-1 rounded-[5px] bg-white border border-[#E7E1D7] text-[11px] font-medium text-[#5E574C]">
+                <span className="px-2.5 py-1 rounded-[5px] bg-white border border-[#E7E1D7] text-xs font-medium text-[#5E574C]">
                   Oriental Citrus · Unisex
                 </span>
-                <span className="px-2.5 py-1 rounded-[5px] bg-white border border-[#E7E1D7] text-[11px] font-medium text-[#5E574C]">
+                <span className="px-2.5 py-1 rounded-[5px] bg-white border border-[#E7E1D7] text-xs font-medium text-[#5E574C]">
                   2026 Edition · SKU 10835
                 </span>
                 {avgRating && (
                   <a
                     href="#verified-reviews"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-[#F5EFE6] border border-[#DFD2BE] text-[11px] font-semibold text-[#1D1B18]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-[#F5EFE6] border border-[#DFD2BE] text-xs font-semibold text-[#1D1B18]"
                   >
-                    <Star size={12} className="fill-[#9A6E34] text-[#9A6E34]" />
+                    <Star size={12} className="fill-[#84591F] text-[#84591F]" />
                     <span>{avgRating}</span>
                     <span className="text-[#6E675C] font-normal">({reviews.length})</span>
                   </a>
@@ -656,7 +609,7 @@ export default function FrenchAvenueEauDeBrunClient({
                   <span className="text-3xl sm:text-[34px] font-bold text-[#1D1B18] tabular-nums tracking-tight">
                     {formatPriceINR(unitPrice)}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-[4px] bg-[#F5EFE6] border border-[#E5D3B3] text-[#7D5725] text-[11px] font-semibold uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-[4px] bg-[#F5EFE6] border border-[#E5D3B3] text-[#7D5725] text-xs font-semibold uppercase tracking-wider">
                     India Sealed Stock
                   </span>
                 </div>
@@ -674,7 +627,7 @@ export default function FrenchAvenueEauDeBrunClient({
               <CouponTicketCard unitPrice={unitPrice} />
 
               <div className="text-xs text-[#5E574C] flex items-center gap-1.5 px-0.5">
-                <Sparkles size={13} className="text-[#9A6E34] shrink-0" />
+                <Sparkles size={13} className="text-[#84591F] shrink-0" />
                 <span>
                   Bundle &amp; Save: Buy 2 bottles save <strong className="text-[#1D1B18]">3%</strong> · Buy 3+ save{" "}
                   <strong className="text-[#1D1B18]">5%</strong>
@@ -732,7 +685,7 @@ export default function FrenchAvenueEauDeBrunClient({
                 type="button"
                 onClick={handleBuyNow}
                 disabled={buyingNow}
-                className="w-full py-3.5 px-6 rounded-[8px] bg-gradient-to-r from-[#9A6E34] to-[#B98541] hover:from-[#855C28] hover:to-[#A67435] text-white text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-70 shadow-sm"
+                className="w-full py-3.5 px-6 rounded-[8px] bg-gradient-to-r from-[#84591F] to-[#B98541] hover:from-[#855C28] hover:to-[#A67435] text-white text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-70 shadow-sm"
               >
                 {buyingNow ? (
                   <>
@@ -750,7 +703,7 @@ export default function FrenchAvenueEauDeBrunClient({
                 <div className="relative flex-1">
                   <MapPin
                     size={14}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8C8375]"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6F6759]"
                   />
                   <input
                     type="text"
@@ -759,7 +712,7 @@ export default function FrenchAvenueEauDeBrunClient({
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
                     placeholder="Enter 6-digit Indian pincode (e.g. 400001)"
-                    className="w-full bg-[#FAF8F4] border border-[#E7E1D7] rounded-[6px] pl-9 pr-3 py-2 text-xs text-[#1D1B18] placeholder:text-[#9A9183] focus:outline-none focus:border-[#9A6E34]"
+                    className="w-full bg-[#FAF8F4] border border-[#E7E1D7] rounded-[6px] pl-9 pr-3 py-2 text-xs text-[#1D1B18] placeholder:text-[#9A9183] focus:outline-none focus:border-[#84591F]"
                   />
                 </div>
                 <button
@@ -781,17 +734,17 @@ export default function FrenchAvenueEauDeBrunClient({
                 </p>
               )}
 
-              <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#EFECE6] text-[11px] text-[#5E574C]">
+              <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#EFECE6] text-xs text-[#5E574C]">
                 <div className="flex items-center gap-2">
                   <ShieldCheck size={14} className="text-[#347A54] shrink-0" />
                   <span>Sealed Factory Batch · EAN Verify</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Truck size={14} className="text-[#9A6E34] shrink-0" />
+                  <Truck size={14} className="text-[#84591F] shrink-0" />
                   <span>Free 2–5d India Express Transit</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Award size={14} className="text-[#9A6E34] shrink-0" />
+                  <Award size={14} className="text-[#84591F] shrink-0" />
                   <span>Complimentary Naseem Aqua 10ml</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -808,7 +761,7 @@ export default function FrenchAvenueEauDeBrunClient({
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-[#E7E1D7] space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6E34]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#84591F]">
               Olfactory Architecture · Oriental Citrus
             </p>
             <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1D1B18]">
@@ -832,7 +785,7 @@ export default function FrenchAvenueEauDeBrunClient({
                 key={meta.k}
                 className="px-3 py-2 rounded-[8px] bg-white border border-[#E7E1D7]"
               >
-                <span className="text-[#8C8375] mr-1">{meta.k}:</span>
+                <span className="text-[#6F6759] mr-1">{meta.k}:</span>
                 <strong className="text-[#1D1B18]">{meta.v}</strong>
               </div>
             ))}
@@ -847,10 +800,10 @@ export default function FrenchAvenueEauDeBrunClient({
             >
               <div className="p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6E34]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#84591F]">
                     {item.step} · {item.tier}
                   </span>
-                  <span className="text-[11px] text-[#8C8375] inline-flex items-center gap-1">
+                  <span className="text-xs text-[#6F6759] inline-flex items-center gap-1">
                     <Clock size={12} /> {item.timing}
                   </span>
                 </div>
@@ -859,6 +812,8 @@ export default function FrenchAvenueEauDeBrunClient({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.image}
+                    srcSet={photoSrcSet(item.image, [480, 900])}
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
                     alt={`${item.tier}: ${item.notes}`}
                     width={240}
                     height={128}
@@ -932,6 +887,8 @@ export default function FrenchAvenueEauDeBrunClient({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/french-avenue-eau-de-brun/eau-de-brun-lifestyle-2.webp"
+                  srcSet={photoSrcSet("/images/french-avenue-eau-de-brun/eau-de-brun-lifestyle-2.webp", [480, 900])}
+                  sizes="(min-width: 1024px) 640px, 92vw"
                   alt="French Avenue Eau De Brun golden bottle editorial portrait"
                   width={1122}
                   height={1402}
@@ -943,6 +900,8 @@ export default function FrenchAvenueEauDeBrunClient({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/french-avenue-eau-de-brun/eau-de-brun-lifestyle-3.webp"
+                  srcSet={photoSrcSet("/images/french-avenue-eau-de-brun/eau-de-brun-lifestyle-3.webp", [480, 900])}
+                  sizes="(min-width: 1024px) 640px, 92vw"
                   alt="French Avenue Eau De Brun Worn in the Light aesthetic"
                   width={1088}
                   height={1446}
@@ -970,7 +929,7 @@ export default function FrenchAvenueEauDeBrunClient({
                   key={step.title}
                   className="p-5 rounded-[12px] bg-white/[0.04] border border-white/10 space-y-2"
                 >
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#C69249]/20 text-[#F3D39C] text-[11px] font-bold tracking-wider">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#C69249]/20 text-[#F3D39C] text-xs font-bold tracking-wider">
                     {step.year}
                   </span>
                   <h3 className="font-serif text-lg font-semibold text-white">{step.title}</h3>
@@ -985,7 +944,7 @@ export default function FrenchAvenueEauDeBrunClient({
       {/* SECTION 4: The Brun Range Comparison */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-[#E7E1D7] space-y-8">
         <div className="max-w-3xl space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6E34]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#84591F]">
             The Brun Trilogy · Choose Your Mood
           </p>
           <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1D1B18]">
@@ -1003,14 +962,14 @@ export default function FrenchAvenueEauDeBrunClient({
               key={card.handle}
               className={`rounded-[14px] border overflow-hidden flex flex-col justify-between bg-white ${
                 card.isCurrent
-                  ? "border-[#9A6E34] ring-2 ring-[#C69249]/25 shadow-md"
+                  ? "border-[#84591F] ring-2 ring-[#C69249]/25 shadow-md"
                   : "border-[#E7E1D7]"
               }`}
             >
               <div>
                 <div className="relative h-60 bg-[#F4F1EA] p-6 flex items-center justify-center">
                   <span
-                    className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                    className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
                       card.isCurrent
                         ? "bg-[#1D1B18] text-white"
                         : "bg-white text-[#5E574C] border border-[#E7E1D7]"
@@ -1021,6 +980,8 @@ export default function FrenchAvenueEauDeBrunClient({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={card.image}
+                    srcSet={photoSrcSet(card.image, [480, 900])}
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
                     alt={card.name}
                     width={240}
                     height={240}
@@ -1030,7 +991,7 @@ export default function FrenchAvenueEauDeBrunClient({
                 </div>
 
                 <div className="p-5 space-y-2">
-                  <p className="text-xs text-[#8C8375] font-medium">{card.size}</p>
+                  <p className="text-xs text-[#6F6759] font-medium">{card.size}</p>
                   <h3 className="font-serif text-xl font-semibold text-[#1D1B18]">
                     {card.name}
                   </h3>
@@ -1048,7 +1009,7 @@ export default function FrenchAvenueEauDeBrunClient({
                   <button
                     type="button"
                     onClick={() => handleAddToCart(true)}
-                    className="px-4 py-2 rounded-[6px] bg-[#9A6E34] text-white text-xs font-semibold hover:bg-[#855C28] cursor-pointer"
+                    className="px-4 py-2 rounded-[6px] bg-[#84591F] text-white text-xs font-semibold hover:bg-[#855C28] cursor-pointer"
                   >
                     Add ₹3,900 Edition
                   </button>
@@ -1075,7 +1036,7 @@ export default function FrenchAvenueEauDeBrunClient({
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6E34]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#84591F]">
                 Verified Indian Store Impressions
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1D1B18] mt-1">
@@ -1176,20 +1137,20 @@ export default function FrenchAvenueEauDeBrunClient({
                   className="p-5 rounded-[12px] bg-white border border-[#E7E1D7] space-y-2.5"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5 text-[#9A6E34]">
+                    <div className="flex items-center gap-0.5 text-[#84591F]">
                       {Array.from({ length: rev.rating }).map((_, idx) => (
-                        <Star key={idx} size={13} className="fill-[#9A6E34]" />
+                        <Star key={idx} size={13} className="fill-[#84591F]" />
                       ))}
                     </div>
                     {rev.createdAt && (
-                      <span className="text-[11px] text-[#8C8375]">{rev.createdAt}</span>
+                      <span className="text-xs text-[#6F6759]">{rev.createdAt}</span>
                     )}
                   </div>
                   {rev.title && (
                     <p className="text-sm font-semibold text-[#1D1B18]">{rev.title}</p>
                   )}
                   <p className="text-xs text-[#5E574C] leading-relaxed">{rev.comment}</p>
-                  <p className="text-[11px] text-[#8C8375] font-medium">— {rev.author}</p>
+                  <p className="text-xs text-[#6F6759] font-medium">— {rev.author}</p>
                 </div>
               ))}
             </div>
@@ -1208,7 +1169,7 @@ export default function FrenchAvenueEauDeBrunClient({
                 verified buyers of the original French Avenue Liquid Brun formulation.
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-white border border-[#E7E1D7] text-[10px] font-semibold uppercase tracking-wider text-[#7D5725]">
+            <span className="px-2.5 py-1 rounded-full bg-white border border-[#E7E1D7] text-xs font-semibold uppercase tracking-wider text-[#7D5725]">
               Source: French Avenue · Liquid Brun Feedback
             </span>
           </div>
@@ -1225,7 +1186,7 @@ export default function FrenchAvenueEauDeBrunClient({
                 </div>
                 <div className="pt-2 border-t border-[#EFECE6]">
                   <p className="text-xs font-semibold text-[#1D1B18]">{fb.author}</p>
-                  <p className="text-[10px] text-[#8C8375]">{fb.tag}</p>
+                  <p className="text-xs text-[#6F6759]">{fb.tag}</p>
                 </div>
               </div>
             ))}
@@ -1236,7 +1197,7 @@ export default function FrenchAvenueEauDeBrunClient({
       {/* SECTION 6: AEO & Indian Buyer Questions */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-[#E7E1D7] space-y-6">
         <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6E34]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#84591F]">
             Good to Know · India Buyer FAQ
           </p>
           <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1D1B18]">
@@ -1283,7 +1244,7 @@ export default function FrenchAvenueEauDeBrunClient({
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-[#6E675C]">
-            <Compass size={15} className="text-[#9A6E34]" />
+            <Compass size={15} className="text-[#84591F]" />
             <span>
               Manufacturer: <strong className="text-[#1D1B18]">French Avenue (Fragrance World)</strong> · Authorized Retailer Support: support@buyoctopusperfume.in
             </span>
@@ -1312,7 +1273,6 @@ export default function FrenchAvenueEauDeBrunClient({
 
         {relatedProducts.length > 0 && (
           <ProductCarousel
-            eyebrow="From French Avenue Dubai"
             title="More French Avenue Fragrances"
             viewAllHref="/brands/french-avenue"
             viewAllLabel="View All French Avenue"
@@ -1328,7 +1288,7 @@ export default function FrenchAvenueEauDeBrunClient({
             <p className="text-xs font-semibold text-[#1D1B18] truncate">
               French Avenue Eau De Brun (100ml)
             </p>
-            <p className="text-xs font-bold text-[#9A6E34] tabular-nums">
+            <p className="text-xs font-bold text-[#84591F] tabular-nums">
               {formatPriceINR(unitPrice * qty)} · Free Shipping
             </p>
           </div>

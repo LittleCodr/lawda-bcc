@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  ArrowRight,
-  ChevronDown,
-  ShieldCheck,
-  Sparkles,
-  Compass,
-  BookOpen,
-  Layers,
-} from "lucide-react";
+import Link from "@/components/HoverLink";
+import { ChevronDown } from "lucide-react";
 import {
   getAllPerfumeSummaries,
   getBrandSummaries,
@@ -16,70 +8,95 @@ import {
   sortProducts,
   toGridSummary,
 } from "@/lib/catalog";
-import { buildHeroSlides } from "@/lib/hero-slides";
+import type { ProductSummary } from "@/lib/catalog-types";
 import { EDITORIAL_ARTICLES } from "@/lib/editorial";
-import ProductCarousel from "@/components/ProductCarousel";
-import HeroShowcase from "@/components/HeroShowcase";
-import HeroCategoryStrip from "@/components/HeroCategoryStrip";
+import { pickDial, pickHeroStops, pickPullBack } from "@/lib/hero-bottles";
+import { STORE_FAQ } from "@/lib/store-faq";
+import HomeHero from "@/components/HomeHero";
 import NewsletterForm from "@/components/NewsletterForm";
+import ProductCarousel from "@/components/ProductCarousel";
+import SunDial from "@/components/SunDial";
+import GlideTabs from "@/components/motion/GlideTabs";
+import LinkPreview from "@/components/motion/LinkPreview";
+import Rise from "@/components/motion/Rise";
+import PullBack from "@/components/motion/PullBack";
+
+const TITLE = "Buy Original Perfumes Online in India | Octopus Perfumes";
+const DESCRIPTION =
+  "Shop 16,000+ original, factory-sealed perfumes in India: Dior, Creed, Tom Ford, Lattafa, Rasasi, Afnan and more. Free express delivery on prepaid orders.";
 
 export const metadata: Metadata = {
-  title: "Octopus Perfumes | Buy 100% Authentic Designer, Niche & Middle Eastern Perfumes in India",
-  description:
-    "Shop 16,000+ original sealed perfumes in India: Rasasi, Lattafa, Dior, Tom Ford, Creed, Afnan, French Avenue & Octopus Perfume 25% French oil EDPs. Free pan-India express shipping.",
-  alternates: {
-    canonical: "https://buyoctopusperfume.in",
-  },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "https://buyoctopusperfume.in" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://buyoctopusperfume.in", type: "website" },
 };
+
+const SHELF_SIZE = 10;
+const H2 = "font-display text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink";
+const WRAP = "max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8";
+
+const FAMILIES = [
+  { name: "Amber and oud", desc: "Saffron, resin, dark woods", href: "/collections/amber-oud" },
+  { name: "Woody and vetiver", desc: "Cedar, sandalwood, moss", href: "/collections/woody" },
+  { name: "Citrus and fresh", desc: "Bergamot, blood orange, mint", href: "/collections/citrus-fresh" },
+  { name: "Floral", desc: "Rose, jasmine, orange blossom", href: "/collections/floral" },
+  { name: "Gourmand and vanilla", desc: "Tonka, caramel, pistachio", href: "/collections/gourmand" },
+  { name: "Leather and smoke", desc: "Suede, birch, bold spice", href: "/collections/leather" },
+];
+const OCCASIONS = [
+  { name: "Office and daily wear", href: "/collections/office" },
+  { name: "Date night", href: "/collections/date-night" },
+  { name: "Parties", href: "/collections/party-clubbing" },
+  { name: "Weddings and festivals", href: "/collections/wedding-festive" },
+  { name: "Summer heat", href: "/collections/summer" },
+  { name: "Winter and monsoon", href: "/collections/winter" },
+];
+
+function FinderRow({ href, name, desc, count }: { href: string; name: string; desc?: string; count?: number }) {
+  return (
+    <li>
+      <Link href={href} className="group flex items-baseline gap-4 py-4 border-b border-line">
+        <span className="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink group-hover:text-brand-ink group-hover:translate-x-1.5 transition-[color,translate] duration-200 motion-reduce:transition-none">
+          {name}
+        </span>
+        {desc && <span className="hidden sm:inline text-sm text-muted">{desc}</span>}
+        {count !== undefined && <span className="ml-auto text-sm text-muted tabular-nums">{count.toLocaleString("en-IN")}</span>}
+      </Link>
+    </li>
+  );
+}
+
+/** Title sticks beside its list while the list scrolls past. */
+function StickySection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-10 gap-y-2">
+      <h3 className="sticky top-[66px] sm:top-[72px] lg:top-28 z-10 self-start bg-canvas py-3 lg:py-0 font-display text-[clamp(1.6rem,3vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.05] text-ink">
+        {title}
+      </h3>
+      <ul>{children}</ul>
+    </div>
+  );
+}
 
 export default function HomePage() {
   const allPerfumes = getAllPerfumeSummaries();
   const allBrands = getBrandSummaries();
 
-  // Real filtered pools for merchandising sections (zero invented products/discounts)
-  const bestsellers = sortProducts(
-    allPerfumes.filter((p) => p.isBestseller && p.available),
-    "featured"
-  )
-    .slice(0, 14)
-    .map(toGridSummary);
+  const shelf = (pool: ProductSummary[], sort: Parameters<typeof sortProducts>[1] = "featured") =>
+    sortProducts(pool, sort).slice(0, SHELF_SIZE).map(toGridSummary);
+  const tier = (t: ProductSummary["brandTier"]) => filterProducts(allPerfumes, { tiers: [t], inStockOnly: true });
+  // The house range has its own page; these shelves are for everything else
+  const inStock = allPerfumes.filter((p) => p.available && p.brandTier !== "in-house");
 
-  const middleEastern = sortProducts(
-    filterProducts(allPerfumes, { tiers: ["middle-eastern"], inStockOnly: true }),
-    "featured"
-  )
-    .slice(0, 14)
-    .map(toGridSummary);
-
-  const designerSelection = sortProducts(
-    filterProducts(allPerfumes, { tiers: ["designer"], inStockOnly: true }),
-    "featured"
-  )
-    .slice(0, 14)
-    .map(toGridSummary);
-
-  const nicheSelection = sortProducts(
-    filterProducts(allPerfumes, { tiers: ["niche"], inStockOnly: true }),
-    "featured"
-  )
-    .slice(0, 14)
-    .map(toGridSummary);
-
-  const flagshipHarshBeniwal = allPerfumes.filter((p) => p.isFlagship).map(toGridSummary);
-
-  const newArrivals = sortProducts(
-    allPerfumes.filter((p) => p.available),
-    "newest"
-  )
-    .slice(0, 14)
-    .map(toGridSummary);
-
-  const trendingMarkdowns = sortProducts(
-    allPerfumes.filter((p) => p.available && p.discountPct >= 35 && !p.isBestseller),
-    "discount"
-  )
-    .slice(0, 14)
-    .map(toGridSummary);
+  const shelves = [
+    { id: "bestsellers", label: "Bestsellers", href: "/collections/bestsellers", linkLabel: "All bestsellers", products: shelf(inStock.filter((p) => p.isBestseller)) },
+    { id: "middle-eastern", label: "Middle Eastern", href: "/collections/middle-eastern-perfumes", linkLabel: "All Middle Eastern perfumes", products: shelf(tier("middle-eastern")) },
+    { id: "designer", label: "Designer", href: "/collections/designer-perfumes", linkLabel: "All designer perfumes", products: shelf(tier("designer")) },
+    { id: "niche", label: "Niche", href: "/collections/niche-perfumes", linkLabel: "All niche perfumes", products: shelf(tier("niche")) },
+    { id: "new", label: "New arrivals", href: "/collections/new-arrivals", linkLabel: "All new arrivals", products: shelf(inStock, "newest") },
+    { id: "offers", label: "Offers", href: "/collections/deals", linkLabel: "All offers", products: shelf(inStock.filter((p) => p.discountPct >= 35 && !p.isBestseller), "discount") },
+  ];
 
   // Real dynamic counts for category, budget, and size cards
   const menCount = filterProducts(allPerfumes, { genders: ["Men", "Unisex"] }).length;
@@ -157,588 +174,158 @@ export default function HomePage() {
     },
   ];
 
+  const categories = [
+    { label: "Men", count: menCount, href: "/collections/men" },
+    { label: "Women", count: womenCount, href: "/collections/women" },
+    { label: "Unisex", count: unisexCount, href: "/collections/unisex" },
+    { label: "Middle Eastern", count: meCount, href: "/collections/middle-eastern-perfumes" },
+    { label: "Designer", count: designerCount, href: "/collections/designer-perfumes" },
+    { label: "Niche", count: nicheCount, href: "/collections/niche-perfumes" },
+    { label: "Miniatures", count: miniCount, href: "/collections/miniatures" },
+    { label: "Gift sets", count: giftCount, href: "/collections/gift-sets" },
+  ];
+
   const showcaseBrands = allBrands
     .filter((b) => b.name !== "Buy 1 Get 1 Free" && b.name !== "Perfume Network India")
-    .slice(0, 18);
-
-  const heroSlides = buildHeroSlides(allPerfumes, allBrands);
+    .slice(0, 24);
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Are all designer, niche, and Middle Eastern perfumes on Octopus Perfumes 100% authentic?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Every bottle ships brand-new and factory sealed with verifiable batch codes printed on both the monocarton box and glass flacon.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How fast is shipping across India and what are the shipping charges?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Prepaid express shipping across India is complimentary on every order. International shipments carry a flat ₹1,500 logistics fee.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How do bundle discounts and coupon code OCTOPUS5 work?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Adding 2 perfumes triggers an automatic 3% bundle discount, and 3+ items unlock 5% OFF. Prepaid coupon code OCTOPUS5 adds an extra 5% OFF at checkout on orders of ₹5,000 or more.",
-        },
-      },
-    ],
+    mainEntity: STORE_FAQ.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
   };
 
   return (
-    <div className="bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+    <div className="bg-canvas">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+
+      <HomeHero
+        stops={pickHeroStops(allPerfumes)}
+        productCount={`${Math.floor(allPerfumes.length / 1000)},000+`}
+        brandCount={allBrands.length}
       />
 
-      {/* 1. Luxury Fragrance Hero Carousel */}
-      <HeroShowcase slides={heroSlides} />
-
-      {/* 1b. Below-Hero Horizontal Category Discovery Strip */}
-      <HeroCategoryStrip />
-
-      {/* 2. Shop by Category Tiles */}
-      <section id="shop-by-category" className="py-10 sm:py-12 border-b border-[#E8E6E1] scroll-mt-20">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4 mb-6">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                Curated Departments
-              </p>
-              <h2 className="font-serif text-[26px] sm:text-[32px] font-semibold text-[#242424]">
-                Shop by Category
-              </h2>
-            </div>
-            <Link
-              href="/collections/all"
-              className="text-xs sm:text-[13px] font-semibold text-[#242424] hover:text-[#9A7953] underline underline-offset-4 decoration-[#D4CFC7]"
-            >
-              Browse All {allPerfumes.length}
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            {[
-              { label: "For Men", count: menCount, href: "/collections/men" },
-              { label: "For Women", count: womenCount, href: "/collections/women" },
-              { label: "Unisex", count: unisexCount, href: "/collections/unisex" },
-              { label: "Middle Eastern", count: meCount, href: "/collections/middle-eastern-perfumes" },
-              { label: "Designer", count: designerCount, href: "/collections/designer-perfumes" },
-              { label: "Haute Niche", count: nicheCount, href: "/collections/niche-perfumes" },
-              { label: "Miniatures", count: miniCount, href: "/collections/miniatures" },
-              { label: "Gift Sets", count: giftCount, href: "/collections/gift-sets" },
-            ].map((cat) => (
-              <Link
-                key={cat.href}
-                href={cat.href}
-                className="group p-4 rounded-[8px] border border-[#E8E6E1] bg-[#F7F6F3] hover:bg-white hover:border-[#9A7953] transition-all flex flex-col justify-between min-h-[104px]"
-              >
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9A7953]">
-                  {cat.count} Scents
+      <nav aria-label="Shop by category" className={`${WRAP} py-6 sm:py-8`}>
+        <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
+          {categories.map((c) => (
+            <li key={c.href}>
+              <Link href={c.href} className="group block py-3 pr-3">
+                <span className="block font-display text-lg font-semibold tracking-[-0.015em] text-ink group-hover:text-brand-ink transition-colors">
+                  {c.label}
                 </span>
-                <div className="mt-3 flex items-center justify-between gap-1">
-                  <span className="text-sm font-semibold text-[#242424] group-hover:text-[#9A7953] transition-colors leading-tight">
-                    {cat.label}
-                  </span>
-                  <ArrowRight
-                    size={14}
-                    className="text-[#96928B] group-hover:text-[#9A7953] group-hover:translate-x-0.5 transition-all shrink-0"
-                  />
-                </div>
+                <span className="text-sm text-muted tabular-nums">{c.count.toLocaleString("en-IN")}</span>
               </Link>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section className={`${WRAP} pt-8 pb-14 sm:pt-12 sm:pb-20`}>
+        <h2 className={`${H2} mb-6`}>
+          <Rise>On the shelf now</Rise>
+        </h2>
+        <GlideTabs
+          label="Perfume shelves"
+          tabs={shelves
+            .filter((s) => s.products.length > 0)
+            .map(({ products, ...s }, i) => ({
+              ...s,
+              panel: <ProductCarousel bare title={s.label} products={products} priorityFirst={i === 0} />,
+            }))}
+        />
       </section>
 
-      {/* 3. Shop by Fragrance House */}
-      <section className="py-10 sm:py-12 border-b border-[#E8E6E1]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4 mb-6">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                Verified Houses &amp; Maisons
-              </p>
-              <h2 className="font-serif text-[26px] sm:text-[32px] font-semibold text-[#242424]">
-                Shop by Brand
-              </h2>
-            </div>
-            <Link
-              href="/brands"
-              className="text-xs sm:text-[13px] font-semibold text-[#242424] hover:text-[#9A7953] underline underline-offset-4 decoration-[#D4CFC7]"
-            >
-              All {allBrands.length} Brands A–Z →
+      <section className="bg-surface">
+        <div className={`${WRAP} py-14 sm:py-20`}>
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <h2 className={H2}>
+              <Rise>Start from a house you know</Rise>
+            </h2>
+            <Link href="/brands" className="text-[15px] font-semibold text-ink hover:text-brand-ink underline underline-offset-4 decoration-line-strong">
+              All {allBrands.length} brands
             </Link>
           </div>
-
-          <div className="carousel-track no-scrollbar flex gap-3 sm:gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
-            {showcaseBrands.map((brand) => (
-              <Link
-                key={brand.slug}
-                href={`/brands/${brand.slug}`}
-                className="snap-start shrink-0 w-[148px] sm:w-[170px] group bg-white border border-[#E8E6E1] hover:border-[#9A7953] rounded-[8px] p-3.5 transition-all flex flex-col items-center text-center shadow-luxury"
-              >
-                <div className="w-20 h-20 rounded-[6px] bg-[#F7F6F3] p-2 mb-3 flex items-center justify-center">
-                  <img
-                    src={brand.sampleImage}
-                    alt={`${brand.name} perfumes`}
-                    loading="lazy"
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform"
-                  />
-                </div>
-                <p className="text-xs font-semibold text-[#242424] group-hover:text-[#9A7953] transition-colors line-clamp-1 w-full">
-                  {brand.name}
-                </p>
-                <p className="text-[11px] text-[#777777] mt-0.5">
-                  {brand.count} {brand.count === 1 ? "bottle" : "bottles"}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Bestsellers Carousel */}
-      <ProductCarousel
-        eyebrow="Customer Favourites"
-        title="Bestsellers & Icons"
-        viewAllHref="/collections/bestsellers"
-        viewAllLabel="Explore All Bestsellers"
-        products={bestsellers}
-        priorityFirst
-      />
-
-      {/* 5. Middle Eastern Powerhouses Carousel */}
-      <ProductCarousel
-        eyebrow="UAE & Arabian Maisons"
-        title="Middle Eastern Powerhouses"
-        viewAllHref="/collections/middle-eastern-perfumes"
-        viewAllLabel="All Middle Eastern"
-        products={middleEastern}
-      />
-
-      {/* 6A. Dedicated Business Highlight: Octopus Perfume Flagship Signature Edit */}
-      <section
-        aria-label="Octopus Perfume Signature Perfumes"
-        className="py-12 sm:py-14 bg-[#141210] text-white border-b border-[#2C2722]"
-      >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-[14px] bg-white/6 border border-white/12 p-5 flex items-center justify-center">
-                <img
-                  src="/harsh-beniwal/octopus/perfumes/images/overlord_hero.png"
-                  alt="Octopus Perfume Signature Overlord 50ML EDP"
-                  width={260}
-                  height={260}
-                  loading="lazy"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-8 space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4AF7A]">
-                House Flagship · Octopus Perfume
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white">
-                Octopus Perfume Signature Edit
-              </h2>
-              <p className="text-sm sm:text-base text-[#D4CFC7] leading-relaxed max-w-2xl">
-                Anchored by Overlord, Outlaw, Rhapsody, and Your Move—bold modern accords formulated with 25%+ imported French oils for unmistakable sillage from morning commute to late evening events.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href="/harsh-beniwal/octopus/perfumes"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D4AF7A] hover:bg-white text-[#141210] text-xs font-semibold uppercase tracking-wider transition-colors"
-                >
-                  Shop Octopus Perfume <ArrowRight size={14} />
-                </Link>
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#C7C1B8]">
-                  <ShieldCheck size={14} className="text-[#D4AF7A]" />
-                  25%+ French Oil · 50ML Eau de Parfum
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6B. Dedicated Business Highlight: House of Octopus Perfumes + Full 9-Bottle Series */}
-      <section
-        aria-label="House of Octopus Perfumes Collection"
-        className="py-12 sm:py-14 bg-[#F7F6F3] border-b border-[#E8E6E1]"
-      >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="rounded-[12px] bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-[#D4CFC7] shadow-luxury">
-            <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
-              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-[10px] bg-[#F7F6F3] border border-[#E8E6E1] p-2 shrink-0 flex items-center justify-center">
-                <img
-                  src="/harsh-beniwal/octopus/perfumes/images/paradox_box.png"
-                  alt="Octopus Perfumes Official Monocarton Box"
-                  width={128}
-                  height={128}
-                  loading="lazy"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="space-y-2 max-w-xl">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953]">
-                  In-House Perfumery · Core Identity
-                </p>
-                <h2 className="font-serif text-3xl font-semibold text-[#242424]">
-                  House of Octopus Perfumes
-                </h2>
-                <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed">
-                  Crafted with IFRA-compliant aromatic compounds and imported French oils. Every online order includes a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men &amp; Women and extra 5% OFF on ₹5,000+ orders with code{" "}
-                  <strong className="text-[#242424]">OCTOPUS5</strong>.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-col sm:items-end gap-2.5 shrink-0">
-              <Link
-                href="/harsh-beniwal/octopus/perfumes"
-                className="btn-luxury-primary px-6 py-3 text-xs whitespace-nowrap"
-              >
-                Explore Octopus Hub <ArrowRight size={14} />
-              </Link>
-              <span className="text-xs font-medium text-[#5C5954] flex items-center gap-1.5">
-                <Sparkles size={13} className="text-[#9A7953]" />
-                Free 7ML Tester · Bundle up to 5% OFF
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-2">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                Complete Signature Series
-              </p>
-              <h3 className="font-serif text-[26px] sm:text-[32px] font-semibold text-[#242424]">
-                All 9 Octopus Perfume 50ML EDPs
-              </h3>
-            </div>
-            <Link
-              href="/harsh-beniwal/octopus/perfumes"
-              className="btn-luxury-secondary px-5 py-2.5 text-xs shrink-0 self-start md:self-auto"
-            >
-              View Flagship Catalog
-            </Link>
-          </div>
-        </div>
-        <div className="-mt-4">
-          <ProductCarousel
-            title=""
-            products={flagshipHarshBeniwal}
+          <LinkPreview
+            className="flex flex-wrap gap-x-7 gap-y-1 sm:gap-x-9"
+            itemClassName="inline-flex items-baseline min-h-11 font-display text-[clamp(1.35rem,2.6vw,2.1rem)] font-medium tracking-[-0.025em] text-ink hover:text-brand-ink transition-colors"
+            links={showcaseBrands.map((b) => ({ href: `/brands/${b.slug}`, label: b.name, meta: String(b.count), image: b.sampleImage }))}
           />
         </div>
       </section>
 
-      {/* 7. Shop by Budget & Bottle Size Split Matrix */}
-      <section className="py-12 border-b border-[#E8E6E1]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {/* Shop by Budget */}
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-              Transparent Tiers
-            </p>
-            <h2 className="font-serif text-[26px] sm:text-[30px] font-semibold text-[#242424] mb-5">
-              Shop by Budget
-            </h2>
-            <div className="space-y-2.5">
-              {budgetTiers.map((tier) => (
-                <Link
-                  key={tier.href}
-                  href={tier.href}
-                  className="group flex items-center justify-between gap-4 p-4 rounded-[8px] border border-[#E8E6E1] bg-white hover:bg-[#F7F6F3] hover:border-[#9A7953] transition-colors"
-                >
-                  <div>
-                    <p className="text-sm font-semibold text-[#242424] group-hover:text-[#9A7953] transition-colors">
-                      {tier.label}
-                    </p>
-                    <p className="text-xs text-[#777777] mt-0.5">{tier.subtitle}</p>
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-xs font-medium text-[#5C5954] tabular-nums">
-                      {tier.count} scents
-                    </span>
-                    <ArrowRight size={15} className="text-[#9A7953]" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
+      <PullBack scenes={pickPullBack(allPerfumes)} count={meCount} href="/collections/middle-eastern-perfumes" />
+      <SunDial bottles={pickDial(allPerfumes)} />
 
-          {/* Shop by Volume */}
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-              Every Format
-            </p>
-            <h2 className="font-serif text-[26px] sm:text-[30px] font-semibold text-[#242424] mb-5">
-              Shop by Bottle Size
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {sizeTiers.map((sz) => (
-                <Link
-                  key={sz.href}
-                  href={sz.href}
-                  className="group p-4 rounded-[8px] border border-[#E8E6E1] bg-[#F7F6F3] hover:bg-white hover:border-[#9A7953] transition-colors flex flex-col justify-between min-h-[106px]"
-                >
-                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#9A7953]">
-                    <span>{sz.detail}</span>
-                    <span>{sz.count}</span>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <span className="font-serif text-xl font-semibold text-[#242424] group-hover:text-[#9A7953] transition-colors">
-                      {sz.label}
-                    </span>
-                    <ArrowRight size={15} className="text-[#777777]" />
-                  </div>
-                </Link>
-              ))}
-              <Link
-                href="/collections/gift-sets"
-                className="group p-4 rounded-[8px] border border-[#D4CFC7] bg-white hover:bg-[#1F1D1B] hover:text-white transition-colors flex flex-col justify-between min-h-[106px]"
-              >
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9A7953]">
-                  Celebration Coffrets
-                </span>
-                <div className="mt-4 flex items-center justify-between">
-                  <span className="font-serif text-xl font-semibold">
-                    Gift Sets ({giftCount})
-                  </span>
-                  <ArrowRight size={15} />
-                </div>
-              </Link>
-            </div>
-          </div>
+      <section id="find-yours" className={`${WRAP} py-16 sm:py-24 scroll-mt-20`}>
+        <h2 className={`${H2} mb-10`}>
+          <Rise>Find yours</Rise>
+        </h2>
+        <div className="space-y-16 sm:space-y-24">
+          <StickySection title="By how it smells">
+            {FAMILIES.map((f) => (
+              <FinderRow key={f.href} {...f} />
+            ))}
+          </StickySection>
+          <StickySection title="By budget">
+            {budgetTiers.map((t) => (
+              <FinderRow key={t.href} href={t.href} name={t.label} desc={t.subtitle} count={t.count} />
+            ))}
+          </StickySection>
+          <StickySection title="By occasion">
+            {OCCASIONS.map((o) => (
+              <FinderRow key={o.href} {...o} />
+            ))}
+          </StickySection>
+          <StickySection title="By bottle size">
+            {sizeTiers.map((t) => (
+              <FinderRow key={t.href} href={t.href} name={t.label} desc={t.detail} count={t.count} />
+            ))}
+          </StickySection>
         </div>
       </section>
 
-      {/* 8. New Arrivals Carousel */}
-      <ProductCarousel
-        eyebrow="Just Stocked"
-        title="New Arrivals"
-        viewAllHref="/collections/new-arrivals"
-        viewAllLabel="See Latest Releases"
-        products={newArrivals}
-      />
-
-      {/* 9. Designer Classics Carousel */}
-      <ProductCarousel
-        eyebrow="Runway & Signature Houses"
-        title="Designer Icons"
-        viewAllHref="/collections/designer-perfumes"
-        viewAllLabel="All Designer Houses"
-        products={designerSelection}
-      />
-
-      {/* 10. Haute Niche Carousel */}
-      <ProductCarousel
-        eyebrow="Rare & Artisanal"
-        title="Niche Perfumery"
-        viewAllHref="/collections/niche-perfumes"
-        viewAllLabel="All Niche Houses"
-        products={nicheSelection}
-      />
-
-      {/* 10b. Trending Value Offers */}
-      <ProductCarousel
-        eyebrow="Curated Offers"
-        title="Trending Drops & Special Markdowns"
-        viewAllHref="/collections/deals"
-        viewAllLabel="Shop All Markdowns"
-        products={trendingMarkdowns}
-      />
-
-      {/* 11. Olfactory Families & Occasion Discovery */}
-      <section className="py-12 bg-[#F7F6F3] border-b border-[#E8E6E1]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                Scent Architecture
-              </p>
-              <h2 className="font-serif text-[26px] sm:text-[32px] font-semibold text-[#242424]">
-                Discover by Note &amp; Occasion
-              </h2>
-            </div>
-            <Link
-              href="/collections/all"
-              className="text-xs font-semibold text-[#242424] underline underline-offset-4 decoration-[#D4CFC7]"
-            >
-              Open Full Filter Explorer →
+      <section className="bg-surface">
+        <div className={`${WRAP} py-14 sm:py-20`}>
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <h2 className={H2}>
+              <Rise>Read before you spray</Rise>
+            </h2>
+            <Link href="/journal" className="text-[15px] font-semibold text-ink hover:text-brand-ink underline underline-offset-4 decoration-line-strong">
+              The whole journal
             </Link>
           </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-            {[
-              { name: "Amber & Oud", desc: "Saffron, resin & dark woods", href: "/collections/amber-oud" },
-              { name: "Woody & Vetiver", desc: "Cedar, sandalwood & moss", href: "/collections/woody" },
-              { name: "Citrus & Fresh", desc: "Bergamot, blood orange & mint", href: "/collections/citrus-fresh" },
-              { name: "Floral Blossoms", desc: "Rose, jasmine & orange blossom", href: "/collections/floral" },
-              { name: "Gourmand & Vanilla", desc: "Tonka, caramel & pistachio", href: "/collections/gourmand" },
-              { name: "Leather & Smoky", desc: "Suede, birch & bold spice", href: "/collections/leather" },
-            ].map((fam) => (
-              <Link
-                key={fam.href}
-                href={fam.href}
-                className="group bg-white border border-[#E8E6E1] hover:border-[#9A7953] rounded-[8px] p-4 transition-colors flex flex-col justify-between min-h-[116px]"
-              >
-                <Compass size={18} className="text-[#9A7953]" />
-                <div className="mt-4">
-                  <p className="text-sm font-semibold text-[#242424] group-hover:text-[#9A7953] transition-colors">
-                    {fam.name}
-                  </p>
-                  <p className="text-[11px] text-[#777777] mt-0.5 leading-snug">
-                    {fam.desc}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 pt-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#5C5954] mr-2 flex items-center gap-1.5">
-              <Layers size={14} className="text-[#9A7953]" /> Wear by Setting:
-            </span>
-            {[
-              { label: "Office & Daily Wear", href: "/collections/office" },
-              { label: "Date Night & Evening", href: "/collections/date-night" },
-              { label: "Party & Night Out", href: "/collections/party-clubbing" },
-              { label: "Wedding & Festive", href: "/collections/wedding-festive" },
-              { label: "Summer Heat-Proof", href: "/collections/summer" },
-              { label: "Winter & Monsoon", href: "/collections/winter" },
-            ].map((occ) => (
-              <Link
-                key={occ.href}
-                href={occ.href}
-                className="px-3.5 py-2 rounded-full bg-white border border-[#D4CFC7] hover:bg-[#1F1D1B] hover:text-white hover:border-[#1F1D1B] text-xs font-medium text-[#242424] transition-colors"
-              >
-                {occ.label}
-              </Link>
-            ))}
-          </div>
+          <LinkPreview
+            className="grid md:grid-cols-2 gap-x-12"
+            itemClassName="block py-4 border-b border-line text-[17px] font-medium leading-snug text-ink hover:text-brand-ink transition-colors"
+            links={EDITORIAL_ARTICLES.map((post) => ({ href: `/journal/${post.slug}`, label: post.title, image: post.heroImage }))}
+          />
         </div>
       </section>
 
-      {/* 12. Fragrance Journal & Editorial Guides */}
-      <section className="py-12 border-b border-[#E8E6E1]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4 mb-7">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-                Editorial &amp; Education
-              </p>
-              <h2 className="font-serif text-[26px] sm:text-[32px] font-semibold text-[#242424]">
-                The Fragrance Journal
-              </h2>
-            </div>
-            <Link
-              href="/journal"
-              className="text-xs sm:text-[13px] font-semibold text-[#242424] hover:text-[#9A7953] underline underline-offset-4 decoration-[#D4CFC7]"
-            >
-              Read All Guides →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {EDITORIAL_ARTICLES.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/journal/${post.slug}`}
-                className="group bg-white border border-[#E8E6E1] hover:border-[#9A7953] rounded-[10px] overflow-hidden flex flex-col shadow-luxury transition-all"
-              >
-                <div className="aspect-[16/10] bg-[#F7F6F3] p-3 flex items-center justify-center overflow-hidden">
-                  <img
-                    src={post.heroImage}
-                    alt={post.title}
-                    loading="lazy"
-                    className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9A7953] mb-1.5">
-                    <span>{post.category}</span>
-                    <span className="text-[#777777]">{post.readTime}</span>
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-[#242424] group-hover:text-[#9A7953] transition-colors leading-snug mb-2">
-                    {post.title}
-                  </h3>
-                  <p className="text-xs text-[#5C5954] leading-relaxed line-clamp-3 mb-4">
-                    {post.excerpt}
-                  </p>
-                  <span className="mt-auto text-xs font-semibold text-[#242424] inline-flex items-center gap-1.5">
-                    <BookOpen size={13} className="text-[#9A7953]" /> Read Article
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+      <section className={`${WRAP} py-14 sm:py-20 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10`}>
+        <h2 className={`${H2} lg:sticky lg:top-28 self-start`}>
+          <Rise>Before you order</Rise>
+        </h2>
+        <div className="fc-accordion border-t border-line">
+          {STORE_FAQ.map((faq, idx) => (
+            <details key={faq.q} open={idx === 0} className="py-3">
+              <summary className="flex items-center justify-between gap-4 min-h-11 text-[17px] font-semibold text-ink">
+                <span>{faq.q}</span>
+                <ChevronDown size={18} className="text-muted shrink-0" />
+              </summary>
+              <p className="pt-1 pb-3 text-[15px] text-body leading-relaxed max-w-[65ch]">{faq.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
-      {/* 12b. Collector Dispatch Newsletter */}
-      <section className="py-12 border-b border-[#E8E6E1]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <NewsletterForm />
-        </div>
-      </section>
-
-      {/* 13. Native Smooth Store FAQs */}
-      <section className="py-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1">
-              Store Policy &amp; Help
-            </p>
-            <h2 className="font-serif text-[28px] sm:text-[34px] font-semibold text-[#242424]">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <div className="fc-accordion border-t border-[#E8E6E1]">
-            {[
-              {
-                q: "Are all designer, niche, and Middle Eastern bottles 100% genuine?",
-                a: "Yes. Every unit is sourced through verified importers and ships brand-new, cellophane/factory sealed with matching batch codes printed on both the monocarton box and bottle base.",
-              },
-              {
-                q: "What delivery speed and coverage do you provide in India?",
-                a: "Prepaid express delivery across India is free on every order, wrapped in protective honeycombed cushioning. International deliveries ship flat-rate for ₹1,500.",
-              },
-              {
-                q: "Do orders include a complimentary fragrance decant?",
-                a: "Yes — every qualified order includes a complimentary Decant/Sample Of Naseem Aqua Aqua Parfum 10ml For Men & Women automatically.",
-              },
-              {
-                q: "How do automatic multi-bottle bundle discounts and coupon codes work?",
-                a: "Adding 2 perfumes applies 3% OFF in your cart, and 3 or more bottles unlock 5% OFF. Prepaid coupon code OCTOPUS5 can also be applied at checkout for an extra 5% OFF on minimum orders of ₹5,000.",
-              },
-            ].map((faq, idx) => (
-              <details key={idx} open={idx === 0} className="py-4">
-                <summary className="flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-[#242424] py-1">
-                  <span>{faq.q}</span>
-                  <ChevronDown size={16} className="text-[#777777] shrink-0" />
-                </summary>
-                <div className="pt-2.5 pb-1 text-sm text-[#5C5954] leading-relaxed">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className={`${WRAP} pb-16`}>
+        <NewsletterForm />
+      </div>
     </div>
   );
 }

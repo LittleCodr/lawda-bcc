@@ -27,7 +27,7 @@ export default function DiwaliAmbience() {
         {/* Left Floating Festive Diya Sparkle */}
         <div className="absolute top-48 left-6 flex items-center gap-1.5 opacity-65 animate-pulse">
           <span className="text-sm">🪔</span>
-          <span className="text-[10px] font-bold text-amber-700/70 tracking-widest uppercase">
+          <span className="text-xs font-bold text-amber-700/70 tracking-widest uppercase">
             Shubh Deepavali
           </span>
         </div>
@@ -35,7 +35,7 @@ export default function DiwaliAmbience() {
         {/* Right Floating Festive Sparkle */}
         <div className="absolute top-64 right-6 flex items-center gap-1.5 opacity-65 animate-pulse">
           <span className="text-amber-500 text-xs">✨</span>
-          <span className="text-[10px] font-bold text-amber-700/70 tracking-widest uppercase">
+          <span className="text-xs font-bold text-amber-700/70 tracking-widest uppercase">
             Festive Lights
           </span>
           <span className="text-sm">🪔</span>
@@ -55,7 +55,7 @@ export default function DiwaliAmbience() {
           ✦
         </span>
         <span
-          className="absolute top-[800px] left-10 text-yellow-500 text-[10px] animate-pulse"
+          className="absolute top-[800px] left-10 text-yellow-500 text-xs animate-pulse"
           style={{ animationDuration: "2.5s" }}
         >
           ✨

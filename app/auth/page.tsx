@@ -75,7 +75,7 @@ function AuthForm() {
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-10">
           <Image src="/logo.png" alt="Octopus" width={64} height={64} className="mb-4" />
-          <h1 className="font-serif-display text-3xl md:text-4xl text-center">
+          <h1 className="font-display-display text-3xl md:text-4xl text-center">
             {mode === "signup" ? "Create Account" : mode === "magic" ? "Magic Link" : "Sign In"}
           </h1>
           <p className="text-muted text-sm mt-2 text-center">
@@ -105,20 +105,20 @@ function AuthForm() {
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-ink/10" />
           </div>
-          <div className="relative flex justify-center text-xs uppercase tracking-widest">
-            <span className="bg-paper px-4 text-muted">or</span>
+          <div className="relative flex justify-center text-xs">
+            <span className="bg-canvas px-4 text-muted">or</span>
           </div>
         </div>
 
         {magicSent ? (
           <div className="text-center py-8">
-            <p className="font-serif-display text-xl mb-2">Check your email</p>
+            <p className="font-display-display text-xl mb-2">Check your email</p>
             <p className="text-sm text-muted">We sent a sign-in link to <strong>{email}</strong>. Click the link to sign in.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="email" className="block text-xs uppercase tracking-widest text-muted mb-2">Email</label>
+              <label htmlFor="email" className="block text-xs text-muted mb-2">Email</label>
               <input
                 required
                 type="email"
@@ -130,7 +130,7 @@ function AuthForm() {
             </div>
             {mode !== "magic" && (
               <div>
-                <label htmlFor="password" className="block text-xs uppercase tracking-widest text-muted mb-2">Password</label>
+                <label htmlFor="password" className="block text-xs text-muted mb-2">Password</label>
                 <input
                   required
                   type="password"
@@ -146,7 +146,7 @@ function AuthForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-ink text-paper py-3.5 text-[11px] tracking-[0.25em] uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
+              className="w-full bg-ink text-canvas py-3.5 text-xs hover:opacity-90 transition-opacity disabled:opacity-50"
             >
               {loading
                 ? "Please wait..."

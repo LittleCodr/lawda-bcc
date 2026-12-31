@@ -13,7 +13,7 @@ export default function SearchPage() {
   return (
     <Suspense
       fallback={
-        <div className="bg-white min-h-screen py-16 text-center text-sm text-[#777777]">
+        <div className="bg-canvas min-h-screen py-16 text-center text-sm text-muted">
           Loading catalog search...
         </div>
       }

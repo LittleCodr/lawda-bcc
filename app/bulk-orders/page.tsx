@@ -89,30 +89,30 @@ export default function BulkOrdersPage() {
   };
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen">
+    <div className="bg-surface min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Luxury Dark Hero */}
-      <section className="bg-[#141210] text-white border-b border-[#2E2A25]">
+      <section className="bg-night text-white border-b border-[#2E2A25]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-xs text-[#9E978D] mb-6 flex items-center gap-2">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#D4AF7A] font-medium">Bulk &amp; Wholesale Orders</span>
+            <span className="text-brand-light font-medium">Bulk &amp; Wholesale Orders</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#9A7953]/50 bg-[#221E1A] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF7A]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand/50 bg-[#221E1A] px-3.5 py-1 text-xs font-bold text-brand-light">
                 <Sparkles size={13} /> Up to 35% OFF + Free Bonus Bottles &amp; Testers
               </span>
 
-              <h1 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-white">
+              <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-white">
                 Bulk Perfume Orders, Corporate Gifting &amp; Wedding Favors
               </h1>
 
@@ -123,13 +123,13 @@ export default function BulkOrdersPage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#bulk-quote-form"
-                  className="inline-flex items-center justify-center rounded-lg bg-[#9A7953] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white hover:bg-[#B08D63] transition-colors"
+                  className="inline-flex items-center justify-center rounded-lg bg-brand-ink px-6 py-3.5 text-xs font-bold text-white hover:bg-[#B08D63] transition-colors"
                 >
                   Request Custom Bulk Quote
                 </a>
                 <a
                   href="mailto:bulkorders@buyoctopusperfume.in"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-xs font-semibold text-white hover:border-[#D4AF7A] hover:text-[#D4AF7A] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-xs font-semibold text-white hover:border-brand-light hover:text-brand-light transition-colors"
                 >
                   <Mail size={14} /> bulkorders@buyoctopusperfume.in
                 </a>
@@ -165,8 +165,8 @@ export default function BulkOrdersPage() {
                     key={perk.title}
                     className="rounded-[14px] border border-[#2C2824] bg-[#1C1917] p-4 sm:p-5"
                   >
-                    <Icon size={20} className="text-[#D4AF7A] mb-2.5" />
-                    <p className="font-serif text-base font-semibold text-white">{perk.title}</p>
+                    <Icon size={20} className="text-brand-light mb-2.5" />
+                    <p className="font-display text-base font-semibold text-white">{perk.title}</p>
                     <p className="text-xs text-[#A8A29A] mt-1 leading-relaxed">{perk.desc}</p>
                   </div>
                 );
@@ -179,10 +179,10 @@ export default function BulkOrdersPage() {
       {/* Volume Discount & Freebie Tiers */}
       <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A7953] mb-2">
+          <p className="text-xs font-bold text-brand-ink mb-2">
             Transparent Volume Pricing &amp; Complimentary Perks
           </p>
-          <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#141210]">
+          <h2 className="font-display text-2xl sm:text-4xl font-semibold text-ink">
             Bigger Quantities, Deeper Discounts &amp; Extra Freebies
           </h2>
         </div>
@@ -193,24 +193,24 @@ export default function BulkOrdersPage() {
               key={tier.badge}
               className={`rounded-[18px] p-6 sm:p-7 flex flex-col justify-between border ${
                 tier.highlighted
-                  ? "bg-[#141210] text-white border-[#9A7953] shadow-lg"
-                  : "bg-white text-[#141210] border-[#E8E6E1]"
+                  ? "bg-night text-white border-brand shadow-lg"
+                  : "bg-canvas text-ink border-line"
               }`}
             >
               <div>
                 <span
-                  className={`inline-block text-[10px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded ${
+                  className={`inline-block text-xs font-bold px-2.5 py-1 rounded ${
                     tier.highlighted
-                      ? "bg-[#9A7953]/25 text-[#D4AF7A]"
-                      : "bg-[#FAF7F0] text-[#9A7953]"
+                      ? "bg-brand-ink/25 text-white"
+                      : "bg-surface text-brand-ink"
                   }`}
                 >
                   {tier.badge}
                 </span>
-                <h3 className="font-serif text-xl font-semibold mt-3">{tier.title}</h3>
+                <h3 className="font-display text-xl font-semibold mt-3">{tier.title}</h3>
                 <p
                   className={`text-2xl sm:text-3xl font-bold mt-2 ${
-                    tier.highlighted ? "text-[#D4AF7A]" : "text-[#9A7953]"
+                    tier.highlighted ? "text-brand-light" : "text-brand-ink"
                   }`}
                 >
                   {tier.discount}
@@ -219,7 +219,7 @@ export default function BulkOrdersPage() {
                   className={`text-xs mt-1.5 pb-4 border-b ${
                     tier.highlighted
                       ? "text-[#B5B0A8] border-[#2D2925]"
-                      : "text-[#6E6A63] border-[#F0EEE9]"
+                      : "text-muted border-[#F0EEE9]"
                   }`}
                 >
                   {tier.subtitle}
@@ -231,10 +231,10 @@ export default function BulkOrdersPage() {
                       <CheckCircle2
                         size={16}
                         className={`shrink-0 mt-0.5 ${
-                          tier.highlighted ? "text-[#D4AF7A]" : "text-emerald-700"
+                          tier.highlighted ? "text-brand-light" : "text-stock"
                         }`}
                       />
-                      <span className={tier.highlighted ? "text-[#E8E6E1]" : "text-[#3E3C38]"}>
+                      <span className={tier.highlighted ? "text-[#E8E6E1]" : "text-body"}>
                         {item}
                       </span>
                     </li>
@@ -244,13 +244,13 @@ export default function BulkOrdersPage() {
 
               <a
                 href="#bulk-quote-form"
-                className={`mt-6 inline-flex items-center justify-center rounded-xl py-3 text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
+                className={`mt-6 inline-flex items-center justify-center rounded-xl py-3 text-xs font-bold transition-colors ${
                   tier.highlighted
-                    ? "bg-[#9A7953] text-white hover:bg-[#B08D63]"
-                    : "border border-[#141210] text-[#141210] hover:bg-[#141210] hover:text-white"
+                    ? "bg-brand-ink text-white hover:bg-[#B08D63]"
+                    : "border border-ink text-ink hover:bg-night hover:text-white"
                 }`}
               >
-                Lock This Slab &rarr;
+                Lock This Slab
               </a>
             </div>
           ))}
@@ -260,16 +260,16 @@ export default function BulkOrdersPage() {
         <BulkOrderFormClient />
 
         {/* Authenticity Trust Note */}
-        <div className="mt-10 rounded-[16px] border border-[#E8E6E1] bg-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="mt-10 rounded-[16px] border border-line bg-canvas p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <ShieldCheck size={22} className="text-[#9A7953] shrink-0 mt-0.5" />
+            <ShieldCheck size={22} className="text-brand-ink shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-bold text-[#141210]">
+              <p className="text-sm font-bold text-ink">
                 100% Original Cellophane-Sealed Stock · Verifiable Batch Codes
               </p>
-              <p className="text-xs text-[#5C5954] mt-0.5">
+              <p className="text-xs text-muted mt-0.5">
                 Every bottle ships factory sealed with batch-matched boxes and GST invoice. Questions or custom spreadsheets? Write directly to{" "}
-                <a href="mailto:bulkorders@buyoctopusperfume.in" className="font-semibold text-[#9A7953] underline">
+                <a href="mailto:bulkorders@buyoctopusperfume.in" className="font-semibold text-brand-ink underline">
                   bulkorders@buyoctopusperfume.in
                 </a>
                 .
@@ -278,9 +278,9 @@ export default function BulkOrdersPage() {
           </div>
           <Link
             href="/pages/about-us"
-            className="text-xs font-bold uppercase tracking-wider text-[#141210] underline shrink-0"
+            className="text-xs font-bold text-ink underline shrink-0"
           >
-            View Authenticity Certificates &rarr;
+            View Authenticity Certificates
           </Link>
         </div>
       </section>

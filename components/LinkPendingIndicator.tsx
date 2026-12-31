@@ -28,7 +28,7 @@ export function CardLinkPendingPill() {
   return (
     <span
       aria-hidden={!pending}
-      className={`fc-link-hint absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#141210]/90 text-[#D4AF7A] px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase shadow-md ${
+      className={`fc-link-hint absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-night/90 text-brand-light px-2.5 py-1 text-xs font-semibold shadow-md ${
         pending ? "is-pending" : ""
       }`}
     >

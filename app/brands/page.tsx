@@ -16,24 +16,24 @@ export default function BrandsPage() {
   const brands = getBrandSummaries();
 
   return (
-    <div className="bg-white min-h-screen py-10 sm:py-14">
+    <div className="bg-canvas min-h-screen py-10 sm:py-14">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="text-xs text-[#777777] mb-5 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#242424]">
+        <nav aria-label="Breadcrumb" className="text-xs text-muted mb-5 flex items-center gap-2">
+          <Link href="/" className="hover:text-ink">
             Home
           </Link>
           <span>/</span>
-          <span className="text-[#242424] font-medium">Brands A–Z</span>
+          <span className="text-ink font-medium">Brands A–Z</span>
         </nav>
 
-        <header className="pb-8 border-b border-[#E8E6E1] mb-8 max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-1.5">
+        <header className="pb-8 border-b border-line mb-8 max-w-3xl">
+          <p className="text-xs font-semibold text-brand-ink mb-1.5">
             {brands.length} Curated Houses
           </p>
-          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#242424] leading-tight mb-3">
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-ink leading-tight mb-3">
             Fragrance Houses &amp; Brands A–Z
           </h1>
-          <p className="text-sm sm:text-base text-[#5C5954] leading-relaxed">
+          <p className="text-sm sm:text-base text-muted leading-relaxed">
             Browse every designer maison, Gulf extrait house, niche perfumery, and our Octopus Perfume collection stocked in sealed original bottles.
           </p>
         </header>

@@ -32,14 +32,14 @@ export default function SortSelect({
         id="sort" 
         defaultValue={defaultSort}
         onChange={handleChange}
-        className="bg-transparent border-none text-[#800020] focus:ring-0 outline-none cursor-pointer appearance-none pr-6 font-bold text-xs uppercase tracking-widest"
+        className="bg-transparent border-none text-brand-ink focus:ring-0 outline-none cursor-pointer appearance-none pr-6 font-bold text-xs"
       >
         <option value="price-asc">Price: Low to High</option>
         <option value="price-desc">Price: High to Low</option>
         <option value="title-asc">Alphabetically: A-Z</option>
         <option value="title-desc">Alphabetically: Z-A</option>
       </select>
-      <ChevronDown size={14} className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-[#800020]" />
+      <ChevronDown size={14} className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-brand-ink" />
     </div>
   );
 }

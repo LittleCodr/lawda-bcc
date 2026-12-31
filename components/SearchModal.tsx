@@ -123,13 +123,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       aria-label="Search Octopus Perfumes catalog"
       className="fc-dialog w-full max-w-3xl px-4 sm:px-6 py-8 sm:py-14 items-start"
     >
-      <div className="bg-white rounded-[12px] border border-[#E8E6E1] shadow-2xl overflow-hidden w-full">
+      <div className="bg-canvas rounded-[12px] border border-line shadow-2xl overflow-hidden w-full">
         {/* Search Header */}
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-3 px-4 sm:px-6 py-4 border-b border-[#E8E6E1] bg-[#F7F6F3]"
+          className="flex items-center gap-3 px-4 sm:px-6 py-4 border-b border-line bg-surface"
         >
-          <Search size={18} className="text-[#777777] shrink-0" />
+          <Search size={18} className="text-muted shrink-0" />
           <label htmlFor="global-perfume-search" className="sr-only">
             Search perfumes, brands, notes, or concentrations
           </label>
@@ -140,14 +140,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Search by perfume, house (Lattafa, Dior, Creed), note (oud, vanilla)..."
-            className="flex-1 bg-transparent text-[15px] text-[#242424] placeholder:text-[#96928B] focus:outline-none"
+            className="flex-1 bg-transparent text-[15px] text-ink placeholder:text-muted focus:outline-none"
           />
-          {loading && <Loader2 size={17} className="animate-spin text-[#9A7953]" />}
+          {loading && <Loader2 size={17} className="animate-spin text-brand-ink" />}
           {query && (
             <button
               type="button"
               onClick={() => handleQueryChange("")}
-              className="text-xs font-medium text-[#777777] hover:text-[#242424] px-2 py-1 cursor-pointer"
+              className="text-xs font-medium text-muted hover:text-ink px-2 py-1 cursor-pointer"
             >
               Clear
             </button>
@@ -156,7 +156,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="p-2 rounded-full hover:bg-white border border-transparent hover:border-[#E8E6E1] text-[#242424] transition-colors cursor-pointer"
+            className="p-2 rounded-full hover:bg-canvas border border-transparent hover:border-line text-ink transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -167,7 +167,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           {query.trim().length < 2 ? (
             <div className="space-y-6">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777] mb-3">
+                <p className="text-xs font-semibold text-muted mb-3">
                   Trending Queries
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -176,7 +176,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       key={item.query}
                       type="button"
                       onClick={() => setQuery(item.query)}
-                      className="px-3.5 py-1.5 rounded-full bg-[#F7F6F3] hover:bg-[#1F1D1B] hover:text-white border border-[#E8E6E1] text-xs font-medium text-[#242424] transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-surface hover:bg-night hover:text-white border border-line text-xs font-medium text-ink transition-colors cursor-pointer"
                     >
                       {item.label}
                     </button>
@@ -185,7 +185,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </div>
 
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777] mb-3">
+                <p className="text-xs font-semibold text-muted mb-3">
                   Popular Collections
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
@@ -201,10 +201,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       key={col.href}
                       href={col.href}
                       onClick={onClose}
-                      className="px-3.5 py-2.5 rounded-[8px] border border-[#E8E6E1] bg-white hover:border-[#9A7953] text-[#242424] font-medium flex items-center justify-between transition-colors"
+                      className="px-3.5 py-2.5 rounded-[8px] border border-line bg-canvas hover:border-brand text-ink font-medium flex items-center justify-between transition-colors"
                     >
                       <span className="truncate">{col.label}</span>
-                      <ArrowRight size={13} className="text-[#9A7953] shrink-0" />
+                      <ArrowRight size={13} className="text-brand-ink shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -215,7 +215,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {/* Brand Matches */}
               {brands.length > 0 && (
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777] mb-2.5">
+                  <p className="text-xs font-semibold text-muted mb-2.5">
                     Matching Houses
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -224,7 +224,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         key={b.slug}
                         href={`/brands/${b.slug}`}
                         onClick={onClose}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] border border-[#D4CFC7] bg-[#F7F6F3] hover:bg-[#1F1D1B] hover:text-white text-xs font-semibold text-[#242424] transition-colors"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] border border-line-strong bg-surface hover:bg-night hover:text-white text-xs font-semibold text-ink transition-colors"
                       >
                         <Tag size={12} />
                         {b.name}
@@ -241,56 +241,56 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               ) : results.length > 0 ? (
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777]">
+                    <p className="text-xs font-semibold text-muted">
                       Perfumes ({total} {total === 1 ? "match" : "matches"})
                     </p>
                     <Link
                       href={`/search?q=${encodeURIComponent(query.trim())}`}
                       onClick={onClose}
-                      className="text-xs font-semibold text-[#9A7953] hover:text-[#242424] inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-brand-ink hover:text-ink inline-flex items-center gap-1"
                     >
                       View all {total} results <ArrowRight size={13} />
                     </Link>
                   </div>
 
-                  <div className="divide-y divide-[#E8E6E1] border border-[#E8E6E1] rounded-[8px] overflow-hidden">
+                  <div className="divide-y divide-line border border-line rounded-[8px] overflow-hidden">
                     {results.map((item) => (
                       <Link
                         key={item.id}
                         href={`/products/${item.handle}`}
                         onClick={onClose}
-                        className="flex items-center gap-3.5 p-3 hover:bg-[#F7F6F3] transition-colors"
+                        className="flex items-center gap-3.5 p-3 hover:bg-surface transition-colors"
                       >
-                        <div className="w-14 h-14 rounded-[6px] bg-[#F7F6F3] border border-[#E8E6E1] p-1.5 shrink-0 flex items-center justify-center">
-                          <ShimmerImage
+                        <div className="w-14 h-14 rounded-[6px] bg-surface border border-line p-1.5 shrink-0 flex items-center justify-center">
+                          <ShimmerImage sizes="96px"
                             src={item.image}
                             alt={item.title}
                             className="w-full h-full object-contain"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#777777] truncate">
+                          <p className="text-xs font-semibold text-muted truncate">
                             {item.brand} · {item.primarySize}
                           </p>
-                          <p className="text-sm font-medium text-[#242424] truncate">
+                          <p className="text-sm font-medium text-ink truncate">
                             {item.title}
                           </p>
-                          <p className="text-[11px] text-[#777777] truncate">
+                          <p className="text-xs text-muted truncate">
                             {item.concentration} · {item.gender}
                           </p>
                         </div>
                         <div className="text-right shrink-0 flex items-center gap-2">
                           <div>
-                            <p className="text-sm font-bold text-[#242424] tabular-nums">
+                            <p className="text-sm font-bold text-ink tabular-nums">
                               {formatPriceINR(item.price)}
                             </p>
                             {item.compareAtPrice && item.compareAtPrice > item.price && (
-                              <p className="text-[11px] text-[#96928B] line-through tabular-nums">
+                              <p className="text-xs text-muted line-through tabular-nums">
                                 {formatPriceINR(item.compareAtPrice)}
                               </p>
                             )}
                           </div>
-                          <LinkPendingSpinner size={13} className="text-[#9A7953]" />
+                          <LinkPendingSpinner size={13} className="text-brand-ink" />
                         </div>
                       </Link>
                     ))}
@@ -310,10 +310,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 </div>
               ) : !loading ? (
                 <div className="text-center py-10">
-                  <p className="font-serif text-xl text-[#242424] mb-1.5">
+                  <p className="font-display text-xl text-ink mb-1.5">
                     No bottles matched &ldquo;{query.trim()}&rdquo;
                   </p>
-                  <p className="text-xs text-[#777777] mb-5">
+                  <p className="text-xs text-muted mb-5">
                     Try searching a house like Lattafa, Dior, Rasasi, or browse our full collection.
                   </p>
                   <Link

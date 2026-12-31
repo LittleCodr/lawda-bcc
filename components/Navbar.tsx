@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import { usePathname } from "next/navigation";
 import {
   Search,
@@ -12,25 +12,20 @@ import {
   ChevronDown,
   Heart,
   Sparkles,
-  ArrowRight,
-  Tag,
   Truck,
 } from "lucide-react";
 import { useCartStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth-context";
+import LogoMenu, { type LogoMenuLink } from "@/components/motion/LogoMenu";
+import { directoryBrands, FEATURED_ME_BRANDS, FEATURED_POPULAR_SLUGS, type NavBrandItem } from "@/lib/nav-brands";
 import SearchModal from "@/components/SearchModal";
-import type { BrandTier } from "@/lib/catalog-types";
-import { useBlackFridayActive } from "@/lib/black-friday";
+import ThemeToggle from "@/components/ThemeToggle";
 
-export interface NavBrandItem {
-  name: string;
-  slug: string;
-  tier: BrandTier;
-  count: number;
-}
+import { useBlackFridayActive } from "@/lib/black-friday";
 
 interface NavbarProps {
   topBrands?: NavBrandItem[];
+  brandCount?: number;
 }
 
 type MegaKey =
@@ -39,8 +34,6 @@ type MegaKey =
   | "fragrance"
   | "middle-east"
   | "niche"
-  | "highlights"
-  | "discover"
   | null;
 
 const SHOP_COLLECTIONS = [
@@ -51,7 +44,7 @@ const SHOP_COLLECTIONS = [
   { label: "French Avenue Eau De Brun", href: "/french-avenue-eau-de-brun" },
   { label: "The Rasasi Hawas Series", href: "/collections/rasasi-hawas-collection" },
   { label: "Trending Scents", href: "/collections/trending" },
-  { label: "Octopus Exclusive", href: "/collections/exclusive" },
+  { label: "Octopus House Scents", href: "/harsh-beniwal/octopus/perfumes" },
   { label: "Gift Sets & Coffrets", href: "/collections/gift-sets" },
   { label: "Miniatures", href: "/collections/miniatures" },
   { label: "Discovery Kits", href: "/collections/discovery-sets" },
@@ -109,72 +102,14 @@ const SEASONS_LIST = [
   { label: "All-Season Signatures", href: "/collections/all-season" },
 ];
 
-const FEATURED_ME_BRANDS = [
-  "lattafa",
-  "rasasi",
-  "afnan",
-  "armaf",
-  "french-avenue",
-  "paris-corner",
-  "ahmed-al-maghribi",
-  "ajmal",
-  "al-haramain",
-  "swiss-arabian",
-  "khadlaj",
-  "fragrance-world",
-  "maison-alhambra",
-  "riiffs",
-  "arabiyat-prestige",
-  "zimaya",
-  "rayhaan",
-  "naseem",
-  "hamidi",
-  "ibraheem-al-qurashi",
-  "taif-al-emarat",
-  "nusuk",
-  "ard-al-zaafaran",
-  "reef",
-];
-
-const FEATURED_POPULAR_SLUGS = [
-  "christian-dior",
-  "versace",
-  "giorgio-armani",
-  "tom-ford",
-  "yves-saint-laurent",
-  "bvlgari",
-  "jean-paul-gaultier",
-  "paco-rabanne",
-  "carolina-herrera",
-  "hugo-boss",
-  "calvin-klein",
-  "gucci",
-  "dolce-and-gabbana",
-  "hermes",
-  "prada",
-  "burberry",
-  "azzaro",
-  "givenchy",
-  "lattafa",
-  "rasasi",
-  "afnan",
-  "armaf",
-  "ahmed-al-maghribi",
-  "ajmal",
-  "paris-corner",
-  "fragrance-world",
-  "maison-alhambra",
-  "creed",
-  "parfums-de-marly",
-  "xerjoff",
-  "maison-francis-kurkdjian",
-  "initio",
-  "amouage",
-  "kilian",
-  "mancera",
-  "montale",
-  "nishane",
-  "eze-perfume",
+const LOGO_LINKS: LogoMenuLink[] = [
+  { label: "Track your order", href: "/track" },
+  { label: "Offers", href: "/collections/deals" },
+  { label: "Coupon code", href: "/octopus-perfume-coupon-code" },
+  { label: "Perfume prices in India", href: "/perfume-prices-india" },
+  { label: "Fragrance journal", href: "/journal" },
+  { label: "Bulk orders", href: "/bulk-orders" },
+  { label: "Contact and support", href: "/pages/contact" },
 ];
 
 const DISCOVER_LINKS = [
@@ -222,7 +157,7 @@ function getWishlistSnapshot() {
   }
 }
 
-export default function Navbar({ topBrands = [] }: NavbarProps) {
+export default function Navbar({ topBrands = [], brandCount = topBrands.length }: NavbarProps) {
   const pathname = usePathname();
   const { totalItems, setIsOpen } = useCartStore();
   const { user } = useAuth();
@@ -256,10 +191,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
   const popularBrands = FEATURED_POPULAR_SLUGS.map((s) => brandBySlug.get(s)).filter(
     (b): b is NavBrandItem => Boolean(b)
   );
-  const alphabeticalBrands = [...topBrands]
-    .filter((b) => !b.slug.includes("octopus"))
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .slice(0, 60);
+  const alphabeticalBrands = directoryBrands(topBrands);
   const meBrands = FEATURED_ME_BRANDS.map((s) => brandBySlug.get(s)).filter(
     (b): b is NavBrandItem => Boolean(b)
   );
@@ -318,26 +250,26 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
   };
 
   const triggerClass = (isActive: boolean) =>
-    `inline-flex items-center gap-1 py-2 text-[11.5px] xl:text-[12.5px] 2xl:text-[13px] whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+    `inline-flex items-center gap-1 py-2 text-[14px] xl:text-[15px] whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
       isActive
-        ? "border-[#1F1D1B] text-[#1F1D1B] font-semibold"
-        : "border-transparent font-medium text-[#3E3C38] hover:text-[#1F1D1B]"
+        ? "border-ink text-ink font-semibold"
+        : "border-transparent font-medium text-body hover:text-ink"
     }`;
 
   return (
-    <div ref={navWrapRef} onMouseLeave={scheduleCloseMega}>
+    <div ref={navWrapRef} onMouseLeave={scheduleCloseMega} className="contents">
       {/* Top Announcement Bar */}
       <div
         className={`${
           isBlackFriday
-            ? "bf-shimmer-strip border-b border-[#9A7953]/45"
-            : "bg-[#141210] border-b border-[#2C2722]"
-        } text-[#F7F4EE] text-[11px] sm:text-xs`}
+            ? "bf-shimmer-strip border-b border-brand/45"
+            : "bg-night border-b border-[#2C2722]"
+        } text-[#F7F4EE] text-xs sm:text-xs`}
       >
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3 sm:gap-4">
-          <p className="truncate font-medium tracking-[0.04em] flex items-center gap-2">
+          <p className="truncate font-medium flex items-center gap-2">
             {isBlackFriday && (
-              <span className="bf-badge-glow inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#1F1B16] border text-[10px] font-bold uppercase tracking-[0.12em] text-[#D4AF7A] shrink-0">
+              <span className="bf-badge-glow inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#1F1B16] border text-xs font-bold text-brand-light shrink-0">
                 Black Friday Edit
               </span>
             )}
@@ -347,18 +279,18 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           </p>
           <div className="flex items-center gap-3 shrink-0">
             <p className="hidden md:flex items-center gap-2 shrink-0 text-[#D4CFC7]">
-              <Sparkles size={12} className="text-[#D4AF7A]" />
+              <Sparkles size={12} className="text-brand-light" />
               <span>
                 Complimentary Naseem Aqua 10ML Decant · Code:{" "}
-                <strong className="text-white font-semibold tracking-wider">OCTOPUS5</strong>
+                <strong className="text-white font-semibold">OCTOPUS5</strong>
               </span>
             </p>
             <Link
               href="/track"
               onClick={closeAllDesktop}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 border border-white/25 text-[#F7F4EE] hover:text-white font-semibold text-[11px] tracking-wide transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 border border-white/25 text-[#F7F4EE] hover:text-white font-semibold text-xs transition-colors shrink-0"
             >
-              <Truck size={12} className="text-[#D4AF7A]" />
+              <Truck size={12} className="text-brand-light" />
               <span>Track Order</span>
             </Link>
           </div>
@@ -366,7 +298,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
       </div>
 
       {/* Main Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E8E6E1]">
+      <header className="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-line">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-[66px] sm:h-[72px] flex items-center justify-between gap-2 xl:gap-3">
           {/* Left: Mobile Menu Trigger + Wordmark */}
           <div className="flex items-center gap-2.5 shrink-0">
@@ -374,7 +306,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-2 rounded-[6px] text-[#242424] hover:bg-[#F7F6F3] cursor-pointer"
+              className="lg:hidden p-2 -ml-2 rounded-[6px] text-ink hover:bg-surface cursor-pointer"
             >
               <Menu size={21} />
             </button>
@@ -384,19 +316,20 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               onClick={closeAllDesktop}
               className="flex flex-col leading-none group py-1"
             >
-              <span className="font-serif text-[22px] sm:text-[25px] font-semibold tracking-[0.14em] text-[#242424] group-hover:text-[#9A7953] transition-colors">
+              <span className="font-display text-[22px] sm:text-[25px] font-semibold text-ink group-hover:text-brand-ink transition-colors">
                 OCTOPUS
               </span>
-              <span className="text-[9px] uppercase tracking-[0.24em] text-[#777777] font-medium mt-0.5 hidden sm:block">
+              <span className="text-xs text-muted font-medium mt-0.5 hidden sm:block">
                 Fine Fragrances
               </span>
             </Link>
+            <LogoMenu links={LOGO_LINKS} />
           </div>
 
           {/* Center: Rich Desktop Mega Menu Triggers & Prominent Flagships */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center justify-center gap-2 xl:gap-3.5 2xl:gap-4 min-w-0"
+            className="hidden lg:flex items-center justify-center gap-4 xl:gap-6 min-w-0"
           >
             <div onMouseEnter={() => openMegaHover("shop")}>
               <button
@@ -406,7 +339,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 onClick={() => setActiveMega((m) => (m === "shop" ? null : "shop"))}
                 className={triggerClass(activeMega === "shop")}
               >
-                Shop All
+                Shop
                 <ChevronDown
                   size={13}
                   className={`transition-transform duration-150 ${
@@ -424,7 +357,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 onClick={() => setActiveMega((m) => (m === "brands" ? null : "brands"))}
                 className={triggerClass(activeMega === "brands" || isRouteActive("/brands"))}
               >
-                Brands A–Z
+                Brands
                 <ChevronDown
                   size={13}
                   className={`transition-transform duration-150 ${
@@ -442,7 +375,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 onClick={() => setActiveMega((m) => (m === "fragrance" ? null : "fragrance"))}
                 className={triggerClass(activeMega === "fragrance")}
               >
-                Notes &amp; Occasions
+                Notes
                 <ChevronDown
                   size={13}
                   className={`transition-transform duration-150 ${
@@ -451,6 +384,16 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 />
               </button>
             </div>
+
+            <Link
+              href="/collections/designer-perfumes"
+              onClick={closeAllDesktop}
+              onMouseEnter={closeAllDesktop}
+              aria-current={isRouteActive("/collections/designer-perfumes") ? "page" : undefined}
+              className={triggerClass(isRouteActive("/collections/designer-perfumes"))}
+            >
+              Designer
+            </Link>
 
             <div onMouseEnter={() => openMegaHover("middle-east")}>
               <button
@@ -485,7 +428,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                   activeMega === "niche" || isRouteActive("/collections/niche-perfumes")
                 )}
               >
-                Niche &amp; Luxury
+                Niche
                 <ChevronDown
                   size={13}
                   className={`transition-transform duration-150 ${
@@ -495,57 +438,6 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               </button>
             </div>
 
-            {/* Dedicated Highlight Items for Core Business Identity */}
-            <div onMouseEnter={() => openMegaHover("highlights")} className="flex items-center gap-1.5 pl-0.5 shrink-0">
-              <Link
-                href="/harsh-beniwal/octopus/perfumes"
-                onClick={closeAllDesktop}
-                aria-current={isRouteActive("/harsh-beniwal/octopus/perfumes") ? "page" : undefined}
-                className={`hidden 2xl:inline-flex px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors whitespace-nowrap ${
-                  isRouteActive("/harsh-beniwal/octopus/perfumes")
-                    ? "bg-[#9A7953] text-white border-[#9A7953]"
-                    : "bg-[#F5EFE6] text-[#242424] border-[#D4CFC7] hover:border-[#9A7953]"
-                }`}
-              >
-                50ML Signature EDPs
-              </Link>
-              <Link
-                href="/harsh-beniwal/octopus/perfumes"
-                onClick={closeAllDesktop}
-                aria-current={
-                  isRouteActive("/harsh-beniwal/octopus/perfumes") ? "page" : undefined
-                }
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors whitespace-nowrap ${
-                  isRouteActive("/harsh-beniwal/octopus/perfumes")
-                    ? "bg-[#1F1D1B] text-[#D4AF7A] border-[#1F1D1B]"
-                    : "bg-[#1F1D1B] text-white border-[#1F1D1B] hover:bg-[#35312D]"
-                }`}
-              >
-                Octopus Perfume
-              </Link>
-            </div>
-
-            <div onMouseEnter={() => openMegaHover("discover")}>
-              <button
-                type="button"
-                aria-expanded={activeMega === "discover"}
-                aria-controls="mega-discover"
-                onClick={() => setActiveMega((m) => (m === "discover" ? null : "discover"))}
-                className={triggerClass(
-                  activeMega === "discover" ||
-                    isRouteActive("/journal") ||
-                    isRouteActive("/collections/deals")
-                )}
-              >
-                Discover &amp; Offers
-                <ChevronDown
-                  size={13}
-                  className={`transition-transform duration-150 ${
-                    activeMega === "discover" ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-            </div>
           </nav>
 
           {/* Right Utility Actions */}
@@ -553,33 +445,23 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Open product search"
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-[6px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#D4CFC7] text-[#3E3C38] hover:text-[#242424] transition-colors cursor-pointer"
+              aria-label="Search perfumes"
+              className="search-unroll h-10 flex items-center gap-2 px-[11px] overflow-hidden rounded-full border border-line hover:border-line-strong text-ink cursor-pointer"
             >
-              <Search size={16} />
-              <span className="hidden 2xl:inline text-xs text-[#777777] pr-0.5">
-                Search...
-              </span>
+              <Search size={17} strokeWidth={2.25} className="shrink-0" />
+              <span className="text-[13px] text-muted whitespace-nowrap">Search 16,000+ scents</span>
             </button>
 
-            <Link
-              href="/track"
-              onClick={closeAllDesktop}
-              aria-label="Track Order"
-              className="inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-[6px] border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#9A7953] text-[#3E3C38] hover:text-[#1F1D1B] text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <Truck size={15} className="text-[#9A7953]" />
-              <span className="hidden 2xl:inline">Track</span>
-            </Link>
+            <ThemeToggle />
 
             <Link
               href="/account?tab=favourites"
               aria-label="Wishlist"
-              className="relative hidden sm:inline-flex items-center justify-center p-2 rounded-[6px] text-[#3E3C38] hover:bg-[#F7F6F3] hover:text-[#242424] transition-colors"
+              className="relative hidden sm:inline-flex items-center justify-center p-2 rounded-[6px] text-body hover:bg-surface hover:text-ink transition-colors"
             >
               <Heart size={18} />
               {mounted && wishlistCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#9A7953] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand-ink text-white text-xs font-bold flex items-center justify-center tabular-nums">
                   {wishlistCount}
                 </span>
               )}
@@ -588,7 +470,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             <Link
               href="/account"
               aria-label={user ? "My account" : "Sign in"}
-              className="inline-flex items-center gap-1 p-2 rounded-[6px] text-[#3E3C38] hover:bg-[#F7F6F3] hover:text-[#242424] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1 p-2 rounded-[6px] text-body hover:bg-surface hover:text-ink transition-colors whitespace-nowrap"
             >
               <User size={18} />
               <span className="hidden xl:inline text-xs font-medium">
@@ -599,8 +481,9 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              aria-label="Open shopping cart"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-[6px] bg-[#1F1D1B] hover:bg-[#35312D] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              aria-label={`Open bag, ${mounted ? totalItems() : 0} items`}
+              data-cart-target
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-night hover:bg-brand-ink text-white text-[13px] font-semibold transition-colors cursor-pointer shrink-0"
             >
               <ShoppingBag size={15} />
               <span className="tabular-nums">{mounted ? totalItems() : 0}</span>
@@ -613,11 +496,11 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           <div
             id="mega-shop"
             onMouseEnter={() => openMegaHover("shop")}
-            className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-[#E8E6E1] shadow-[var(--shadow-mega)] z-40"
+            className="hidden lg:block absolute left-0 right-0 top-full bg-canvas border-b border-line shadow-[var(--shadow-mega)] z-40"
           >
             <div className="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
               <div className="col-span-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Shop Collections
                 </p>
                 <ul className="space-y-2">
@@ -626,7 +509,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       <Link
                         href={link.href}
                         onClick={closeAllDesktop}
-                        className="text-sm text-[#3E3C38] hover:text-[#1F1D1B] hover:underline underline-offset-4 block"
+                        className="text-sm text-body hover:text-ink hover:underline underline-offset-4 block"
                       >
                         {link.label}
                       </Link>
@@ -637,7 +520,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
 
               <div className="col-span-3 space-y-6">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                  <p className="text-xs font-semibold text-brand-ink mb-3">
                     Shop by Gender
                   </p>
                   <ul className="space-y-2">
@@ -646,7 +529,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                         <Link
                           href={link.href}
                           onClick={closeAllDesktop}
-                          className="text-sm font-medium text-[#242424] hover:text-[#9A7953] block"
+                          className="text-sm font-medium text-ink hover:text-brand-ink block"
                         >
                           {link.label}
                         </Link>
@@ -656,7 +539,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                  <p className="text-xs font-semibold text-brand-ink mb-3">
                     By Bottle Size
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -670,7 +553,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                         key={s.href}
                         href={s.href}
                         onClick={closeAllDesktop}
-                        className="px-3 py-1 rounded-[4px] bg-[#F7F6F3] border border-[#E8E6E1] hover:border-[#242424] text-xs font-semibold text-[#242424]"
+                        className="px-3 py-1 rounded-[4px] bg-surface border border-line hover:border-ink text-xs font-semibold text-ink"
                       >
                         {s.label}
                       </Link>
@@ -680,7 +563,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               </div>
 
               <div className="col-span-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Shop by Price (INR)
                 </p>
                 <ul className="space-y-2">
@@ -689,7 +572,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       <Link
                         href={link.href}
                         onClick={closeAllDesktop}
-                        className="text-sm text-[#3E3C38] hover:text-[#1F1D1B] hover:underline underline-offset-4 block"
+                        className="text-sm text-body hover:text-ink hover:underline underline-offset-4 block"
                       >
                         {link.label}
                       </Link>
@@ -698,33 +581,24 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 </ul>
               </div>
 
-              <div className="col-span-3 bg-[#141210] text-white rounded-[10px] p-5 flex flex-col justify-between">
-                <div className="flex items-center gap-3.5">
-                  <img
-                    src="/harsh-beniwal/octopus/perfumes/images/overlord_bottle.png"
-                    alt="Overlord 50ML EDP"
-                    className="w-16 h-20 object-contain shrink-0"
-                  />
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#D4AF7A] font-semibold">
-                      Featured Signature
-                    </span>
-                    <h3 className="font-serif text-xl font-semibold mt-0.5">
-                      Octopus Perfume
-                    </h3>
-                    <p className="text-[11px] text-[#B8B2A9] mt-1">
-                      9 signature 50ML Eau de Parfums crafted with 25%+ French oils.
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  href="/harsh-beniwal/octopus/perfumes"
-                  onClick={closeAllDesktop}
-                  className="mt-4 inline-flex items-center justify-center gap-2 bg-[#D4AF7A] text-[#141210] text-xs font-semibold uppercase tracking-wider py-2.5 rounded-[6px] hover:bg-white transition-colors"
-                >
-                  Shop Signature Line <ArrowRight size={13} />
-                </Link>
-              </div>
+              <Link
+                href="/products/ahmed-al-maghribi-dor-the-oud-eau-de-parfum"
+                onClick={closeAllDesktop}
+                className="col-span-3 group flex items-end gap-4 rounded-[16px] bg-brand-deep text-white p-5 overflow-hidden"
+              >
+                <img
+                  src="/images/nav/dor-the-oud.webp"
+                  alt=""
+                  width={75}
+                  height={160}
+                  loading="lazy"
+                  className="h-36 w-auto shrink-0 transition-transform duration-300 group-hover:-translate-y-1.5 motion-reduce:transition-none"
+                />
+                <span>
+                  <span className="block font-display text-xl font-semibold leading-tight">D&apos;or the Oud</span>
+                  <span className="block text-sm text-white/85 mt-1">Saffron, leather and sandalwood from Ahmed Al Maghribi</span>
+                </span>
+              </Link>
             </div>
           </div>
         )}
@@ -734,11 +608,11 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           <div
             id="mega-brands"
             onMouseEnter={() => openMegaHover("brands")}
-            className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-[#E8E6E1] shadow-[var(--shadow-mega)] z-40"
+            className="hidden lg:block absolute left-0 right-0 top-full bg-canvas border-b border-line shadow-[var(--shadow-mega)] z-40"
           >
             <div className="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
               <div className="col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Popular &amp; Most Searched Houses
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2">
@@ -747,7 +621,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       key={b.slug}
                       href={`/brands/${b.slug}`}
                       onClick={closeAllDesktop}
-                      className="text-[13px] font-medium text-[#242424] hover:text-[#9A7953] truncate"
+                      className="text-[13px] font-medium text-ink hover:text-brand-ink truncate"
                     >
                       {b.name}
                     </Link>
@@ -756,7 +630,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               </div>
 
               <div className="col-span-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Alphabetical House Directory
                 </p>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 max-h-56 overflow-y-auto pr-2">
@@ -765,7 +639,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       key={b.slug}
                       href={`/brands/${b.slug}`}
                       onClick={closeAllDesktop}
-                      className="text-xs text-[#5C5954] hover:text-[#242424] hover:underline truncate"
+                      className="text-xs text-muted hover:text-ink hover:underline truncate"
                     >
                       {b.name} ({b.count})
                     </Link>
@@ -773,15 +647,15 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 </div>
               </div>
 
-              <div className="col-span-3 bg-[#F7F6F3] border border-[#E8E6E1] rounded-[10px] p-5 flex flex-col justify-between">
+              <div className="col-span-3 bg-surface border border-line rounded-[10px] p-5 flex flex-col justify-between">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953]">
+                  <p className="text-xs font-semibold text-brand-ink">
                     Complete Index
                   </p>
-                  <h3 className="font-serif text-2xl font-semibold text-[#242424] mt-1">
-                    {topBrands.length}+ Houses A–Z
+                  <h3 className="font-display text-2xl font-semibold text-ink mt-1">
+                    {brandCount} houses, A to Z
                   </h3>
-                  <p className="text-xs text-[#5C5954] mt-2 leading-relaxed">
+                  <p className="text-xs text-muted mt-2 leading-relaxed">
                     Browse every stocked designer, UAE, niche, and signature collaboration house with jump filters.
                   </p>
                 </div>
@@ -802,11 +676,11 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           <div
             id="mega-fragrance"
             onMouseEnter={() => openMegaHover("fragrance")}
-            className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-[#E8E6E1] shadow-[var(--shadow-mega)] z-40"
+            className="hidden lg:block absolute left-0 right-0 top-full bg-canvas border-b border-line shadow-[var(--shadow-mega)] z-40"
           >
             <div className="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
               <div className="col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Shop by Fragrance Family
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2">
@@ -815,7 +689,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       key={fam.label}
                       href={fam.href}
                       onClick={closeAllDesktop}
-                      className="text-[13px] text-[#3E3C38] hover:text-[#1F1D1B] hover:underline underline-offset-4"
+                      className="text-[13px] text-body hover:text-ink hover:underline underline-offset-4"
                     >
                       {fam.label}
                     </Link>
@@ -824,7 +698,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               </div>
 
               <div className="col-span-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Shop by Occasion
                 </p>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2">
@@ -833,7 +707,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       key={occ.href}
                       href={occ.href}
                       onClick={closeAllDesktop}
-                      className="text-[13px] text-[#3E3C38] hover:text-[#1F1D1B] hover:underline underline-offset-4"
+                      className="text-[13px] text-body hover:text-ink hover:underline underline-offset-4"
                     >
                       {occ.label}
                     </Link>
@@ -842,7 +716,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               </div>
 
               <div className="col-span-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Shop by Season
                 </p>
                 <ul className="space-y-2">
@@ -851,7 +725,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       <Link
                         href={sea.href}
                         onClick={closeAllDesktop}
-                        className="text-[13px] font-medium text-[#242424] hover:text-[#9A7953] block"
+                        className="text-[13px] font-medium text-ink hover:text-brand-ink block"
                       >
                         {sea.label}
                       </Link>
@@ -868,11 +742,11 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           <div
             id="mega-middle-east"
             onMouseEnter={() => openMegaHover("middle-east")}
-            className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-[#E8E6E1] shadow-[var(--shadow-mega)] z-40"
+            className="hidden lg:block absolute left-0 right-0 top-full bg-canvas border-b border-line shadow-[var(--shadow-mega)] z-40"
           >
             <div className="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
               <div className="col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Premier Gulf &amp; Arabian Houses
                 </p>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2">
@@ -881,7 +755,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                       key={b.slug}
                       href={`/brands/${b.slug}`}
                       onClick={closeAllDesktop}
-                      className="text-[13px] font-medium text-[#242424] hover:text-[#9A7953]"
+                      className="text-[13px] font-medium text-ink hover:text-brand-ink"
                     >
                       {b.name} ({b.count})
                     </Link>
@@ -890,7 +764,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               </div>
 
               <div className="col-span-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Curated Arabian Collections
                 </p>
                 <ul className="space-y-2.5 text-sm">
@@ -898,16 +772,16 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                     <Link
                       href="/collections/middle-eastern-perfumes"
                       onClick={closeAllDesktop}
-                      className="font-semibold text-[#242424] hover:text-[#9A7953]"
+                      className="font-semibold text-ink hover:text-brand-ink"
                     >
-                      All Middle Eastern Perfumes →
+                      All Middle Eastern Perfumes
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/collections/oud"
                       onClick={closeAllDesktop}
-                      className="text-[#5C5954] hover:text-[#242424]"
+                      className="text-muted hover:text-ink"
                     >
                       Oud, Saffron &amp; Agarwood
                     </Link>
@@ -916,7 +790,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                     <Link
                       href="/collections/long-lasting"
                       onClick={closeAllDesktop}
-                      className="text-[#5C5954] hover:text-[#242424]"
+                      className="text-muted hover:text-ink"
                     >
                       High-Oil EDPs &amp; Extraits
                     </Link>
@@ -925,7 +799,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                     <Link
                       href="/collections/2000-to-2999"
                       onClick={closeAllDesktop}
-                      className="text-[#5C5954] hover:text-[#242424]"
+                      className="text-muted hover:text-ink"
                     >
                       Best Gulf Gems ₹2,000 – ₹2,999
                     </Link>
@@ -933,23 +807,23 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 </ul>
               </div>
 
-              <div className="col-span-3 bg-[#F7F6F3] border border-[#E8E6E1] rounded-[10px] p-5 flex items-center gap-4">
+              <div className="col-span-3 bg-surface border border-line rounded-[10px] p-5 flex items-center gap-4">
                 <img
-                  src="/harsh-beniwal/octopus/perfumes/images/outlaw_bottle.png"
-                  alt="Spiced Woods & Resin Showcase"
+                  src="/images/nav/asad-polar.webp"
+                  alt=""
                   className="w-16 h-20 object-contain shrink-0"
                 />
                 <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9A7953]">
+                  <span className="text-xs font-semibold text-brand-ink">
                     High Projection
                   </span>
-                  <p className="font-serif text-lg font-semibold text-[#242424] mt-0.5">
+                  <p className="font-display text-lg font-semibold text-ink mt-0.5">
                     Built for Heat &amp; Night
                   </p>
                   <Link
                     href="/journal/middle-eastern-extrait-and-edp-guide"
                     onClick={closeAllDesktop}
-                    className="text-xs font-semibold text-[#9A7953] hover:text-[#242424] mt-2 inline-block underline"
+                    className="text-xs font-semibold text-brand-ink hover:text-ink mt-2 inline-block underline"
                   >
                     Read Gulf Guide
                   </Link>
@@ -964,11 +838,11 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           <div
             id="mega-niche"
             onMouseEnter={() => openMegaHover("niche")}
-            className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-[#E8E6E1] shadow-[var(--shadow-mega)] z-40"
+            className="hidden lg:block absolute left-0 right-0 top-full bg-canvas border-b border-line shadow-[var(--shadow-mega)] z-40"
           >
             <div className="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
               <div className="col-span-4 space-y-2.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Haute Parfumerie &amp; Designer Tiers
                 </p>
                 {[
@@ -982,7 +856,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                     key={item.href}
                     href={item.href}
                     onClick={closeAllDesktop}
-                    className="block text-sm text-[#242424] hover:text-[#9A7953] font-medium"
+                    className="block text-sm text-ink hover:text-brand-ink font-medium"
                   >
                     {item.label}
                   </Link>
@@ -990,7 +864,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               </div>
 
               <div className="col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
+                <p className="text-xs font-semibold text-brand-ink mb-3">
                   Iconic Houses
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -1013,7 +887,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                         key={b.slug}
                         href={`/brands/${b.slug}`}
                         onClick={closeAllDesktop}
-                        className="text-[13px] text-[#3E3C38] hover:text-[#242424] hover:underline"
+                        className="text-[13px] text-body hover:text-ink hover:underline"
                       >
                         {b.name}
                       </Link>
@@ -1021,15 +895,15 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 </div>
               </div>
 
-              <div className="col-span-3 bg-[#F7F6F3] border border-[#E8E6E1] rounded-[10px] p-5 flex flex-col justify-between">
+              <div className="col-span-3 bg-surface border border-line rounded-[10px] p-5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9A7953]">
+                  <span className="text-xs font-semibold text-brand-ink">
                     Batch Code Promise
                   </span>
-                  <h3 className="font-serif text-xl font-semibold text-[#242424] mt-1">
+                  <h3 className="font-display text-xl font-semibold text-ink mt-1">
                     Sealed Authenticity
                   </h3>
-                  <p className="text-xs text-[#5C5954] mt-1.5 leading-relaxed">
+                  <p className="text-xs text-muted mt-1.5 leading-relaxed">
                     Every niche &amp; designer edition ships sealed with verified batch traceability.
                   </p>
                 </div>
@@ -1045,144 +919,6 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
           </div>
         )}
 
-        {/* MEGA PANEL 6: OCTOPUS PERFUME HIGHLIGHTS */}
-        {activeMega === "highlights" && (
-          <div
-            id="mega-highlights"
-            onMouseEnter={() => openMegaHover("highlights")}
-            className="hidden lg:block absolute left-0 right-0 top-full bg-[#141210] text-white border-b border-[#2C2722] shadow-[var(--shadow-mega)] z-40"
-          >
-            <div className="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
-              <div className="col-span-4 space-y-3 border-r border-white/10 pr-6">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D4AF7A]">
-                  Flagship Collaboration
-                </span>
-                <h3 className="font-serif text-2xl font-semibold text-white">
-                  Octopus Perfume
-                </h3>
-                <p className="text-xs text-[#C7C1B8] leading-relaxed">
-                  Crafted with 25%+ imported French fragrance oils across nine 50ML Eau de Parfums—engineered for 12-hour trail and IFRA skin safety.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <Link
-                    href="/harsh-beniwal/octopus/perfumes"
-                    onClick={closeAllDesktop}
-                    className="px-4 py-2 rounded-[6px] bg-[#D4AF7A] text-[#141210] text-xs font-semibold"
-                  >
-                    Octopus Perfume Edit
-                  </Link>
-                  <Link
-                    href="/harsh-beniwal/octopus/perfumes"
-                    onClick={closeAllDesktop}
-                    className="px-4 py-2 rounded-[6px] border border-white/25 text-white hover:border-[#D4AF7A] text-xs font-semibold"
-                  >
-                    Official Brand Hub
-                  </Link>
-                </div>
-              </div>
-
-              <div className="col-span-8 grid grid-cols-4 gap-4">
-                {[
-                  {
-                    name: "Overlord EDP",
-                    note: "Bergamot · Ambroxan",
-                    href: "/products/overlord",
-                    img: "/harsh-beniwal/octopus/perfumes/images/overlord_bottle.png",
-                  },
-                  {
-                    name: "Paradox EDP",
-                    note: "Spiced Apple · Vanilla",
-                    href: "/products/paradox",
-                    img: "/harsh-beniwal/octopus/perfumes/images/paradox_bottle.png",
-                  },
-                  {
-                    name: "Rhapsody EDP",
-                    note: "Saffron · Jasmine Woods",
-                    href: "/products/rhapsody",
-                    img: "/harsh-beniwal/octopus/perfumes/images/rhapsody_bottle.png",
-                  },
-                  {
-                    name: "Outlaw EDP",
-                    note: "Cardamom · Leather Oud",
-                    href: "/products/outlaw",
-                    img: "/harsh-beniwal/octopus/perfumes/images/outlaw_bottle.png",
-                  },
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeAllDesktop}
-                    className="group p-3.5 rounded-[8px] bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D4AF7A]/60 transition-colors"
-                  >
-                    <div className="aspect-square bg-black/40 rounded-[6px] p-2 mb-2.5 flex items-center justify-center">
-                      <img
-                        src={item.img}
-                        alt={item.name}
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform"
-                      />
-                    </div>
-                    <p className="text-xs font-semibold text-white group-hover:text-[#D4AF7A]">
-                      {item.name}
-                    </p>
-                    <p className="text-[11px] text-[#B8B2A9]">{item.note}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* MEGA PANEL 7: DISCOVER & OFFERS */}
-        {activeMega === "discover" && (
-          <div
-            id="mega-discover"
-            onMouseEnter={() => openMegaHover("discover")}
-            className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-[#E8E6E1] shadow-[var(--shadow-mega)] z-40"
-          >
-            <div className="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
-              <div className="col-span-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7953] mb-3">
-                  Fragrance Knowledge &amp; Guides
-                </p>
-                <ul className="space-y-2">
-                  {DISCOVER_LINKS.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={closeAllDesktop}
-                        className="text-sm text-[#3E3C38] hover:text-[#1F1D1B] hover:underline underline-offset-4 block"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="col-span-6 bg-[#F5EFE6] border border-[#E8E6E1] rounded-[10px] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7953]">
-                    <Tag size={12} /> Active Prepaid Savings
-                  </span>
-                  <h3 className="font-serif text-2xl font-semibold text-[#242424] mt-1">
-                    Verified Markdowns &amp; Code OCTOPUS5
-                  </h3>
-                  <p className="text-xs text-[#5C5954] mt-1.5 leading-relaxed max-w-md">
-                    Save 3% automatically on 2 perfumes or 5% on 3+, plus apply code{" "}
-                    <strong>OCTOPUS5</strong> at checkout for 5% OFF on orders of ₹5,000+.
-                  </p>
-                </div>
-                <Link
-                  href="/collections/deals"
-                  onClick={closeAllDesktop}
-                  className="btn-luxury-primary px-5 py-3 text-xs shrink-0"
-                >
-                  View Genuine Offers
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
       </header>
 
       {/* Independent Mobile Navigation Drawer (<dialog> modal) */}
@@ -1198,12 +934,12 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
         aria-label="Mobile menu"
         className="fc-drawer"
       >
-        <div className="fc-drawer-panel w-[min(90vw,390px)] h-full bg-white flex flex-col border-r border-[#E8E6E1] shadow-2xl">
-          <div className="px-5 py-4 border-b border-[#E8E6E1] flex items-center justify-between bg-[#141210] text-white">
+        <div className="fc-drawer-panel w-[min(90vw,390px)] h-full bg-canvas flex flex-col border-r border-line shadow-2xl">
+          <div className="px-5 py-4 border-b border-line flex items-center justify-between bg-night text-white">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="font-serif text-xl font-semibold tracking-[0.14em]"
+              className="font-display text-xl font-semibold"
             >
               OCTOPUS
             </Link>
@@ -1225,71 +961,62 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                 setMobileOpen(false);
                 setSearchOpen(true);
               }}
-              className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-[6px] bg-[#F7F6F3] border border-[#E8E6E1] text-xs font-medium text-[#5C5954] cursor-pointer"
+              className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-[6px] bg-surface border border-line text-xs font-medium text-muted cursor-pointer"
             >
               <Search size={15} />
               <span>Search 16,000+ scents, notes, brands...</span>
             </button>
 
-            {/* Prominent Business Identity Shortcuts */}
-            <div className="grid grid-cols-2 gap-2.5 pb-3 border-b border-[#E8E6E1]">
-              <Link
-                href="/harsh-beniwal/octopus/perfumes"
-                onClick={() => setMobileOpen(false)}
-                className="p-3 rounded-[8px] bg-[#F5EFE6] border border-[#D4CFC7] flex flex-col justify-between"
-              >
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9A7953]">
-                  Signature Edit
-                </span>
-                <span className="text-xs font-bold text-[#242424] mt-1">
-                  50ML EDPs →
-                </span>
-              </Link>
-              <Link
-                href="/harsh-beniwal/octopus/perfumes"
-                onClick={() => setMobileOpen(false)}
-                className="p-3 rounded-[8px] bg-[#141210] text-white flex flex-col justify-between"
-              >
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#D4AF7A]">
-                  25%+ French Oil
-                </span>
-                <span className="text-xs font-bold mt-1">Octopus Perfume →</span>
-              </Link>
+            <div className="grid grid-cols-2 gap-2.5 pb-3 border-b border-line">
+              {[
+                { label: "Middle Eastern", href: "/collections/middle-eastern-perfumes", image: "/images/nav/dor-the-oud.webp", tone: "bg-brand-deep" },
+                { label: "Designer", href: "/collections/designer-perfumes", image: "/images/hero-bottles/dior-sauvage-elixir.webp", tone: "bg-[#10284f]" },
+              ].map((c) => (
+                <Link
+                  key={c.href}
+                  href={c.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`${c.tone} h-24 p-3 rounded-[14px] text-white flex items-end justify-between overflow-hidden`}
+                >
+                  <span className="text-sm font-semibold">{c.label}</span>
+                  <img src={c.image} alt="" loading="lazy" className="h-20 w-auto" />
+                </Link>
+              ))}
             </div>
 
             {/* Track Order Direct Mobile Card */}
             <Link
               href="/track"
               onClick={() => setMobileOpen(false)}
-              className="p-3 rounded-[8px] bg-[#141210] text-[#D4AF7A] border border-[#9A7953]/40 flex items-center justify-between text-xs font-bold uppercase tracking-wider shadow-xs"
+              className="p-3 rounded-[8px] bg-night text-brand-light border border-brand/40 flex items-center justify-between text-xs font-bold shadow-xs"
             >
               <span className="flex items-center gap-2">
-                <Truck size={16} className="text-[#D4AF7A]" />
+                <Truck size={16} className="text-brand-light" />
                 <span>Track Your Order</span>
               </span>
-              <span className="text-[10px] text-white/80 font-normal">Live Status →</span>
+              <span className="text-xs text-white/80 font-normal">Live Status</span>
             </Link>
 
             {/* Direct Core Destinations */}
-            <div className="grid grid-cols-3 gap-2 pb-3 border-b border-[#E8E6E1] text-center">
+            <div className="grid grid-cols-3 gap-2 pb-3 border-b border-line text-center">
               <Link
                 href="/collections/all"
                 onClick={() => setMobileOpen(false)}
-                className="px-2 py-2 rounded-[6px] bg-[#F7F6F3] text-xs font-semibold text-[#242424]"
+                className="px-2 py-2 rounded-[6px] bg-surface text-xs font-semibold text-ink"
               >
                 Shop All
               </Link>
               <Link
                 href="/collections/bestsellers"
                 onClick={() => setMobileOpen(false)}
-                className="px-2 py-2 rounded-[6px] bg-[#F7F6F3] text-xs font-semibold text-[#242424]"
+                className="px-2 py-2 rounded-[6px] bg-surface text-xs font-semibold text-ink"
               >
                 Bestsellers
               </Link>
               <Link
                 href="/collections/new-arrivals"
                 onClick={() => setMobileOpen(false)}
-                className="px-2 py-2 rounded-[6px] bg-[#F7F6F3] text-xs font-semibold text-[#242424]"
+                className="px-2 py-2 rounded-[6px] bg-surface text-xs font-semibold text-ink"
               >
                 New Drops
               </Link>
@@ -1306,18 +1033,18 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
             ].map((group) => {
               const expanded = mobileSection === group.id;
               return (
-                <div key={group.id} className="border-b border-[#E8E6E1] pb-1.5">
+                <div key={group.id} className="border-b border-line pb-1.5">
                   <button
                     type="button"
                     aria-expanded={expanded}
                     aria-controls={`mob-sec-${group.id}`}
                     onClick={() => setMobileSection(expanded ? null : group.id)}
-                    className="w-full py-2.5 flex items-center justify-between text-left text-sm font-semibold text-[#242424] cursor-pointer"
+                    className="w-full py-2.5 flex items-center justify-between text-left text-sm font-semibold text-ink cursor-pointer"
                   >
                     <span>{group.label}</span>
                     <ChevronDown
                       size={16}
-                      className={`text-[#777777] transition-transform ${
+                      className={`text-muted transition-transform ${
                         expanded ? "rotate-180" : ""
                       }`}
                     />
@@ -1329,7 +1056,7 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
                           <Link
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block py-1 text-[13px] text-[#5C5954] hover:text-[#242424]"
+                            className="block py-1 text-[13px] text-muted hover:text-ink"
                           >
                             {item.label}
                           </Link>
@@ -1341,32 +1068,32 @@ export default function Navbar({ topBrands = [] }: NavbarProps) {
               );
             })}
 
-            <div className="pt-2 grid grid-cols-3 gap-2 text-center text-xs font-medium text-[#242424]">
+            <div className="pt-2 grid grid-cols-3 gap-2 text-center text-xs font-medium text-ink">
               <Link
                 href="/account"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-[6px] border border-[#E8E6E1]"
+                className="p-2.5 rounded-[6px] border border-line"
               >
                 Account
               </Link>
               <Link
                 href="/account?tab=favourites"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-[6px] border border-[#E8E6E1]"
+                className="p-2.5 rounded-[6px] border border-line"
               >
                 Wishlist ({mounted ? wishlistCount : 0})
               </Link>
               <Link
                 href="/cart"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-[6px] border border-[#E8E6E1]"
+                className="p-2.5 rounded-[6px] border border-line"
               >
                 Cart ({mounted ? totalItems() : 0})
               </Link>
             </div>
 
-            <div className="pt-3 pb-1 text-center text-xs text-[#777777] border-t border-[#E8E6E1]">
-              Support: <a href="mailto:support@buyoctopusperfume.in" className="font-semibold text-[#9A7953] hover:underline">support@buyoctopusperfume.in</a>
+            <div className="pt-3 pb-1 text-center text-xs text-muted border-t border-line">
+              Support: <a href="mailto:support@buyoctopusperfume.in" className="font-semibold text-brand-ink hover:underline">support@buyoctopusperfume.in</a>
             </div>
           </div>
         </div>

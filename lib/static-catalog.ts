@@ -201,7 +201,7 @@ export function hashHandleShard(handle: string): number {
   return (h >>> 0) % 128;
 }
 
-interface ProductDetailShardEntry {
+export interface ProductDetailShardEntry {
   rv?: string;
   pt?: string;
   tg?: string[];
@@ -214,6 +214,13 @@ interface ProductDetailShardEntry {
   mf?: string;
   mk?: string;
   vr?: ProductVariantSummary[];
+}
+
+export async function loadProductDetail(handle: string): Promise<ProductDetailShardEntry> {
+  const res = await fetch(`/data/pd/${hashHandleShard(handle.trim())}.json`, { cache: "force-cache" });
+  if (!res.ok) return {};
+  const shard = (await res.json()) as Record<string, ProductDetailShardEntry>;
+  return shard[handle] || shard[handle.toLowerCase()] || {};
 }
 
 export async function loadFullProductByHandle(handle: string): Promise<{

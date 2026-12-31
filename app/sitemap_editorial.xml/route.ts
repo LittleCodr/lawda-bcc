@@ -14,6 +14,12 @@ export async function GET() {
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`,
+    `  <url>
+    <loc>${DOMAIN}/perfume-prices-india</loc>
+    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`,
     ...EDITORIAL_ARTICLES.map(
       (a) => `  <url>
     <loc>${DOMAIN}/journal/${a.slug}</loc>

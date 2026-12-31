@@ -51,31 +51,31 @@ export default function NewsletterForm() {
   };
 
   return (
-    <div className="bg-[#F7F6F3] border border-[#E8E6E1] rounded-[12px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+    <div className="bg-surface border border-line rounded-[12px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
       <div className="lg:col-span-6 space-y-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] flex items-center gap-1.5">
+        <p className="text-xs font-semibold text-brand-ink flex items-center gap-1.5">
           <Mail size={13} /> Collector Dispatch
         </p>
-        <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
           Batch Restocks &amp; Seasonal Releases
         </h2>
-        <p className="text-sm text-[#5C5954] leading-relaxed">
+        <p className="text-sm text-muted leading-relaxed">
           Receive alerts when rare Middle Eastern batches, niche arrivals, and member-only promotional codes like <strong>OCTOPUS5</strong> drop.
         </p>
       </div>
 
       <div className="lg:col-span-6">
         {status === "done" ? (
-          <div className="p-4 rounded-[8px] bg-white border border-[#CBE4D7] text-sm text-[#347A54] font-medium flex items-center gap-2.5">
+          <div className="p-4 rounded-[8px] bg-canvas border border-[#CBE4D7] text-sm text-stock font-medium flex items-center gap-2.5">
             <CheckCircle2 size={18} className="shrink-0" />
             <span>{feedback}</span>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-2" noValidate>
-            <label htmlFor="newsletter-email" className="block text-xs font-semibold text-[#242424]">
+            <label htmlFor="newsletter-email" className="block text-xs font-semibold text-ink">
               Email Address
             </label>
-            <p className="text-[11px] text-[#777777]">
+            <p className="text-xs text-muted">
               Example: collector@domain.com · Unsubscribe anytime
             </p>
             <div className="flex flex-col sm:flex-row gap-2.5">
@@ -104,7 +104,7 @@ export default function NewsletterForm() {
               </button>
             </div>
             {status === "error" && feedback && (
-              <p className="text-xs text-[#B83232] font-medium pt-1">{feedback}</p>
+              <p className="text-xs text-brand-ink font-medium pt-1">{feedback}</p>
             )}
           </form>
         )}

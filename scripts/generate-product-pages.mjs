@@ -22,6 +22,7 @@ import {
   isIndexableProduct,
   toAbsoluteAssetUrl,
 } from "@/lib/seo";
+import { photoSrcSet } from "@/lib/photo-sizes";
 import { SHELL_DATA_ID, SHELL_TOKENS } from "@/lib/product-shell";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,6 +33,11 @@ const esc = (s) =>
 // Value sits in a JSON string that itself sits in a JS string inside <script>
 const escFlight = (s) =>
   JSON.stringify(JSON.stringify(String(s ?? "")).slice(1, -1)).slice(1, -1).replace(/</g, "\\u003c");
+// Same widths and sizes as the gallery in ProductImageGallery.tsx
+const srcSetAttr = (src) => {
+  const srcSet = photoSrcSet(src, [540, 900, 1600]);
+  return srcSet ? `sizes="(min-width: 1024px) 640px, 92vw" srcset="${esc(srcSet)}" ` : "";
+};
 const jsonForScript = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
 
 /** Split the template once into literals and { key, flight } slots. */
@@ -95,7 +101,7 @@ function renderBody(product, bundle, faqs) {
   return `<article class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12">
 <nav aria-label="Breadcrumb" class="text-xs text-[#777777] mb-6 flex flex-wrap items-center gap-2"><a href="/">Home</a><span>/</span><a href="/brands">Brands</a><span>/</span><a href="${esc(brandPath)}">${esc(product.brand)}</a><span>/</span><span>${esc(product.title)}</span></nav>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-<div class="lg:col-span-7">${img ? `<img class="w-full aspect-square object-contain" src="${esc(toAbsoluteAssetUrl(img.src))}" alt="${esc(img.alt || product.title)}" width="800" height="800" fetchpriority="high"/>` : ""}</div>
+<div class="lg:col-span-7">${img ? `<img class="w-full aspect-square object-contain" ${srcSetAttr(img.src)}src="${esc(toAbsoluteAssetUrl(img.src))}" alt="${esc(img.alt || product.title)}" width="800" height="800" fetchpriority="high"/>` : ""}</div>
 <div class="lg:col-span-5 space-y-6">
 <div><h1 class="font-serif text-[28px] sm:text-[36px] font-semibold text-[#242424] tracking-tight">${esc(product.title)}</h1>
 <p class="mt-3"><span class="text-3xl font-bold text-[#242424]">${esc(formatPriceINR(product.price))}</span> <span class="text-xs">${product.available ? "In stock" : "Currently sold out"} · inclusive of all taxes · free delivery in India</span></p>${variants}</div>

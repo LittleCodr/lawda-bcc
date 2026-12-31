@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import { ShieldCheck, Truck, Gift, Lock } from "lucide-react";
 
 const FOOTER_COLUMNS = [
@@ -41,8 +41,8 @@ const FOOTER_COLUMNS = [
       { label: "Citrus & Fresh", href: "/collections/citrus-fresh" },
       { label: "Office & Daily Wear", href: "/collections/office" },
       { label: "Date Night & Evening", href: "/collections/date-night" },
-      { label: "Best Under ₹2,000 (2026)", href: "/collections/under-2000" },
-      { label: "Best Under ₹5,000 (2026)", href: "/collections/under-5000" },
+      { label: "Best Under ₹2,000", href: "/collections/under-2000" },
+      { label: "Best Under ₹5,000", href: "/collections/under-5000" },
       { label: "Men's Under ₹2,000", href: "/collections/men-under-2000" },
       { label: "Men's Under ₹5,000", href: "/collections/men-under-5000" },
       { label: "Under ₹1,500", href: "/collections/under-1500" },
@@ -57,8 +57,9 @@ const FOOTER_COLUMNS = [
       { label: "Contact & Support", href: "/pages/contact" },
       { label: "Support (support@buyoctopusperfume.in)", href: "mailto:support@buyoctopusperfume.in" },
       { label: "Concierge (hello@buyoctopusperfume.in)", href: "mailto:hello@buyoctopusperfume.in" },
+      { label: "Perfume Prices in India", href: "/perfume-prices-india" },
       { label: "Fragrance Journal", href: "/journal" },
-      { label: "Middle Eastern Guide (2026)", href: "/journal/where-to-buy-original-middle-eastern-perfumes-india-2026" },
+      { label: "Middle Eastern Guide", href: "/journal/where-to-buy-original-middle-eastern-perfumes-india-2026" },
       { label: "Men's Under ₹2K/₹5K Guide", href: "/journal/best-long-lasting-perfumes-for-men-india-under-2000-5000-2026" },
       { label: "Batch Code Check Guide", href: "/journal/how-to-check-original-perfume-batch-code-india-2026" },
       { label: "About Octopus", href: "/pages/about-us" },
@@ -76,9 +77,9 @@ const FOOTER_COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-[#E8E6E1] bg-white">
+    <footer className="mt-auto border-t border-line bg-canvas">
       {/* Restraint Service Pillars Above Dark Footer */}
-      <div className="bg-[#F7F6F3] border-b border-[#E8E6E1]">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             {
@@ -105,14 +106,14 @@ export default function Footer() {
             const Icon = pillar.icon;
             return (
               <div key={pillar.title} className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-full bg-white border border-[#E8E6E1] flex items-center justify-center shrink-0 text-[#9A7953]">
+                <div className="w-9 h-9 rounded-full bg-canvas border border-line flex items-center justify-center shrink-0 text-brand-ink">
                   <Icon size={17} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#242424]">
+                  <p className="text-xs font-semibold text-ink">
                     {pillar.title}
                   </p>
-                  <p className="text-xs text-[#777777] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-muted mt-0.5 leading-relaxed">
                     {pillar.desc}
                   </p>
                 </div>
@@ -123,16 +124,16 @@ export default function Footer() {
       </div>
 
       {/* Main Dark Luxury Footer */}
-      <div className="bg-[#1F1D1B] text-[#E8E6E1]">
+      <div className="bg-night text-[#E8E6E1]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
             {/* Editorial Brand Summary */}
             <div className="lg:col-span-2 space-y-4">
               <div>
-                <p className="font-serif text-2xl font-semibold tracking-[0.18em] text-white">
+                <p className="font-display text-2xl font-semibold text-white">
                   OCTOPUS
                 </p>
-                <p className="text-[10px] uppercase tracking-[0.24em] text-[#9A7953] mt-0.5">
+                <p className="text-xs text-brand-light mt-0.5">
                   Fine Fragrances India
                 </p>
               </div>
@@ -141,15 +142,15 @@ export default function Footer() {
               </p>
               <div className="inline-flex items-center gap-2 px-3 py-2 rounded-[6px] border border-[#35312D] bg-[#282522] text-xs">
                 <span className="text-[#B5B0A8]">Prepaid Code:</span>
-                <strong className="text-white tracking-wider">OCTOPUS5</strong>
-                <span className="text-[#9A7953]">(5% OFF on ₹5,000+)</span>
+                <strong className="text-white">OCTOPUS5</strong>
+                <span className="text-brand-light">(5% OFF on ₹5,000+)</span>
               </div>
               <div className="pt-2 flex flex-col gap-1 text-xs text-[#B5B0A8]">
-                <span className="text-[10px] uppercase tracking-[0.18em] text-[#9A7953] font-semibold">Concierge &amp; Support Desk</span>
-                <a href="mailto:support@buyoctopusperfume.in" className="text-white hover:text-[#D4AF7A] font-medium transition-colors">
+                <span className="text-xs text-brand-light font-semibold">Concierge &amp; Support Desk</span>
+                <a href="mailto:support@buyoctopusperfume.in" className="self-start min-h-6 leading-6 text-white hover:text-brand-light font-medium transition-colors">
                   support@buyoctopusperfume.in
                 </a>
-                <a href="mailto:hello@buyoctopusperfume.in" className="text-[#D4CFC7] hover:text-[#D4AF7A] transition-colors">
+                <a href="mailto:hello@buyoctopusperfume.in" className="self-start min-h-6 leading-6 text-[#D4CFC7] hover:text-brand-light transition-colors">
                   hello@buyoctopusperfume.in
                 </a>
               </div>
@@ -157,7 +158,7 @@ export default function Footer() {
 
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.heading}>
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7953] mb-4">
+                <h3 className="text-xs font-semibold text-brand-light mb-4">
                   {col.heading}
                 </h3>
                 <ul className="space-y-2.5">
@@ -165,7 +166,7 @@ export default function Footer() {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-xs text-[#D4CFC7] hover:text-white transition-colors"
+                        className="text-xs text-[#D4CFC7] hover:text-white transition-colors [overflow-wrap:anywhere]"
                       >
                         {item.label}
                       </Link>
@@ -179,15 +180,15 @@ export default function Footer() {
           {/* Dedicated Bottom-Most Bulk Order & Corporate Gifting Promotion Banner */}
           <div className="mt-10 rounded-[14px] border border-[#3B342C] bg-gradient-to-r from-[#27221D] via-[#221E1A] to-[#29231C] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF7A]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-brand-light">
                 <Gift size={13} /> Corporate Gifting, Wedding Favors &amp; Wholesale Desk
               </div>
-              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-white">
+              <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
                 Ordering 10+ Bottles? Unlock Up to 35% OFF + Free Bonus Bottles &amp; Testers
               </h3>
               <p className="text-xs sm:text-sm text-[#C8C2B8] leading-relaxed">
                 Get massive tiered wholesale discounts, complimentary extra fragrance bottles, custom gift cards, multi-address pan-India dispatch &amp; B2B GST tax invoices. Dedicated Bulk Email:{" "}
-                <a href="mailto:bulkorders@buyoctopusperfume.in" className="font-semibold text-[#D4AF7A] underline hover:text-white">
+                <a href="mailto:bulkorders@buyoctopusperfume.in" className="font-semibold text-brand-light underline hover:text-white">
                   bulkorders@buyoctopusperfume.in
                 </a>
               </p>
@@ -195,23 +196,23 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/bulk-orders"
-                className="inline-flex items-center justify-center rounded-lg bg-[#9A7953] hover:bg-[#B08D63] text-white text-xs font-bold uppercase tracking-[0.14em] px-6 py-3.5 transition-colors shadow-sm"
+                className="inline-flex items-center justify-center rounded-lg bg-brand-ink hover:bg-[#B08D63] text-white text-xs font-bold px-6 py-3.5 transition-colors shadow-sm"
               >
-                Get Bulk Quote &amp; Deals &rarr;
+                Get Bulk Quote &amp; Deals
               </Link>
               <a
                 href="mailto:bulkorders@buyoctopusperfume.in"
-                className="inline-flex items-center justify-center rounded-lg border border-[#4A4137] hover:border-[#D4AF7A] text-[#E8E6E1] hover:text-white text-xs font-semibold px-4 py-3.5 transition-colors"
+                className="inline-flex items-center justify-center rounded-lg border border-[#4A4137] hover:border-brand-light text-[#E8E6E1] hover:text-white text-xs font-semibold px-4 py-3.5 transition-colors"
               >
                 Email Bulk Desk
               </a>
             </div>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#35312D] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#96928B]">
+          <div className="mt-8 pt-6 border-t border-[#35312D] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B5B0A8]">
             <p>© 2026 Octopus Perfumes India. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-4">
-              <span>Support: <a href="mailto:support@buyoctopusperfume.in" className="text-[#D4AF7A] hover:underline font-medium">support@buyoctopusperfume.in</a></span>
+              <span>Support: <a href="mailto:support@buyoctopusperfume.in" className="text-brand-light hover:underline font-medium">support@buyoctopusperfume.in</a></span>
               <Link href="/sitemap.xml" className="hover:text-white transition-colors">
                 Sitemap
               </Link>

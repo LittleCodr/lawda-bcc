@@ -78,16 +78,16 @@ export default function SalesToasts() {
               <X size={14} />
             </button>
             <div className="bg-[#FDF8F5] p-2 rounded-sm shrink-0">
-              <CheckCircle2 size={16} className="text-[#800020]" />
+              <CheckCircle2 size={16} className="text-brand-ink" />
             </div>
             <div>
               <p className="text-xs text-stone-900 font-medium leading-tight">
                 {toast.name} from {toast.city}
               </p>
-              <p className="text-[10px] text-stone-500 mt-1">
+              <p className="text-xs text-stone-500 mt-1">
                 just bought an item for ₹{toast.price}
               </p>
-              <p className="text-[9px] text-[#800020] font-bold mt-1.5 uppercase tracking-widest">
+              <p className="text-xs text-brand-ink font-bold mt-1.5">
                 Verified Purchase
               </p>
             </div>
